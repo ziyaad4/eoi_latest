@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local backup and scratch files
+eoi-capture-app.zip
+razorpay-checkout-files.txt

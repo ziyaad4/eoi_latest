@@ -1,0 +1,99 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { connection } from "next/server";
+
+import { ApprovalRequestStatus, EOIStatus, EnquiryStatus, StaffRole } from "../../../../generated/prisma/client";
+import { getCurrentStaff } from "../../../../lib/current-staff";
+import { can } from "../../../../lib/permissions";
+import { prisma } from "../../../../lib/prisma";
+
+export const instant = false;
+
+export default async function SalesManagerDashboardPage() {
+  await connection();
+  const staff = await getCurrentStaff();
+  if (!staff) redirect("/login");
+  if (staff.role !== StaffRole.SALES_MANAGER || !can(staff.role, "enquiry:read:team")) notFound();
+
+  const [totalEnquiries, openEnquiries, totalEois, paymentPendingEois, pendingApprovals] = await Promise.all([
+    prisma.enquiry.count(),
+    prisma.enquiry.count({ where: { status: { not: EnquiryStatus.CLOSED } } }),
+    prisma.eOI.count({ where: { status: { not: EOIStatus.CANCELLED } } }),
+    prisma.eOI.count({ where: { status: EOIStatus.PAYMENT_PENDING } }),
+    prisma.approvalRequest.count({ where: { status: ApprovalRequestStatus.PENDING } }),
+  ]);
+
+  const cards = [
+    { label: "Open enquiries", value: openEnquiries, detail: `${totalEnquiries} total enquiries`, href: "/sales/manager/enquiries" },
+    { label: "Team EOIs", value: totalEois, detail: "Not including cancelled EOIs", href: "/sales/manager/eois" },
+    { label: "Payment pending", value: paymentPendingEois, detail: "Awaiting payment review", href: "/sales/payments" },
+    { label: "Pending approvals", value: pendingApprovals, detail: "Waiting for a manager decision", href: "/sales/manager/approvals" },
+  ];
+
+  return (
+    <main className="sales-dashboard manager-dashboard">
+      <div className="sales-page-heading">
+        <div>
+          <p className="sales-eyebrow">SALES MANAGER WORKSPACE</p>
+          <h1>Welcome, {staff.fullName}</h1>
+          <p className="sales-subtitle">Track team enquiries, EOIs, and payment progress.</p>
+        </div>
+        <span className="sales-role-badge">Sales Manager</span>
+      </div>
+
+      <section className="dashboard-grid manager-stats" aria-label="Team overview">
+        {cards.map((card) => (
+          <Link className="stat-card manager-stat-link" href={card.href} key={card.label}>
+            <p>{card.label}</p>
+            <strong>{card.value}</strong>
+            <span>{card.detail}</span>
+          </Link>
+        ))}
+      </section>
+
+      <section className="sales-section">
+        <div className="sales-section-heading">
+          <h2>Team workflow</h2>
+          <p>Open a team view or create a new enquiry.</p>
+        </div>
+        <div className="sales-workflow-grid">
+          <article className="sales-workflow-card">
+            <h3>My team</h3>
+            <p>See active Sales Executives and their enquiry and EOI workload.</p>
+            <Link className="sales-workflow-link" href="/sales/manager/team">View team →</Link>
+          </article>
+          <article className="sales-workflow-card">
+            <h3>Team enquiries</h3>
+            <p>Review customer enquiries and open their existing detail pages.</p>
+            <Link className="sales-workflow-link" href="/sales/manager/enquiries">View enquiries →</Link>
+          </article>
+          <article className="sales-workflow-card">
+            <h3>EOI pipeline</h3>
+            <p>Monitor EOI status and payment information across the team.</p>
+            <Link className="sales-workflow-link" href="/sales/manager/eois">View EOIs →</Link>
+          </article>
+          <article className="sales-workflow-card">
+            <h3>New enquiry</h3>
+            <p>Capture a customer enquiry for an active project.</p>
+            <Link className="sales-workflow-link" href="/sales/enquiries/new">Create enquiry →</Link>
+          </article>
+          <article className="sales-workflow-card">
+            <h3>Approval queue</h3>
+            <p>Review requests from Sales Executives and record your decision.</p>
+            <Link className="sales-workflow-link" href="/sales/manager/approvals">Review approvals →</Link>
+          </article>
+          <article className="sales-workflow-card">
+            <h3>Request approval</h3>
+            <p>Submit a request yourself and track the decision from another manager.</p>
+            <Link className="sales-workflow-link" href="/sales/approvals">Make a request →</Link>
+          </article>
+          <article className="sales-workflow-card">
+            <h3>Payments</h3>
+            <p>Record cheque or demand draft details for a team EOI.</p>
+            <Link className="sales-workflow-link" href="/sales/payments">Manage payments →</Link>
+          </article>
+        </div>
+      </section>
+    </main>
+  );
+}
