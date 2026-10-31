@@ -64,7 +64,8 @@ export const ModelName = {
   EOILine: 'EOILine',
   Payment: 'Payment',
   ApprovalRequest: 'ApprovalRequest',
-  InventoryHold: 'InventoryHold'
+  InventoryHold: 'InventoryHold',
+  WalkInForm: 'WalkInForm'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -193,7 +194,8 @@ export const CustomerScalarFieldEnum = {
   email: 'email',
   mobileVerified: 'mobileVerified',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  residenceType: 'residenceType'
 } as const
 
 export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
@@ -209,7 +211,11 @@ export const EnquiryScalarFieldEnum = {
   status: 'status',
   notes: 'notes',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  customerSourceType: 'customerSourceType',
+  sourceDetails: 'sourceDetails',
+  attendingSmId: 'attendingSmId',
+  lastOtpTaggedAt: 'lastOtpTaggedAt'
 } as const
 
 export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeof EnquiryScalarFieldEnum]
@@ -218,6 +224,7 @@ export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeo
 export const EOIScalarFieldEnum = {
   id: 'id',
   eoiNumber: 'eoiNumber',
+  customerFormToken: 'customerFormToken',
   customerId: 'customerId',
   projectId: 'projectId',
   enquiryId: 'enquiryId',
@@ -225,6 +232,11 @@ export const EOIScalarFieldEnum = {
   status: 'status',
   amount: 'amount',
   submittedAt: 'submittedAt',
+  alternateEmail: 'alternateEmail',
+  alternateMobile: 'alternateMobile',
+  preferredUnitType: 'preferredUnitType',
+  termsAcceptedAt: 'termsAcceptedAt',
+  termsVersion: 'termsVersion',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -299,6 +311,33 @@ export const InventoryHoldScalarFieldEnum = {
 } as const
 
 export type InventoryHoldScalarFieldEnum = (typeof InventoryHoldScalarFieldEnum)[keyof typeof InventoryHoldScalarFieldEnum]
+
+
+export const WalkInFormScalarFieldEnum = {
+  id: 'id',
+  enquiryId: 'enquiryId',
+  professionWithCompany: 'professionWithCompany',
+  dateOfBirth: 'dateOfBirth',
+  age: 'age',
+  address: 'address',
+  pinCode: 'pinCode',
+  city: 'city',
+  state: 'state',
+  nriAlternativeMobile: 'nriAlternativeMobile',
+  internationalMarket: 'internationalMarket',
+  investmentAmount: 'investmentAmount',
+  purposeOfBuying: 'purposeOfBuying',
+  possessionTimeline: 'possessionTimeline',
+  realEstateType: 'realEstateType',
+  typology: 'typology',
+  otherLocations: 'otherLocations',
+  status: 'status',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WalkInFormScalarFieldEnum = (typeof WalkInFormScalarFieldEnum)[keyof typeof WalkInFormScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -409,7 +448,9 @@ export const EnquiryOrderByRelevanceFieldEnum = {
   customerId: 'customerId',
   projectId: 'projectId',
   assignedStaffId: 'assignedStaffId',
-  notes: 'notes'
+  notes: 'notes',
+  sourceDetails: 'sourceDetails',
+  attendingSmId: 'attendingSmId'
 } as const
 
 export type EnquiryOrderByRelevanceFieldEnum = (typeof EnquiryOrderByRelevanceFieldEnum)[keyof typeof EnquiryOrderByRelevanceFieldEnum]
@@ -418,10 +459,15 @@ export type EnquiryOrderByRelevanceFieldEnum = (typeof EnquiryOrderByRelevanceFi
 export const EOIOrderByRelevanceFieldEnum = {
   id: 'id',
   eoiNumber: 'eoiNumber',
+  customerFormToken: 'customerFormToken',
   customerId: 'customerId',
   projectId: 'projectId',
   enquiryId: 'enquiryId',
-  createdById: 'createdById'
+  createdById: 'createdById',
+  alternateEmail: 'alternateEmail',
+  alternateMobile: 'alternateMobile',
+  preferredUnitType: 'preferredUnitType',
+  termsVersion: 'termsVersion'
 } as const
 
 export type EOIOrderByRelevanceFieldEnum = (typeof EOIOrderByRelevanceFieldEnum)[keyof typeof EOIOrderByRelevanceFieldEnum]
@@ -470,4 +516,24 @@ export const InventoryHoldOrderByRelevanceFieldEnum = {
 } as const
 
 export type InventoryHoldOrderByRelevanceFieldEnum = (typeof InventoryHoldOrderByRelevanceFieldEnum)[keyof typeof InventoryHoldOrderByRelevanceFieldEnum]
+
+
+export const WalkInFormOrderByRelevanceFieldEnum = {
+  id: 'id',
+  enquiryId: 'enquiryId',
+  professionWithCompany: 'professionWithCompany',
+  address: 'address',
+  pinCode: 'pinCode',
+  city: 'city',
+  state: 'state',
+  nriAlternativeMobile: 'nriAlternativeMobile',
+  internationalMarket: 'internationalMarket',
+  purposeOfBuying: 'purposeOfBuying',
+  possessionTimeline: 'possessionTimeline',
+  realEstateType: 'realEstateType',
+  typology: 'typology',
+  otherLocations: 'otherLocations'
+} as const
+
+export type WalkInFormOrderByRelevanceFieldEnum = (typeof WalkInFormOrderByRelevanceFieldEnum)[keyof typeof WalkInFormOrderByRelevanceFieldEnum]
 

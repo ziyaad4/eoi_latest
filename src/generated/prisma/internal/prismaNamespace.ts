@@ -410,7 +410,8 @@ export const ModelName = {
   EOILine: 'EOILine',
   Payment: 'Payment',
   ApprovalRequest: 'ApprovalRequest',
-  InventoryHold: 'InventoryHold'
+  InventoryHold: 'InventoryHold',
+  WalkInForm: 'WalkInForm'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "project" | "tower" | "inventoryUnit" | "staffUser" | "session" | "account" | "verification" | "customer" | "enquiry" | "eOI" | "eOILine" | "payment" | "approvalRequest" | "inventoryHold"
+    modelProps: "project" | "tower" | "inventoryUnit" | "staffUser" | "session" | "account" | "verification" | "customer" | "enquiry" | "eOI" | "eOILine" | "payment" | "approvalRequest" | "inventoryHold" | "walkInForm"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1354,6 +1355,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WalkInForm: {
+      payload: Prisma.$WalkInFormPayload<ExtArgs>
+      fields: Prisma.WalkInFormFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WalkInFormFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WalkInFormFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormPayload>
+        }
+        findFirst: {
+          args: Prisma.WalkInFormFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WalkInFormFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormPayload>
+        }
+        findMany: {
+          args: Prisma.WalkInFormFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormPayload>[]
+        }
+        create: {
+          args: Prisma.WalkInFormCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormPayload>
+        }
+        createMany: {
+          args: Prisma.WalkInFormCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.WalkInFormDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormPayload>
+        }
+        update: {
+          args: Prisma.WalkInFormUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormPayload>
+        }
+        deleteMany: {
+          args: Prisma.WalkInFormDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WalkInFormUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.WalkInFormUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormPayload>
+        }
+        aggregate: {
+          args: Prisma.WalkInFormAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWalkInForm>
+        }
+        groupBy: {
+          args: Prisma.WalkInFormGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WalkInFormGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WalkInFormCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WalkInFormCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1503,7 +1570,8 @@ export const CustomerScalarFieldEnum = {
   email: 'email',
   mobileVerified: 'mobileVerified',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  residenceType: 'residenceType'
 } as const
 
 export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
@@ -1519,7 +1587,11 @@ export const EnquiryScalarFieldEnum = {
   status: 'status',
   notes: 'notes',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  customerSourceType: 'customerSourceType',
+  sourceDetails: 'sourceDetails',
+  attendingSmId: 'attendingSmId',
+  lastOtpTaggedAt: 'lastOtpTaggedAt'
 } as const
 
 export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeof EnquiryScalarFieldEnum]
@@ -1528,6 +1600,7 @@ export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeo
 export const EOIScalarFieldEnum = {
   id: 'id',
   eoiNumber: 'eoiNumber',
+  customerFormToken: 'customerFormToken',
   customerId: 'customerId',
   projectId: 'projectId',
   enquiryId: 'enquiryId',
@@ -1535,6 +1608,11 @@ export const EOIScalarFieldEnum = {
   status: 'status',
   amount: 'amount',
   submittedAt: 'submittedAt',
+  alternateEmail: 'alternateEmail',
+  alternateMobile: 'alternateMobile',
+  preferredUnitType: 'preferredUnitType',
+  termsAcceptedAt: 'termsAcceptedAt',
+  termsVersion: 'termsVersion',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1609,6 +1687,33 @@ export const InventoryHoldScalarFieldEnum = {
 } as const
 
 export type InventoryHoldScalarFieldEnum = (typeof InventoryHoldScalarFieldEnum)[keyof typeof InventoryHoldScalarFieldEnum]
+
+
+export const WalkInFormScalarFieldEnum = {
+  id: 'id',
+  enquiryId: 'enquiryId',
+  professionWithCompany: 'professionWithCompany',
+  dateOfBirth: 'dateOfBirth',
+  age: 'age',
+  address: 'address',
+  pinCode: 'pinCode',
+  city: 'city',
+  state: 'state',
+  nriAlternativeMobile: 'nriAlternativeMobile',
+  internationalMarket: 'internationalMarket',
+  investmentAmount: 'investmentAmount',
+  purposeOfBuying: 'purposeOfBuying',
+  possessionTimeline: 'possessionTimeline',
+  realEstateType: 'realEstateType',
+  typology: 'typology',
+  otherLocations: 'otherLocations',
+  status: 'status',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WalkInFormScalarFieldEnum = (typeof WalkInFormScalarFieldEnum)[keyof typeof WalkInFormScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1719,7 +1824,9 @@ export const EnquiryOrderByRelevanceFieldEnum = {
   customerId: 'customerId',
   projectId: 'projectId',
   assignedStaffId: 'assignedStaffId',
-  notes: 'notes'
+  notes: 'notes',
+  sourceDetails: 'sourceDetails',
+  attendingSmId: 'attendingSmId'
 } as const
 
 export type EnquiryOrderByRelevanceFieldEnum = (typeof EnquiryOrderByRelevanceFieldEnum)[keyof typeof EnquiryOrderByRelevanceFieldEnum]
@@ -1728,10 +1835,15 @@ export type EnquiryOrderByRelevanceFieldEnum = (typeof EnquiryOrderByRelevanceFi
 export const EOIOrderByRelevanceFieldEnum = {
   id: 'id',
   eoiNumber: 'eoiNumber',
+  customerFormToken: 'customerFormToken',
   customerId: 'customerId',
   projectId: 'projectId',
   enquiryId: 'enquiryId',
-  createdById: 'createdById'
+  createdById: 'createdById',
+  alternateEmail: 'alternateEmail',
+  alternateMobile: 'alternateMobile',
+  preferredUnitType: 'preferredUnitType',
+  termsVersion: 'termsVersion'
 } as const
 
 export type EOIOrderByRelevanceFieldEnum = (typeof EOIOrderByRelevanceFieldEnum)[keyof typeof EOIOrderByRelevanceFieldEnum]
@@ -1780,6 +1892,26 @@ export const InventoryHoldOrderByRelevanceFieldEnum = {
 } as const
 
 export type InventoryHoldOrderByRelevanceFieldEnum = (typeof InventoryHoldOrderByRelevanceFieldEnum)[keyof typeof InventoryHoldOrderByRelevanceFieldEnum]
+
+
+export const WalkInFormOrderByRelevanceFieldEnum = {
+  id: 'id',
+  enquiryId: 'enquiryId',
+  professionWithCompany: 'professionWithCompany',
+  address: 'address',
+  pinCode: 'pinCode',
+  city: 'city',
+  state: 'state',
+  nriAlternativeMobile: 'nriAlternativeMobile',
+  internationalMarket: 'internationalMarket',
+  purposeOfBuying: 'purposeOfBuying',
+  possessionTimeline: 'possessionTimeline',
+  realEstateType: 'realEstateType',
+  typology: 'typology',
+  otherLocations: 'otherLocations'
+} as const
+
+export type WalkInFormOrderByRelevanceFieldEnum = (typeof WalkInFormOrderByRelevanceFieldEnum)[keyof typeof WalkInFormOrderByRelevanceFieldEnum]
 
 
 
@@ -1845,6 +1977,13 @@ export type EnumStaffRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
 
 
 /**
+ * Reference to a field of type 'ResidenceType'
+ */
+export type EnumResidenceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResidenceType'>
+    
+
+
+/**
  * Reference to a field of type 'EnquirySource'
  */
 export type EnumEnquirySourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EnquirySource'>
@@ -1855,6 +1994,13 @@ export type EnumEnquirySourceFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'EnquiryStatus'
  */
 export type EnumEnquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EnquiryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerSourceType'
+ */
+export type EnumCustomerSourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerSourceType'>
     
 
 
@@ -1904,6 +2050,13 @@ export type EnumApprovalRequestStatusFieldRefInput<$PrismaModel> = FieldRefInput
  * Reference to a field of type 'InventoryHoldStatus'
  */
 export type EnumInventoryHoldStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InventoryHoldStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'WalkInFormStatus'
+ */
+export type EnumWalkInFormStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WalkInFormStatus'>
     
 
 
@@ -2078,6 +2231,7 @@ export type GlobalOmitConfig = {
   payment?: Prisma.PaymentOmit
   approvalRequest?: Prisma.ApprovalRequestOmit
   inventoryHold?: Prisma.InventoryHoldOmit
+  walkInForm?: Prisma.WalkInFormOmit
 }
 
 /* Types for Logging */

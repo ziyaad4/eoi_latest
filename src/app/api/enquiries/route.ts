@@ -66,6 +66,8 @@ export async function POST(request: Request) {
         },
       });
 
+      
+
       return tx.enquiry.create({
         data: {
           enquiryNumber: `ENQ-${randomUUID()}`,

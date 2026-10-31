@@ -134,3 +134,29 @@ export const InventoryHoldStatus = {
 } as const
 
 export type InventoryHoldStatus = (typeof InventoryHoldStatus)[keyof typeof InventoryHoldStatus]
+
+
+export const ResidenceType = {
+  LOCAL: 'LOCAL',
+  NRI: 'NRI',
+  OUTSTATION: 'OUTSTATION'
+} as const
+
+export type ResidenceType = (typeof ResidenceType)[keyof typeof ResidenceType]
+
+
+export const CustomerSourceType = {
+  DIRECT: 'DIRECT',
+  PARTNER: 'PARTNER',
+  REFERENCE: 'REFERENCE'
+} as const
+
+export type CustomerSourceType = (typeof CustomerSourceType)[keyof typeof CustomerSourceType]
+
+
+export const WalkInFormStatus = {
+  DRAFT: 'DRAFT',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type WalkInFormStatus = (typeof WalkInFormStatus)[keyof typeof WalkInFormStatus]

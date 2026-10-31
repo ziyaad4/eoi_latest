@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EOI Capture App
 
-## Getting Started
+A Next.js app for real-estate sales workflows: staff authentication and roles, projects and inventory, enquiries, Expressions of Interest (EOIs), and payment tracking.
 
-First, run the development server:
+## Requirements
+
+- Node.js compatible with Next.js 16
+- npm
+- MySQL/MariaDB database
+
+## Setup
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a local `.env` file and set `DATABASE_URL` to your MySQL/MariaDB connection string. Configure any OTP or Razorpay environment variables required for the flows you intend to test. Never commit `.env` or real credentials.
+
+3. Apply migrations to the database you intend to update and generate Prisma Client:
+
+   ```bash
+   npx prisma migrate deploy
+   npx prisma generate
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000).
+
+## Useful commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev       # Development server
+npm run lint      # ESLint
+npm test          # Focused unit tests
+npm run build     # Production build
+npx prisma validate
+npx prisma migrate status
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app uses Next.js App Router, React, TypeScript, Prisma 7 with the MariaDB adapter, Better Auth, and Razorpay integration. OTP delivery is currently logged locally by the configured development handlers; configure a real provider before production use.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project notes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Staff workflows: `src/app/(staff)/`
+- Customer EOI and payment journeys: `src/app/eoi/` and `src/app/pay/`
+- Prisma schema and migrations: `prisma/`
+- Focused tests: `tests/`
+- Workflow verification notes: `docs/`
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Review environment configuration, payment-provider settings, OTP delivery, and database migrations before deploying to production.

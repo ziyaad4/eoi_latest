@@ -2,15 +2,32 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+
+type RazorpayPaymentFailureResponse = {
+  error?: {
+    code?: string;
+    description?: string;
+    source?: string;
+    step?: string;
+    reason?: string;
+    metadata?: Record<string, string>;
+  };
+};
 
 declare global {
   interface Window {
     Razorpay?: new (options: Record<string, unknown>) => {
       open: () => void;
-      on: (event: string, callback: (response: any) => void) => void;
+      on: (
+        event: string,
+        callback: (response: RazorpayPaymentFailureResponse) => void,
+      ) => void;
     };
   }
 }
+
 
 type Props = {
   token: string;
@@ -27,6 +44,7 @@ export default function CheckoutClient({
   projectName,
   error,
 }: Props) {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -77,7 +95,7 @@ export default function CheckoutClient({
         name: order.name,
         description: order.description,
         order_id: order.orderId,
-        theme: { color: "#1d4ed8" },
+        theme: { color: "#64283e" },
         handler: async (response: {
           razorpay_payment_id: string;
           razorpay_order_id: string;
@@ -103,8 +121,7 @@ export default function CheckoutClient({
               return;
             }
 
-            window.location.href =
-              `/pay/${token}/result?outcome=SUCCESS&method=Razorpay`;
+            router.push(`/pay/${token}/result?outcome=SUCCESS&method=Razorpay`);
           } catch {
             setMessage(
               "We couldn't confirm the payment response. Please contact support and do not pay again until the status is checked.",
@@ -137,7 +154,7 @@ export default function CheckoutClient({
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6">
+    <main className="payment-portal-page min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6">
       <div className="mx-auto max-w-xl">
         <a
           href={`/pay/${token}`}
@@ -160,7 +177,7 @@ export default function CheckoutClient({
           <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
             <p className="font-semibold text-blue-900">Test environment</p>
             <p className="mt-1 text-sm text-blue-800">
-              Use Razorpay's official test payment details. Test Mode does not
+              Use Razorpay&apos;s official test payment details. Test Mode does not
               transfer real money.
             </p>
           </div>

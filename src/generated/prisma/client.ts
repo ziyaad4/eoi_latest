@@ -111,3 +111,8 @@ export type ApprovalRequest = Prisma.ApprovalRequestModel
  * 
  */
 export type InventoryHold = Prisma.InventoryHoldModel
+/**
+ * Model WalkInForm
+ * 
+ */
+export type WalkInForm = Prisma.WalkInFormModel

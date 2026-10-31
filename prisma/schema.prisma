@@ -98,6 +98,23 @@ enum InventoryHoldStatus {
   CONVERTED
 }
 
+enum ResidenceType {
+  LOCAL
+  NRI
+  OUTSTATION
+}
+
+enum CustomerSourceType {
+  DIRECT
+  PARTNER
+  REFERENCE
+}
+
+enum WalkInFormStatus {
+  DRAFT
+  COMPLETED
+}
+
 model Project {
   id        String          @id @default(cuid())
   code      String          @unique
@@ -164,6 +181,7 @@ model StaffUser {
   approvalDecisions   ApprovalRequest[] @relation("ApprovalRequestsDecided")
   createdAt           DateTime          @default(now())
   updatedAt           DateTime          @updatedAt
+  attendingEnquiries  Enquiry[]         @relation("AttendingSM")
 
   @@map("StaffUser")
 }
@@ -226,6 +244,8 @@ model Customer {
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
+  residenceType ResidenceType?
+
   @@index([fullName])
 }
 
@@ -243,8 +263,16 @@ model Enquiry {
   assignedStaff    StaffUser?        @relation("AssignedEnquiries", fields: [assignedStaffId], references: [id], onDelete: SetNull)
   eois             EOI[]
   approvalRequests ApprovalRequest[]
+  walkInForm       WalkInForm?
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
+
+  customerSourceType CustomerSourceType?
+  sourceDetails      String?             @db.VarChar(500)
+  attendingSmId      String?
+  attendingSM        StaffUser?          @relation("AttendingSM", fields: [attendingSmId], references: [id], onDelete: SetNull)
+
+  lastOtpTaggedAt DateTime?
 
   @@index([customerId, createdAt])
   @@index([projectId, status])
@@ -252,25 +280,31 @@ model Enquiry {
 }
 
 model EOI {
-  id               String            @id @default(cuid())
-  eoiNumber        String            @unique @db.VarChar(40)
-  customerId       String
-  projectId        String
-  enquiryId        String?
-  createdById      String
-  status           EOIStatus         @default(DRAFT)
-  amount           Decimal?          @db.Decimal(12, 2)
-  submittedAt      DateTime?
-  customer         Customer          @relation(fields: [customerId], references: [id], onDelete: Restrict)
-  project          Project           @relation(fields: [projectId], references: [id], onDelete: Restrict)
-  enquiry          Enquiry?          @relation(fields: [enquiryId], references: [id], onDelete: Restrict)
-  createdBy        StaffUser         @relation("CreatedEOIs", fields: [createdById], references: [id], onDelete: Restrict)
-  lines            EOILine[]
-  payment          Payment?
-  inventoryHolds   InventoryHold[]
-  approvalRequests ApprovalRequest[]
-  createdAt        DateTime          @default(now())
-  updatedAt        DateTime          @updatedAt
+  id                String            @id @default(cuid())
+  eoiNumber         String            @unique @db.VarChar(40)
+  customerFormToken String?           @unique @db.VarChar(64)
+  customerId        String
+  projectId         String
+  enquiryId         String?
+  createdById       String
+  status            EOIStatus         @default(DRAFT)
+  amount            Decimal?          @db.Decimal(12, 2)
+  submittedAt       DateTime?
+  alternateEmail    String?           @db.VarChar(191)
+  alternateMobile   String?           @db.VarChar(20)
+  preferredUnitType String?           @db.VarChar(100)
+  termsAcceptedAt   DateTime?
+  termsVersion      String?           @db.VarChar(64)
+  customer          Customer          @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  project           Project           @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  enquiry           Enquiry?          @relation(fields: [enquiryId], references: [id], onDelete: Restrict)
+  createdBy         StaffUser         @relation("CreatedEOIs", fields: [createdById], references: [id], onDelete: Restrict)
+  lines             EOILine[]
+  payment           Payment?
+  inventoryHolds    InventoryHold[]
+  approvalRequests  ApprovalRequest[]
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
 
   @@index([customerId, createdAt])
   @@index([projectId, status])
@@ -353,4 +387,39 @@ model InventoryHold {
 
   @@index([inventoryUnitId, status, expiresAt])
   @@index([eoiId, status])
+}
+
+model WalkInForm {
+  id        String @id @default(cuid())
+  enquiryId String @unique
+
+  // Local / Outstation fields
+  professionWithCompany String?   @db.VarChar(191)
+  dateOfBirth           DateTime?
+  age                   Int?
+  address               String?   @db.Text
+  pinCode               String?   @db.VarChar(10)
+  city                  String?   @db.VarChar(100)
+  state                 String?   @db.VarChar(100)
+
+  // NRI fields
+  nriAlternativeMobile String? @db.VarChar(20)
+  internationalMarket  String? @db.VarChar(50)
+
+  // Common fields
+  investmentAmount   Decimal? @db.Decimal(12, 2)
+  purposeOfBuying    String?  @db.Text
+  possessionTimeline String?  @db.VarChar(191)
+  realEstateType     String?  @db.VarChar(100)
+  typology           String?  @db.VarChar(100)
+  otherLocations     String?  @db.Text
+
+  status      WalkInFormStatus @default(DRAFT)
+  completedAt DateTime?
+
+  enquiry   Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
 }

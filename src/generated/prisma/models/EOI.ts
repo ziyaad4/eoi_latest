@@ -37,6 +37,7 @@ export type EOISumAggregateOutputType = {
 export type EOIMinAggregateOutputType = {
   id: string | null
   eoiNumber: string | null
+  customerFormToken: string | null
   customerId: string | null
   projectId: string | null
   enquiryId: string | null
@@ -44,6 +45,11 @@ export type EOIMinAggregateOutputType = {
   status: $Enums.EOIStatus | null
   amount: runtime.Decimal | null
   submittedAt: Date | null
+  alternateEmail: string | null
+  alternateMobile: string | null
+  preferredUnitType: string | null
+  termsAcceptedAt: Date | null
+  termsVersion: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -51,6 +57,7 @@ export type EOIMinAggregateOutputType = {
 export type EOIMaxAggregateOutputType = {
   id: string | null
   eoiNumber: string | null
+  customerFormToken: string | null
   customerId: string | null
   projectId: string | null
   enquiryId: string | null
@@ -58,6 +65,11 @@ export type EOIMaxAggregateOutputType = {
   status: $Enums.EOIStatus | null
   amount: runtime.Decimal | null
   submittedAt: Date | null
+  alternateEmail: string | null
+  alternateMobile: string | null
+  preferredUnitType: string | null
+  termsAcceptedAt: Date | null
+  termsVersion: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -65,6 +77,7 @@ export type EOIMaxAggregateOutputType = {
 export type EOICountAggregateOutputType = {
   id: number
   eoiNumber: number
+  customerFormToken: number
   customerId: number
   projectId: number
   enquiryId: number
@@ -72,6 +85,11 @@ export type EOICountAggregateOutputType = {
   status: number
   amount: number
   submittedAt: number
+  alternateEmail: number
+  alternateMobile: number
+  preferredUnitType: number
+  termsAcceptedAt: number
+  termsVersion: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -89,6 +107,7 @@ export type EOISumAggregateInputType = {
 export type EOIMinAggregateInputType = {
   id?: true
   eoiNumber?: true
+  customerFormToken?: true
   customerId?: true
   projectId?: true
   enquiryId?: true
@@ -96,6 +115,11 @@ export type EOIMinAggregateInputType = {
   status?: true
   amount?: true
   submittedAt?: true
+  alternateEmail?: true
+  alternateMobile?: true
+  preferredUnitType?: true
+  termsAcceptedAt?: true
+  termsVersion?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -103,6 +127,7 @@ export type EOIMinAggregateInputType = {
 export type EOIMaxAggregateInputType = {
   id?: true
   eoiNumber?: true
+  customerFormToken?: true
   customerId?: true
   projectId?: true
   enquiryId?: true
@@ -110,6 +135,11 @@ export type EOIMaxAggregateInputType = {
   status?: true
   amount?: true
   submittedAt?: true
+  alternateEmail?: true
+  alternateMobile?: true
+  preferredUnitType?: true
+  termsAcceptedAt?: true
+  termsVersion?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -117,6 +147,7 @@ export type EOIMaxAggregateInputType = {
 export type EOICountAggregateInputType = {
   id?: true
   eoiNumber?: true
+  customerFormToken?: true
   customerId?: true
   projectId?: true
   enquiryId?: true
@@ -124,6 +155,11 @@ export type EOICountAggregateInputType = {
   status?: true
   amount?: true
   submittedAt?: true
+  alternateEmail?: true
+  alternateMobile?: true
+  preferredUnitType?: true
+  termsAcceptedAt?: true
+  termsVersion?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -218,6 +254,7 @@ export type EOIGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type EOIGroupByOutputType = {
   id: string
   eoiNumber: string
+  customerFormToken: string | null
   customerId: string
   projectId: string
   enquiryId: string | null
@@ -225,6 +262,11 @@ export type EOIGroupByOutputType = {
   status: $Enums.EOIStatus
   amount: runtime.Decimal | null
   submittedAt: Date | null
+  alternateEmail: string | null
+  alternateMobile: string | null
+  preferredUnitType: string | null
+  termsAcceptedAt: Date | null
+  termsVersion: string | null
   createdAt: Date
   updatedAt: Date
   _count: EOICountAggregateOutputType | null
@@ -255,6 +297,7 @@ export type EOIWhereInput = {
   NOT?: Prisma.EOIWhereInput | Prisma.EOIWhereInput[]
   id?: Prisma.StringFilter<"EOI"> | string
   eoiNumber?: Prisma.StringFilter<"EOI"> | string
+  customerFormToken?: Prisma.StringNullableFilter<"EOI"> | string | null
   customerId?: Prisma.StringFilter<"EOI"> | string
   projectId?: Prisma.StringFilter<"EOI"> | string
   enquiryId?: Prisma.StringNullableFilter<"EOI"> | string | null
@@ -262,6 +305,11 @@ export type EOIWhereInput = {
   status?: Prisma.EnumEOIStatusFilter<"EOI"> | $Enums.EOIStatus
   amount?: Prisma.DecimalNullableFilter<"EOI"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"EOI"> | Date | string | null
+  alternateEmail?: Prisma.StringNullableFilter<"EOI"> | string | null
+  alternateMobile?: Prisma.StringNullableFilter<"EOI"> | string | null
+  preferredUnitType?: Prisma.StringNullableFilter<"EOI"> | string | null
+  termsAcceptedAt?: Prisma.DateTimeNullableFilter<"EOI"> | Date | string | null
+  termsVersion?: Prisma.StringNullableFilter<"EOI"> | string | null
   createdAt?: Prisma.DateTimeFilter<"EOI"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EOI"> | Date | string
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
@@ -277,6 +325,7 @@ export type EOIWhereInput = {
 export type EOIOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   eoiNumber?: Prisma.SortOrder
+  customerFormToken?: Prisma.SortOrderInput | Prisma.SortOrder
   customerId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   enquiryId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -284,6 +333,11 @@ export type EOIOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   amount?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  alternateEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  alternateMobile?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferredUnitType?: Prisma.SortOrderInput | Prisma.SortOrder
+  termsAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  termsVersion?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   customer?: Prisma.CustomerOrderByWithRelationInput
@@ -300,6 +354,7 @@ export type EOIOrderByWithRelationInput = {
 export type EOIWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   eoiNumber?: string
+  customerFormToken?: string
   AND?: Prisma.EOIWhereInput | Prisma.EOIWhereInput[]
   OR?: Prisma.EOIWhereInput[]
   NOT?: Prisma.EOIWhereInput | Prisma.EOIWhereInput[]
@@ -310,6 +365,11 @@ export type EOIWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumEOIStatusFilter<"EOI"> | $Enums.EOIStatus
   amount?: Prisma.DecimalNullableFilter<"EOI"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"EOI"> | Date | string | null
+  alternateEmail?: Prisma.StringNullableFilter<"EOI"> | string | null
+  alternateMobile?: Prisma.StringNullableFilter<"EOI"> | string | null
+  preferredUnitType?: Prisma.StringNullableFilter<"EOI"> | string | null
+  termsAcceptedAt?: Prisma.DateTimeNullableFilter<"EOI"> | Date | string | null
+  termsVersion?: Prisma.StringNullableFilter<"EOI"> | string | null
   createdAt?: Prisma.DateTimeFilter<"EOI"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EOI"> | Date | string
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
@@ -320,11 +380,12 @@ export type EOIWhereUniqueInput = Prisma.AtLeast<{
   payment?: Prisma.XOR<Prisma.PaymentNullableScalarRelationFilter, Prisma.PaymentWhereInput> | null
   inventoryHolds?: Prisma.InventoryHoldListRelationFilter
   approvalRequests?: Prisma.ApprovalRequestListRelationFilter
-}, "id" | "eoiNumber">
+}, "id" | "eoiNumber" | "customerFormToken">
 
 export type EOIOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   eoiNumber?: Prisma.SortOrder
+  customerFormToken?: Prisma.SortOrderInput | Prisma.SortOrder
   customerId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   enquiryId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -332,6 +393,11 @@ export type EOIOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   amount?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  alternateEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  alternateMobile?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferredUnitType?: Prisma.SortOrderInput | Prisma.SortOrder
+  termsAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  termsVersion?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.EOICountOrderByAggregateInput
@@ -347,6 +413,7 @@ export type EOIScalarWhereWithAggregatesInput = {
   NOT?: Prisma.EOIScalarWhereWithAggregatesInput | Prisma.EOIScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"EOI"> | string
   eoiNumber?: Prisma.StringWithAggregatesFilter<"EOI"> | string
+  customerFormToken?: Prisma.StringNullableWithAggregatesFilter<"EOI"> | string | null
   customerId?: Prisma.StringWithAggregatesFilter<"EOI"> | string
   projectId?: Prisma.StringWithAggregatesFilter<"EOI"> | string
   enquiryId?: Prisma.StringNullableWithAggregatesFilter<"EOI"> | string | null
@@ -354,6 +421,11 @@ export type EOIScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumEOIStatusWithAggregatesFilter<"EOI"> | $Enums.EOIStatus
   amount?: Prisma.DecimalNullableWithAggregatesFilter<"EOI"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"EOI"> | Date | string | null
+  alternateEmail?: Prisma.StringNullableWithAggregatesFilter<"EOI"> | string | null
+  alternateMobile?: Prisma.StringNullableWithAggregatesFilter<"EOI"> | string | null
+  preferredUnitType?: Prisma.StringNullableWithAggregatesFilter<"EOI"> | string | null
+  termsAcceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"EOI"> | Date | string | null
+  termsVersion?: Prisma.StringNullableWithAggregatesFilter<"EOI"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"EOI"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"EOI"> | Date | string
 }
@@ -361,9 +433,15 @@ export type EOIScalarWhereWithAggregatesInput = {
 export type EOICreateInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutEoisInput
@@ -379,6 +457,7 @@ export type EOICreateInput = {
 export type EOIUncheckedCreateInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   projectId: string
   enquiryId?: string | null
@@ -386,6 +465,11 @@ export type EOIUncheckedCreateInput = {
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
@@ -397,9 +481,15 @@ export type EOIUncheckedCreateInput = {
 export type EOIUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEoisNestedInput
@@ -415,6 +505,7 @@ export type EOIUpdateInput = {
 export type EOIUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -422,6 +513,11 @@ export type EOIUncheckedUpdateInput = {
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
@@ -433,6 +529,7 @@ export type EOIUncheckedUpdateInput = {
 export type EOICreateManyInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   projectId: string
   enquiryId?: string | null
@@ -440,6 +537,11 @@ export type EOICreateManyInput = {
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -447,9 +549,15 @@ export type EOICreateManyInput = {
 export type EOIUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -457,6 +565,7 @@ export type EOIUpdateManyMutationInput = {
 export type EOIUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -464,6 +573,11 @@ export type EOIUncheckedUpdateManyInput = {
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -487,6 +601,7 @@ export type EOIOrderByRelevanceInput = {
 export type EOICountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   eoiNumber?: Prisma.SortOrder
+  customerFormToken?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   enquiryId?: Prisma.SortOrder
@@ -494,6 +609,11 @@ export type EOICountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
+  alternateEmail?: Prisma.SortOrder
+  alternateMobile?: Prisma.SortOrder
+  preferredUnitType?: Prisma.SortOrder
+  termsAcceptedAt?: Prisma.SortOrder
+  termsVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -505,6 +625,7 @@ export type EOIAvgOrderByAggregateInput = {
 export type EOIMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   eoiNumber?: Prisma.SortOrder
+  customerFormToken?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   enquiryId?: Prisma.SortOrder
@@ -512,6 +633,11 @@ export type EOIMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
+  alternateEmail?: Prisma.SortOrder
+  alternateMobile?: Prisma.SortOrder
+  preferredUnitType?: Prisma.SortOrder
+  termsAcceptedAt?: Prisma.SortOrder
+  termsVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -519,6 +645,7 @@ export type EOIMaxOrderByAggregateInput = {
 export type EOIMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   eoiNumber?: Prisma.SortOrder
+  customerFormToken?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   enquiryId?: Prisma.SortOrder
@@ -526,6 +653,11 @@ export type EOIMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
+  alternateEmail?: Prisma.SortOrder
+  alternateMobile?: Prisma.SortOrder
+  preferredUnitType?: Prisma.SortOrder
+  termsAcceptedAt?: Prisma.SortOrder
+  termsVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -777,9 +909,15 @@ export type EOIUpdateOneRequiredWithoutInventoryHoldsNestedInput = {
 export type EOICreateWithoutProjectInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutEoisInput
@@ -794,12 +932,18 @@ export type EOICreateWithoutProjectInput = {
 export type EOIUncheckedCreateWithoutProjectInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   enquiryId?: string | null
   createdById: string
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
@@ -840,6 +984,7 @@ export type EOIScalarWhereInput = {
   NOT?: Prisma.EOIScalarWhereInput | Prisma.EOIScalarWhereInput[]
   id?: Prisma.StringFilter<"EOI"> | string
   eoiNumber?: Prisma.StringFilter<"EOI"> | string
+  customerFormToken?: Prisma.StringNullableFilter<"EOI"> | string | null
   customerId?: Prisma.StringFilter<"EOI"> | string
   projectId?: Prisma.StringFilter<"EOI"> | string
   enquiryId?: Prisma.StringNullableFilter<"EOI"> | string | null
@@ -847,6 +992,11 @@ export type EOIScalarWhereInput = {
   status?: Prisma.EnumEOIStatusFilter<"EOI"> | $Enums.EOIStatus
   amount?: Prisma.DecimalNullableFilter<"EOI"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"EOI"> | Date | string | null
+  alternateEmail?: Prisma.StringNullableFilter<"EOI"> | string | null
+  alternateMobile?: Prisma.StringNullableFilter<"EOI"> | string | null
+  preferredUnitType?: Prisma.StringNullableFilter<"EOI"> | string | null
+  termsAcceptedAt?: Prisma.DateTimeNullableFilter<"EOI"> | Date | string | null
+  termsVersion?: Prisma.StringNullableFilter<"EOI"> | string | null
   createdAt?: Prisma.DateTimeFilter<"EOI"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EOI"> | Date | string
 }
@@ -854,9 +1004,15 @@ export type EOIScalarWhereInput = {
 export type EOICreateWithoutCreatedByInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutEoisInput
@@ -871,12 +1027,18 @@ export type EOICreateWithoutCreatedByInput = {
 export type EOIUncheckedCreateWithoutCreatedByInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   projectId: string
   enquiryId?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
@@ -914,9 +1076,15 @@ export type EOIUpdateManyWithWhereWithoutCreatedByInput = {
 export type EOICreateWithoutCustomerInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutEoisInput
@@ -931,12 +1099,18 @@ export type EOICreateWithoutCustomerInput = {
 export type EOIUncheckedCreateWithoutCustomerInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   projectId: string
   enquiryId?: string | null
   createdById: string
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
@@ -974,9 +1148,15 @@ export type EOIUpdateManyWithWhereWithoutCustomerInput = {
 export type EOICreateWithoutEnquiryInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutEoisInput
@@ -991,12 +1171,18 @@ export type EOICreateWithoutEnquiryInput = {
 export type EOIUncheckedCreateWithoutEnquiryInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   projectId: string
   createdById: string
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
@@ -1034,9 +1220,15 @@ export type EOIUpdateManyWithWhereWithoutEnquiryInput = {
 export type EOICreateWithoutLinesInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutEoisInput
@@ -1051,6 +1243,7 @@ export type EOICreateWithoutLinesInput = {
 export type EOIUncheckedCreateWithoutLinesInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   projectId: string
   enquiryId?: string | null
@@ -1058,6 +1251,11 @@ export type EOIUncheckedCreateWithoutLinesInput = {
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutEoiInput
@@ -1084,9 +1282,15 @@ export type EOIUpdateToOneWithWhereWithoutLinesInput = {
 export type EOIUpdateWithoutLinesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEoisNestedInput
@@ -1101,6 +1305,7 @@ export type EOIUpdateWithoutLinesInput = {
 export type EOIUncheckedUpdateWithoutLinesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1108,6 +1313,11 @@ export type EOIUncheckedUpdateWithoutLinesInput = {
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutEoiNestedInput
@@ -1118,9 +1328,15 @@ export type EOIUncheckedUpdateWithoutLinesInput = {
 export type EOICreateWithoutPaymentInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutEoisInput
@@ -1135,6 +1351,7 @@ export type EOICreateWithoutPaymentInput = {
 export type EOIUncheckedCreateWithoutPaymentInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   projectId: string
   enquiryId?: string | null
@@ -1142,6 +1359,11 @@ export type EOIUncheckedCreateWithoutPaymentInput = {
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
@@ -1168,9 +1390,15 @@ export type EOIUpdateToOneWithWhereWithoutPaymentInput = {
 export type EOIUpdateWithoutPaymentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEoisNestedInput
@@ -1185,6 +1413,7 @@ export type EOIUpdateWithoutPaymentInput = {
 export type EOIUncheckedUpdateWithoutPaymentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1192,6 +1421,11 @@ export type EOIUncheckedUpdateWithoutPaymentInput = {
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
@@ -1202,9 +1436,15 @@ export type EOIUncheckedUpdateWithoutPaymentInput = {
 export type EOICreateWithoutApprovalRequestsInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutEoisInput
@@ -1219,6 +1459,7 @@ export type EOICreateWithoutApprovalRequestsInput = {
 export type EOIUncheckedCreateWithoutApprovalRequestsInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   projectId: string
   enquiryId?: string | null
@@ -1226,6 +1467,11 @@ export type EOIUncheckedCreateWithoutApprovalRequestsInput = {
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
@@ -1252,9 +1498,15 @@ export type EOIUpdateToOneWithWhereWithoutApprovalRequestsInput = {
 export type EOIUpdateWithoutApprovalRequestsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEoisNestedInput
@@ -1269,6 +1521,7 @@ export type EOIUpdateWithoutApprovalRequestsInput = {
 export type EOIUncheckedUpdateWithoutApprovalRequestsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1276,6 +1529,11 @@ export type EOIUncheckedUpdateWithoutApprovalRequestsInput = {
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
@@ -1286,9 +1544,15 @@ export type EOIUncheckedUpdateWithoutApprovalRequestsInput = {
 export type EOICreateWithoutInventoryHoldsInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutEoisInput
@@ -1303,6 +1567,7 @@ export type EOICreateWithoutInventoryHoldsInput = {
 export type EOIUncheckedCreateWithoutInventoryHoldsInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   projectId: string
   enquiryId?: string | null
@@ -1310,6 +1575,11 @@ export type EOIUncheckedCreateWithoutInventoryHoldsInput = {
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
@@ -1336,9 +1606,15 @@ export type EOIUpdateToOneWithWhereWithoutInventoryHoldsInput = {
 export type EOIUpdateWithoutInventoryHoldsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEoisNestedInput
@@ -1353,6 +1629,7 @@ export type EOIUpdateWithoutInventoryHoldsInput = {
 export type EOIUncheckedUpdateWithoutInventoryHoldsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1360,6 +1637,11 @@ export type EOIUncheckedUpdateWithoutInventoryHoldsInput = {
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
@@ -1370,12 +1652,18 @@ export type EOIUncheckedUpdateWithoutInventoryHoldsInput = {
 export type EOICreateManyProjectInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   enquiryId?: string | null
   createdById: string
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1383,9 +1671,15 @@ export type EOICreateManyProjectInput = {
 export type EOIUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEoisNestedInput
@@ -1400,12 +1694,18 @@ export type EOIUpdateWithoutProjectInput = {
 export type EOIUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
@@ -1417,12 +1717,18 @@ export type EOIUncheckedUpdateWithoutProjectInput = {
 export type EOIUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1430,12 +1736,18 @@ export type EOIUncheckedUpdateManyWithoutProjectInput = {
 export type EOICreateManyCreatedByInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   projectId: string
   enquiryId?: string | null
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1443,9 +1755,15 @@ export type EOICreateManyCreatedByInput = {
 export type EOIUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEoisNestedInput
@@ -1460,12 +1778,18 @@ export type EOIUpdateWithoutCreatedByInput = {
 export type EOIUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
@@ -1477,12 +1801,18 @@ export type EOIUncheckedUpdateWithoutCreatedByInput = {
 export type EOIUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1490,12 +1820,18 @@ export type EOIUncheckedUpdateManyWithoutCreatedByInput = {
 export type EOICreateManyCustomerInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   projectId: string
   enquiryId?: string | null
   createdById: string
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1503,9 +1839,15 @@ export type EOICreateManyCustomerInput = {
 export type EOIUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutEoisNestedInput
@@ -1520,12 +1862,18 @@ export type EOIUpdateWithoutCustomerInput = {
 export type EOIUncheckedUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
@@ -1537,12 +1885,18 @@ export type EOIUncheckedUpdateWithoutCustomerInput = {
 export type EOIUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1550,12 +1904,18 @@ export type EOIUncheckedUpdateManyWithoutCustomerInput = {
 export type EOICreateManyEnquiryInput = {
   id?: string
   eoiNumber: string
+  customerFormToken?: string | null
   customerId: string
   projectId: string
   createdById: string
   status?: $Enums.EOIStatus
   amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1563,9 +1923,15 @@ export type EOICreateManyEnquiryInput = {
 export type EOIUpdateWithoutEnquiryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEoisNestedInput
@@ -1580,12 +1946,18 @@ export type EOIUpdateWithoutEnquiryInput = {
 export type EOIUncheckedUpdateWithoutEnquiryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
@@ -1597,12 +1969,18 @@ export type EOIUncheckedUpdateWithoutEnquiryInput = {
 export type EOIUncheckedUpdateManyWithoutEnquiryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
   amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1659,6 +2037,7 @@ export type EOICountOutputTypeCountApprovalRequestsArgs<ExtArgs extends runtime.
 export type EOISelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   eoiNumber?: boolean
+  customerFormToken?: boolean
   customerId?: boolean
   projectId?: boolean
   enquiryId?: boolean
@@ -1666,6 +2045,11 @@ export type EOISelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   status?: boolean
   amount?: boolean
   submittedAt?: boolean
+  alternateEmail?: boolean
+  alternateMobile?: boolean
+  preferredUnitType?: boolean
+  termsAcceptedAt?: boolean
+  termsVersion?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
@@ -1684,6 +2068,7 @@ export type EOISelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type EOISelectScalar = {
   id?: boolean
   eoiNumber?: boolean
+  customerFormToken?: boolean
   customerId?: boolean
   projectId?: boolean
   enquiryId?: boolean
@@ -1691,11 +2076,16 @@ export type EOISelectScalar = {
   status?: boolean
   amount?: boolean
   submittedAt?: boolean
+  alternateEmail?: boolean
+  alternateMobile?: boolean
+  preferredUnitType?: boolean
+  termsAcceptedAt?: boolean
+  termsVersion?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EOIOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eoiNumber" | "customerId" | "projectId" | "enquiryId" | "createdById" | "status" | "amount" | "submittedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["eOI"]>
+export type EOIOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eoiNumber" | "customerFormToken" | "customerId" | "projectId" | "enquiryId" | "createdById" | "status" | "amount" | "submittedAt" | "alternateEmail" | "alternateMobile" | "preferredUnitType" | "termsAcceptedAt" | "termsVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["eOI"]>
 export type EOIInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -1723,6 +2113,7 @@ export type $EOIPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     eoiNumber: string
+    customerFormToken: string | null
     customerId: string
     projectId: string
     enquiryId: string | null
@@ -1730,6 +2121,11 @@ export type $EOIPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     status: $Enums.EOIStatus
     amount: runtime.Decimal | null
     submittedAt: Date | null
+    alternateEmail: string | null
+    alternateMobile: string | null
+    preferredUnitType: string | null
+    termsAcceptedAt: Date | null
+    termsVersion: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["eOI"]>
@@ -2111,6 +2507,7 @@ export interface Prisma__EOIClient<T, Null = never, ExtArgs extends runtime.Type
 export interface EOIFieldRefs {
   readonly id: Prisma.FieldRef<"EOI", 'String'>
   readonly eoiNumber: Prisma.FieldRef<"EOI", 'String'>
+  readonly customerFormToken: Prisma.FieldRef<"EOI", 'String'>
   readonly customerId: Prisma.FieldRef<"EOI", 'String'>
   readonly projectId: Prisma.FieldRef<"EOI", 'String'>
   readonly enquiryId: Prisma.FieldRef<"EOI", 'String'>
@@ -2118,6 +2515,11 @@ export interface EOIFieldRefs {
   readonly status: Prisma.FieldRef<"EOI", 'EOIStatus'>
   readonly amount: Prisma.FieldRef<"EOI", 'Decimal'>
   readonly submittedAt: Prisma.FieldRef<"EOI", 'DateTime'>
+  readonly alternateEmail: Prisma.FieldRef<"EOI", 'String'>
+  readonly alternateMobile: Prisma.FieldRef<"EOI", 'String'>
+  readonly preferredUnitType: Prisma.FieldRef<"EOI", 'String'>
+  readonly termsAcceptedAt: Prisma.FieldRef<"EOI", 'DateTime'>
+  readonly termsVersion: Prisma.FieldRef<"EOI", 'String'>
   readonly createdAt: Prisma.FieldRef<"EOI", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"EOI", 'DateTime'>
 }

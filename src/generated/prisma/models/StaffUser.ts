@@ -236,6 +236,7 @@ export type StaffUserWhereInput = {
   createdEOIs?: Prisma.EOIListRelationFilter
   approvalRequests?: Prisma.ApprovalRequestListRelationFilter
   approvalDecisions?: Prisma.ApprovalRequestListRelationFilter
+  attendingEnquiries?: Prisma.EnquiryListRelationFilter
 }
 
 export type StaffUserOrderByWithRelationInput = {
@@ -256,6 +257,7 @@ export type StaffUserOrderByWithRelationInput = {
   createdEOIs?: Prisma.EOIOrderByRelationAggregateInput
   approvalRequests?: Prisma.ApprovalRequestOrderByRelationAggregateInput
   approvalDecisions?: Prisma.ApprovalRequestOrderByRelationAggregateInput
+  attendingEnquiries?: Prisma.EnquiryOrderByRelationAggregateInput
   _relevance?: Prisma.StaffUserOrderByRelevanceInput
 }
 
@@ -280,6 +282,7 @@ export type StaffUserWhereUniqueInput = Prisma.AtLeast<{
   createdEOIs?: Prisma.EOIListRelationFilter
   approvalRequests?: Prisma.ApprovalRequestListRelationFilter
   approvalDecisions?: Prisma.ApprovalRequestListRelationFilter
+  attendingEnquiries?: Prisma.EnquiryListRelationFilter
 }, "id" | "authEmail" | "phoneNumber">
 
 export type StaffUserOrderByWithAggregationInput = {
@@ -334,6 +337,7 @@ export type StaffUserCreateInput = {
   createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
   approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserUncheckedCreateInput = {
@@ -354,6 +358,7 @@ export type StaffUserUncheckedCreateInput = {
   createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserUpdateInput = {
@@ -374,6 +379,7 @@ export type StaffUserUpdateInput = {
   createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserUncheckedUpdateInput = {
@@ -394,6 +400,7 @@ export type StaffUserUncheckedUpdateInput = {
   createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserCreateManyInput = {
@@ -538,6 +545,12 @@ export type StaffUserCreateNestedOneWithoutAssignedEnquiriesInput = {
   connect?: Prisma.StaffUserWhereUniqueInput
 }
 
+export type StaffUserCreateNestedOneWithoutAttendingEnquiriesInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutAttendingEnquiriesInput, Prisma.StaffUserUncheckedCreateWithoutAttendingEnquiriesInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutAttendingEnquiriesInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+}
+
 export type StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput = {
   create?: Prisma.XOR<Prisma.StaffUserCreateWithoutAssignedEnquiriesInput, Prisma.StaffUserUncheckedCreateWithoutAssignedEnquiriesInput>
   connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutAssignedEnquiriesInput
@@ -546,6 +559,16 @@ export type StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput = {
   delete?: Prisma.StaffUserWhereInput | boolean
   connect?: Prisma.StaffUserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutAssignedEnquiriesInput, Prisma.StaffUserUpdateWithoutAssignedEnquiriesInput>, Prisma.StaffUserUncheckedUpdateWithoutAssignedEnquiriesInput>
+}
+
+export type StaffUserUpdateOneWithoutAttendingEnquiriesNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutAttendingEnquiriesInput, Prisma.StaffUserUncheckedCreateWithoutAttendingEnquiriesInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutAttendingEnquiriesInput
+  upsert?: Prisma.StaffUserUpsertWithoutAttendingEnquiriesInput
+  disconnect?: Prisma.StaffUserWhereInput | boolean
+  delete?: Prisma.StaffUserWhereInput | boolean
+  connect?: Prisma.StaffUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutAttendingEnquiriesInput, Prisma.StaffUserUpdateWithoutAttendingEnquiriesInput>, Prisma.StaffUserUncheckedUpdateWithoutAttendingEnquiriesInput>
 }
 
 export type StaffUserCreateNestedOneWithoutCreatedEOIsInput = {
@@ -609,6 +632,7 @@ export type StaffUserCreateWithoutSessionsInput = {
   createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
   approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserUncheckedCreateWithoutSessionsInput = {
@@ -628,6 +652,7 @@ export type StaffUserUncheckedCreateWithoutSessionsInput = {
   createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserCreateOrConnectWithoutSessionsInput = {
@@ -663,6 +688,7 @@ export type StaffUserUpdateWithoutSessionsInput = {
   createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutSessionsInput = {
@@ -682,6 +708,7 @@ export type StaffUserUncheckedUpdateWithoutSessionsInput = {
   createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserCreateWithoutAccountsInput = {
@@ -701,6 +728,7 @@ export type StaffUserCreateWithoutAccountsInput = {
   createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
   approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserUncheckedCreateWithoutAccountsInput = {
@@ -720,6 +748,7 @@ export type StaffUserUncheckedCreateWithoutAccountsInput = {
   createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserCreateOrConnectWithoutAccountsInput = {
@@ -755,6 +784,7 @@ export type StaffUserUpdateWithoutAccountsInput = {
   createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAccountsInput = {
@@ -774,6 +804,7 @@ export type StaffUserUncheckedUpdateWithoutAccountsInput = {
   createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserCreateWithoutAssignedEnquiriesInput = {
@@ -793,6 +824,7 @@ export type StaffUserCreateWithoutAssignedEnquiriesInput = {
   createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
   approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserUncheckedCreateWithoutAssignedEnquiriesInput = {
@@ -812,11 +844,57 @@ export type StaffUserUncheckedCreateWithoutAssignedEnquiriesInput = {
   createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserCreateOrConnectWithoutAssignedEnquiriesInput = {
   where: Prisma.StaffUserWhereUniqueInput
   create: Prisma.XOR<Prisma.StaffUserCreateWithoutAssignedEnquiriesInput, Prisma.StaffUserUncheckedCreateWithoutAssignedEnquiriesInput>
+}
+
+export type StaffUserCreateWithoutAttendingEnquiriesInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+}
+
+export type StaffUserUncheckedCreateWithoutAttendingEnquiriesInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+}
+
+export type StaffUserCreateOrConnectWithoutAttendingEnquiriesInput = {
+  where: Prisma.StaffUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutAttendingEnquiriesInput, Prisma.StaffUserUncheckedCreateWithoutAttendingEnquiriesInput>
 }
 
 export type StaffUserUpsertWithoutAssignedEnquiriesInput = {
@@ -847,6 +925,7 @@ export type StaffUserUpdateWithoutAssignedEnquiriesInput = {
   createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAssignedEnquiriesInput = {
@@ -863,6 +942,58 @@ export type StaffUserUncheckedUpdateWithoutAssignedEnquiriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutStaffUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutStaffUserNestedInput
+  createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
+}
+
+export type StaffUserUpsertWithoutAttendingEnquiriesInput = {
+  update: Prisma.XOR<Prisma.StaffUserUpdateWithoutAttendingEnquiriesInput, Prisma.StaffUserUncheckedUpdateWithoutAttendingEnquiriesInput>
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutAttendingEnquiriesInput, Prisma.StaffUserUncheckedCreateWithoutAttendingEnquiriesInput>
+  where?: Prisma.StaffUserWhereInput
+}
+
+export type StaffUserUpdateToOneWithWhereWithoutAttendingEnquiriesInput = {
+  where?: Prisma.StaffUserWhereInput
+  data: Prisma.XOR<Prisma.StaffUserUpdateWithoutAttendingEnquiriesInput, Prisma.StaffUserUncheckedUpdateWithoutAttendingEnquiriesInput>
+}
+
+export type StaffUserUpdateWithoutAttendingEnquiriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+}
+
+export type StaffUserUncheckedUpdateWithoutAttendingEnquiriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
   createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
@@ -885,6 +1016,7 @@ export type StaffUserCreateWithoutCreatedEOIsInput = {
   assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
   approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedEOIsInput = {
@@ -904,6 +1036,7 @@ export type StaffUserUncheckedCreateWithoutCreatedEOIsInput = {
   assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedEOIsInput = {
@@ -939,6 +1072,7 @@ export type StaffUserUpdateWithoutCreatedEOIsInput = {
   assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedEOIsInput = {
@@ -958,6 +1092,7 @@ export type StaffUserUncheckedUpdateWithoutCreatedEOIsInput = {
   assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserCreateWithoutApprovalRequestsInput = {
@@ -977,6 +1112,7 @@ export type StaffUserCreateWithoutApprovalRequestsInput = {
   assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
   createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
   approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovalRequestsInput = {
@@ -996,6 +1132,7 @@ export type StaffUserUncheckedCreateWithoutApprovalRequestsInput = {
   assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
   createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovalRequestsInput = {
@@ -1020,6 +1157,7 @@ export type StaffUserCreateWithoutApprovalDecisionsInput = {
   assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
   createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovalDecisionsInput = {
@@ -1039,6 +1177,7 @@ export type StaffUserUncheckedCreateWithoutApprovalDecisionsInput = {
   assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
   createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovalDecisionsInput = {
@@ -1074,6 +1213,7 @@ export type StaffUserUpdateWithoutApprovalRequestsInput = {
   assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
   createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovalRequestsInput = {
@@ -1093,6 +1233,7 @@ export type StaffUserUncheckedUpdateWithoutApprovalRequestsInput = {
   assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
   createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
   approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovalDecisionsInput = {
@@ -1123,6 +1264,7 @@ export type StaffUserUpdateWithoutApprovalDecisionsInput = {
   assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
   createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovalDecisionsInput = {
@@ -1142,6 +1284,7 @@ export type StaffUserUncheckedUpdateWithoutApprovalDecisionsInput = {
   assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
   createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
 }
 
 
@@ -1156,6 +1299,7 @@ export type StaffUserCountOutputType = {
   createdEOIs: number
   approvalRequests: number
   approvalDecisions: number
+  attendingEnquiries: number
 }
 
 export type StaffUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1165,6 +1309,7 @@ export type StaffUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   createdEOIs?: boolean | StaffUserCountOutputTypeCountCreatedEOIsArgs
   approvalRequests?: boolean | StaffUserCountOutputTypeCountApprovalRequestsArgs
   approvalDecisions?: boolean | StaffUserCountOutputTypeCountApprovalDecisionsArgs
+  attendingEnquiries?: boolean | StaffUserCountOutputTypeCountAttendingEnquiriesArgs
 }
 
 /**
@@ -1219,6 +1364,13 @@ export type StaffUserCountOutputTypeCountApprovalDecisionsArgs<ExtArgs extends r
   where?: Prisma.ApprovalRequestWhereInput
 }
 
+/**
+ * StaffUserCountOutputType without action
+ */
+export type StaffUserCountOutputTypeCountAttendingEnquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnquiryWhereInput
+}
+
 
 export type StaffUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1238,6 +1390,7 @@ export type StaffUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   createdEOIs?: boolean | Prisma.StaffUser$createdEOIsArgs<ExtArgs>
   approvalRequests?: boolean | Prisma.StaffUser$approvalRequestsArgs<ExtArgs>
   approvalDecisions?: boolean | Prisma.StaffUser$approvalDecisionsArgs<ExtArgs>
+  attendingEnquiries?: boolean | Prisma.StaffUser$attendingEnquiriesArgs<ExtArgs>
   _count?: boolean | Prisma.StaffUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["staffUser"]>
 
@@ -1265,6 +1418,7 @@ export type StaffUserInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdEOIs?: boolean | Prisma.StaffUser$createdEOIsArgs<ExtArgs>
   approvalRequests?: boolean | Prisma.StaffUser$approvalRequestsArgs<ExtArgs>
   approvalDecisions?: boolean | Prisma.StaffUser$approvalDecisionsArgs<ExtArgs>
+  attendingEnquiries?: boolean | Prisma.StaffUser$attendingEnquiriesArgs<ExtArgs>
   _count?: boolean | Prisma.StaffUserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1277,6 +1431,7 @@ export type $StaffUserPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     createdEOIs: Prisma.$EOIPayload<ExtArgs>[]
     approvalRequests: Prisma.$ApprovalRequestPayload<ExtArgs>[]
     approvalDecisions: Prisma.$ApprovalRequestPayload<ExtArgs>[]
+    attendingEnquiries: Prisma.$EnquiryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1636,6 +1791,7 @@ export interface Prisma__StaffUserClient<T, Null = never, ExtArgs extends runtim
   createdEOIs<T extends Prisma.StaffUser$createdEOIsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$createdEOIsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EOIPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvalRequests<T extends Prisma.StaffUser$approvalRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$approvalRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvalDecisions<T extends Prisma.StaffUser$approvalDecisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$approvalDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  attendingEnquiries<T extends Prisma.StaffUser$attendingEnquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$attendingEnquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2165,6 +2321,30 @@ export type StaffUser$approvalDecisionsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.ApprovalRequestScalarFieldEnum | Prisma.ApprovalRequestScalarFieldEnum[]
+}
+
+/**
+ * StaffUser.attendingEnquiries
+ */
+export type StaffUser$attendingEnquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Enquiry
+   */
+  select?: Prisma.EnquirySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Enquiry
+   */
+  omit?: Prisma.EnquiryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnquiryInclude<ExtArgs> | null
+  where?: Prisma.EnquiryWhereInput
+  orderBy?: Prisma.EnquiryOrderByWithRelationInput | Prisma.EnquiryOrderByWithRelationInput[]
+  cursor?: Prisma.EnquiryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnquiryScalarFieldEnum | Prisma.EnquiryScalarFieldEnum[]
 }
 
 /**

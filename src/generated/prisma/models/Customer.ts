@@ -32,6 +32,7 @@ export type CustomerMinAggregateOutputType = {
   mobileVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  residenceType: $Enums.ResidenceType | null
 }
 
 export type CustomerMaxAggregateOutputType = {
@@ -42,6 +43,7 @@ export type CustomerMaxAggregateOutputType = {
   mobileVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  residenceType: $Enums.ResidenceType | null
 }
 
 export type CustomerCountAggregateOutputType = {
@@ -52,6 +54,7 @@ export type CustomerCountAggregateOutputType = {
   mobileVerified: number
   createdAt: number
   updatedAt: number
+  residenceType: number
   _all: number
 }
 
@@ -64,6 +67,7 @@ export type CustomerMinAggregateInputType = {
   mobileVerified?: true
   createdAt?: true
   updatedAt?: true
+  residenceType?: true
 }
 
 export type CustomerMaxAggregateInputType = {
@@ -74,6 +78,7 @@ export type CustomerMaxAggregateInputType = {
   mobileVerified?: true
   createdAt?: true
   updatedAt?: true
+  residenceType?: true
 }
 
 export type CustomerCountAggregateInputType = {
@@ -84,6 +89,7 @@ export type CustomerCountAggregateInputType = {
   mobileVerified?: true
   createdAt?: true
   updatedAt?: true
+  residenceType?: true
   _all?: true
 }
 
@@ -167,6 +173,7 @@ export type CustomerGroupByOutputType = {
   mobileVerified: boolean
   createdAt: Date
   updatedAt: Date
+  residenceType: $Enums.ResidenceType | null
   _count: CustomerCountAggregateOutputType | null
   _min: CustomerMinAggregateOutputType | null
   _max: CustomerMaxAggregateOutputType | null
@@ -198,6 +205,7 @@ export type CustomerWhereInput = {
   mobileVerified?: Prisma.BoolFilter<"Customer"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
+  residenceType?: Prisma.EnumResidenceTypeNullableFilter<"Customer"> | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryListRelationFilter
   eois?: Prisma.EOIListRelationFilter
 }
@@ -210,6 +218,7 @@ export type CustomerOrderByWithRelationInput = {
   mobileVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  residenceType?: Prisma.SortOrderInput | Prisma.SortOrder
   enquiries?: Prisma.EnquiryOrderByRelationAggregateInput
   eois?: Prisma.EOIOrderByRelationAggregateInput
   _relevance?: Prisma.CustomerOrderByRelevanceInput
@@ -226,6 +235,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   mobileVerified?: Prisma.BoolFilter<"Customer"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
+  residenceType?: Prisma.EnumResidenceTypeNullableFilter<"Customer"> | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryListRelationFilter
   eois?: Prisma.EOIListRelationFilter
 }, "id" | "mobileNumber">
@@ -238,6 +248,7 @@ export type CustomerOrderByWithAggregationInput = {
   mobileVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  residenceType?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CustomerCountOrderByAggregateInput
   _max?: Prisma.CustomerMaxOrderByAggregateInput
   _min?: Prisma.CustomerMinOrderByAggregateInput
@@ -254,6 +265,7 @@ export type CustomerScalarWhereWithAggregatesInput = {
   mobileVerified?: Prisma.BoolWithAggregatesFilter<"Customer"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Customer"> | Date | string
+  residenceType?: Prisma.EnumResidenceTypeNullableWithAggregatesFilter<"Customer"> | $Enums.ResidenceType | null
 }
 
 export type CustomerCreateInput = {
@@ -264,6 +276,7 @@ export type CustomerCreateInput = {
   mobileVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
   eois?: Prisma.EOICreateNestedManyWithoutCustomerInput
 }
@@ -276,6 +289,7 @@ export type CustomerUncheckedCreateInput = {
   mobileVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutCustomerInput
 }
@@ -288,6 +302,7 @@ export type CustomerUpdateInput = {
   mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
   eois?: Prisma.EOIUpdateManyWithoutCustomerNestedInput
 }
@@ -300,6 +315,7 @@ export type CustomerUncheckedUpdateInput = {
   mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
   eois?: Prisma.EOIUncheckedUpdateManyWithoutCustomerNestedInput
 }
@@ -312,6 +328,7 @@ export type CustomerCreateManyInput = {
   mobileVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
 }
 
 export type CustomerUpdateManyMutationInput = {
@@ -322,6 +339,7 @@ export type CustomerUpdateManyMutationInput = {
   mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
 }
 
 export type CustomerUncheckedUpdateManyInput = {
@@ -332,6 +350,7 @@ export type CustomerUncheckedUpdateManyInput = {
   mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
 }
 
 export type CustomerOrderByRelevanceInput = {
@@ -348,6 +367,7 @@ export type CustomerCountOrderByAggregateInput = {
   mobileVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  residenceType?: Prisma.SortOrder
 }
 
 export type CustomerMaxOrderByAggregateInput = {
@@ -358,6 +378,7 @@ export type CustomerMaxOrderByAggregateInput = {
   mobileVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  residenceType?: Prisma.SortOrder
 }
 
 export type CustomerMinOrderByAggregateInput = {
@@ -368,11 +389,16 @@ export type CustomerMinOrderByAggregateInput = {
   mobileVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  residenceType?: Prisma.SortOrder
 }
 
 export type CustomerScalarRelationFilter = {
   is?: Prisma.CustomerWhereInput
   isNot?: Prisma.CustomerWhereInput
+}
+
+export type NullableEnumResidenceTypeFieldUpdateOperationsInput = {
+  set?: $Enums.ResidenceType | null
 }
 
 export type CustomerCreateNestedOneWithoutEnquiriesInput = {
@@ -411,6 +437,7 @@ export type CustomerCreateWithoutEnquiriesInput = {
   mobileVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
   eois?: Prisma.EOICreateNestedManyWithoutCustomerInput
 }
 
@@ -422,6 +449,7 @@ export type CustomerUncheckedCreateWithoutEnquiriesInput = {
   mobileVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutCustomerInput
 }
 
@@ -449,6 +477,7 @@ export type CustomerUpdateWithoutEnquiriesInput = {
   mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   eois?: Prisma.EOIUpdateManyWithoutCustomerNestedInput
 }
 
@@ -460,6 +489,7 @@ export type CustomerUncheckedUpdateWithoutEnquiriesInput = {
   mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   eois?: Prisma.EOIUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
@@ -471,6 +501,7 @@ export type CustomerCreateWithoutEoisInput = {
   mobileVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
 }
 
@@ -482,6 +513,7 @@ export type CustomerUncheckedCreateWithoutEoisInput = {
   mobileVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
 }
 
@@ -509,6 +541,7 @@ export type CustomerUpdateWithoutEoisInput = {
   mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
 }
 
@@ -520,6 +553,7 @@ export type CustomerUncheckedUpdateWithoutEoisInput = {
   mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
@@ -571,6 +605,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   mobileVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  residenceType?: boolean
   enquiries?: boolean | Prisma.Customer$enquiriesArgs<ExtArgs>
   eois?: boolean | Prisma.Customer$eoisArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
@@ -586,9 +621,10 @@ export type CustomerSelectScalar = {
   mobileVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  residenceType?: boolean
 }
 
-export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "mobileNumber" | "email" | "mobileVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
+export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "mobileNumber" | "email" | "mobileVerified" | "createdAt" | "updatedAt" | "residenceType", ExtArgs["result"]["customer"]>
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enquiries?: boolean | Prisma.Customer$enquiriesArgs<ExtArgs>
   eois?: boolean | Prisma.Customer$eoisArgs<ExtArgs>
@@ -609,6 +645,7 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     mobileVerified: boolean
     createdAt: Date
     updatedAt: Date
+    residenceType: $Enums.ResidenceType | null
   }, ExtArgs["result"]["customer"]>
   composites: {}
 }
@@ -987,6 +1024,7 @@ export interface CustomerFieldRefs {
   readonly mobileVerified: Prisma.FieldRef<"Customer", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Customer", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Customer", 'DateTime'>
+  readonly residenceType: Prisma.FieldRef<"Customer", 'ResidenceType'>
 }
     
 

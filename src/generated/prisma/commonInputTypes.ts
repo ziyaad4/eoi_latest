@@ -280,6 +280,23 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type EnumResidenceTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ResidenceType | Prisma.EnumResidenceTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ResidenceType[] | null
+  notIn?: $Enums.ResidenceType[] | null
+  not?: Prisma.NestedEnumResidenceTypeNullableFilter<$PrismaModel> | $Enums.ResidenceType | null
+}
+
+export type EnumResidenceTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ResidenceType | Prisma.EnumResidenceTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ResidenceType[] | null
+  notIn?: $Enums.ResidenceType[] | null
+  not?: Prisma.NestedEnumResidenceTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.ResidenceType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumResidenceTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumResidenceTypeNullableFilter<$PrismaModel>
+}
+
 export type EnumEnquirySourceFilter<$PrismaModel = never> = {
   equals?: $Enums.EnquirySource | Prisma.EnumEnquirySourceFieldRefInput<$PrismaModel>
   in?: $Enums.EnquirySource[]
@@ -292,6 +309,13 @@ export type EnumEnquiryStatusFilter<$PrismaModel = never> = {
   in?: $Enums.EnquiryStatus[]
   notIn?: $Enums.EnquiryStatus[]
   not?: Prisma.NestedEnumEnquiryStatusFilter<$PrismaModel> | $Enums.EnquiryStatus
+}
+
+export type EnumCustomerSourceTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CustomerSourceType | Prisma.EnumCustomerSourceTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CustomerSourceType[] | null
+  notIn?: $Enums.CustomerSourceType[] | null
+  not?: Prisma.NestedEnumCustomerSourceTypeNullableFilter<$PrismaModel> | $Enums.CustomerSourceType | null
 }
 
 export type EnumEnquirySourceWithAggregatesFilter<$PrismaModel = never> = {
@@ -312,6 +336,16 @@ export type EnumEnquiryStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumEnquiryStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumEnquiryStatusFilter<$PrismaModel>
+}
+
+export type EnumCustomerSourceTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CustomerSourceType | Prisma.EnumCustomerSourceTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CustomerSourceType[] | null
+  notIn?: $Enums.CustomerSourceType[] | null
+  not?: Prisma.NestedEnumCustomerSourceTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.CustomerSourceType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCustomerSourceTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCustomerSourceTypeNullableFilter<$PrismaModel>
 }
 
 export type EnumEOIStatusFilter<$PrismaModel = never> = {
@@ -431,6 +465,23 @@ export type EnumInventoryHoldStatusWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumInventoryHoldStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumInventoryHoldStatusFilter<$PrismaModel>
+}
+
+export type EnumWalkInFormStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.WalkInFormStatus | Prisma.EnumWalkInFormStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WalkInFormStatus[]
+  notIn?: $Enums.WalkInFormStatus[]
+  not?: Prisma.NestedEnumWalkInFormStatusFilter<$PrismaModel> | $Enums.WalkInFormStatus
+}
+
+export type EnumWalkInFormStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WalkInFormStatus | Prisma.EnumWalkInFormStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WalkInFormStatus[]
+  notIn?: $Enums.WalkInFormStatus[]
+  not?: Prisma.NestedEnumWalkInFormStatusWithAggregatesFilter<$PrismaModel> | $Enums.WalkInFormStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWalkInFormStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWalkInFormStatusFilter<$PrismaModel>
 }
 
 export type NestedStringFilter<$PrismaModel = never> = {
@@ -716,6 +767,23 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type NestedEnumResidenceTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ResidenceType | Prisma.EnumResidenceTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ResidenceType[] | null
+  notIn?: $Enums.ResidenceType[] | null
+  not?: Prisma.NestedEnumResidenceTypeNullableFilter<$PrismaModel> | $Enums.ResidenceType | null
+}
+
+export type NestedEnumResidenceTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ResidenceType | Prisma.EnumResidenceTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ResidenceType[] | null
+  notIn?: $Enums.ResidenceType[] | null
+  not?: Prisma.NestedEnumResidenceTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.ResidenceType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumResidenceTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumResidenceTypeNullableFilter<$PrismaModel>
+}
+
 export type NestedEnumEnquirySourceFilter<$PrismaModel = never> = {
   equals?: $Enums.EnquirySource | Prisma.EnumEnquirySourceFieldRefInput<$PrismaModel>
   in?: $Enums.EnquirySource[]
@@ -728,6 +796,13 @@ export type NestedEnumEnquiryStatusFilter<$PrismaModel = never> = {
   in?: $Enums.EnquiryStatus[]
   notIn?: $Enums.EnquiryStatus[]
   not?: Prisma.NestedEnumEnquiryStatusFilter<$PrismaModel> | $Enums.EnquiryStatus
+}
+
+export type NestedEnumCustomerSourceTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CustomerSourceType | Prisma.EnumCustomerSourceTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CustomerSourceType[] | null
+  notIn?: $Enums.CustomerSourceType[] | null
+  not?: Prisma.NestedEnumCustomerSourceTypeNullableFilter<$PrismaModel> | $Enums.CustomerSourceType | null
 }
 
 export type NestedEnumEnquirySourceWithAggregatesFilter<$PrismaModel = never> = {
@@ -748,6 +823,16 @@ export type NestedEnumEnquiryStatusWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumEnquiryStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumEnquiryStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCustomerSourceTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CustomerSourceType | Prisma.EnumCustomerSourceTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CustomerSourceType[] | null
+  notIn?: $Enums.CustomerSourceType[] | null
+  not?: Prisma.NestedEnumCustomerSourceTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.CustomerSourceType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCustomerSourceTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCustomerSourceTypeNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumEOIStatusFilter<$PrismaModel = never> = {
@@ -867,6 +952,23 @@ export type NestedEnumInventoryHoldStatusWithAggregatesFilter<$PrismaModel = nev
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumInventoryHoldStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumInventoryHoldStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumWalkInFormStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.WalkInFormStatus | Prisma.EnumWalkInFormStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WalkInFormStatus[]
+  notIn?: $Enums.WalkInFormStatus[]
+  not?: Prisma.NestedEnumWalkInFormStatusFilter<$PrismaModel> | $Enums.WalkInFormStatus
+}
+
+export type NestedEnumWalkInFormStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WalkInFormStatus | Prisma.EnumWalkInFormStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WalkInFormStatus[]
+  notIn?: $Enums.WalkInFormStatus[]
+  not?: Prisma.NestedEnumWalkInFormStatusWithAggregatesFilter<$PrismaModel> | $Enums.WalkInFormStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWalkInFormStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWalkInFormStatusFilter<$PrismaModel>
 }
 
 

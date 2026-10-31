@@ -1,0 +1,226 @@
+
+/* EstateOS visual refinement: hierarchy, depth and operational readability */
+:root {
+  --background: #F5F6FB;
+  --surface: #ffffff;
+  --surface-muted: #F5F6FB;
+  --text: #252431;
+  --text-muted: #737482;
+  --border: #E8E8F0;
+  --primary: #6E62E5;
+  --primary-hover: #584BD0;
+  --primary-soft: #EBE9FB;
+  --accent: #6E62E5;
+  --accent-soft: #EBE9FB;
+  --shadow: 0 5px 18px rgba(31, 49, 68, .055);
+  --shadow-raised: 0 14px 34px rgba(31, 49, 68, .10);
+}
+html, body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
+  font-size: 15px;
+}
+.workspace-shell { background: #F5F6FB; }
+.workspace-sidebar {
+  flex-basis: 264px;
+  width: 264px;
+  padding: 27px 18px 20px;
+  border-right: 1px solid #E8E8F0;
+  background: #FFFFFF;
+  color: #252431;
+}
+.workspace-brand { padding: 3px 10px 29px; }
+.workspace-brand-mark {
+  width: 44px; height: 44px;
+  border-radius: 12px 12px 12px 4px;
+  background: #6E62E5; color: #282632;
+}
+.workspace-brand-copy strong { color: #252431; font-size: 19px; }
+.workspace-brand-copy strong span { color: #6E62E5; }
+.workspace-brand-copy small { color: #8C8D98; font-size: 11px; }
+.workspace-sidebar-caption { border-color: #E8E8F0; color: #858592; font-size: 10px; }
+.workspace-navigation { gap: 25px; }
+.workspace-nav-heading { color: #858592; font-size: 11px; }
+.workspace-nav-link {
+  min-height: 46px; padding: 0 12px; gap: 13px;
+  border-radius: 8px; color: #50515C;
+  font-size: 14px; font-weight: 550;
+}
+.workspace-nav-link:hover { background: #F5F6FB; color: #252431; }
+.workspace-nav-link.is-active {
+  background: #EBE9FB; color: #252431; font-weight: 650;
+  box-shadow: inset 3px 0 #6E62E5;
+}
+.workspace-nav-mark {
+  width: 26px; height: 26px; flex-basis: 26px;
+  border-radius: 7px; background: #F5F6FB;
+  color: #6E62E5; font-size: 15px;
+}
+.workspace-nav-link.is-active .workspace-nav-mark { background: #F5F6FB; color: #6E62E5; }
+.workspace-nav-indicator { background: #6E62E5; }
+.workspace-sidebar-bottom { border-color: #E8E8F0; padding-top: 17px; }
+.workspace-user-avatar { background: #6E62E5; color: #FFFFFF; width: 38px; height: 38px; flex-basis: 38px; }
+.workspace-user-copy strong { color: #252431; font-size: 13px; }
+.workspace-user-copy span { color: #737482; font-size: 11px; }
+
+.staff-header {
+  min-height: 76px; padding: 12px 42px;
+  border-bottom: 1px solid #E8E8F0;
+  background: rgba(255,255,255,.96);
+}
+.staff-header-context-label { color: #8795a5; font-size: 10px; }
+.staff-header-context strong { color: #25364a; font-size: 15px; }
+.staff-header-identity-name { color: #293b50; font-size: 13px; }
+.staff-header-identity-role { color: #78879a; font-size: 11px; }
+.logout-button {
+  min-height: 39px; padding: 0 15px; border-color: #d7e0e8;
+  border-radius: 8px; color: #6E62E5; font-size: 13px;
+}
+.logout-button:hover { background: #EBE9FB; border-color: #b7c9d7; }
+.workspace-content { background: #F5F6FB; }
+.workspace-content main { padding: 40px 44px 76px !important; }
+.workspace-content main > h1,
+.workspace-content main h1 {
+  color: #1e2e40; font-size: clamp(29px, 2.5vw, 35px);
+  font-weight: 680; letter-spacing: -.045em; line-height: 1.18;
+}
+.workspace-content main > p:not(.page-eyebrow):not(.sales-eyebrow),
+.workspace-content .sales-subtitle {
+  color: #657286; font-size: 15px; line-height: 1.7;
+}
+.page-eyebrow, .sales-eyebrow { color: #6E62E5; font-size: 11px; letter-spacing: .07em; }
+.workspace-content h2 { color: #26384b; font-size: 20px; font-weight: 660; letter-spacing: -.025em; }
+.workspace-content h3 { color: #2c4055; font-weight: 650; }
+
+.workspace-content .dashboard-grid { gap: 16px; margin-top: 30px; }
+.workspace-content .stat-card {
+  min-height: 150px; padding: 21px;
+  border: 1px solid #E8E8F0; border-radius: 13px;
+  background: #fff; box-shadow: 0 4px 15px rgba(31,49,68,.045);
+}
+.workspace-content .stat-card p { color: #66768a; font-size: 13px; font-weight: 600; }
+.workspace-content .stat-card strong { color: #6E62E5; font-size: 35px; font-weight: 700; letter-spacing: -.055em; }
+.workspace-content .stat-card span { color: #8491a0; font-size: 12px; line-height: 1.5; }
+.workspace-content .stat-card-success strong { color: #347553; }
+.workspace-content .stat-card-warning strong { color: #a66e2b; }
+.workspace-content .stat-card-danger strong { color: #a3444d; }
+
+.workspace-content .action-grid { gap: 16px; }
+.workspace-content .action-card {
+  min-height: 148px; padding: 23px;
+  border: 1px solid #E8E8F0; border-radius: 12px;
+  background: #fff; box-shadow: 0 4px 15px rgba(31,49,68,.04);
+}
+.workspace-content .action-card:hover {
+  transform: translateY(-2px); border-color: #C5BFFA;
+  box-shadow: var(--shadow-raised);
+}
+.workspace-content .action-card > span { color: #6E62E5; font-size: 11px; }
+.workspace-content .action-card strong { color: #26384b; font-size: 16px; }
+.workspace-content .action-card p { color: #657286; font-size: 13px; line-height: 1.65; }
+
+.workspace-content .sales-dashboard { padding: 40px 44px 76px; background: transparent; }
+.workspace-content .sales-page-heading { margin-bottom: 30px; }
+.workspace-content .sales-page-heading h1 { font-size: clamp(29px, 2.5vw, 35px); }
+.workspace-content .sales-subtitle { font-size: 15px; }
+.workspace-content .sales-role-badge {
+  padding: 9px 13px; border-color: #d9e2e9; border-radius: 8px;
+  background: #fff; color: #6E62E5; font-size: 12px;
+}
+.workspace-content .sales-section { margin-top: 40px; }
+.workspace-content .sales-section-heading { margin-bottom: 17px; }
+.workspace-content .sales-section-heading h2 { font-size: 20px; }
+.workspace-content .sales-section-heading p { color: #718094; font-size: 13px; }
+.workspace-content .sales-workflow-grid { gap: 16px; }
+.workspace-content .sales-workflow-card {
+  min-height: 180px; padding: 23px;
+  border: 1px solid #E8E8F0; border-radius: 12px;
+  background: #fff; box-shadow: 0 4px 15px rgba(31,49,68,.04);
+}
+.workspace-content a.sales-workflow-card:hover {
+  transform: translateY(-2px); border-color: #C5BFFA;
+  box-shadow: var(--shadow-raised);
+}
+.workspace-content .sales-workflow-number { width: 35px; height: 35px; background: #EBE9FB; color: #6E62E5; font-size: 13px; }
+.workspace-content .sales-workflow-card h2,
+.workspace-content .sales-workflow-card h3 { font-size: 17px; }
+.workspace-content .sales-workflow-card > p { color: #657286; font-size: 13px; line-height: 1.7; }
+.workspace-content .sales-workflow-link { color: #6E62E5; font-size: 13px; }
+.workspace-content .sales-notice { border-color: #D3CFFC; background: #F5F3FF; }
+.workspace-content .sales-notice p { color: #555466; font-size: 13px; }
+
+.workspace-content .property-management-grid { gap: 18px; }
+.workspace-content .management-card,
+.workspace-content .settings-note-grid > article {
+  padding: 24px; border-color: #E8E8F0; border-radius: 13px;
+  background: #fff; box-shadow: 0 4px 15px rgba(31,49,68,.04);
+}
+.workspace-content .management-card h2 { font-size: 20px; }
+.workspace-content .data-section { margin-top: 25px; }
+.workspace-content form {
+  border-color: #E8E8F0; border-radius: 12px;
+  background: #fff; box-shadow: 0 4px 15px rgba(31,49,68,.035);
+}
+.workspace-content main > form { padding: 27px; }
+.workspace-content label { color: #42546a; font-size: 14px; font-weight: 620; }
+.workspace-content input:not([type="checkbox"]):not([type="radio"]),
+.workspace-content select,
+.workspace-content textarea {
+  min-height: 46px; padding: 11px 13px;
+  border-color: #D9D9E5; border-radius: 8px;
+  color: #26384b; font-size: 14px;
+}
+.workspace-content input:focus,
+.workspace-content select:focus,
+.workspace-content textarea:focus {
+  border-color: #6E62E5; outline: 3px solid rgba(110,98,229,.15);
+}
+.workspace-content button:not(.logout-button) {
+  min-height: 43px; padding: 10px 16px;
+  border-color: #6E62E5; border-radius: 8px;
+  background: #6E62E5; font-size: 14px; font-weight: 650;
+}
+.workspace-content button:not(.logout-button):hover:not(:disabled) { border-color: #584BD0; background: #584BD0; }
+.workspace-content button[type="button"] { border-color: #d7e0e8; background: #fff; color: #6E62E5; }
+.workspace-content button[type="button"]:hover:not(:disabled) { background: #EBE9FB; }
+.workspace-content table {
+  border-color: #E8E8F0; border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(31,49,68,.035);
+}
+.workspace-content th {
+  padding: 15px; border-color: #e2e8ee;
+  background: #F5F6FB; color: #65768a; font-size: 11px;
+  letter-spacing: .045em;
+}
+.workspace-content td { padding: 15px; border-color: #edf0f3; color: #405167; font-size: 13px; }
+.workspace-content .payment-card,
+.workspace-content .manager-list-card {
+  border-color: #E8E8F0; border-radius: 13px;
+  box-shadow: 0 4px 15px rgba(31,49,68,.04);
+}
+.workspace-content .manager-list-card { padding: 23px; }
+.workspace-content .manager-list-card dt { color: #718094; font-size: 12px; }
+.workspace-content .manager-status { background: #EBE9FB; color: #6E62E5; }
+.workspace-content .approval-decision-form { background: #F5F6FB; }
+.workspace-content .finance-back-link { color: #6E62E5; }
+
+@media (max-width: 1100px) {
+  .workspace-sidebar { flex-basis: 232px; width: 232px; }
+  .workspace-content main, .workspace-content .sales-dashboard { padding-right: 28px !important; padding-left: 28px !important; }
+}
+@media (max-width: 760px) {
+  .workspace-sidebar { background: #FFFFFF; }
+  .workspace-nav-link { min-height: 38px; border-color: #ffffff18; font-size: 12px; }
+  .staff-header { min-height: 62px; }
+  .workspace-content main, .workspace-content .sales-dashboard { padding: 28px 18px 50px !important; }
+  .workspace-content label { font-size: 13px; }
+  .workspace-content input:not([type="checkbox"]):not([type="radio"]),
+  .workspace-content select, .workspace-content textarea { font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .workspace-content .stat-card { min-height: 126px; padding: 15px; }
+  .workspace-content .stat-card p { font-size: 12px; }
+  .workspace-content .stat-card strong { font-size: 29px; }
+  .workspace-content .stat-card span { font-size: 11px; }
+}

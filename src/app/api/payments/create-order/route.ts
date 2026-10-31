@@ -1,50 +1,9 @@
-
-import { createHmac, timingSafeEqual } from "node:crypto";
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
 
 import { PaymentStatus } from "../../../../generated/prisma/client";
 import { prisma } from "../../../../lib/prisma";
-
-
-
-const SESSION_COOKIE = "eoi_customer_session";
-
-function decodeSession(value: string) {
-  const separator = value.lastIndexOf(".");
-  if (separator < 1) return null;
-
-  const encoded = value.slice(0, separator);
-  const signature = value.slice(separator + 1);
-  const secret = process.env.CUSTOMER_OTP_SECRET;
-
-  if (!secret || secret.length < 32 || !/^[a-f0-9]{64}$/.test(signature)) {
-    return null;
-  }
-
-  const expected = createHmac("sha256", secret).update(encoded).digest("hex");
-  const actualBuffer = Buffer.from(signature, "hex");
-  const expectedBuffer = Buffer.from(expected, "hex");
-
-  if (
-    actualBuffer.length !== expectedBuffer.length ||
-    !timingSafeEqual(actualBuffer, expectedBuffer)
-  ) {
-    return null;
-  }
-
-  try {
-    const payload: unknown = JSON.parse(
-      Buffer.from(encoded, "base64url").toString("utf8"),
-    );
-    return typeof payload === "object" && payload !== null && !Array.isArray(payload)
-      ? (payload as Record<string, unknown>)
-      : null;
-  } catch {
-    return null;
-  }
-}
+import { getVerificationSession, isVerificationSession } from "../../../../lib/verification";
 
 export async function POST() {
   try {
@@ -58,47 +17,14 @@ export async function POST() {
       );
     }
 
-    const cookieStore = await cookies();
-    const rawSession = cookieStore.get(SESSION_COOKIE)?.value;
-    const session = rawSession ? decodeSession(rawSession) : null;
-
-    const now = Date.now();
-
-if (!session) {
-  console.error("[create-order] Session cookie missing or signature invalid");
-  return NextResponse.json(
-    { error: "Session cookie missing or signature invalid." },
-    { status: 401 },
-  );
-}
-
-if (
-  typeof session.token !== "string" ||
-  typeof session.paymentId !== "string" ||
-  typeof session.customerId !== "string" ||
-  typeof session.expiresAt !== "number"
-) {
-  console.error("[create-order] Session payload has invalid fields");
-  return NextResponse.json(
-    { error: "Session payload invalid." },
-    { status: 401 },
-  );
-}
-
-if (now >= session.expiresAt) {
-  console.error("[create-order] Session expired", {
-    now,
-    expiresAt: session.expiresAt,
-  });
-  return NextResponse.json(
-    { error: "Your payment session expired." },
-    { status: 401 },
-  );
-}
+    const session = await getVerificationSession("payment");
+    if (!session) {
+      return NextResponse.json({ error: "Your payment session expired." }, { status: 401 });
+    }
 
     const payment = await prisma.payment.findFirst({
       where: {
-        id: session.paymentId,
+        id: session.resourceId,
         paymentLink: { endsWith: `/pay/${session.token}` },
       },
       select: {
@@ -119,18 +45,15 @@ if (now >= session.expiresAt) {
 
     if (
       !payment ||
+      !isVerificationSession(session, "payment", session.token, payment.id, payment.eoi.customerId) ||
       payment.eoi.customerId !== session.customerId ||
       payment.instrumentType ||
-      !(
-        payment.status === PaymentStatus.LINK_CREATED ||
-        payment.status === PaymentStatus.PENDING
-        )
+      (payment.status !== PaymentStatus.LINK_CREATED && payment.status !== PaymentStatus.PENDING)
     ) {
       return NextResponse.json({ error: "This payment is unavailable." }, { status: 409 });
     }
 
     const amountPaise = Math.round(Number(payment.amountDue) * 100);
-
     if (!Number.isSafeInteger(amountPaise) || amountPaise <= 0) {
       return NextResponse.json({ error: "Invalid payment amount." }, { status: 400 });
     }
@@ -148,10 +71,8 @@ if (now >= session.expiresAt) {
           eoiNumber: payment.eoi.eoiNumber,
         },
       });
-
       orderId = order.id;
 
-      // Only attach the new order if another request has not already done so.
       await prisma.payment.updateMany({
         where: {
           id: payment.id,
@@ -170,7 +91,6 @@ if (now >= session.expiresAt) {
       if (!latest?.gatewayOrderId) {
         return NextResponse.json({ error: "Unable to prepare payment." }, { status: 409 });
       }
-
       orderId = latest.gatewayOrderId;
     }
 

@@ -7,7 +7,6 @@ import { can } from "@/src/lib/permissions";
 import { prisma } from "@/src/lib/prisma";
 
 import FlatSelectionClient from "./FlatSelectionClient";
-import { saveFlatSelection } from "./actions";
 
 export const instant = false;
 

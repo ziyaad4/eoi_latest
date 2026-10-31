@@ -6,17 +6,21 @@ import { connection } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { can } from "@/src/lib/permissions";
 import { prisma } from "@/src/lib/prisma";
+import { generateCustomerEoiLink } from "./actions";
 
 export const instant = false;
 
 export default async function EoiDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ formLink?: string; error?: string }>;
 }) {
   await connection();
 
   const { id } = await params;
+  const query = await searchParams;
   const staff = await getCurrentStaff();
 
   if (!staff) redirect("/login");
@@ -41,6 +45,7 @@ export default async function EoiDetailPage({
         select: { name: true, code: true },
       },
       createdById: true,
+      customerFormToken: true,
       payment: {
         select: { status: true },
       },
@@ -108,6 +113,23 @@ export default async function EoiDetailPage({
           <p className="text-sm text-gray-500">Created</p>
           <p>{eoi.createdAt.toLocaleDateString("en-IN")}</p>
         </div>
+      </section>
+
+      <section className="rounded-xl border p-5">
+        <h2 className="font-semibold">Customer EOI form link</h2>
+        <p className="mt-2 text-sm text-gray-600">Generate a customer-specific link so the customer can verify their registered mobile, review their details, and submit consent.</p>
+        {eoi.customerFormToken ? (
+          <div className="mt-4 break-all rounded-lg bg-gray-50 p-3 text-sm">
+            <a className="text-blue-700 underline" href={`/eoi/${eoi.customerFormToken}`}>{`${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/eoi/${eoi.customerFormToken}`}</a>
+            <p className="mt-2 text-xs text-gray-500">This link remains associated with this EOI. Share it only with the intended customer.</p>
+          </div>
+        ) : (
+          <form action={generateCustomerEoiLink} className="mt-4">
+            <input type="hidden" name="eoiId" value={eoi.id} />
+            <button className="rounded-lg bg-slate-900 px-4 py-2.5 font-semibold text-white">Generate customer EOI link</button>
+          </form>
+        )}
+        {query.error && <p role="alert" className="mt-3 text-sm text-red-600">Unable to generate the customer link.</p>}
       </section>
 
       <section className="rounded-xl border p-5">
