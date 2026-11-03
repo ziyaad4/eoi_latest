@@ -16,7 +16,7 @@ export default async function TeamEnquiriesPage({
 }) {
   await connection();
   const staff = await getCurrentStaff();
-  if (!staff) redirect("/login");
+  if (!staff) redirect("/");
   if (staff.role !== StaffRole.SALES_MANAGER || !can(staff.role, "enquiry:read:team")) notFound();
 
   const { staffId } = await searchParams;

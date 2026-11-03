@@ -47,6 +47,7 @@ export type ApprovalRequestMinAggregateOutputType = {
   requestedAmount: runtime.Decimal | null
   decisionNote: string | null
   decidedAt: Date | null
+  offerId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -64,6 +65,7 @@ export type ApprovalRequestMaxAggregateOutputType = {
   requestedAmount: runtime.Decimal | null
   decisionNote: string | null
   decidedAt: Date | null
+  offerId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -81,6 +83,7 @@ export type ApprovalRequestCountAggregateOutputType = {
   requestedAmount: number
   decisionNote: number
   decidedAt: number
+  offerId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -108,6 +111,7 @@ export type ApprovalRequestMinAggregateInputType = {
   requestedAmount?: true
   decisionNote?: true
   decidedAt?: true
+  offerId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -125,6 +129,7 @@ export type ApprovalRequestMaxAggregateInputType = {
   requestedAmount?: true
   decisionNote?: true
   decidedAt?: true
+  offerId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -142,6 +147,7 @@ export type ApprovalRequestCountAggregateInputType = {
   requestedAmount?: true
   decisionNote?: true
   decidedAt?: true
+  offerId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -246,6 +252,7 @@ export type ApprovalRequestGroupByOutputType = {
   requestedAmount: runtime.Decimal | null
   decisionNote: string | null
   decidedAt: Date | null
+  offerId: string | null
   createdAt: Date
   updatedAt: Date
   _count: ApprovalRequestCountAggregateOutputType | null
@@ -286,12 +293,14 @@ export type ApprovalRequestWhereInput = {
   requestedAmount?: Prisma.DecimalNullableFilter<"ApprovalRequest"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.StringNullableFilter<"ApprovalRequest"> | string | null
   decidedAt?: Prisma.DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+  offerId?: Prisma.StringNullableFilter<"ApprovalRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ApprovalRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ApprovalRequest"> | Date | string
   requestedBy?: Prisma.XOR<Prisma.StaffUserScalarRelationFilter, Prisma.StaffUserWhereInput>
   decidedBy?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
   enquiry?: Prisma.XOR<Prisma.EnquiryNullableScalarRelationFilter, Prisma.EnquiryWhereInput> | null
   eoi?: Prisma.XOR<Prisma.EOINullableScalarRelationFilter, Prisma.EOIWhereInput> | null
+  offer?: Prisma.XOR<Prisma.OfferNullableScalarRelationFilter, Prisma.OfferWhereInput> | null
 }
 
 export type ApprovalRequestOrderByWithRelationInput = {
@@ -307,12 +316,14 @@ export type ApprovalRequestOrderByWithRelationInput = {
   requestedAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   decisionNote?: Prisma.SortOrderInput | Prisma.SortOrder
   decidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  offerId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   requestedBy?: Prisma.StaffUserOrderByWithRelationInput
   decidedBy?: Prisma.StaffUserOrderByWithRelationInput
   enquiry?: Prisma.EnquiryOrderByWithRelationInput
   eoi?: Prisma.EOIOrderByWithRelationInput
+  offer?: Prisma.OfferOrderByWithRelationInput
   _relevance?: Prisma.ApprovalRequestOrderByRelevanceInput
 }
 
@@ -332,12 +343,14 @@ export type ApprovalRequestWhereUniqueInput = Prisma.AtLeast<{
   requestedAmount?: Prisma.DecimalNullableFilter<"ApprovalRequest"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.StringNullableFilter<"ApprovalRequest"> | string | null
   decidedAt?: Prisma.DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+  offerId?: Prisma.StringNullableFilter<"ApprovalRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ApprovalRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ApprovalRequest"> | Date | string
   requestedBy?: Prisma.XOR<Prisma.StaffUserScalarRelationFilter, Prisma.StaffUserWhereInput>
   decidedBy?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
   enquiry?: Prisma.XOR<Prisma.EnquiryNullableScalarRelationFilter, Prisma.EnquiryWhereInput> | null
   eoi?: Prisma.XOR<Prisma.EOINullableScalarRelationFilter, Prisma.EOIWhereInput> | null
+  offer?: Prisma.XOR<Prisma.OfferNullableScalarRelationFilter, Prisma.OfferWhereInput> | null
 }, "id">
 
 export type ApprovalRequestOrderByWithAggregationInput = {
@@ -353,6 +366,7 @@ export type ApprovalRequestOrderByWithAggregationInput = {
   requestedAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   decisionNote?: Prisma.SortOrderInput | Prisma.SortOrder
   decidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  offerId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ApprovalRequestCountOrderByAggregateInput
@@ -378,6 +392,7 @@ export type ApprovalRequestScalarWhereWithAggregatesInput = {
   requestedAmount?: Prisma.DecimalNullableWithAggregatesFilter<"ApprovalRequest"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
   decidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ApprovalRequest"> | Date | string | null
+  offerId?: Prisma.StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ApprovalRequest"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ApprovalRequest"> | Date | string
 }
@@ -397,6 +412,7 @@ export type ApprovalRequestCreateInput = {
   decidedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovalDecisionsInput
   enquiry?: Prisma.EnquiryCreateNestedOneWithoutApprovalRequestsInput
   eoi?: Prisma.EOICreateNestedOneWithoutApprovalRequestsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutApprovalRequestsInput
 }
 
 export type ApprovalRequestUncheckedCreateInput = {
@@ -412,6 +428,7 @@ export type ApprovalRequestUncheckedCreateInput = {
   requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: string | null
   decidedAt?: Date | string | null
+  offerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -431,6 +448,7 @@ export type ApprovalRequestUpdateInput = {
   decidedBy?: Prisma.StaffUserUpdateOneWithoutApprovalDecisionsNestedInput
   enquiry?: Prisma.EnquiryUpdateOneWithoutApprovalRequestsNestedInput
   eoi?: Prisma.EOIUpdateOneWithoutApprovalRequestsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutApprovalRequestsNestedInput
 }
 
 export type ApprovalRequestUncheckedUpdateInput = {
@@ -446,6 +464,7 @@ export type ApprovalRequestUncheckedUpdateInput = {
   requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -463,6 +482,7 @@ export type ApprovalRequestCreateManyInput = {
   requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: string | null
   decidedAt?: Date | string | null
+  offerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -493,6 +513,7 @@ export type ApprovalRequestUncheckedUpdateManyInput = {
   requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -526,6 +547,7 @@ export type ApprovalRequestCountOrderByAggregateInput = {
   requestedAmount?: Prisma.SortOrder
   decisionNote?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrder
+  offerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -547,6 +569,7 @@ export type ApprovalRequestMaxOrderByAggregateInput = {
   requestedAmount?: Prisma.SortOrder
   decisionNote?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrder
+  offerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -564,6 +587,7 @@ export type ApprovalRequestMinOrderByAggregateInput = {
   requestedAmount?: Prisma.SortOrder
   decisionNote?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrder
+  offerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -748,6 +772,48 @@ export type EnumApprovalRequestStatusFieldUpdateOperationsInput = {
   set?: $Enums.ApprovalRequestStatus
 }
 
+export type ApprovalRequestCreateNestedManyWithoutOfferInput = {
+  create?: Prisma.XOR<Prisma.ApprovalRequestCreateWithoutOfferInput, Prisma.ApprovalRequestUncheckedCreateWithoutOfferInput> | Prisma.ApprovalRequestCreateWithoutOfferInput[] | Prisma.ApprovalRequestUncheckedCreateWithoutOfferInput[]
+  connectOrCreate?: Prisma.ApprovalRequestCreateOrConnectWithoutOfferInput | Prisma.ApprovalRequestCreateOrConnectWithoutOfferInput[]
+  createMany?: Prisma.ApprovalRequestCreateManyOfferInputEnvelope
+  connect?: Prisma.ApprovalRequestWhereUniqueInput | Prisma.ApprovalRequestWhereUniqueInput[]
+}
+
+export type ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput = {
+  create?: Prisma.XOR<Prisma.ApprovalRequestCreateWithoutOfferInput, Prisma.ApprovalRequestUncheckedCreateWithoutOfferInput> | Prisma.ApprovalRequestCreateWithoutOfferInput[] | Prisma.ApprovalRequestUncheckedCreateWithoutOfferInput[]
+  connectOrCreate?: Prisma.ApprovalRequestCreateOrConnectWithoutOfferInput | Prisma.ApprovalRequestCreateOrConnectWithoutOfferInput[]
+  createMany?: Prisma.ApprovalRequestCreateManyOfferInputEnvelope
+  connect?: Prisma.ApprovalRequestWhereUniqueInput | Prisma.ApprovalRequestWhereUniqueInput[]
+}
+
+export type ApprovalRequestUpdateManyWithoutOfferNestedInput = {
+  create?: Prisma.XOR<Prisma.ApprovalRequestCreateWithoutOfferInput, Prisma.ApprovalRequestUncheckedCreateWithoutOfferInput> | Prisma.ApprovalRequestCreateWithoutOfferInput[] | Prisma.ApprovalRequestUncheckedCreateWithoutOfferInput[]
+  connectOrCreate?: Prisma.ApprovalRequestCreateOrConnectWithoutOfferInput | Prisma.ApprovalRequestCreateOrConnectWithoutOfferInput[]
+  upsert?: Prisma.ApprovalRequestUpsertWithWhereUniqueWithoutOfferInput | Prisma.ApprovalRequestUpsertWithWhereUniqueWithoutOfferInput[]
+  createMany?: Prisma.ApprovalRequestCreateManyOfferInputEnvelope
+  set?: Prisma.ApprovalRequestWhereUniqueInput | Prisma.ApprovalRequestWhereUniqueInput[]
+  disconnect?: Prisma.ApprovalRequestWhereUniqueInput | Prisma.ApprovalRequestWhereUniqueInput[]
+  delete?: Prisma.ApprovalRequestWhereUniqueInput | Prisma.ApprovalRequestWhereUniqueInput[]
+  connect?: Prisma.ApprovalRequestWhereUniqueInput | Prisma.ApprovalRequestWhereUniqueInput[]
+  update?: Prisma.ApprovalRequestUpdateWithWhereUniqueWithoutOfferInput | Prisma.ApprovalRequestUpdateWithWhereUniqueWithoutOfferInput[]
+  updateMany?: Prisma.ApprovalRequestUpdateManyWithWhereWithoutOfferInput | Prisma.ApprovalRequestUpdateManyWithWhereWithoutOfferInput[]
+  deleteMany?: Prisma.ApprovalRequestScalarWhereInput | Prisma.ApprovalRequestScalarWhereInput[]
+}
+
+export type ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput = {
+  create?: Prisma.XOR<Prisma.ApprovalRequestCreateWithoutOfferInput, Prisma.ApprovalRequestUncheckedCreateWithoutOfferInput> | Prisma.ApprovalRequestCreateWithoutOfferInput[] | Prisma.ApprovalRequestUncheckedCreateWithoutOfferInput[]
+  connectOrCreate?: Prisma.ApprovalRequestCreateOrConnectWithoutOfferInput | Prisma.ApprovalRequestCreateOrConnectWithoutOfferInput[]
+  upsert?: Prisma.ApprovalRequestUpsertWithWhereUniqueWithoutOfferInput | Prisma.ApprovalRequestUpsertWithWhereUniqueWithoutOfferInput[]
+  createMany?: Prisma.ApprovalRequestCreateManyOfferInputEnvelope
+  set?: Prisma.ApprovalRequestWhereUniqueInput | Prisma.ApprovalRequestWhereUniqueInput[]
+  disconnect?: Prisma.ApprovalRequestWhereUniqueInput | Prisma.ApprovalRequestWhereUniqueInput[]
+  delete?: Prisma.ApprovalRequestWhereUniqueInput | Prisma.ApprovalRequestWhereUniqueInput[]
+  connect?: Prisma.ApprovalRequestWhereUniqueInput | Prisma.ApprovalRequestWhereUniqueInput[]
+  update?: Prisma.ApprovalRequestUpdateWithWhereUniqueWithoutOfferInput | Prisma.ApprovalRequestUpdateWithWhereUniqueWithoutOfferInput[]
+  updateMany?: Prisma.ApprovalRequestUpdateManyWithWhereWithoutOfferInput | Prisma.ApprovalRequestUpdateManyWithWhereWithoutOfferInput[]
+  deleteMany?: Prisma.ApprovalRequestScalarWhereInput | Prisma.ApprovalRequestScalarWhereInput[]
+}
+
 export type ApprovalRequestCreateWithoutRequestedByInput = {
   id?: string
   type: $Enums.ApprovalRequestType
@@ -762,6 +828,7 @@ export type ApprovalRequestCreateWithoutRequestedByInput = {
   decidedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovalDecisionsInput
   enquiry?: Prisma.EnquiryCreateNestedOneWithoutApprovalRequestsInput
   eoi?: Prisma.EOICreateNestedOneWithoutApprovalRequestsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutApprovalRequestsInput
 }
 
 export type ApprovalRequestUncheckedCreateWithoutRequestedByInput = {
@@ -776,6 +843,7 @@ export type ApprovalRequestUncheckedCreateWithoutRequestedByInput = {
   requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: string | null
   decidedAt?: Date | string | null
+  offerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -804,6 +872,7 @@ export type ApprovalRequestCreateWithoutDecidedByInput = {
   requestedBy: Prisma.StaffUserCreateNestedOneWithoutApprovalRequestsInput
   enquiry?: Prisma.EnquiryCreateNestedOneWithoutApprovalRequestsInput
   eoi?: Prisma.EOICreateNestedOneWithoutApprovalRequestsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutApprovalRequestsInput
 }
 
 export type ApprovalRequestUncheckedCreateWithoutDecidedByInput = {
@@ -818,6 +887,7 @@ export type ApprovalRequestUncheckedCreateWithoutDecidedByInput = {
   requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: string | null
   decidedAt?: Date | string | null
+  offerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -864,6 +934,7 @@ export type ApprovalRequestScalarWhereInput = {
   requestedAmount?: Prisma.DecimalNullableFilter<"ApprovalRequest"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.StringNullableFilter<"ApprovalRequest"> | string | null
   decidedAt?: Prisma.DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+  offerId?: Prisma.StringNullableFilter<"ApprovalRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ApprovalRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ApprovalRequest"> | Date | string
 }
@@ -898,6 +969,7 @@ export type ApprovalRequestCreateWithoutEnquiryInput = {
   requestedBy: Prisma.StaffUserCreateNestedOneWithoutApprovalRequestsInput
   decidedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovalDecisionsInput
   eoi?: Prisma.EOICreateNestedOneWithoutApprovalRequestsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutApprovalRequestsInput
 }
 
 export type ApprovalRequestUncheckedCreateWithoutEnquiryInput = {
@@ -912,6 +984,7 @@ export type ApprovalRequestUncheckedCreateWithoutEnquiryInput = {
   requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: string | null
   decidedAt?: Date | string | null
+  offerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -956,6 +1029,7 @@ export type ApprovalRequestCreateWithoutEoiInput = {
   requestedBy: Prisma.StaffUserCreateNestedOneWithoutApprovalRequestsInput
   decidedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovalDecisionsInput
   enquiry?: Prisma.EnquiryCreateNestedOneWithoutApprovalRequestsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutApprovalRequestsInput
 }
 
 export type ApprovalRequestUncheckedCreateWithoutEoiInput = {
@@ -970,6 +1044,7 @@ export type ApprovalRequestUncheckedCreateWithoutEoiInput = {
   requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: string | null
   decidedAt?: Date | string | null
+  offerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1000,6 +1075,66 @@ export type ApprovalRequestUpdateManyWithWhereWithoutEoiInput = {
   data: Prisma.XOR<Prisma.ApprovalRequestUpdateManyMutationInput, Prisma.ApprovalRequestUncheckedUpdateManyWithoutEoiInput>
 }
 
+export type ApprovalRequestCreateWithoutOfferInput = {
+  id?: string
+  type: $Enums.ApprovalRequestType
+  status?: $Enums.ApprovalRequestStatus
+  title: string
+  details: string
+  requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  decisionNote?: string | null
+  decidedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedBy: Prisma.StaffUserCreateNestedOneWithoutApprovalRequestsInput
+  decidedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovalDecisionsInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutApprovalRequestsInput
+  eoi?: Prisma.EOICreateNestedOneWithoutApprovalRequestsInput
+}
+
+export type ApprovalRequestUncheckedCreateWithoutOfferInput = {
+  id?: string
+  requestedById: string
+  decidedById?: string | null
+  enquiryId?: string | null
+  eoiId?: string | null
+  type: $Enums.ApprovalRequestType
+  status?: $Enums.ApprovalRequestStatus
+  title: string
+  details: string
+  requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  decisionNote?: string | null
+  decidedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ApprovalRequestCreateOrConnectWithoutOfferInput = {
+  where: Prisma.ApprovalRequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.ApprovalRequestCreateWithoutOfferInput, Prisma.ApprovalRequestUncheckedCreateWithoutOfferInput>
+}
+
+export type ApprovalRequestCreateManyOfferInputEnvelope = {
+  data: Prisma.ApprovalRequestCreateManyOfferInput | Prisma.ApprovalRequestCreateManyOfferInput[]
+  skipDuplicates?: boolean
+}
+
+export type ApprovalRequestUpsertWithWhereUniqueWithoutOfferInput = {
+  where: Prisma.ApprovalRequestWhereUniqueInput
+  update: Prisma.XOR<Prisma.ApprovalRequestUpdateWithoutOfferInput, Prisma.ApprovalRequestUncheckedUpdateWithoutOfferInput>
+  create: Prisma.XOR<Prisma.ApprovalRequestCreateWithoutOfferInput, Prisma.ApprovalRequestUncheckedCreateWithoutOfferInput>
+}
+
+export type ApprovalRequestUpdateWithWhereUniqueWithoutOfferInput = {
+  where: Prisma.ApprovalRequestWhereUniqueInput
+  data: Prisma.XOR<Prisma.ApprovalRequestUpdateWithoutOfferInput, Prisma.ApprovalRequestUncheckedUpdateWithoutOfferInput>
+}
+
+export type ApprovalRequestUpdateManyWithWhereWithoutOfferInput = {
+  where: Prisma.ApprovalRequestScalarWhereInput
+  data: Prisma.XOR<Prisma.ApprovalRequestUpdateManyMutationInput, Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferInput>
+}
+
 export type ApprovalRequestCreateManyRequestedByInput = {
   id?: string
   decidedById?: string | null
@@ -1012,6 +1147,7 @@ export type ApprovalRequestCreateManyRequestedByInput = {
   requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: string | null
   decidedAt?: Date | string | null
+  offerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1028,6 +1164,7 @@ export type ApprovalRequestCreateManyDecidedByInput = {
   requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: string | null
   decidedAt?: Date | string | null
+  offerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1046,6 +1183,7 @@ export type ApprovalRequestUpdateWithoutRequestedByInput = {
   decidedBy?: Prisma.StaffUserUpdateOneWithoutApprovalDecisionsNestedInput
   enquiry?: Prisma.EnquiryUpdateOneWithoutApprovalRequestsNestedInput
   eoi?: Prisma.EOIUpdateOneWithoutApprovalRequestsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutApprovalRequestsNestedInput
 }
 
 export type ApprovalRequestUncheckedUpdateWithoutRequestedByInput = {
@@ -1060,6 +1198,7 @@ export type ApprovalRequestUncheckedUpdateWithoutRequestedByInput = {
   requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1076,6 +1215,7 @@ export type ApprovalRequestUncheckedUpdateManyWithoutRequestedByInput = {
   requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1094,6 +1234,7 @@ export type ApprovalRequestUpdateWithoutDecidedByInput = {
   requestedBy?: Prisma.StaffUserUpdateOneRequiredWithoutApprovalRequestsNestedInput
   enquiry?: Prisma.EnquiryUpdateOneWithoutApprovalRequestsNestedInput
   eoi?: Prisma.EOIUpdateOneWithoutApprovalRequestsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutApprovalRequestsNestedInput
 }
 
 export type ApprovalRequestUncheckedUpdateWithoutDecidedByInput = {
@@ -1108,6 +1249,7 @@ export type ApprovalRequestUncheckedUpdateWithoutDecidedByInput = {
   requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1124,6 +1266,7 @@ export type ApprovalRequestUncheckedUpdateManyWithoutDecidedByInput = {
   requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1140,6 +1283,7 @@ export type ApprovalRequestCreateManyEnquiryInput = {
   requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: string | null
   decidedAt?: Date | string | null
+  offerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1158,6 +1302,7 @@ export type ApprovalRequestUpdateWithoutEnquiryInput = {
   requestedBy?: Prisma.StaffUserUpdateOneRequiredWithoutApprovalRequestsNestedInput
   decidedBy?: Prisma.StaffUserUpdateOneWithoutApprovalDecisionsNestedInput
   eoi?: Prisma.EOIUpdateOneWithoutApprovalRequestsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutApprovalRequestsNestedInput
 }
 
 export type ApprovalRequestUncheckedUpdateWithoutEnquiryInput = {
@@ -1172,6 +1317,7 @@ export type ApprovalRequestUncheckedUpdateWithoutEnquiryInput = {
   requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1188,6 +1334,7 @@ export type ApprovalRequestUncheckedUpdateManyWithoutEnquiryInput = {
   requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1204,6 +1351,7 @@ export type ApprovalRequestCreateManyEoiInput = {
   requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: string | null
   decidedAt?: Date | string | null
+  offerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1222,6 +1370,7 @@ export type ApprovalRequestUpdateWithoutEoiInput = {
   requestedBy?: Prisma.StaffUserUpdateOneRequiredWithoutApprovalRequestsNestedInput
   decidedBy?: Prisma.StaffUserUpdateOneWithoutApprovalDecisionsNestedInput
   enquiry?: Prisma.EnquiryUpdateOneWithoutApprovalRequestsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutApprovalRequestsNestedInput
 }
 
 export type ApprovalRequestUncheckedUpdateWithoutEoiInput = {
@@ -1236,6 +1385,7 @@ export type ApprovalRequestUncheckedUpdateWithoutEoiInput = {
   requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1245,6 +1395,75 @@ export type ApprovalRequestUncheckedUpdateManyWithoutEoiInput = {
   requestedById?: Prisma.StringFieldUpdateOperationsInput | string
   decidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumApprovalRequestTypeFieldUpdateOperationsInput | $Enums.ApprovalRequestType
+  status?: Prisma.EnumApprovalRequestStatusFieldUpdateOperationsInput | $Enums.ApprovalRequestStatus
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  details?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ApprovalRequestCreateManyOfferInput = {
+  id?: string
+  requestedById: string
+  decidedById?: string | null
+  enquiryId?: string | null
+  eoiId?: string | null
+  type: $Enums.ApprovalRequestType
+  status?: $Enums.ApprovalRequestStatus
+  title: string
+  details: string
+  requestedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  decisionNote?: string | null
+  decidedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ApprovalRequestUpdateWithoutOfferInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumApprovalRequestTypeFieldUpdateOperationsInput | $Enums.ApprovalRequestType
+  status?: Prisma.EnumApprovalRequestStatusFieldUpdateOperationsInput | $Enums.ApprovalRequestStatus
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  details?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedBy?: Prisma.StaffUserUpdateOneRequiredWithoutApprovalRequestsNestedInput
+  decidedBy?: Prisma.StaffUserUpdateOneWithoutApprovalDecisionsNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutApprovalRequestsNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutApprovalRequestsNestedInput
+}
+
+export type ApprovalRequestUncheckedUpdateWithoutOfferInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedById?: Prisma.StringFieldUpdateOperationsInput | string
+  decidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumApprovalRequestTypeFieldUpdateOperationsInput | $Enums.ApprovalRequestType
+  status?: Prisma.EnumApprovalRequestStatusFieldUpdateOperationsInput | $Enums.ApprovalRequestStatus
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  details?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ApprovalRequestUncheckedUpdateManyWithoutOfferInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedById?: Prisma.StringFieldUpdateOperationsInput | string
+  decidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumApprovalRequestTypeFieldUpdateOperationsInput | $Enums.ApprovalRequestType
   status?: Prisma.EnumApprovalRequestStatusFieldUpdateOperationsInput | $Enums.ApprovalRequestStatus
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1271,12 +1490,14 @@ export type ApprovalRequestSelect<ExtArgs extends runtime.Types.Extensions.Inter
   requestedAmount?: boolean
   decisionNote?: boolean
   decidedAt?: boolean
+  offerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   requestedBy?: boolean | Prisma.StaffUserDefaultArgs<ExtArgs>
   decidedBy?: boolean | Prisma.ApprovalRequest$decidedByArgs<ExtArgs>
   enquiry?: boolean | Prisma.ApprovalRequest$enquiryArgs<ExtArgs>
   eoi?: boolean | Prisma.ApprovalRequest$eoiArgs<ExtArgs>
+  offer?: boolean | Prisma.ApprovalRequest$offerArgs<ExtArgs>
 }, ExtArgs["result"]["approvalRequest"]>
 
 
@@ -1294,16 +1515,18 @@ export type ApprovalRequestSelectScalar = {
   requestedAmount?: boolean
   decisionNote?: boolean
   decidedAt?: boolean
+  offerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ApprovalRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestedById" | "decidedById" | "enquiryId" | "eoiId" | "type" | "status" | "title" | "details" | "requestedAmount" | "decisionNote" | "decidedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["approvalRequest"]>
+export type ApprovalRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestedById" | "decidedById" | "enquiryId" | "eoiId" | "type" | "status" | "title" | "details" | "requestedAmount" | "decisionNote" | "decidedAt" | "offerId" | "createdAt" | "updatedAt", ExtArgs["result"]["approvalRequest"]>
 export type ApprovalRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requestedBy?: boolean | Prisma.StaffUserDefaultArgs<ExtArgs>
   decidedBy?: boolean | Prisma.ApprovalRequest$decidedByArgs<ExtArgs>
   enquiry?: boolean | Prisma.ApprovalRequest$enquiryArgs<ExtArgs>
   eoi?: boolean | Prisma.ApprovalRequest$eoiArgs<ExtArgs>
+  offer?: boolean | Prisma.ApprovalRequest$offerArgs<ExtArgs>
 }
 
 export type $ApprovalRequestPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1313,6 +1536,7 @@ export type $ApprovalRequestPayload<ExtArgs extends runtime.Types.Extensions.Int
     decidedBy: Prisma.$StaffUserPayload<ExtArgs> | null
     enquiry: Prisma.$EnquiryPayload<ExtArgs> | null
     eoi: Prisma.$EOIPayload<ExtArgs> | null
+    offer: Prisma.$OfferPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1327,6 +1551,7 @@ export type $ApprovalRequestPayload<ExtArgs extends runtime.Types.Extensions.Int
     requestedAmount: runtime.Decimal | null
     decisionNote: string | null
     decidedAt: Date | null
+    offerId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["approvalRequest"]>
@@ -1673,6 +1898,7 @@ export interface Prisma__ApprovalRequestClient<T, Null = never, ExtArgs extends 
   decidedBy<T extends Prisma.ApprovalRequest$decidedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApprovalRequest$decidedByArgs<ExtArgs>>): Prisma.Prisma__StaffUserClient<runtime.Types.Result.GetResult<Prisma.$StaffUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   enquiry<T extends Prisma.ApprovalRequest$enquiryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApprovalRequest$enquiryArgs<ExtArgs>>): Prisma.Prisma__EnquiryClient<runtime.Types.Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   eoi<T extends Prisma.ApprovalRequest$eoiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApprovalRequest$eoiArgs<ExtArgs>>): Prisma.Prisma__EOIClient<runtime.Types.Result.GetResult<Prisma.$EOIPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  offer<T extends Prisma.ApprovalRequest$offerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApprovalRequest$offerArgs<ExtArgs>>): Prisma.Prisma__OfferClient<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1714,6 +1940,7 @@ export interface ApprovalRequestFieldRefs {
   readonly requestedAmount: Prisma.FieldRef<"ApprovalRequest", 'Decimal'>
   readonly decisionNote: Prisma.FieldRef<"ApprovalRequest", 'String'>
   readonly decidedAt: Prisma.FieldRef<"ApprovalRequest", 'DateTime'>
+  readonly offerId: Prisma.FieldRef<"ApprovalRequest", 'String'>
   readonly createdAt: Prisma.FieldRef<"ApprovalRequest", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ApprovalRequest", 'DateTime'>
 }
@@ -2118,6 +2345,25 @@ export type ApprovalRequest$eoiArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.EOIInclude<ExtArgs> | null
   where?: Prisma.EOIWhereInput
+}
+
+/**
+ * ApprovalRequest.offer
+ */
+export type ApprovalRequest$offerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
 }
 
 /**

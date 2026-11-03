@@ -410,6 +410,7 @@ export const ModelName = {
   EOILine: 'EOILine',
   Payment: 'Payment',
   ApprovalRequest: 'ApprovalRequest',
+  Offer: 'Offer',
   InventoryHold: 'InventoryHold',
   WalkInForm: 'WalkInForm'
 } as const
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "project" | "tower" | "inventoryUnit" | "staffUser" | "session" | "account" | "verification" | "customer" | "enquiry" | "eOI" | "eOILine" | "payment" | "approvalRequest" | "inventoryHold" | "walkInForm"
+    modelProps: "project" | "tower" | "inventoryUnit" | "staffUser" | "session" | "account" | "verification" | "customer" | "enquiry" | "eOI" | "eOILine" | "payment" | "approvalRequest" | "offer" | "inventoryHold" | "walkInForm"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1289,6 +1290,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Offer: {
+      payload: Prisma.$OfferPayload<ExtArgs>
+      fields: Prisma.OfferFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfferFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfferFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        findFirst: {
+          args: Prisma.OfferFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfferFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        findMany: {
+          args: Prisma.OfferFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>[]
+        }
+        create: {
+          args: Prisma.OfferCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        createMany: {
+          args: Prisma.OfferCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.OfferDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        update: {
+          args: Prisma.OfferUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        deleteMany: {
+          args: Prisma.OfferDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfferUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.OfferUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        aggregate: {
+          args: Prisma.OfferAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOffer>
+        }
+        groupBy: {
+          args: Prisma.OfferGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfferCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferCountAggregateOutputType> | number
+        }
+      }
+    }
     InventoryHold: {
       payload: Prisma.$InventoryHoldPayload<ExtArgs>
       fields: Prisma.InventoryHoldFieldRefs
@@ -1493,6 +1560,8 @@ export const InventoryUnitScalarFieldEnum = {
   floor: 'floor',
   type: 'type',
   areaSqFt: 'areaSqFt',
+  facing: 'facing',
+  price: 'price',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1667,11 +1736,36 @@ export const ApprovalRequestScalarFieldEnum = {
   requestedAmount: 'requestedAmount',
   decisionNote: 'decisionNote',
   decidedAt: 'decidedAt',
+  offerId: 'offerId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ApprovalRequestScalarFieldEnum = (typeof ApprovalRequestScalarFieldEnum)[keyof typeof ApprovalRequestScalarFieldEnum]
+
+
+export const OfferScalarFieldEnum = {
+  id: 'id',
+  offerNumber: 'offerNumber',
+  eoiId: 'eoiId',
+  inventoryUnitId: 'inventoryUnitId',
+  revision: 'revision',
+  status: 'status',
+  baseAmount: 'baseAmount',
+  discountAmount: 'discountAmount',
+  finalAmount: 'finalAmount',
+  validUntil: 'validUntil',
+  terms: 'terms',
+  notes: 'notes',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  acceptedAt: 'acceptedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OfferScalarFieldEnum = (typeof OfferScalarFieldEnum)[keyof typeof OfferScalarFieldEnum]
 
 
 export const InventoryHoldScalarFieldEnum = {
@@ -1756,7 +1850,8 @@ export const InventoryUnitOrderByRelevanceFieldEnum = {
   projectId: 'projectId',
   towerId: 'towerId',
   code: 'code',
-  type: 'type'
+  type: 'type',
+  facing: 'facing'
 } as const
 
 export type InventoryUnitOrderByRelevanceFieldEnum = (typeof InventoryUnitOrderByRelevanceFieldEnum)[keyof typeof InventoryUnitOrderByRelevanceFieldEnum]
@@ -1879,10 +1974,25 @@ export const ApprovalRequestOrderByRelevanceFieldEnum = {
   eoiId: 'eoiId',
   title: 'title',
   details: 'details',
-  decisionNote: 'decisionNote'
+  decisionNote: 'decisionNote',
+  offerId: 'offerId'
 } as const
 
 export type ApprovalRequestOrderByRelevanceFieldEnum = (typeof ApprovalRequestOrderByRelevanceFieldEnum)[keyof typeof ApprovalRequestOrderByRelevanceFieldEnum]
+
+
+export const OfferOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerNumber: 'offerNumber',
+  eoiId: 'eoiId',
+  inventoryUnitId: 'inventoryUnitId',
+  terms: 'terms',
+  notes: 'notes',
+  createdById: 'createdById',
+  approvedById: 'approvedById'
+} as const
+
+export type OfferOrderByRelevanceFieldEnum = (typeof OfferOrderByRelevanceFieldEnum)[keyof typeof OfferOrderByRelevanceFieldEnum]
 
 
 export const InventoryHoldOrderByRelevanceFieldEnum = {
@@ -2043,6 +2153,13 @@ export type EnumApprovalRequestTypeFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'ApprovalRequestStatus'
  */
 export type EnumApprovalRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ApprovalRequestStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferStatus'
+ */
+export type EnumOfferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferStatus'>
     
 
 
@@ -2230,6 +2347,7 @@ export type GlobalOmitConfig = {
   eOILine?: Prisma.EOILineOmit
   payment?: Prisma.PaymentOmit
   approvalRequest?: Prisma.ApprovalRequestOmit
+  offer?: Prisma.OfferOmit
   inventoryHold?: Prisma.InventoryHoldOmit
   walkInForm?: Prisma.WalkInFormOmit
 }

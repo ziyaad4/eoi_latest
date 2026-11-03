@@ -22,7 +22,7 @@ export default async function FlatSelectionPage({
   const { id } = await params;
   const staff = await getCurrentStaff();
 
-  if (!staff) redirect("/login");
+  if (!staff) redirect("/");
 
   const canReadOwn = can(staff.role, "eoi:read:own");
   const canReadTeam = can(staff.role, "eoi:read:team");

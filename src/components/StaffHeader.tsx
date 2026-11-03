@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { StaffRole } from "../generated/prisma/client";
 import { authClient } from "../lib/auth-client";
+import Icon from "./Icon";
 
 const roleLabels: Record<StaffRole, string> = {
   ADMIN: "Administrator",
@@ -44,7 +45,7 @@ export default function StaffHeader({ fullName, role }: { fullName: string; role
           <span className="staff-header-identity-role">{roleLabels[role]}</span>
         </div>
         <button type="button" onClick={handleLogout} disabled={loading} className="logout-button">
-          <span aria-hidden="true">↗</span>{loading ? "Signing out…" : "Sign out"}
+          <Icon name="logout" size={16} />{loading ? "Signing out…" : "Sign out"}
         </button>
       </div>
       {error && <p className="logout-error" role="alert">{error}</p>}

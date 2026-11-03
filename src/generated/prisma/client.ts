@@ -107,6 +107,11 @@ export type Payment = Prisma.PaymentModel
  */
 export type ApprovalRequest = Prisma.ApprovalRequestModel
 /**
+ * Model Offer
+ * 
+ */
+export type Offer = Prisma.OfferModel
+/**
  * Model InventoryHold
  * 
  */

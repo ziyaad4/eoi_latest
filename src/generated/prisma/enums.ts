@@ -106,6 +106,19 @@ export const PaymentInstrumentType = {
 export type PaymentInstrumentType = (typeof PaymentInstrumentType)[keyof typeof PaymentInstrumentType]
 
 
+export const OfferStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  EXPIRED: 'EXPIRED',
+  ACCEPTED: 'ACCEPTED',
+  WITHDRAWN: 'WITHDRAWN'
+} as const
+
+export type OfferStatus = (typeof OfferStatus)[keyof typeof OfferStatus]
+
+
 export const ApprovalRequestType = {
   DISCOUNT: 'DISCOUNT',
   EOI_CANCELLATION: 'EOI_CANCELLATION',

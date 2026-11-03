@@ -12,7 +12,7 @@ export const instant = false;
 export default async function SalesManagerTeamPage() {
   await connection();
   const staff = await getCurrentStaff();
-  if (!staff) redirect("/login");
+  if (!staff) redirect("/");
   if (staff.role !== StaffRole.SALES_MANAGER || !can(staff.role, "enquiry:read:team")) notFound();
 
   const teamMembers = await prisma.staffUser.findMany({

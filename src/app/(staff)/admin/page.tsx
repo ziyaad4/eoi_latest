@@ -14,7 +14,7 @@ export default async function AdminPage() {
   const currentStaff = await getCurrentStaff();
 
   if (!currentStaff) {
-    redirect("/login");
+    redirect("/");
   }
 
   if (!can(currentStaff.role, "staff:manage")) {

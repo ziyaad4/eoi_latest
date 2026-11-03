@@ -1,168 +1,67 @@
-
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
-
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { can } from "@/src/lib/permissions";
 import { prisma } from "@/src/lib/prisma";
+import StatusChip from "@/src/components/StatusChip";
 import { generateCustomerEoiLink } from "./actions";
-
+import { createOffer } from "./offer-actions";
 export const instant = false;
 
-export default async function EoiDetailPage({
-  params,
-  searchParams,
-}: {
+export default async function EoiDetailPage({ params, searchParams }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ formLink?: string; error?: string }>;
+  searchParams: Promise<{ formLink?: string; error?: string; offerError?: string; offerCreated?: string }>;
 }) {
   await connection();
-
   const { id } = await params;
   const query = await searchParams;
   const staff = await getCurrentStaff();
-
-  if (!staff) redirect("/login");
-
-  if (!can(staff.role, "eoi:read:own") &&
-      !can(staff.role, "eoi:read:team")) {
-    notFound();
-  }
+  if (!staff) redirect("/");
+  if (!can(staff.role, "eoi:read:own") && !can(staff.role, "eoi:read:team")) notFound();
 
   const eoi = await prisma.eOI.findUnique({
     where: { id },
     select: {
-      id: true,
-      eoiNumber: true,
-      status: true,
-      amount: true,
-      createdAt: true,
-      customer: {
-        select: { fullName: true, mobileNumber: true, email: true },
-      },
-      project: {
-        select: { name: true, code: true },
-      },
-      createdById: true,
-      customerFormToken: true,
-      payment: {
-        select: { status: true },
-      },
+      id: true, eoiNumber: true, status: true, amount: true, createdAt: true,
+      customer: { select: { fullName: true, mobileNumber: true, email: true } },
+      project: { select: { name: true, code: true } },
+      createdById: true, customerFormToken: true,
+      payment: { select: { status: true } },
+      lines: { select: { inventoryUnitId: true, inventoryUnit: { select: { id: true, code: true, type: true, areaSqFt: true, price: true } } } },
+      offers: { orderBy: { revision: "desc" }, select: { id: true, offerNumber: true, revision: true, status: true, baseAmount: true, discountAmount: true, finalAmount: true, validUntil: true, terms: true, createdAt: true, approvedAt: true } },
     },
   });
-
   if (!eoi) notFound();
+  if (!can(staff.role, "eoi:read:team") && eoi.createdById !== staff.id) notFound();
 
-  // Enforce own-EOI access for staff without team access.
-  if (
-    !can(staff.role, "eoi:read:team") &&
-    eoi.createdById !== staff.id
-  ) {
-    notFound();
-  }
+  const paymentRealised = eoi.status === "PAYMENT_REALIZED";
+  const canCreateOffer = can(staff.role, "eoi:create");
+  const selectedUnits = eoi.lines.flatMap(line => line.inventoryUnit ? [line.inventoryUnit] : []);
+  const allotted = eoi.status === "ALLOTTED";
+  const cancelled = eoi.status === "CANCELLED";
+  const currentStep = cancelled ? -1 : allotted ? 3 : paymentRealised ? 2 : eoi.payment?.status ? 1 : 0;
+  const steps = ["EOI created", "Payment", "Payment realised", "Flat selection / allotment"];
 
- const paymentRealised = eoi.status === "PAYMENT_REALIZED";
-
-  return (
-    <main className="mx-auto max-w-5xl space-y-6 p-4 md:p-8">
-      <Link
-        href="/sales"
-        className="text-sm text-gray-600 hover:underline"
-      >
-        ← Sales dashboard
-      </Link>
-
-      <header>
-        <p className="text-sm text-gray-500">EOI DETAILS</p>
-        <h1 className="mt-2 text-2xl font-bold">{eoi.eoiNumber}</h1>
-        <p className="mt-1 text-gray-600">
-          {eoi.project.code} — {eoi.project.name}
-        </p>
-      </header>
-
-      <section className="grid gap-4 rounded-xl border p-5 sm:grid-cols-2">
-        <div>
-          <p className="text-sm text-gray-500">Customer</p>
-          <p className="font-semibold">{eoi.customer.fullName}</p>
-          <p className="text-sm text-gray-600">
-            {eoi.customer.mobileNumber}
-          </p>
-          {eoi.customer.email && (
-            <p className="text-sm text-gray-600">{eoi.customer.email}</p>
-          )}
-        </div>
-
-        <div>
-          <p className="text-sm text-gray-500">EOI status</p>
-          <p className="font-semibold">
-            {eoi.status.replaceAll("_", " ")}
-          </p>
-          <p className="mt-2 text-sm text-gray-500">Payment status</p>
-          <p>{eoi.payment?.status ?? "Not recorded"}</p>
-        </div>
-
-        <div>
-          <p className="text-sm text-gray-500">EOI amount</p>
-          <p className="font-semibold">
-            ₹{eoi.amount?.toString() ?? "0.00"}
-          </p>
-        </div>
-
-        <div>
-          <p className="text-sm text-gray-500">Created</p>
-          <p>{eoi.createdAt.toLocaleDateString("en-IN")}</p>
-        </div>
-      </section>
-
-      <section className="rounded-xl border p-5">
-        <h2 className="font-semibold">Customer EOI form link</h2>
-        <p className="mt-2 text-sm text-gray-600">Generate a customer-specific link so the customer can verify their registered mobile, review their details, and submit consent.</p>
-        {eoi.customerFormToken ? (
-          <div className="mt-4 break-all rounded-lg bg-gray-50 p-3 text-sm">
-            <a className="text-blue-700 underline" href={`/eoi/${eoi.customerFormToken}`}>{`${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/eoi/${eoi.customerFormToken}`}</a>
-            <p className="mt-2 text-xs text-gray-500">This link remains associated with this EOI. Share it only with the intended customer.</p>
-          </div>
-        ) : (
-          <form action={generateCustomerEoiLink} className="mt-4">
-            <input type="hidden" name="eoiId" value={eoi.id} />
-            <button className="rounded-lg bg-slate-900 px-4 py-2.5 font-semibold text-white">Generate customer EOI link</button>
-          </form>
-        )}
-        {query.error && <p role="alert" className="mt-3 text-sm text-red-600">Unable to generate the customer link.</p>}
-      </section>
-
-      <section className="rounded-xl border p-5">
-        <h2 className="font-semibold">Next step</h2>
-        <p className="mt-2 text-sm text-gray-600">
-          Flat selection should only proceed when your payment and EOI
-          workflow rules permit it.
-        </p>
-
-        <div className="mt-5">
-  {paymentRealised ? (
-    <Link
-      href={`/sales/eois/${eoi.id}/flats`}
-      className="inline-flex items-center rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700"
-    >
-      Select Flats →
-    </Link>
-  ) : (
-    <>
-      <button
-        type="button"
-        disabled
-        className="inline-flex cursor-not-allowed items-center rounded-lg bg-gray-300 px-5 py-3 font-semibold text-gray-600"
-      >
-        Select Flats →
-      </button>
-      <p className="mt-3 text-sm text-gray-500">
-        Flat selection becomes available after payment is realised.
-      </p>
-    </>
-  )}
-</div>
-      </section>
-    </main>
-  );
+  return <main className="sales-dashboard eoi-detail-page">
+    <Link href="/sales/eois" className="finance-back-link">← My EOIs</Link>
+    <header className="eoi-detail-heading"><div><p className="sales-eyebrow">EOI DETAILS</p><h1>{eoi.eoiNumber}</h1><p className="sales-subtitle">{eoi.project.code} · {eoi.project.name}</p></div><StatusChip status={eoi.status} /></header>
+    {cancelled ? <p className="alert alert-danger">This EOI has been cancelled. Further actions are unavailable.</p> : <section className="eoi-progress-panel"><div className="eoi-progress-copy"><div><h2>EOI progress</h2><p>Follow the key milestones for this customer.</p></div><span>{currentStep + 1} of {steps.length} milestones</span></div><ol className="eoi-timeline">{steps.map((step, index) => <li className={index < currentStep ? "is-done" : index === currentStep ? "is-current" : ""} key={step}><span className="eoi-timeline-marker">{index < currentStep ? "✓" : index + 1}</span><span>{step}</span></li>)}</ol></section>}
+    <div className="eoi-detail-grid">
+      <section className="eoi-detail-card"><div className="eoi-card-heading"><div><h2>Customer information</h2><p>Applicant details linked to this EOI.</p></div></div><dl className="eoi-info-grid"><div><dt>Full name</dt><dd>{eoi.customer.fullName}</dd></div><div><dt>Mobile number</dt><dd>{eoi.customer.mobileNumber}</dd></div><div><dt>Email address</dt><dd>{eoi.customer.email || "Not provided"}</dd></div><div><dt>Project</dt><dd>{eoi.project.code} — {eoi.project.name}</dd></div></dl></section>
+      <section className="eoi-detail-card eoi-financial-card"><div className="eoi-card-heading"><div><h2>Payment summary</h2><p>EOI amount and current payment status.</p></div><StatusChip status={eoi.payment?.status} /></div><span className="eoi-amount-label">EOI amount</span><strong className="eoi-amount">₹{eoi.amount?.toString() ?? "0.00"}</strong><div className="eoi-created-row"><span>Created on</span><strong>{eoi.createdAt.toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })}</strong></div><Link href="/sales/payments" className="btn btn-secondary">Open payment workspace</Link></section>
+    </div>
+    {query.offerCreated && <p role="status" className="alert alert-success">{query.offerCreated === "pending" ? "Offer created and sent for manager approval." : "Offer created and approved. It is ready for the next customer-sharing step."}</p>}
+    {query.offerError && <p role="alert" className="alert alert-danger">{query.offerError === "invalid-unit" ? "Choose a unit linked to this EOI." : query.offerError === "unit-price-missing" ? "Choose a selected flat that has a price configured by Admin." : "Check the discount and validity, then try again."}</p>}
+    <section className="eoi-detail-card eoi-customer-link-card">
+      <div className="eoi-card-heading"><div><h2>Offers</h2><p>Commercial offers and their approval status for this EOI.</p></div></div>
+      {eoi.offers.length ? <div className="approval-history-list">{eoi.offers.map(offer => <article className="approval-history-card" key={offer.id}><div className="approval-history-top"><div><span className="approval-type-label">{offer.offerNumber} · Revision {offer.revision}</span><h3>₹{offer.finalAmount.toString()}</h3></div><StatusChip status={offer.status}/></div><div className="approval-history-meta"><span><small>Base price</small><strong>₹{offer.baseAmount.toString()}</strong></span><span><small>Discount</small><strong>₹{offer.discountAmount.toString()}</strong></span><span><small>Valid until</small><strong>{offer.validUntil?.toLocaleDateString("en-IN") ?? "—"}</strong></span><span><small>Created</small><strong>{offer.createdAt.toLocaleDateString("en-IN")}</strong></span></div>{offer.terms && <p className="approval-history-details">{offer.terms}</p>}</article>)}</div> : <div className="empty-state"><strong>No offers created</strong><span>Create the first commercial offer for this EOI.</span></div>}
+      {canCreateOffer && !cancelled && <form action={createOffer} className="approval-compose-form" style={{ marginTop: 24 }}><input type="hidden" name="eoiId" value={eoi.id}/><div className="approval-form-two-col"><label htmlFor="offer-discount">Discount (₹) <span>*</span><input id="offer-discount" name="discountAmount" type="number" min="0" step="0.01" defaultValue="0" required/></label><label htmlFor="offer-validity">Validity (days) <span>*</span><input id="offer-validity" name="validDays" type="number" min="1" max="365" defaultValue="7" required/></label>{selectedUnits.length > 0 && <label htmlFor="offer-unit">Flat <span>*</span><select id="offer-unit" name="inventoryUnitId" defaultValue="" required><option value="">Select a flat</option>{selectedUnits.map(unit => <option key={unit.id} value={unit.id} disabled={!unit.price || Number(unit.price) <= 0}>{unit.code} · {unit.type} · {unit.price ? `₹${unit.price.toString()}` : "Price not configured"}</option>)}</select><small>Base price is loaded from the flat record and cannot be edited here.</small></label>}</div><label htmlFor="offer-terms">Offer terms <small>Optional</small><textarea id="offer-terms" name="terms" rows={3} maxLength={5000} placeholder="Payment schedule, inclusions or other conditions..."/></label><div className="approval-submit-row"><p>The flat price is set by Admin. Any discount is routed to the Sales Manager for approval.</p><button type="submit" className="btn">Create offer <span aria-hidden="true">→</span></button></div></form>}
+    </section>
+    <section className="eoi-detail-card eoi-customer-link-card"><div className="eoi-card-heading"><div><h2>Customer EOI form</h2><p>Share a secure, customer-specific link to review details and submit consent.</p></div></div>
+      {eoi.customerFormToken ? <div className="eoi-share-link"><div><span>Customer link</span><a href={`/eoi/${eoi.customerFormToken}`}>{`${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/eoi/${eoi.customerFormToken}`}</a></div><p>Share this link only with the intended customer. It remains associated with this EOI.</p></div> : <form action={generateCustomerEoiLink}><input type="hidden" name="eoiId" value={eoi.id}/><button type="submit" className="btn">Generate customer EOI link</button></form>}
+      {query.error && <p role="alert" className="alert alert-danger">Unable to generate the customer link. Please try again.</p>}
+    </section>
+    <section className="eoi-next-step"><div><h2>Next action</h2><p>{paymentRealised ? "Payment has been realised. You can now proceed to available flat selection." : "Flat selection becomes available after finance confirms that payment has been realised."}</p></div>{paymentRealised ? <Link href={`/sales/eois/${eoi.id}/flats`} className="btn">Select a flat</Link> : <Link href="/sales/payments" className="btn btn-secondary">Review payment</Link>}</section>
+  </main>;
 }

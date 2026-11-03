@@ -7,6 +7,7 @@ import {
   getVerificationSession,
   isVerificationSession,
 } from "../../../lib/verification";
+import StatusChip from "../../../components/StatusChip";
 import { requestCustomerOtp, verifyCustomerOtp } from "./actions";
 
 export const instant = false;
@@ -41,17 +42,29 @@ function getErrorMessage(error: string | undefined) {
   }
 }
 
+function PortalBrand() {
+  return (
+    <div className="portal-brand">
+      <span className="portal-brand-mark" aria-hidden="true">E</span>
+      EstateOS
+      <small>Payment portal</small>
+    </div>
+  );
+}
+
 function InvalidLink() {
   return (
-    <main className="payment-portal-page flex min-h-screen items-center justify-center bg-slate-50 p-6">
-      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">Payment link unavailable</h1>
-        <p className="mt-3 text-sm leading-6 text-slate-600">
-          This payment link is invalid, expired, or no longer available. Please contact the sales team for assistance.
-        </p>
-        <Link href="/" className="mt-6 inline-block rounded-lg bg-slate-900 px-5 py-3 text-sm font-medium text-white">
-          Go to home
-        </Link>
+    <main className="portal-page portal-page-center">
+      <section className="portal-card" aria-labelledby="pay-unavailable-title">
+        <div className="portal-body text-center">
+          <h1 id="pay-unavailable-title">Payment link unavailable</h1>
+          <p className="portal-intro">
+            This payment link is invalid, expired, or no longer available. Please contact the sales team for assistance.
+          </p>
+          <Link href="/" className="btn btn-block">
+            Go to home
+          </Link>
+        </div>
       </section>
     </main>
   );
@@ -105,34 +118,49 @@ export default async function PaymentPage({
 
   if (sessionValid) {
     return (
-      <main className="payment-portal-page min-h-screen bg-slate-50 px-4 py-10 sm:px-6">
-        <section className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <header className="bg-slate-900 px-6 py-7 text-white sm:px-8">
-            <p className="text-sm text-slate-300">EOI payment portal</p>
-            <h1 className="mt-2 text-2xl font-semibold">Payment details</h1>
-            <p className="mt-2 text-sm text-slate-300">Your mobile number has been verified.</p>
+      <main className="portal-page">
+        <PortalBrand />
+        <section className="portal-card" aria-labelledby="pay-title">
+          <header className="portal-header">
+            <p className="portal-eyebrow">EOI payment portal</p>
+            <h1 id="pay-title">Payment details</h1>
+            <p>Your mobile number has been verified.</p>
           </header>
-          <div className="space-y-6 p-6 sm:p-8">
+
+          <div className="portal-steps">
+            <ol className="steps" aria-label="Your progress">
+              <li className="step is-done">1. Verify mobile</li>
+              <li className="step is-current" aria-current="step">2. Review amount</li>
+              <li className="step">3. Pay securely</li>
+            </ol>
+          </div>
+
+          <div className="portal-body">
             <div>
-              <p className="text-sm text-slate-500">Amount due</p>
-              <p className="mt-1 text-3xl font-bold text-slate-900">{formatAmount(payment.amountDue)}</p>
+              <p className="portal-summary-label">Amount due</p>
+              <p className="portal-amount mt-1">{formatAmount(payment.amountDue)}</p>
             </div>
-            <div className="grid gap-4 rounded-xl bg-slate-50 p-4 sm:grid-cols-2">
-              <div><p className="text-xs text-slate-500">EOI reference</p><p className="mt-1 break-all font-medium text-slate-900">{payment.eoi.eoiNumber}</p></div>
-              <div><p className="text-xs text-slate-500">Payment status</p><p className="mt-1 font-medium text-slate-900">{payment.status.replaceAll("_", " ")}</p></div>
-              <div><p className="text-xs text-slate-500">Customer</p><p className="mt-1 font-medium text-slate-900">{payment.eoi.customer.fullName}</p></div>
-              <div><p className="text-xs text-slate-500">Registered mobile</p><p className="mt-1 font-medium text-slate-900">{payment.eoi.customer.mobileNumber}</p></div>
-              <div className="sm:col-span-2"><p className="text-xs text-slate-500">Project</p><p className="mt-1 font-medium text-slate-900">{payment.eoi.project.name}</p></div>
-              <div><p className="text-xs text-slate-500">Amount already paid</p><p className="mt-1 font-medium text-slate-900">{formatAmount(payment.amountPaid)}</p></div>
-            </div>
-            <Link href={`/pay/${token}/checkout`} className="block w-full rounded-xl bg-slate-900 px-4 py-3 text-center font-semibold text-white transition hover:bg-slate-700">
+
+            <dl className="portal-summary">
+              <div><dt className="portal-summary-label">EOI reference</dt><dd className="portal-summary-value">{payment.eoi.eoiNumber}</dd></div>
+              <div><dt className="portal-summary-label">Payment status</dt><dd className="portal-summary-value"><StatusChip status={payment.status} /></dd></div>
+              <div><dt className="portal-summary-label">Customer</dt><dd className="portal-summary-value">{payment.eoi.customer.fullName}</dd></div>
+              <div><dt className="portal-summary-label">Registered mobile</dt><dd className="portal-summary-value">{payment.eoi.customer.mobileNumber}</dd></div>
+              <div className="kv-wide"><dt className="portal-summary-label">Project</dt><dd className="portal-summary-value">{payment.eoi.project.name}</dd></div>
+              <div><dt className="portal-summary-label">Amount already paid</dt><dd className="portal-summary-value">{formatAmount(payment.amountPaid)}</dd></div>
+            </dl>
+
+            <Link href={`/pay/${token}/checkout`} className="btn btn-lg btn-block">
               Continue to Secure Checkout
             </Link>
-            <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
-              <p className="font-medium text-blue-900">Secure payment</p>
-              <p className="mt-1 text-sm leading-6 text-blue-800">
-                You will be redirected to Razorpay Checkout to complete your payment. Your payment status will be updated after verification.
-              </p>
+
+            <div className="alert">
+              <div>
+                <p><strong>Secure payment</strong></p>
+                <p className="mt-1">
+                  You will be redirected to Razorpay Checkout to complete your payment. Your payment status will be updated after verification.
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -141,54 +169,68 @@ export default async function PaymentPage({
   }
 
   return (
-    <main className="payment-portal-page flex min-h-screen items-center justify-center bg-slate-50 p-4 sm:p-6">
-      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <p className="text-sm font-medium text-slate-500">EOI payment portal</p>
-        <h1 className="mt-2 text-2xl font-semibold text-slate-900">Verify your mobile number</h1>
-        <p className="mt-3 text-sm leading-6 text-slate-600">
-          Enter the mobile number registered with your EOI. Verify your number to view your payment details.
-        </p>
+    <main className="portal-page">
+      <PortalBrand />
+      <section className="portal-card" aria-labelledby="pay-verify-title">
+        <header className="portal-header">
+          <p className="portal-eyebrow">EOI payment portal</p>
+          <h1 id="pay-verify-title">Verify your mobile number</h1>
+        </header>
 
-        {errorMessage && (
-          <div role="alert" className="mt-5 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-            {errorMessage}
-          </div>
-        )}
+        <div className="portal-steps">
+          <ol className="steps" aria-label="Your progress">
+            <li className="step is-current" aria-current="step">1. Verify mobile</li>
+            <li className="step">2. Review amount</li>
+            <li className="step">3. Pay securely</li>
+          </ol>
+        </div>
 
-        {query.otp === "sent" ? (
-          <>
-            <div className="mt-5 rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">
-              A verification code has been generated. In local development, check the terminal running your Next.js server for the OTP.
+        <div className="portal-body">
+          <p className="portal-intro">
+            Enter the mobile number registered with your EOI. Verify your number to view your payment details.
+          </p>
+
+          {errorMessage && (
+            <div role="alert" className="alert alert-danger">
+              {errorMessage}
             </div>
-            <form action={verifyCustomerOtp.bind(null, token)} className="mt-6 space-y-4">
-              <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Six-digit OTP</span>
-                <input name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" minLength={6} maxLength={6} required className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200" placeholder="Enter OTP" />
-              </label>
-              <button type="submit" className="w-full rounded-lg bg-slate-900 px-4 py-3 font-medium text-white transition hover:bg-slate-700">Verify OTP</button>
-            </form>
-            <form action={requestCustomerOtp.bind(null, token)} className="mt-4 border-t border-slate-200 pt-4">
-              <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Registered mobile number</span>
-                <input name="mobileNumber" type="tel" inputMode="numeric" autoComplete="tel" pattern="[0-9]{10,15}" minLength={10} maxLength={15} required className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200" placeholder="Enter registered mobile" />
-              </label>
-              <button type="submit" className="mt-3 w-full rounded-lg border border-slate-300 px-4 py-3 font-medium text-slate-700 hover:bg-slate-50">Request a new OTP</button>
-            </form>
-          </>
-        ) : (
-          <form action={requestCustomerOtp.bind(null, token)} className="mt-6 space-y-5">
-            <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-700">Registered mobile number</span>
-              <input name="mobileNumber" type="tel" inputMode="numeric" autoComplete="tel" pattern="[0-9]{10,15}" minLength={10} maxLength={15} required className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200" placeholder="Enter registered mobile" />
-            </label>
-            <button type="submit" className="w-full rounded-lg bg-slate-900 px-4 py-3 font-medium text-white transition hover:bg-slate-700">Send verification code</button>
-          </form>
-        )}
+          )}
 
-        <p className="mt-6 text-center text-xs leading-5 text-slate-500">
-          Your payment details will be displayed after successful verification.
-        </p>
+          {query.otp === "sent" ? (
+            <>
+              <div className="alert">
+                A verification code has been generated. In local development, check the terminal running your Next.js server for the OTP.
+              </div>
+              <form action={verifyCustomerOtp.bind(null, token)} className="portal-form">
+                <label className="field">
+                  <span className="field-label">Six-digit OTP</span>
+                  <input name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" minLength={6} maxLength={6} required placeholder="Enter OTP" />
+                </label>
+                <button type="submit" className="btn btn-lg btn-block">Verify OTP</button>
+              </form>
+              <form action={requestCustomerOtp.bind(null, token)} className="portal-form portal-divider">
+                <label className="field">
+                  <span className="field-label">Registered mobile number</span>
+                  <input name="mobileNumber" type="tel" inputMode="numeric" autoComplete="tel" pattern="[0-9]{10,15}" minLength={10} maxLength={15} required placeholder="Enter registered mobile" />
+                </label>
+                <button type="submit" className="btn btn-secondary btn-lg btn-block">Request a new OTP</button>
+              </form>
+            </>
+          ) : (
+            <form action={requestCustomerOtp.bind(null, token)} className="portal-form">
+              <label className="field">
+                <span className="field-label">Registered mobile number</span>
+                <input name="mobileNumber" type="tel" inputMode="numeric" autoComplete="tel" pattern="[0-9]{10,15}" minLength={10} maxLength={15} required placeholder="Enter registered mobile" />
+              </label>
+              <button type="submit" className="btn btn-lg btn-block">Send verification code</button>
+            </form>
+          )}
+        </div>
       </section>
+
+      <p className="portal-footer">
+        Your payment details will be displayed after successful verification.
+      </p>
     </main>
   );
 }

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { StaffRole } from "../generated/prisma/client";
+import Icon, { type IconName } from "./Icon";
 
-type Item = { label: string; href: string; mark: string };
+type Item = { label: string; href: string; icon: IconName };
 type Group = { label: string; items: Item[] };
 
 const roleLabels: Record<StaffRole, string> = {
@@ -16,40 +17,40 @@ const roleLabels: Record<StaffRole, string> = {
 
 const navigation: Record<StaffRole, Group[]> = {
   ADMIN: [
-    { label: "Workspace", items: [{ label: "Overview", href: "/admin", mark: "⌂" }] },
+    { label: "Workspace", items: [{ label: "Overview", href: "/admin", icon: "home" }] },
     { label: "Property operations", items: [
-      { label: "Projects & towers", href: "/admin/projects", mark: "⌂" },
-      { label: "Inventory", href: "/admin/inventory", mark: "▦" },
-      { label: "Business settings", href: "/admin/settings", mark: "⚙" },
+      { label: "Projects & towers", href: "/admin/projects", icon: "building" },
+      { label: "Inventory", href: "/admin/inventory", icon: "grid" },
+      { label: "Business settings", href: "/admin/settings", icon: "settings" },
     ]},
-    { label: "People", items: [{ label: "Staff & access", href: "/admin/staff", mark: "♙" }] },
+    { label: "People", items: [{ label: "Staff & access", href: "/admin/staff", icon: "users" }] },
   ],
   SALES_EXECUTIVE: [
-    { label: "Workspace", items: [{ label: "Overview", href: "/sales", mark: "⌂" }] },
+    { label: "Workspace", items: [{ label: "Overview", href: "/sales", icon: "home" }] },
     { label: "Sales pipeline", items: [
-      { label: "New enquiry", href: "/sales/enquiries/new", mark: "+" },
-      { label: "My EOIs", href: "/sales/eois", mark: "▤" },
-      { label: "Payments", href: "/sales/payments", mark: "₹" },
-      { label: "Approvals", href: "/sales/approvals", mark: "✓" },
+      { label: "New enquiry", href: "/sales/enquiries/new", icon: "plus" },
+      { label: "My EOIs", href: "/sales/eois", icon: "document" },
+      { label: "Payments", href: "/sales/payments", icon: "rupee" },
+      { label: "Approvals", href: "/sales/approvals", icon: "check" },
     ]},
   ],
   SALES_MANAGER: [
-    { label: "Workspace", items: [{ label: "Overview", href: "/sales/manager", mark: "⌂" }] },
+    { label: "Workspace", items: [{ label: "Overview", href: "/sales/manager", icon: "home" }] },
     { label: "Team operations", items: [
-      { label: "Team members", href: "/sales/manager/team", mark: "♙" },
-      { label: "Team enquiries", href: "/sales/manager/enquiries", mark: "▤" },
-      { label: "Team EOIs", href: "/sales/manager/eois", mark: "▦" },
-      { label: "Approvals queue", href: "/sales/manager/approvals", mark: "✓" },
+      { label: "Team members", href: "/sales/manager/team", icon: "users" },
+      { label: "Team enquiries", href: "/sales/manager/enquiries", icon: "document" },
+      { label: "Team EOIs", href: "/sales/manager/eois", icon: "grid" },
+      { label: "Approvals queue", href: "/sales/manager/approvals", icon: "check" },
     ]},
     { label: "Sales pipeline", items: [
-      { label: "New enquiry", href: "/sales/enquiries/new", mark: "+" },
-      { label: "Payments", href: "/sales/payments", mark: "₹" },
-      { label: "Request approval", href: "/sales/approvals", mark: "↗" },
+      { label: "New enquiry", href: "/sales/enquiries/new", icon: "plus" },
+      { label: "Payments", href: "/sales/payments", icon: "rupee" },
+      { label: "Request approval", href: "/sales/approvals", icon: "arrow-up-right" },
     ]},
   ],
   FINANCE: [
-    { label: "Workspace", items: [{ label: "Overview", href: "/finance", mark: "⌂" }] },
-    { label: "Finance operations", items: [{ label: "Payment review", href: "/finance/payments", mark: "₹" }] },
+    { label: "Workspace", items: [{ label: "Overview", href: "/finance", icon: "home" }] },
+    { label: "Finance operations", items: [{ label: "Payment review", href: "/finance/payments", icon: "rupee" }] },
   ],
 };
 
@@ -59,27 +60,26 @@ export default function WorkspaceSidebar({ role, fullName }: { role: StaffRole; 
 
   return (
     <aside className="workspace-sidebar">
-      <Link href="/dashboard" className="workspace-brand" aria-label="EOI workspace home">
-        <span className="workspace-brand-mark">E</span>
+      <Link href="/dashboard" className="workspace-brand" aria-label="EstateOS workspace home">
+        <span className="workspace-brand-mark" aria-hidden="true">E</span>
         <span className="workspace-brand-copy">
           <strong>Estate<span>OS</span></strong>
           <small>Property operations</small>
         </span>
       </Link>
 
-      <div className="workspace-sidebar-caption">YOUR WORKSPACE</div>
       <nav className="workspace-navigation" aria-label="Main navigation">
         {groups.map((group) => (
-          <div className="workspace-nav-group" key={group.label}>
-            <p className="workspace-nav-heading">{group.label}</p>
+          <div className="workspace-nav-group" key={group.label} role="group" aria-label={group.label}>
+            <p className="workspace-nav-heading" aria-hidden="true">{group.label}</p>
             {group.items.map((item) => {
               const active = pathname === item.href ||
                 (item.href !== "/admin" && item.href !== "/sales" && item.href !== "/finance" && pathname.startsWith(item.href + "/"));
               return (
                 <Link key={item.href} href={item.href} className={`workspace-nav-link${active ? " is-active" : ""}`} aria-current={active ? "page" : undefined}>
-                  <span className="workspace-nav-mark" aria-hidden="true">{item.mark}</span>
+                  <span className="workspace-nav-mark" aria-hidden="true"><Icon name={item.icon} /></span>
                   <span>{item.label}</span>
-                  {active && <span className="workspace-nav-indicator" />}
+                  {active && <span className="workspace-nav-indicator" aria-hidden="true" />}
                 </Link>
               );
             })}
@@ -88,7 +88,7 @@ export default function WorkspaceSidebar({ role, fullName }: { role: StaffRole; 
       </nav>
 
       <div className="workspace-sidebar-bottom">
-        <div className="workspace-user-avatar">{fullName.trim().slice(0, 1).toUpperCase()}</div>
+        <div className="workspace-user-avatar" aria-hidden="true">{fullName.trim().slice(0, 1).toUpperCase()}</div>
         <div className="workspace-user-copy">
           <strong>{fullName}</strong>
           <span>{roleLabels[role]}</span>

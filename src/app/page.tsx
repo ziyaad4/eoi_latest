@@ -39,13 +39,19 @@ export default function HomePage() {
   async function requestOtp() {
     setError("");
 
-    const normalizedPhone = phoneNumber.trim();
+    const digits = phoneNumber.replace(/\D/g, "");
+    const localPhone =
+      digits.length === 12 && digits.startsWith("91")
+        ? digits.slice(2)
+        : digits;
 
-    if (!/^\+91\d{10}$/.test(normalizedPhone)) {
-      setError("Enter a valid Indian mobile number, including +91.");
+    if (!/^[6-9]\d{9}$/.test(localPhone)) {
+      setError("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
 
+    const normalizedPhone = `+91${localPhone}`;
+    setPhoneNumber(normalizedPhone);
     setLoading(true);
 
     try {
@@ -69,8 +75,9 @@ export default function HomePage() {
   async function verifyOtp() {
     setError("");
 
-    if (!/^\d{6}$/.test(otp)) {
-      setError("Enter the 6-digit OTP.");
+    const trimmedOtp = otp.trim();
+    if (!/^\d{6}$/.test(trimmedOtp)) {
+      setError("Please enter the 6-digit OTP.");
       return;
     }
 
@@ -79,7 +86,7 @@ export default function HomePage() {
     try {
       const result = await authClient.phoneNumber.verify({
         phoneNumber: phoneNumber.trim(),
-        code: otp,
+        code: trimmedOtp,
       });
 
       if (result.error) {
@@ -87,7 +94,7 @@ export default function HomePage() {
         return;
       }
 
-      router.push("/dashboard");
+      window.location.replace("/dashboard");
     } catch {
       setError("OTP verification failed. Please try again.");
     } finally {
@@ -145,8 +152,14 @@ export default function HomePage() {
                     placeholder="10-digit mobile number"
                     value={phoneNumber.replace(/^\+91/, "")}
                     onChange={(event) => {
-                      const digits = event.target.value.replace(/\D/g, "").slice(0, 10);
+                      let digits = event.target.value.replace(/\D/g, "");
+                      if (digits.length === 12 && digits.startsWith("91")) {
+                        digits = digits.slice(2);
+                      } else if (digits.length > 10) {
+                        digits = digits.slice(0, 10);
+                      }
                       setPhoneNumber(digits ? `+91${digits}` : "");
+                      if (error) setError("");
                     }}
                     required
                   />

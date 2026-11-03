@@ -12,10 +12,11 @@ export default function WorkspaceShell({
 }) {
   return (
     <div className="workspace-shell">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <WorkspaceSidebar role={staff.role} fullName={staff.fullName} />
       <div className="workspace-main">
         <StaffHeader fullName={staff.fullName} role={staff.role} />
-        <div className="workspace-content">{children}</div>
+        <div className="workspace-content" id="main-content" tabIndex={-1}>{children}</div>
       </div>
     </div>
   );

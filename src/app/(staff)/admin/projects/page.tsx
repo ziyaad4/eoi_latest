@@ -1,6 +1,7 @@
 
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
+import InventoryCsvActions from "./InventoryCsvActions";
 
 import {
   ProjectStatus,
@@ -31,7 +32,7 @@ export default async function PropertyManagementPage({
   const params = await searchParams;
   const currentStaff = await getCurrentStaff();
 
-  if (!currentStaff) redirect("/login");
+  if (!currentStaff) redirect("/");
 
   if (!can(currentStaff.role, "inventory:manage")) {
     notFound();
@@ -74,6 +75,7 @@ export default async function PropertyManagementPage({
         type: true,
         floor: true,
         areaSqFt: true,
+        price: true,
         status: true,
         project: {
           select: { id: true, name: true, code: true },
@@ -117,6 +119,9 @@ export default async function PropertyManagementPage({
       )}
       {params.error === "unit-invalid-area" && (
         <p role="alert">Enter a valid positive area.</p>
+      )}
+      {params.error === "unit-invalid-price" && (
+        <p role="alert">Enter a valid flat price greater than zero (up to 2 decimal places).</p>
       )}
       {params.error === "unit-invalid-status" && (
         <p role="alert">Choose a valid unit status.</p>
@@ -277,6 +282,9 @@ export default async function PropertyManagementPage({
               step="0.01"
             />
 
+            <label htmlFor="unit-price">Flat price (₹)</label>
+            <input id="unit-price" name="price" type="number" min="0.01" max="9999999999.99" step="0.01" required />
+
             <label htmlFor="unit-status">Status</label>
             <select
               id="unit-status"
@@ -364,6 +372,7 @@ export default async function PropertyManagementPage({
 
       <section className="management-card data-section">
         <h2>Existing inventory units</h2>
+        <InventoryCsvActions />
 
         <div className="table-scroll">
           <table>
@@ -375,6 +384,7 @@ export default async function PropertyManagementPage({
                 <th>Type</th>
                 <th>Floor</th>
                 <th>Area (sq. ft.)</th>
+                <th>Flat price</th>
                 <th>Status</th>
                 <th>Action</th>
               </tr>
@@ -388,6 +398,7 @@ export default async function PropertyManagementPage({
                   <td data-label="Type">{unit.type}</td>
                   <td data-label="Floor">{unit.floor ?? "—"}</td>
                   <td data-label="Area (sq. ft.)">{unit.areaSqFt?.toString() ?? "—"}</td>
+                  <td data-label="Flat price">{unit.price ? `₹${unit.price.toString()}` : "Not set"}</td>
                   <td data-label="Status">{unit.status.replaceAll("_", " ")}</td>
                   <td data-label="Action">
                     <details>
@@ -478,6 +489,20 @@ export default async function PropertyManagementPage({
                           defaultValue={unit.areaSqFt?.toString() ?? ""}
                         />
 
+                        <label htmlFor={`edit-price-${unit.id}`}>
+                          Flat price (₹)
+                        </label>
+                        <input
+                          id={`edit-price-${unit.id}`}
+                          name="price"
+                          type="number"
+                          min="0.01"
+                          max="9999999999.99"
+                          step="0.01"
+                          defaultValue={unit.price?.toString() ?? ""}
+                          required
+                        />
+
                         <label htmlFor={`edit-status-${unit.id}`}>
                           Status
                         </label>
@@ -503,7 +528,7 @@ export default async function PropertyManagementPage({
 
               {units.length === 0 && (
                 <tr>
-                  <td colSpan={8}>No inventory units added yet.</td>
+                  <td colSpan={9}>No inventory units added yet.</td>
                 </tr>
               )}
             </tbody>

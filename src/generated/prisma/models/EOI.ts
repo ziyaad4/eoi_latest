@@ -320,6 +320,7 @@ export type EOIWhereInput = {
   payment?: Prisma.XOR<Prisma.PaymentNullableScalarRelationFilter, Prisma.PaymentWhereInput> | null
   inventoryHolds?: Prisma.InventoryHoldListRelationFilter
   approvalRequests?: Prisma.ApprovalRequestListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
 }
 
 export type EOIOrderByWithRelationInput = {
@@ -348,6 +349,7 @@ export type EOIOrderByWithRelationInput = {
   payment?: Prisma.PaymentOrderByWithRelationInput
   inventoryHolds?: Prisma.InventoryHoldOrderByRelationAggregateInput
   approvalRequests?: Prisma.ApprovalRequestOrderByRelationAggregateInput
+  offers?: Prisma.OfferOrderByRelationAggregateInput
   _relevance?: Prisma.EOIOrderByRelevanceInput
 }
 
@@ -380,6 +382,7 @@ export type EOIWhereUniqueInput = Prisma.AtLeast<{
   payment?: Prisma.XOR<Prisma.PaymentNullableScalarRelationFilter, Prisma.PaymentWhereInput> | null
   inventoryHolds?: Prisma.InventoryHoldListRelationFilter
   approvalRequests?: Prisma.ApprovalRequestListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
 }, "id" | "eoiNumber" | "customerFormToken">
 
 export type EOIOrderByWithAggregationInput = {
@@ -452,6 +455,7 @@ export type EOICreateInput = {
   payment?: Prisma.PaymentCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEoiInput
 }
 
 export type EOIUncheckedCreateInput = {
@@ -476,6 +480,7 @@ export type EOIUncheckedCreateInput = {
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEoiInput
 }
 
 export type EOIUpdateInput = {
@@ -500,6 +505,7 @@ export type EOIUpdateInput = {
   payment?: Prisma.PaymentUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateInput = {
@@ -524,6 +530,7 @@ export type EOIUncheckedUpdateInput = {
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEoiNestedInput
 }
 
 export type EOICreateManyInput = {
@@ -892,6 +899,20 @@ export type EOIUpdateOneWithoutApprovalRequestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EOIUpdateToOneWithWhereWithoutApprovalRequestsInput, Prisma.EOIUpdateWithoutApprovalRequestsInput>, Prisma.EOIUncheckedUpdateWithoutApprovalRequestsInput>
 }
 
+export type EOICreateNestedOneWithoutOffersInput = {
+  create?: Prisma.XOR<Prisma.EOICreateWithoutOffersInput, Prisma.EOIUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.EOICreateOrConnectWithoutOffersInput
+  connect?: Prisma.EOIWhereUniqueInput
+}
+
+export type EOIUpdateOneRequiredWithoutOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.EOICreateWithoutOffersInput, Prisma.EOIUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.EOICreateOrConnectWithoutOffersInput
+  upsert?: Prisma.EOIUpsertWithoutOffersInput
+  connect?: Prisma.EOIWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EOIUpdateToOneWithWhereWithoutOffersInput, Prisma.EOIUpdateWithoutOffersInput>, Prisma.EOIUncheckedUpdateWithoutOffersInput>
+}
+
 export type EOICreateNestedOneWithoutInventoryHoldsInput = {
   create?: Prisma.XOR<Prisma.EOICreateWithoutInventoryHoldsInput, Prisma.EOIUncheckedCreateWithoutInventoryHoldsInput>
   connectOrCreate?: Prisma.EOICreateOrConnectWithoutInventoryHoldsInput
@@ -927,6 +948,7 @@ export type EOICreateWithoutProjectInput = {
   payment?: Prisma.PaymentCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEoiInput
 }
 
 export type EOIUncheckedCreateWithoutProjectInput = {
@@ -950,6 +972,7 @@ export type EOIUncheckedCreateWithoutProjectInput = {
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEoiInput
 }
 
 export type EOICreateOrConnectWithoutProjectInput = {
@@ -1022,6 +1045,7 @@ export type EOICreateWithoutCreatedByInput = {
   payment?: Prisma.PaymentCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEoiInput
 }
 
 export type EOIUncheckedCreateWithoutCreatedByInput = {
@@ -1045,6 +1069,7 @@ export type EOIUncheckedCreateWithoutCreatedByInput = {
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEoiInput
 }
 
 export type EOICreateOrConnectWithoutCreatedByInput = {
@@ -1094,6 +1119,7 @@ export type EOICreateWithoutCustomerInput = {
   payment?: Prisma.PaymentCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEoiInput
 }
 
 export type EOIUncheckedCreateWithoutCustomerInput = {
@@ -1117,6 +1143,7 @@ export type EOIUncheckedCreateWithoutCustomerInput = {
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEoiInput
 }
 
 export type EOICreateOrConnectWithoutCustomerInput = {
@@ -1166,6 +1193,7 @@ export type EOICreateWithoutEnquiryInput = {
   payment?: Prisma.PaymentCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEoiInput
 }
 
 export type EOIUncheckedCreateWithoutEnquiryInput = {
@@ -1189,6 +1217,7 @@ export type EOIUncheckedCreateWithoutEnquiryInput = {
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEoiInput
 }
 
 export type EOICreateOrConnectWithoutEnquiryInput = {
@@ -1238,6 +1267,7 @@ export type EOICreateWithoutLinesInput = {
   payment?: Prisma.PaymentCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEoiInput
 }
 
 export type EOIUncheckedCreateWithoutLinesInput = {
@@ -1261,6 +1291,7 @@ export type EOIUncheckedCreateWithoutLinesInput = {
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEoiInput
 }
 
 export type EOICreateOrConnectWithoutLinesInput = {
@@ -1300,6 +1331,7 @@ export type EOIUpdateWithoutLinesInput = {
   payment?: Prisma.PaymentUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateWithoutLinesInput = {
@@ -1323,6 +1355,7 @@ export type EOIUncheckedUpdateWithoutLinesInput = {
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEoiNestedInput
 }
 
 export type EOICreateWithoutPaymentInput = {
@@ -1346,6 +1379,7 @@ export type EOICreateWithoutPaymentInput = {
   lines?: Prisma.EOILineCreateNestedManyWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEoiInput
 }
 
 export type EOIUncheckedCreateWithoutPaymentInput = {
@@ -1369,6 +1403,7 @@ export type EOIUncheckedCreateWithoutPaymentInput = {
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEoiInput
 }
 
 export type EOICreateOrConnectWithoutPaymentInput = {
@@ -1408,6 +1443,7 @@ export type EOIUpdateWithoutPaymentInput = {
   lines?: Prisma.EOILineUpdateManyWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateWithoutPaymentInput = {
@@ -1431,6 +1467,7 @@ export type EOIUncheckedUpdateWithoutPaymentInput = {
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEoiNestedInput
 }
 
 export type EOICreateWithoutApprovalRequestsInput = {
@@ -1454,6 +1491,7 @@ export type EOICreateWithoutApprovalRequestsInput = {
   lines?: Prisma.EOILineCreateNestedManyWithoutEoiInput
   payment?: Prisma.PaymentCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEoiInput
 }
 
 export type EOIUncheckedCreateWithoutApprovalRequestsInput = {
@@ -1477,6 +1515,7 @@ export type EOIUncheckedCreateWithoutApprovalRequestsInput = {
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutEoiInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEoiInput
 }
 
 export type EOICreateOrConnectWithoutApprovalRequestsInput = {
@@ -1516,6 +1555,7 @@ export type EOIUpdateWithoutApprovalRequestsInput = {
   lines?: Prisma.EOILineUpdateManyWithoutEoiNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateWithoutApprovalRequestsInput = {
@@ -1539,6 +1579,119 @@ export type EOIUncheckedUpdateWithoutApprovalRequestsInput = {
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEoiNestedInput
+}
+
+export type EOICreateWithoutOffersInput = {
+  id?: string
+  eoiNumber: string
+  customerFormToken?: string | null
+  status?: $Enums.EOIStatus
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  customer: Prisma.CustomerCreateNestedOneWithoutEoisInput
+  project: Prisma.ProjectCreateNestedOneWithoutEoisInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutEoisInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedEOIsInput
+  lines?: Prisma.EOILineCreateNestedManyWithoutEoiInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutEoiInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutEoiInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEoiInput
+}
+
+export type EOIUncheckedCreateWithoutOffersInput = {
+  id?: string
+  eoiNumber: string
+  customerFormToken?: string | null
+  customerId: string
+  projectId: string
+  enquiryId?: string | null
+  createdById: string
+  status?: $Enums.EOIStatus
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  submittedAt?: Date | string | null
+  alternateEmail?: string | null
+  alternateMobile?: string | null
+  preferredUnitType?: string | null
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
+  payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutEoiInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutEoiInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEoiInput
+}
+
+export type EOICreateOrConnectWithoutOffersInput = {
+  where: Prisma.EOIWhereUniqueInput
+  create: Prisma.XOR<Prisma.EOICreateWithoutOffersInput, Prisma.EOIUncheckedCreateWithoutOffersInput>
+}
+
+export type EOIUpsertWithoutOffersInput = {
+  update: Prisma.XOR<Prisma.EOIUpdateWithoutOffersInput, Prisma.EOIUncheckedUpdateWithoutOffersInput>
+  create: Prisma.XOR<Prisma.EOICreateWithoutOffersInput, Prisma.EOIUncheckedCreateWithoutOffersInput>
+  where?: Prisma.EOIWhereInput
+}
+
+export type EOIUpdateToOneWithWhereWithoutOffersInput = {
+  where?: Prisma.EOIWhereInput
+  data: Prisma.XOR<Prisma.EOIUpdateWithoutOffersInput, Prisma.EOIUncheckedUpdateWithoutOffersInput>
+}
+
+export type EOIUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
+  amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutEoisNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutEoisNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutEoisNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedEOIsNestedInput
+  lines?: Prisma.EOILineUpdateManyWithoutEoiNestedInput
+  payment?: Prisma.PaymentUpdateOneWithoutEoiNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutEoiNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEoiNestedInput
+}
+
+export type EOIUncheckedUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerFormToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumEOIStatusFieldUpdateOperationsInput | $Enums.EOIStatus
+  amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alternateEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternateMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredUnitType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
+  payment?: Prisma.PaymentUncheckedUpdateOneWithoutEoiNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutEoiNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEoiNestedInput
 }
 
 export type EOICreateWithoutInventoryHoldsInput = {
@@ -1562,6 +1715,7 @@ export type EOICreateWithoutInventoryHoldsInput = {
   lines?: Prisma.EOILineCreateNestedManyWithoutEoiInput
   payment?: Prisma.PaymentCreateNestedOneWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEoiInput
 }
 
 export type EOIUncheckedCreateWithoutInventoryHoldsInput = {
@@ -1585,6 +1739,7 @@ export type EOIUncheckedCreateWithoutInventoryHoldsInput = {
   lines?: Prisma.EOILineUncheckedCreateNestedManyWithoutEoiInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutEoiInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEoiInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEoiInput
 }
 
 export type EOICreateOrConnectWithoutInventoryHoldsInput = {
@@ -1624,6 +1779,7 @@ export type EOIUpdateWithoutInventoryHoldsInput = {
   lines?: Prisma.EOILineUpdateManyWithoutEoiNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateWithoutInventoryHoldsInput = {
@@ -1647,6 +1803,7 @@ export type EOIUncheckedUpdateWithoutInventoryHoldsInput = {
   lines?: Prisma.EOILineUncheckedUpdateManyWithoutEoiNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEoiNestedInput
 }
 
 export type EOICreateManyProjectInput = {
@@ -1689,6 +1846,7 @@ export type EOIUpdateWithoutProjectInput = {
   payment?: Prisma.PaymentUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateWithoutProjectInput = {
@@ -1712,6 +1870,7 @@ export type EOIUncheckedUpdateWithoutProjectInput = {
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateManyWithoutProjectInput = {
@@ -1773,6 +1932,7 @@ export type EOIUpdateWithoutCreatedByInput = {
   payment?: Prisma.PaymentUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateWithoutCreatedByInput = {
@@ -1796,6 +1956,7 @@ export type EOIUncheckedUpdateWithoutCreatedByInput = {
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateManyWithoutCreatedByInput = {
@@ -1857,6 +2018,7 @@ export type EOIUpdateWithoutCustomerInput = {
   payment?: Prisma.PaymentUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateWithoutCustomerInput = {
@@ -1880,6 +2042,7 @@ export type EOIUncheckedUpdateWithoutCustomerInput = {
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateManyWithoutCustomerInput = {
@@ -1941,6 +2104,7 @@ export type EOIUpdateWithoutEnquiryInput = {
   payment?: Prisma.PaymentUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateWithoutEnquiryInput = {
@@ -1964,6 +2128,7 @@ export type EOIUncheckedUpdateWithoutEnquiryInput = {
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutEoiNestedInput
   inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutEoiNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEoiNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEoiNestedInput
 }
 
 export type EOIUncheckedUpdateManyWithoutEnquiryInput = {
@@ -1994,12 +2159,14 @@ export type EOICountOutputType = {
   lines: number
   inventoryHolds: number
   approvalRequests: number
+  offers: number
 }
 
 export type EOICountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lines?: boolean | EOICountOutputTypeCountLinesArgs
   inventoryHolds?: boolean | EOICountOutputTypeCountInventoryHoldsArgs
   approvalRequests?: boolean | EOICountOutputTypeCountApprovalRequestsArgs
+  offers?: boolean | EOICountOutputTypeCountOffersArgs
 }
 
 /**
@@ -2033,6 +2200,13 @@ export type EOICountOutputTypeCountApprovalRequestsArgs<ExtArgs extends runtime.
   where?: Prisma.ApprovalRequestWhereInput
 }
 
+/**
+ * EOICountOutputType without action
+ */
+export type EOICountOutputTypeCountOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
+}
+
 
 export type EOISelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2060,6 +2234,7 @@ export type EOISelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   payment?: boolean | Prisma.EOI$paymentArgs<ExtArgs>
   inventoryHolds?: boolean | Prisma.EOI$inventoryHoldsArgs<ExtArgs>
   approvalRequests?: boolean | Prisma.EOI$approvalRequestsArgs<ExtArgs>
+  offers?: boolean | Prisma.EOI$offersArgs<ExtArgs>
   _count?: boolean | Prisma.EOICountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["eOI"]>
 
@@ -2095,6 +2270,7 @@ export type EOIInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   payment?: boolean | Prisma.EOI$paymentArgs<ExtArgs>
   inventoryHolds?: boolean | Prisma.EOI$inventoryHoldsArgs<ExtArgs>
   approvalRequests?: boolean | Prisma.EOI$approvalRequestsArgs<ExtArgs>
+  offers?: boolean | Prisma.EOI$offersArgs<ExtArgs>
   _count?: boolean | Prisma.EOICountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -2109,6 +2285,7 @@ export type $EOIPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     payment: Prisma.$PaymentPayload<ExtArgs> | null
     inventoryHolds: Prisma.$InventoryHoldPayload<ExtArgs>[]
     approvalRequests: Prisma.$ApprovalRequestPayload<ExtArgs>[]
+    offers: Prisma.$OfferPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2476,6 +2653,7 @@ export interface Prisma__EOIClient<T, Null = never, ExtArgs extends runtime.Type
   payment<T extends Prisma.EOI$paymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EOI$paymentArgs<ExtArgs>>): Prisma.Prisma__PaymentClient<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   inventoryHolds<T extends Prisma.EOI$inventoryHoldsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EOI$inventoryHoldsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryHoldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvalRequests<T extends Prisma.EOI$approvalRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EOI$approvalRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offers<T extends Prisma.EOI$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EOI$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2977,6 +3155,30 @@ export type EOI$approvalRequestsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.ApprovalRequestScalarFieldEnum | Prisma.ApprovalRequestScalarFieldEnum[]
+}
+
+/**
+ * EOI.offers
+ */
+export type EOI$offersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
 }
 
 /**

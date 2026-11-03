@@ -12,7 +12,7 @@ export const instant = false;
 export default async function TeamEoisPage() {
   await connection();
   const staff = await getCurrentStaff();
-  if (!staff) redirect("/login");
+  if (!staff) redirect("/");
   if (staff.role !== StaffRole.SALES_MANAGER || !can(staff.role, "eoi:read:team")) notFound();
 
   const eois = await prisma.eOI.findMany({

@@ -133,6 +133,7 @@ export async function createInventoryUnit(formData: FormData) {
   const type = String(formData.get("type") ?? "").trim();
   const floorValue = String(formData.get("floor") ?? "").trim();
   const areaValue = String(formData.get("areaSqFt") ?? "").trim();
+  const priceValue = String(formData.get("price") ?? "").trim();
   const statusValue = String(formData.get("status") ?? "");
 
   if (!projectId || !code || !type) {
@@ -141,6 +142,11 @@ export async function createInventoryUnit(formData: FormData) {
 
   const floor = floorValue === "" ? null : Number(floorValue);
   const areaSqFt = areaValue === "" ? null : Number(areaValue);
+  const price = Number(priceValue);
+
+  if (!/^\d{1,10}(?:\.\d{1,2})?$/.test(priceValue) || !Number.isFinite(price) || price <= 0) {
+    redirect("/admin/projects?error=unit-invalid-price");
+  }
 
   if (floor !== null && !Number.isInteger(floor)) {
     redirect("/admin/projects?error=unit-invalid-floor");
@@ -186,6 +192,7 @@ export async function createInventoryUnit(formData: FormData) {
         type,
         floor,
         areaSqFt,
+        price: price.toFixed(2),
         status: statusValue as UnitStatus,
       },
     });
@@ -214,6 +221,7 @@ export async function updateInventoryUnit(formData: FormData) {
   const type = String(formData.get("type") ?? "").trim();
   const floorValue = String(formData.get("floor") ?? "").trim();
   const areaValue = String(formData.get("areaSqFt") ?? "").trim();
+  const priceValue = String(formData.get("price") ?? "").trim();
   const statusValue = String(formData.get("status") ?? "");
 
   if (!id || !projectId || !code || !type) {
@@ -222,6 +230,11 @@ export async function updateInventoryUnit(formData: FormData) {
 
   const floor = floorValue === "" ? null : Number(floorValue);
   const areaSqFt = areaValue === "" ? null : Number(areaValue);
+  const price = Number(priceValue);
+
+  if (!/^\d{1,10}(?:\.\d{1,2})?$/.test(priceValue) || !Number.isFinite(price) || price <= 0) {
+    redirect("/admin/projects?error=unit-invalid-price");
+  }
 
   if (floor !== null && !Number.isInteger(floor)) {
     redirect("/admin/projects?error=unit-invalid-floor");
@@ -277,6 +290,7 @@ export async function updateInventoryUnit(formData: FormData) {
         type,
         floor,
         areaSqFt,
+        price: price.toFixed(2),
         status: statusValue as UnitStatus,
       },
     });

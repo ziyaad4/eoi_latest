@@ -8,6 +8,6 @@ export const instant = false;
 export default async function AdminLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   await connection();
   const staff = await getCurrentStaff();
-  if (!staff) redirect("/login");
+  if (!staff) redirect("/");
   return <WorkspaceShell staff={staff}>{children}</WorkspaceShell>;
 }

@@ -64,6 +64,7 @@ export const ModelName = {
   EOILine: 'EOILine',
   Payment: 'Payment',
   ApprovalRequest: 'ApprovalRequest',
+  Offer: 'Offer',
   InventoryHold: 'InventoryHold',
   WalkInForm: 'WalkInForm'
 } as const
@@ -117,6 +118,8 @@ export const InventoryUnitScalarFieldEnum = {
   floor: 'floor',
   type: 'type',
   areaSqFt: 'areaSqFt',
+  facing: 'facing',
+  price: 'price',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -291,11 +294,36 @@ export const ApprovalRequestScalarFieldEnum = {
   requestedAmount: 'requestedAmount',
   decisionNote: 'decisionNote',
   decidedAt: 'decidedAt',
+  offerId: 'offerId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ApprovalRequestScalarFieldEnum = (typeof ApprovalRequestScalarFieldEnum)[keyof typeof ApprovalRequestScalarFieldEnum]
+
+
+export const OfferScalarFieldEnum = {
+  id: 'id',
+  offerNumber: 'offerNumber',
+  eoiId: 'eoiId',
+  inventoryUnitId: 'inventoryUnitId',
+  revision: 'revision',
+  status: 'status',
+  baseAmount: 'baseAmount',
+  discountAmount: 'discountAmount',
+  finalAmount: 'finalAmount',
+  validUntil: 'validUntil',
+  terms: 'terms',
+  notes: 'notes',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  acceptedAt: 'acceptedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OfferScalarFieldEnum = (typeof OfferScalarFieldEnum)[keyof typeof OfferScalarFieldEnum]
 
 
 export const InventoryHoldScalarFieldEnum = {
@@ -380,7 +408,8 @@ export const InventoryUnitOrderByRelevanceFieldEnum = {
   projectId: 'projectId',
   towerId: 'towerId',
   code: 'code',
-  type: 'type'
+  type: 'type',
+  facing: 'facing'
 } as const
 
 export type InventoryUnitOrderByRelevanceFieldEnum = (typeof InventoryUnitOrderByRelevanceFieldEnum)[keyof typeof InventoryUnitOrderByRelevanceFieldEnum]
@@ -503,10 +532,25 @@ export const ApprovalRequestOrderByRelevanceFieldEnum = {
   eoiId: 'eoiId',
   title: 'title',
   details: 'details',
-  decisionNote: 'decisionNote'
+  decisionNote: 'decisionNote',
+  offerId: 'offerId'
 } as const
 
 export type ApprovalRequestOrderByRelevanceFieldEnum = (typeof ApprovalRequestOrderByRelevanceFieldEnum)[keyof typeof ApprovalRequestOrderByRelevanceFieldEnum]
+
+
+export const OfferOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerNumber: 'offerNumber',
+  eoiId: 'eoiId',
+  inventoryUnitId: 'inventoryUnitId',
+  terms: 'terms',
+  notes: 'notes',
+  createdById: 'createdById',
+  approvedById: 'approvedById'
+} as const
+
+export type OfferOrderByRelevanceFieldEnum = (typeof OfferOrderByRelevanceFieldEnum)[keyof typeof OfferOrderByRelevanceFieldEnum]
 
 
 export const InventoryHoldOrderByRelevanceFieldEnum = {

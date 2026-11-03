@@ -1,136 +1,32 @@
-
 import Link from "next/link";
 import { connection } from "next/server";
 import { redirect, notFound } from "next/navigation";
-
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { can } from "../../../../lib/permissions";
 import { prisma } from "../../../../lib/prisma";
-
+import StatusChip from "../../../../components/StatusChip";
 export const instant = false;
-
 export default async function MyEoisPage() {
   await connection();
-
   const staff = await getCurrentStaff();
-
-  if (!staff) redirect("/login");
-
-  if (!can(staff.role, "eoi:read:own")) {
-    notFound();
-  }
-
+  if (!staff) redirect("/");
+  if (!can(staff.role, "eoi:read:own")) notFound();
   const eois = await prisma.eOI.findMany({
-    where: {
-      createdById: staff.id,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-    select: {
-      id: true,
-      eoiNumber: true,
-      status: true,
-      amount: true,
-      createdAt: true,
-      customer: {
-        select: {
-          fullName: true,
-          mobileNumber: true,
-        },
-      },
-      project: {
-        select: {
-          name: true,
-          code: true,
-        },
-      },
-      payment: {
-        select: {
-          status: true,
-        },
-      },
-    },
+    where: { createdById: staff.id }, orderBy: { createdAt: "desc" },
+    select: { id: true, eoiNumber: true, status: true, amount: true, createdAt: true,
+      customer: { select: { fullName: true, mobileNumber: true } },
+      project: { select: { name: true, code: true } }, payment: { select: { status: true } } },
   });
-
-  return (
-    <main className="sales-dashboard">
-      <Link href="/sales" className="finance-back-link">
-        ← Sales Dashboard
-      </Link>
-
-      <p className="sales-eyebrow">SALES WORKSPACE</p>
-      <h1>My EOIs</h1>
-      <p className="sales-subtitle">
-        View the EOIs you have created and track their progress.
-      </p>
-
-      <div className="manager-list">
-        {eois.map((eoi) => (
-          <article className="manager-list-card" key={eoi.id}>
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h2 className="font-semibold">{eoi.eoiNumber}</h2>
-                <p className="mt-2">
-                  <strong>Customer:</strong> {eoi.customer.fullName}
-                </p>
-                <p>
-                  <strong>Mobile:</strong> {eoi.customer.mobileNumber}
-                </p>
-                <p>
-                  <strong>Project:</strong> {eoi.project.code} —{" "}
-                  {eoi.project.name}
-                </p>
-              </div>
-
-              <div>
-                <p>
-                  <strong>EOI status:</strong> {eoi.status}
-                </p>
-                <p>
-                  <strong>Payment:</strong>{" "}
-                  {eoi.payment?.status ?? "Not recorded"}
-                </p>
-                <p>
-                  <strong>Amount:</strong>{" "}
-                  {eoi.amount == null
-                    ? "—"
-                    : `₹${eoi.amount.toString()}`}
-                </p>
-                <p>
-                  <strong>Created:</strong>{" "}
-                  {eoi.createdAt.toLocaleDateString("en-IN")}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-4">
-              <Link
-                href={`/sales/eois/${eoi.id}`}
-                className="sales-workflow-link"
-              >
-                View EOI →
-              </Link>
-
-              {eoi.status === "PAYMENT_REALIZED" && (
-                <Link
-                  href={`/sales/eois/${eoi.id}/flats`}
-                  className="sales-workflow-link"
-                >
-                  Select flats →
-                </Link>
-              )}
-            </div>
-          </article>
-        ))}
-
-        {eois.length === 0 && (
-          <p className="rounded-xl border p-6">
-            You haven’t created any EOIs yet. Create an EOI from a customer
-            enquiry, and it will appear here.
-          </p>
-        )}
-      </div>
-    </main>
-  );
+  return <main className="sales-dashboard my-eois-page">
+    <Link href="/sales" className="finance-back-link">← Sales workspace</Link>
+    <header className="payments-page-heading"><div><p className="sales-eyebrow">SALES WORKSPACE</p><h1>My EOIs</h1><p className="sales-subtitle">Track the EOIs you have created, including customer, payment and next-step information.</p></div><Link href="/sales/enquiries/new" className="btn">＋ New enquiry</Link></header>
+    <div className="payments-list-heading"><div><h2>Your EOI records</h2><p>Newest records first.</p></div><span>{eois.length} total</span></div>
+    <section className="my-eoi-list">{eois.map((eoi) => <article className="my-eoi-row" key={eoi.id}>
+      <div className="my-eoi-primary"><span className="payment-record-label">EOI reference</span><h3>{eoi.eoiNumber}</h3><strong>{eoi.customer.fullName}</strong><span>{eoi.customer.mobileNumber}</span></div>
+      <div className="my-eoi-project"><span>Project</span><strong>{eoi.project.code}</strong><small>{eoi.project.name}</small></div>
+      <div className="my-eoi-status"><span>EOI status</span><StatusChip status={eoi.status}/><span>Payment: {eoi.payment?.status?.replaceAll("_", " ") ?? "Not recorded"}</span></div>
+      <div className="my-eoi-amount"><span>EOI amount</span><strong>{eoi.amount == null ? "—" : `₹${eoi.amount.toString()}`}</strong><small>{eoi.createdAt.toLocaleDateString("en-IN")}</small></div>
+      <div className="my-eoi-actions"><Link className="btn btn-secondary" href={`/sales/eois/${eoi.id}`}>View details</Link>{eoi.status === "PAYMENT_REALIZED" && <Link className="my-eoi-text-link" href={`/sales/eois/${eoi.id}/flats`}>Select flat</Link>}</div>
+    </article>)}{eois.length === 0 && <div className="empty-state"><strong>No EOIs yet</strong><span>Create an enquiry and convert it into an EOI. Your records will appear here.</span><Link className="btn" href="/sales/enquiries/new">Create an enquiry</Link></div>}</section>
+  </main>;
 }

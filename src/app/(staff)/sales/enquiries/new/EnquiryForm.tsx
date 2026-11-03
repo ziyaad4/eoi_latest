@@ -1,14 +1,8 @@
-
 "use client";
 
 import { useState } from "react";
 
-type Project = {
-  id: string;
-  code: string;
-  name: string;
-};
-
+type Project = { id: string; code: string; name: string };
 type CustomerLookup = {
   customerExists: boolean;
   customer?: {
@@ -17,19 +11,11 @@ type CustomerLookup = {
     email: string | null;
     mobileVerified: boolean;
   };
-  sameProjectEnquiry: {
-    enquiryNumber: string;
-    status: string;
-    createdAt: string;
-  } | null;
+  sameProjectEnquiry: { enquiryNumber: string; status: string; createdAt: string } | null;
   hasOtherProjectEnquiry: boolean;
 };
 
-export default function EnquiryForm({
-  projects,
-}: {
-  projects: Project[];
-}) {
+export default function EnquiryForm({ projects }: { projects: Project[] }) {
   const [fullName, setFullName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
   const [email, setEmail] = useState("");
@@ -42,77 +28,48 @@ export default function EnquiryForm({
   const [otp, setOtp] = useState("");
   const [otpRequested, setOtpRequested] = useState(false);
   const [otpVerified, setOtpVerified] = useState(false);
+  const [createdEnquiry, setCreatedEnquiry] = useState<{ id: string; enquiryNumber: string; status: string } | null>(null);
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [lookup, setLookup] = useState<CustomerLookup | null>(null);
   const [checkingLookup, setCheckingLookup] = useState(false);
+  const [requestingOtp, setRequestingOtp] = useState(false);
+  const [verifyingOtp, setVerifyingOtp] = useState(false);
 
-  function showError(message: string) {
-    setSuccess("");
-    setError(message);
-  }
-
-  function showSuccess(message: string) {
-    setError("");
-    setSuccess(message);
-  }
-
-  function closeNotification() {
-    setError("");
-    setSuccess("");
-  }
+  function showError(message: string) { setSuccess(""); setError(message); }
+  function showSuccess(message: string) { setError(""); setSuccess(message); }
+  function closeNotification() { setError(""); setSuccess(""); }
 
   async function handleLookup() {
     closeNotification();
     setLookup(null);
-
     if (!mobileNumber.trim() || !projectId) {
       showError("Enter a mobile number and select a project first.");
       return;
     }
-
     setCheckingLookup(true);
-
     try {
-      const params = new URLSearchParams({
-        mobileNumber: mobileNumber.trim(),
-        projectId,
-      });
-
-      const response = await fetch(
-        `/api/enquiries/lookup?${params.toString()}`
-      );
-
+      const params = new URLSearchParams({ mobileNumber: mobileNumber.trim(), projectId });
+      const response = await fetch(`/api/enquiries/lookup?${params.toString()}`);
       const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error ?? "Could not look up the customer.");
-      }
-
+      if (!response.ok) throw new Error(data.error ?? "Could not look up the customer.");
       setLookup(data as CustomerLookup);
-      showSuccess(
-        data.customerExists
-          ? "Existing customer details loaded successfully."
-          : "No existing customer found. You can continue with registration."
-      );
+      showSuccess(data.customerExists
+        ? "Existing customer details loaded successfully."
+        : "No existing customer found. You can continue with registration.");
     } catch (err) {
-      showError(
-        err instanceof Error ? err.message : "Customer lookup failed."
-      );
-    } finally {
-      setCheckingLookup(false);
-    }
+      showError(err instanceof Error ? err.message : "Customer lookup failed.");
+    } finally { setCheckingLookup(false); }
   }
 
   async function handleRequestOtp() {
     closeNotification();
-
     if (!fullName.trim() || !mobileNumber.trim() || !projectId) {
-      showError("Enter the customer's name, mobile number and project.");
+      showError("Enter the customer&apos;s name, mobile number and project.");
       return;
     }
-
+    setRequestingOtp(true);
     try {
       const response = await fetch("/api/enquiries/tagging-otp", {
         method: "POST",
@@ -131,450 +88,180 @@ export default function EnquiryForm({
           notes: notes.trim(),
         }),
       });
-
       const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error ?? "Could not request OTP.");
-      }
-
+      if (!response.ok) throw new Error(data.error ?? "Could not request OTP.");
       setOtpRequested(true);
       setOtpVerified(false);
       setOtp("");
+      showSuccess("OTP request sent. Ask the customer to share the verification code.");
     } catch (err) {
-      showError(
-        err instanceof Error ? err.message : "Could not request OTP."
-      );
-    }
+      showError(err instanceof Error ? err.message : "Could not request OTP.");
+    } finally { setRequestingOtp(false); }
   }
 
   async function handleVerifyOtp() {
     closeNotification();
-
     if (otp.length !== 6) {
       showError("Please enter the complete 6-digit OTP.");
       return;
     }
-
+    setVerifyingOtp(true);
     try {
       const response = await fetch("/api/enquiries/tagging-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "verify",
-          mobileNumber: mobileNumber.trim(),
-          projectId,
-          otp,
-        }),
+        body: JSON.stringify({ action: "verify", mobileNumber: mobileNumber.trim(), projectId, otp }),
       });
-
       const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error ?? "OTP verification failed.");
-      }
-
+      if (!response.ok) throw new Error(data.error ?? "OTP verification failed.");
       setOtpVerified(true);
-
-      showSuccess(
-        data.message || "Customer successfully tagged to the project."
-      );
+      if (data.enquiry?.id && data.enquiry?.enquiryNumber) {
+        setCreatedEnquiry(data.enquiry);
+        showSuccess(data.updatedExisting
+          ? `Customer verified. Existing enquiry ${data.enquiry.enquiryNumber} was updated.`
+          : `Customer verified. Enquiry ${data.enquiry.enquiryNumber} has been created and saved.`);
+      } else {
+        showSuccess(data.message || "Customer successfully tagged to the project.");
+      }
     } catch (err) {
-      showError(
-        err instanceof Error ? err.message : "OTP verification failed."
-      );
-    }
+      showError(err instanceof Error ? err.message : "OTP verification failed.");
+    } finally { setVerifyingOtp(false); }
   }
 
-  const inputStyle = {
-    width: "100%",
-    padding: 12,
-    border: "1px solid #ddd",
-    borderRadius: 8,
-    marginTop: 6,
-    boxSizing: "border-box" as const,
-  };
+  function resetCustomerVerification() {
+    setLookup(null);
+    setOtp("");
+    setOtpRequested(false);
+    setOtpVerified(false);
+    setCreatedEnquiry(null);
+    closeNotification();
+  }
 
   return (
-    <>
-      {/* Floating notification overlay */}
+    <form className="new-enquiry-form" onSubmit={(e) => e.preventDefault()}>
       {(error || success) && (
-        <div
-          onClick={closeNotification}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 9998,
-            background: "rgba(0, 0, 0, 0.12)",
-            backdropFilter: "blur(4px)",
-            WebkitBackdropFilter: "blur(4px)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "flex-start",
-            padding: "24px 16px",
-          }}
-        >
-          <div
-            role={error ? "alert" : "status"}
-            aria-live={error ? "assertive" : "polite"}
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: "100%",
-              maxWidth: 420,
-              padding: 16,
-              borderRadius: 12,
-              background: error ? "#FEECEC" : "#E8F7ED",
-              border: `1px solid ${error ? "#F5B5B5" : "#A8DDB8"}`,
-              boxShadow: "0 8px 30px rgba(0,0,0,0.18)",
-              color: error ? "#991B1B" : "#166534",
-              display: "flex",
-              alignItems: "flex-start",
-              justifyContent: "space-between",
-              gap: 12,
-              animation: "notificationSlideIn 0.25s ease-out",
-            }}
-          >
-            <div style={{ flex: 1 }}>
-              <strong>
-                {error ? "Something went wrong" : "Success"}
-              </strong>
-
-              <p style={{ margin: "6px 0 0", fontSize: 14 }}>
-                {error || success}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              aria-label="Close notification"
-              onClick={closeNotification}
-              style={{
-                border: 0,
-                background: "transparent",
-                color: "inherit",
-                fontSize: 24,
-                cursor: "pointer",
-                lineHeight: 1,
-                padding: 0,
-              }}
-            >
-              ×
-            </button>
-          </div>
+        <div className={`new-enquiry-notice ${error ? "is-error" : "is-success"}`} role={error ? "alert" : "status"} aria-live={error ? "assertive" : "polite"}>
+          <span className="new-enquiry-notice-icon" aria-hidden="true">{error ? "!" : "✓"}</span>
+          <p>{error || success}</p>
+          <button type="button" onClick={closeNotification} aria-label="Dismiss message">×</button>
         </div>
       )}
 
-      <style jsx>{`
-        @keyframes notificationSlideIn {
-          from {
-            opacity: 0;
-            transform: translateY(-15px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
+      <section className="enquiry-form-section">
+        <div className="enquiry-section-heading">
+          <span className="enquiry-section-index">01</span>
+          <div><h2>Customer information</h2><p>Enter the customer&apos;s contact details to check whether they already exist.</p></div>
+        </div>
+        <div className="enquiry-fields-grid">
+          <label className="enquiry-field" htmlFor="customer-full-name"><span>Customer full name <b>*</b></span>
+            <input id="customer-full-name" required value={fullName} onChange={e => setFullName(e.target.value)} maxLength={191} placeholder="Enter full name" autoComplete="name"/>
+          </label>
+          <label className="enquiry-field" htmlFor="customer-mobile"><span>Mobile number <b>*</b></span>
+            <input id="customer-mobile" required type="tel" value={mobileNumber} onChange={e => {setMobileNumber(e.target.value);resetCustomerVerification();}} maxLength={20} placeholder="Enter mobile number" autoComplete="tel"/>
+            <small>Use the number the customer can access for OTP verification.</small>
+          </label>
+          <label className="enquiry-field enquiry-field-wide" htmlFor="customer-email"><span>Email address <small>Optional</small></span>
+            <input id="customer-email" type="email" value={email} onChange={e => setEmail(e.target.value)} maxLength={191} placeholder="customer@example.com" autoComplete="email"/>
+          </label>
+        </div>
+      </section>
 
-      <form
-        onSubmit={(e) => e.preventDefault()}
-        style={{
-          display: "grid",
-          gap: 20,
-          padding: 24,
-          border: "1px solid #e5e5e5",
-          borderRadius: 12,
-        }}
-      >
-        <label>
-          Customer full name *
-          <input
-            required
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            maxLength={191}
-            style={inputStyle}
-            placeholder="Enter full name"
-          />
-        </label>
+      <section className="enquiry-form-section">
+        <div className="enquiry-section-heading">
+          <span className="enquiry-section-index">02</span>
+          <div><h2>Project and customer profile</h2><p>Choose the active project and capture the customer&apos;s profile.</p></div>
+        </div>
+        <div className="enquiry-fields-grid">
+          <label className="enquiry-field enquiry-field-wide" htmlFor="enquiry-project"><span>Project <b>*</b></span>
+            <select id="enquiry-project" required value={projectId} onChange={e => {setProjectId(e.target.value);resetCustomerVerification();}}>
+              {projects.map(project => <option key={project.id} value={project.id}>{project.code} — {project.name}</option>)}
+            </select>
+          </label>
+          <label className="enquiry-field" htmlFor="residence-type"><span>Residence type <b>*</b></span>
+            <select id="residence-type" required value={residenceType} onChange={e => setResidenceType(e.target.value)}>
+              <option value="LOCAL">Local</option><option value="NRI">NRI</option><option value="OUTSTATION">Outstation</option>
+            </select>
+          </label>
+          <label className="enquiry-field" htmlFor="customer-source-type"><span>Customer source type <b>*</b></span>
+            <select id="customer-source-type" required value={customerSourceType} onChange={e => setCustomerSourceType(e.target.value)}>
+              <option value="DIRECT">Direct</option><option value="PARTNER">Partner</option><option value="REFERENCE">Reference</option>
+            </select>
+          </label>
+          <label className="enquiry-field" htmlFor="source-details"><span>Source details <small>Optional</small></span>
+            <input id="source-details" value={sourceDetails} onChange={e => setSourceDetails(e.target.value)} maxLength={500} placeholder="Partner name, reference, etc."/>
+          </label>
+          <label className="enquiry-field" htmlFor="attending-manager"><span>Sales Manager attending <small>Optional</small></span>
+            <input id="attending-manager" value={attendingSmId} onChange={e => setAttendingSmId(e.target.value)} placeholder="Enter Sales Manager ID"/>
+          </label>
+        </div>
+      </section>
 
-        <label>
-          Mobile number *
-          <input
-            required
-            type="tel"
-            value={mobileNumber}
-            onChange={(e) => {
-              setMobileNumber(e.target.value);
-              setLookup(null);
-              setOtp("");
-              setOtpRequested(false);
-              setOtpVerified(false);
-              closeNotification();
-            }}
-            maxLength={20}
-            style={inputStyle}
-            placeholder="Enter mobile number"
-          />
-        </label>
+      <section className="enquiry-form-section">
+        <div className="enquiry-section-heading">
+          <span className="enquiry-section-index">03</span>
+          <div><h2>Enquiry details</h2><p>Record how the customer reached your team and any useful context.</p></div>
+        </div>
+        <div className="enquiry-fields-grid">
+          <label className="enquiry-field" htmlFor="enquiry-source"><span>Enquiry source <b>*</b></span>
+            <select id="enquiry-source" value={source} onChange={e => setSource(e.target.value)}>
+              <option value="WALK_IN">Walk-in</option><option value="VIDEO_CALL">Video call</option><option value="PHONE_CALL">Phone call</option><option value="WEBSITE">Website</option><option value="REFERRAL">Referral</option><option value="OTHER">Other</option>
+            </select>
+          </label>
+          <label className="enquiry-field enquiry-field-wide" htmlFor="enquiry-notes"><span>Notes <small>Optional</small></span>
+            <textarea id="enquiry-notes" value={notes} onChange={e => setNotes(e.target.value)} maxLength={5000} rows={4} placeholder="Add customer preferences, requirements or other relevant details."/>
+          </label>
+        </div>
+      </section>
 
-        <label>
-          Email address
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            maxLength={191}
-            style={inputStyle}
-            placeholder="customer@example.com"
-          />
-        </label>
+      <section className="enquiry-form-section enquiry-verification-section">
+        <div className="enquiry-section-heading">
+          <span className="enquiry-section-index">04</span>
+          <div><h2>Customer lookup and verification</h2><p>Check for existing records, then request and verify the customer&apos;s OTP.</p></div>
+        </div>
+        <div className="enquiry-verification-card">
+          <div className="enquiry-verification-copy"><strong>Check existing customer</strong><p>We will look up the mobile number against the selected project. This check does not create a new enquiry.</p></div>
+          <button type="button" className="btn btn-secondary" onClick={handleLookup} disabled={checkingLookup || !mobileNumber.trim() || !projectId}>
+            {checkingLookup ? "Checking customer…" : "Check customer"}
+          </button>
+        </div>
 
-        <label>
-          Project *
-          <select
-            required
-            value={projectId}
-            onChange={(e) => {
-              setProjectId(e.target.value);
-              setLookup(null);
-              setOtp("");
-              setOtpRequested(false);
-              setOtpVerified(false);
-              closeNotification();
-            }}
-            style={inputStyle}
-          >
-            {projects.length === 0 && (
-              <option value="">No active projects available</option>
-            )}
+        {lookup && <div className="enquiry-lookup-result" aria-live="polite">
+          <div className="enquiry-lookup-result-heading"><strong>{lookup.customerExists ? "Existing customer found" : "New customer"}</strong><span className={lookup.customerExists ? "enquiry-result-tag is-existing" : "enquiry-result-tag is-new"}>{lookup.customerExists ? "Existing record" : "No existing record"}</span></div>
+          {lookup.customer && <dl className="enquiry-lookup-grid">
+            <div><dt>Name</dt><dd>{lookup.customer.fullName}</dd></div>
+            <div><dt>Mobile</dt><dd>{lookup.customer.mobileNumber}</dd></div>
+            <div><dt>Email</dt><dd>{lookup.customer.email || "Not provided"}</dd></div>
+            <div><dt>Mobile verified</dt><dd>{lookup.customer.mobileVerified ? "Yes" : "No"}</dd></div>
+          </dl>}
+          {lookup.sameProjectEnquiry ? <p className="enquiry-lookup-warning">An enquiry already exists for this project ({lookup.sameProjectEnquiry.enquiryNumber}, status: {lookup.sameProjectEnquiry.status}).</p> : lookup.customerExists ? <p>No enquiry exists for this project yet.</p> : null}
+          {lookup.hasOtherProjectEnquiry && <p className="enquiry-lookup-warning">This customer has an enquiry for another project.</p>}
+          <p className="enquiry-lookup-footnote">This is a read-only lookup. OTP tagging and source-validity checks have not been completed yet.</p>
+        </div>}
 
-            {projects.map((project) => (
-              <option key={project.id} value={project.id}>
-                {project.code} — {project.name}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label>
-          Residence type *
-          <select
-            required
-            value={residenceType}
-            onChange={(e) => setResidenceType(e.target.value)}
-            style={inputStyle}
-          >
-            <option value="LOCAL">Local</option>
-            <option value="NRI">NRI</option>
-            <option value="OUTSTATION">Outstation</option>
-          </select>
-        </label>
-
-        <label>
-          Customer source type *
-          <select
-            required
-            value={customerSourceType}
-            onChange={(e) => setCustomerSourceType(e.target.value)}
-            style={inputStyle}
-          >
-            <option value="DIRECT">Direct</option>
-            <option value="PARTNER">Partner</option>
-            <option value="REFERENCE">Reference</option>
-          </select>
-        </label>
-
-        <label>
-          Source details
-          <input
-            value={sourceDetails}
-            onChange={(e) => setSourceDetails(e.target.value)}
-            maxLength={500}
-            style={inputStyle}
-            placeholder="Partner name, reference, etc."
-          />
-        </label>
-
-        <label>
-          Sales Manager attending
-          <input
-            value={attendingSmId}
-            onChange={(e) => setAttendingSmId(e.target.value)}
-            style={inputStyle}
-            placeholder="Enter Sales Manager ID"
-          />
-        </label>
-
-        <label>
-          Enquiry source *
-          <select
-            value={source}
-            onChange={(e) => setSource(e.target.value)}
-            style={inputStyle}
-          >
-            <option value="WALK_IN">Walk-in</option>
-            <option value="VIDEO_CALL">Video call</option>
-            <option value="PHONE_CALL">Phone call</option>
-            <option value="WEBSITE">Website</option>
-            <option value="REFERRAL">Referral</option>
-            <option value="OTHER">Other</option>
-          </select>
-        </label>
-
-        <label>
-          Notes
-          <textarea
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            maxLength={5000}
-            rows={4}
-            style={inputStyle}
-            placeholder="Additional enquiry details"
-          />
-        </label>
-
-        <button
-          type="button"
-          onClick={handleLookup}
-          disabled={
-            checkingLookup || !mobileNumber.trim() || !projectId
-          }
-          style={{
-            padding: 12,
-            border: "1px solid #8b2635",
-            borderRadius: 8,
-            background: "white",
-            color: "#8b2635",
-            fontWeight: 600,
-            cursor: checkingLookup ? "wait" : "pointer",
-          }}
-        >
-          {checkingLookup ? "Checking customer..." : "Check Customer"}
-        </button>
-
-        {lookup && (
-          <section
-            aria-live="polite"
-            style={{
-              padding: 16,
-              border: "1px solid #ddd",
-              borderRadius: 8,
-              display: "grid",
-              gap: 8,
-            }}
-          >
-            <strong>
-              {lookup.customerExists
-                ? "Existing customer found"
-                : "New customer"}
-            </strong>
-
-            {lookup.customer && (
-              <>
-                <p>Name: {lookup.customer.fullName}</p>
-                <p>Mobile: {lookup.customer.mobileNumber}</p>
-                <p>Email: {lookup.customer.email || "Not provided"}</p>
-                <p>
-                  Mobile verified:{" "}
-                  {lookup.customer.mobileVerified ? "Yes" : "No"}
-                </p>
-              </>
-            )}
-
-            {lookup.sameProjectEnquiry ? (
-              <p>
-                An enquiry already exists for this project (
-                {lookup.sameProjectEnquiry.enquiryNumber}, status:{" "}
-                {lookup.sameProjectEnquiry.status}).
-              </p>
-            ) : lookup.customerExists ? (
-              <p>No enquiry exists for this project yet.</p>
-            ) : null}
-
-            {lookup.hasOtherProjectEnquiry && (
-              <p>This customer has an enquiry for another project.</p>
-            )}
-
-            <p style={{ color: "#666", margin: 0 }}>
-              This is a read-only lookup. OTP tagging and source-validity
-              checks have not been completed yet.
-            </p>
-          </section>
-        )}
-
-        <button
-          type="button"
-          disabled={
-            !fullName.trim() ||
-            !mobileNumber.trim() ||
-            !projectId ||
-            otpRequested ||
-            projects.length === 0
-          }
-          onClick={handleRequestOtp}
-          style={{
-            padding: 12,
-            border: 0,
-            borderRadius: 8,
-            background: "#8b2635",
-            color: "white",
-            fontWeight: 600,
-            cursor: "pointer",
-            opacity:
-              !fullName.trim() ||
-              !mobileNumber.trim() ||
-              !projectId ||
-              otpRequested
-                ? 0.6
-                : 1,
-          }}
-        >
-          Request OTP
-        </button>
-
-        {otpRequested && (
-          <div style={{ display: "grid", gap: 12 }}>
-            <label>
-              Enter OTP *
-              <input
-                required
-                inputMode="numeric"
-                maxLength={6}
-                value={otp}
-                onChange={(e) => {
-                  setOtp(
-                    e.target.value.replace(/\D/g, "").slice(0, 6)
-                  );
-                  setOtpVerified(false);
-                }}
-                style={inputStyle}
-                placeholder="Enter 6-digit OTP"
-              />
+        <div className="enquiry-otp-card">
+          <div className="enquiry-verification-copy"><strong>Verify customer mobile</strong><p>Request a one-time password, then enter the six-digit code shared by the customer.</p></div>
+          {!otpRequested ? <button type="button" className="btn" onClick={handleRequestOtp} disabled={!fullName.trim() || !mobileNumber.trim() || !projectId || requestingOtp}>
+            {requestingOtp ? "Requesting OTP…" : "Request OTP"}
+          </button> : <div className="enquiry-otp-entry">
+            <label className="enquiry-field" htmlFor="customer-otp"><span>6-digit OTP <b>*</b></span>
+              <input id="customer-otp" required inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e => {setOtp(e.target.value.replace(/\D/g, "").slice(0,6));setOtpVerified(false);}} placeholder="Enter verification code"/>
             </label>
-
-            <button
-              type="button"
-              disabled={otp.length !== 6 || otpVerified}
-              onClick={handleVerifyOtp}
-              style={{
-                padding: 12,
-                border: 0,
-                borderRadius: 8,
-                background: otpVerified ? "#18794e" : "#8b2635",
-                color: "white",
-                fontWeight: 600,
-                cursor: "pointer",
-                opacity:
-                  otp.length !== 6 || otpVerified ? 0.6 : 1,
-              }}
-            >
-              {otpVerified ? "OTP Verified ✓" : "Verify OTP"}
+            <button type="button" className={otpVerified ? "btn btn-secondary" : "btn"} disabled={otp.length !== 6 || otpVerified || verifyingOtp} onClick={handleVerifyOtp}>
+              {verifyingOtp ? "Saving enquiry…" : otpVerified ? "OTP verified ✓" : "Verify OTP & save enquiry"}
             </button>
-          </div>
-        )}
-      </form>
-    </>
+          </div>}
+          {otpVerified && <p className="enquiry-verified-note">Customer mobile verified and tagged to the selected project.</p>}
+          {createdEnquiry && <div className="enquiry-created-confirmation" role="status">
+            <div><strong>Enquiry saved successfully</strong><span>{createdEnquiry.enquiryNumber} · {createdEnquiry.status.replaceAll("_", " ")}</span></div>
+            <a className="btn btn-secondary" href={`/sales/enquiries/${createdEnquiry.id}`}>View enquiry</a>
+          </div>}
+        </div>
+      </section>
+
+      <div className="new-enquiry-footer">
+        <p>After the customer shares the OTP, verifying it will save the enquiry and tag the customer to this project.</p>
+        <span className="new-enquiry-status-note">{createdEnquiry ? "Enquiry saved" : otpVerified ? "Mobile verified" : "Mobile verification pending"}</span>
+      </div>
+    </form>
   );
 }

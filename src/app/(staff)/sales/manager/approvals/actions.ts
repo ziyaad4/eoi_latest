@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { ApprovalRequestStatus } from "../../../../../generated/prisma/client";
+import { ApprovalRequestStatus, OfferStatus } from "../../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../../lib/current-staff";
 import { can } from "../../../../../lib/permissions";
 import { prisma } from "../../../../../lib/prisma";
@@ -26,26 +26,41 @@ export async function decideApprovalRequest(formData: FormData) {
     redirect("/sales/manager/approvals?error=invalid-decision");
   }
 
-  const result = await prisma.approvalRequest.updateMany({
-    where: {
-      id: requestId,
-      status: ApprovalRequestStatus.PENDING,
-      requestedById: { not: staff.id },
-    },
-    data: {
-      status: decision,
-      decisionNote: decisionNote.trim() || null,
-      decidedById: staff.id,
-      decidedAt: new Date(),
-    },
+  const now = new Date();
+  const result = await prisma.$transaction(async tx => {
+    const request = await tx.approvalRequest.findFirst({
+      where: { id: requestId.trim(), status: ApprovalRequestStatus.PENDING, requestedById: { not: staff.id } },
+      select: { id: true, offerId: true },
+    });
+    if (!request) return false;
+
+    await tx.approvalRequest.update({
+      where: { id: request.id },
+      data: {
+        status: decision,
+        decisionNote: decisionNote.trim() || null,
+        decidedById: staff.id,
+        decidedAt: now,
+      },
+    });
+
+    if (request.offerId) {
+      const updatedOffer = await tx.offer.updateMany({
+        where: { id: request.offerId, status: OfferStatus.PENDING_APPROVAL },
+        data: decision === ApprovalRequestStatus.APPROVED
+          ? { status: OfferStatus.APPROVED, approvedById: staff.id, approvedAt: now }
+          : { status: OfferStatus.REJECTED },
+      });
+      if (updatedOffer.count !== 1) throw new Error("The linked offer is no longer awaiting approval.");
+    }
+    return true;
   });
 
-  if (result.count !== 1) {
-    redirect("/sales/manager/approvals?error=already-decided");
-  }
+  if (!result) redirect("/sales/manager/approvals?error=already-decided");
 
   revalidatePath("/sales/manager/approvals");
   revalidatePath("/sales/approvals");
   revalidatePath("/sales/manager");
+  revalidatePath("/sales/eois");
   redirect(`/sales/manager/approvals?success=${decision.toLowerCase()}`);
 }

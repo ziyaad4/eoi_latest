@@ -1,86 +1,38 @@
-
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
-
 import { PaymentStatus } from "../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { can } from "../../../../lib/permissions";
 import { prisma } from "../../../../lib/prisma";
-
-import {
-  generatePaymentLink,
-  recordOfflinePayment,
-} from "./actions";
-
+import StatusChip from "../../../../components/StatusChip";
+import { generatePaymentLink, recordOfflinePayment } from "./actions";
 import CopyPaymentLink from "./CopyPaymentLink";
 
-const payableStatuses = new Set([
-  "DRAFT",
-  "SUBMITTED",
-  "PAYMENT_PENDING",
-]);
-
+const payableStatuses = new Set(["DRAFT", "SUBMITTED", "PAYMENT_PENDING"]);
 export const instant = false;
 
-export default async function SalesPaymentsPage({
-  searchParams,
-}: {
+export default async function SalesPaymentsPage({ searchParams }: {
   searchParams: Promise<{ error?: string; success?: string }>;
 }) {
   await connection();
-
   const staff = await getCurrentStaff();
-
-  if (!staff) redirect("/login");
-
-  if (
-    !can(staff.role, "payment:record") &&
-    !can(staff.role, "payment:realise")
-  ) {
-    notFound();
-  }
+  if (!staff) redirect("/");
+  if (!can(staff.role, "payment:record") && !can(staff.role, "payment:realise")) notFound();
 
   const [params, eois] = await Promise.all([
     searchParams,
     prisma.eOI.findMany({
       where: {
         status: { notIn: ["CANCELLED", "ALLOTTED"] },
-        ...(!can(staff.role, "eoi:read:team") &&
-        !can(staff.role, "payment:realise")
-          ? { createdById: staff.id }
-          : {}),
+        ...(!can(staff.role, "eoi:read:team") && !can(staff.role, "payment:realise") ? { createdById: staff.id } : {}),
       },
       orderBy: { createdAt: "desc" },
       select: {
-        id: true,
-        eoiNumber: true,
-        amount: true,
-        status: true,
-        createdAt: true,
-        customer: {
-          select: {
-            fullName: true,
-            mobileNumber: true,
-          },
-        },
-        project: {
-          select: {
-            name: true,
-            code: true,
-          },
-        },
-        payment: {
-          select: {
-            amountPaid: true,
-            status: true,
-            paymentLink: true,
-            instrumentType: true,
-            instrumentNumber: true,
-            instrumentBank: true,
-            instrumentDate: true,
-          },
-        },
+        id: true, eoiNumber: true, amount: true, status: true, createdAt: true,
+        customer: { select: { fullName: true, mobileNumber: true } },
+        project: { select: { name: true, code: true } },
+        payment: { select: { amountPaid: true, status: true, paymentLink: true, instrumentType: true, instrumentNumber: true, instrumentBank: true, instrumentDate: true } },
       },
     }),
   ]);
@@ -88,201 +40,75 @@ export default async function SalesPaymentsPage({
   const errors: Record<string, string> = {
     "invalid-details": "Enter valid cheque or demand draft details.",
     "invalid-eoi": "Select a valid EOI.",
-    "eoi-not-found":
-      "That EOI could not be found or is not available to you.",
+    "eoi-not-found": "That EOI could not be found or is not available to you.",
     "eoi-not-payable": "That EOI is no longer awaiting payment.",
-    "payment-exists":
-      "Payment details have already been recorded for this EOI.",
-    "invalid-amount":
-      "This EOI has no valid payment amount configured.",
+    "payment-exists": "Payment details have already been recorded for this EOI.",
+    "invalid-amount": "This EOI has no valid payment amount configured.",
   };
+  const pending = eois.filter((e) => e.payment?.status !== PaymentStatus.PAID && payableStatuses.has(e.status)).length;
+  const paid = eois.filter((e) => e.payment?.status === PaymentStatus.PAID).length;
+  const awaiting = eois.filter((e) => !e.payment?.instrumentType && !e.payment?.paymentLink && e.payment?.status !== PaymentStatus.PAID).length;
 
   return (
-    <main className="sales-dashboard sales-payments">
-      <Link href="/sales" className="finance-back-link">
-        ← Sales Dashboard
-      </Link>
-      <p className="sales-eyebrow">SALES WORKSPACE</p>
-      <h1>Payments</h1>
-      <p className="sales-subtitle">
-        Generate customer payment links or record cheque/demand draft
-        details against an EOI. Offline payments remain pending until
-        finance confirms receipt.
-      </p>
+    <main className="sales-dashboard sales-payments-page">
+      <Link href="/sales" className="finance-back-link">← Sales workspace</Link>
+      <header className="payments-page-heading">
+        <div><p className="sales-eyebrow">SALES WORKSPACE / COLLECTIONS</p><h1>Payments</h1>
+          <p className="sales-subtitle">Create secure payment links and record cheque or demand draft details. Finance confirms offline receipts.</p>
+        </div>
+        <Link href="/sales/eois" className="btn btn-secondary">View my EOIs</Link>
+      </header>
 
-      {params.success === "payment-recorded" && (
-        <p role="status">
-          Payment details recorded for finance review.
-        </p>
-      )}
+      <section className="payments-summary" aria-label="Payment summary">
+        <article><span>EOIs in view</span><strong>{eois.length}</strong><small>Eligible records</small></article>
+        <article><span>Awaiting payment</span><strong>{pending}</strong><small>Payment action may be needed</small></article>
+        <article><span>Paid</span><strong>{paid}</strong><small>Payment confirmed</small></article>
+        <article><span>Needs payment setup</span><strong>{awaiting}</strong><small>No link or instrument recorded</small></article>
+      </section>
 
-      {params.success === "payment-link-created" && (
-        <p role="status">
-          Payment link generated successfully. Find it in the relevant EOI
-          card below.
-        </p>
-      )}
+      {params.success === "payment-recorded" && <p role="status" className="alert alert-success">Payment details recorded for finance review.</p>}
+      {params.success === "payment-link-created" && <p role="status" className="alert alert-success">Payment link generated. It is available in the relevant EOI below.</p>}
+      {params.error && errors[params.error] && <p role="alert" className="alert alert-danger">{errors[params.error]}</p>}
 
-      {params.error && errors[params.error] && (
-        <p role="alert">{errors[params.error]}</p>
-      )}
-
-      <section className="payment-card-list" aria-label="EOI payments">
+      <div className="payments-list-heading"><div><h2>EOI payment queue</h2><p>Most recently created EOIs appear first.</p></div><span>{eois.length} records</span></div>
+      <section className="payments-queue" aria-label="EOI payments">
         {eois.map((eoi) => {
           const canRecord = can(staff.role, "payment:record");
           const isPayable = payableStatuses.has(eoi.status);
-          const hasOfflineInstrument = Boolean(
-            eoi.payment?.instrumentType,
-          );
+          const hasInstrument = Boolean(eoi.payment?.instrumentType);
           const isPaid = eoi.payment?.status === PaymentStatus.PAID;
-
-          return (
-            <article className="payment-card" key={eoi.id}>
-              <div>
-                <h2>{eoi.eoiNumber}</h2>
-
-                <dl>
-                  <div>
-                    <dt>Customer</dt>
-                    <dd>
-                      {eoi.customer.fullName}
-                      <br />
-                      {eoi.customer.mobileNumber}
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt>Project</dt>
-                    <dd>
-                      {eoi.project.code} — {eoi.project.name}
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt>Amount</dt>
-                    <dd>₹{eoi.amount?.toString() ?? "0.00"}</dd>
-                  </div>
-
-                  <div>
-                    <dt>Status</dt>
-                    <dd>
-                      {eoi.payment?.status ??
-                        eoi.status.replaceAll("_", " ")}
-                    </dd>
-                  </div>
-                </dl>
+          return <article className="payment-work-item" key={eoi.id}>
+            <div className="payment-work-main">
+              <div className="payment-work-title"><div><span className="payment-record-label">EOI reference</span><h3>{eoi.eoiNumber}</h3></div><StatusChip status={eoi.payment?.status ?? eoi.status} /></div>
+              <div className="payment-work-details">
+                <div><span>Customer</span><strong>{eoi.customer.fullName}</strong><small>{eoi.customer.mobileNumber}</small></div>
+                <div><span>Project</span><strong>{eoi.project.code}</strong><small>{eoi.project.name}</small></div>
+                <div><span>EOI amount</span><strong className="payment-amount">₹{eoi.amount?.toString() ?? "0.00"}</strong><small>Created {eoi.createdAt.toLocaleDateString("en-IN")}</small></div>
               </div>
-
-              {hasOfflineInstrument ? (
-                <div className="payment-record-details">
-                  <strong>
-                    {eoi.payment!.instrumentType!.replaceAll("_", " ")}
-                  </strong>
-                  <p>{eoi.payment!.instrumentNumber}</p>
-                  <p>
-                    {eoi.payment!.instrumentBank} ·{" "}
-                    {eoi.payment!.instrumentDate?.toLocaleDateString(
-                      "en-IN",
-                    )}
-                  </p>
-                </div>
-              ) : isPaid ? (
-                <p className="payment-record-details">
-                  Paid · ₹{eoi.payment!.amountPaid.toString()}
-                </p>
-              ) : (
-                <>
-                  {eoi.payment?.paymentLink && (
-                    <CopyPaymentLink url={eoi.payment.paymentLink} />
-                  )}
-
-                  {canRecord && isPayable && (
-                    <>
-                      <form
-                        action={generatePaymentLink}
-                        className="sales-payment-form"
-                      >
-                        <input
-                          type="hidden"
-                          name="eoiId"
-                          value={eoi.id}
-                        />
-                        <button type="submit">
-                          {eoi.payment?.paymentLink
-                            ? "Regenerate Payment Link"
-                            : "Generate Payment Link"}
-                        </button>
-                      </form>
-
-                      <form
-                        action={recordOfflinePayment}
-                        className="sales-payment-form"
-                      >
-                        <input
-                          type="hidden"
-                          name="eoiId"
-                          value={eoi.id}
-                        />
-
-                        <label>
-                          Instrument
-                          <select
-                            name="instrumentType"
-                            defaultValue="CHEQUE"
-                          >
-                            <option value="CHEQUE">Cheque</option>
-                            <option value="DEMAND_DRAFT">
-                              Demand draft
-                            </option>
-                          </select>
-                        </label>
-
-                        <label>
-                          Number
-                          <input
-                            name="instrumentNumber"
-                            maxLength={100}
-                            required
-                          />
-                        </label>
-
-                        <label>
-                          Bank
-                          <input
-                            name="instrumentBank"
-                            maxLength={191}
-                            required
-                          />
-                        </label>
-
-                        <label>
-                          Date
-                          <input
-                            name="instrumentDate"
-                            type="date"
-                            required
-                          />
-                        </label>
-
-                        <button type="submit">Record payment</button>
-                      </form>
-                    </>
-                  )}
-
-                  {!canRecord && !eoi.payment?.paymentLink && (
-                    <p className="payment-record-details">
-                      No payment link or payment details available.
-                    </p>
-                  )}
-                </>
-              )}
-            </article>
-          );
+              {hasInstrument && <div className="payment-instrument-note"><strong>{eoi.payment!.instrumentType!.replaceAll("_", " ")}</strong><span>{eoi.payment!.instrumentNumber}</span><span>{eoi.payment!.instrumentBank}</span><span>{eoi.payment!.instrumentDate?.toLocaleDateString("en-IN")}</span><StatusChip status={eoi.payment?.status ?? "PENDING"} /></div>}
+              {isPaid && <p className="payment-paid-note">Received amount: ₹{eoi.payment!.amountPaid.toString()}</p>}
+              {!isPaid && eoi.payment?.paymentLink && <CopyPaymentLink url={eoi.payment.paymentLink} />}
+            </div>
+            {!isPaid && !hasInstrument && canRecord && isPayable && <div className="payment-actions-panel">
+              <form action={generatePaymentLink} className="payment-link-action"><input type="hidden" name="eoiId" value={eoi.id} /><button type="submit" className="btn">{eoi.payment?.paymentLink ? "Regenerate link" : "Generate payment link"}</button></form>
+              <details className="offline-payment-details"><summary>Record cheque / demand draft</summary>
+                <form action={recordOfflinePayment} className="sales-payment-form payment-record-form">
+                  <input type="hidden" name="eoiId" value={eoi.id} />
+                  <label>Instrument<select name="instrumentType" defaultValue="CHEQUE"><option value="CHEQUE">Cheque</option><option value="DEMAND_DRAFT">Demand draft</option></select></label>
+                  <label>Instrument number<input name="instrumentNumber" maxLength={100} required placeholder="Enter number" /></label>
+                  <label>Bank<input name="instrumentBank" maxLength={191} required placeholder="Bank name" /></label>
+                  <label>Instrument date<input name="instrumentDate" type="date" required /></label>
+                  <button type="submit" className="btn">Save payment details</button>
+                </form>
+                <p className="payment-helper">This records the instrument for finance review. It does not mark the payment as received.</p>
+              </details>
+            </div>}
+            {isPaid && <div className="payment-state-side"><StatusChip status="PAID" /><span>Payment confirmed</span></div>}
+            {hasInstrument && <div className="payment-state-side"><StatusChip status={eoi.payment?.status ?? "PENDING"} /><span>Awaiting finance confirmation</span></div>}
+            {!canRecord && !eoi.payment?.paymentLink && !hasInstrument && !isPaid && <div className="payment-state-side"><span>Payment actions are managed by an authorised team member.</span></div>}
+          </article>;
         })}
-
-        {eois.length === 0 && (
-          <p>No EOIs are available for payment recording.</p>
-        )}
+        {eois.length === 0 && <div className="empty-state"><strong>No EOIs need payment attention</strong><span>When an eligible EOI is created, it will appear here.</span><Link className="btn btn-secondary" href="/sales/eois">View EOIs</Link></div>}
       </section>
     </main>
   );

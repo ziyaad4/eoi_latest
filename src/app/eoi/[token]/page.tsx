@@ -37,11 +37,13 @@ function money(value: unknown) {
 
 function InvalidLink() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-5">
-      <section className="max-w-lg rounded-2xl border bg-white p-8 text-center">
-        <h1 className="text-2xl font-semibold">EOI link unavailable</h1>
-        <p className="mt-3 text-slate-600">This link is invalid or unavailable. Please contact the sales team.</p>
-        <Link className="mt-5 inline-block underline" href="/">Return home</Link>
+    <main className="portal-page portal-page-center">
+      <section className="portal-card" aria-labelledby="eoi-unavailable-title">
+        <div className="portal-body text-center">
+          <h1 id="eoi-unavailable-title">EOI link unavailable</h1>
+          <p className="portal-intro">This link is invalid or unavailable. Please contact the sales team.</p>
+          <Link className="btn btn-secondary btn-block" href="/">Return home</Link>
+        </div>
       </section>
     </main>
   );
@@ -105,52 +107,72 @@ export default async function CustomerEoiPage({
 
   return (
     <main className="eoi-page">
-      <section className="eoi-card">
+      <div className="portal-brand portal-brand-wide">
+        <span className="portal-brand-mark" aria-hidden="true">E</span>
+        EstateOS
+        <small>Customer portal</small>
+      </div>
+
+      <section className="eoi-card" aria-labelledby="eoi-title">
         <header className="eoi-header">
-          <p className="text-sm text-slate-300">Customer EOI portal</p>
-          <h1 className="mt-2 text-2xl font-semibold">Expression of Interest</h1>
-          <p className="mt-2 text-sm text-slate-300">{eoi.project.code} — {eoi.project.name}</p>
+          <p className="portal-eyebrow">Customer EOI portal</p>
+          <h1 id="eoi-title">Expression of Interest</h1>
+          <p>{eoi.project.code} — {eoi.project.name}</p>
         </header>
 
-        <div className="eoi-content space-y-6">
-          <div className="grid gap-4 rounded-xl bg-slate-50 p-4 sm:grid-cols-2">
-            <div><p className="text-xs text-slate-500">EOI reference</p><p className="mt-1 font-semibold">{eoi.eoiNumber}</p></div>
-            <div><p className="text-xs text-slate-500">EOI amount</p><p className="mt-1 text-xl font-bold">{money(eoi.amount)}</p></div>
-          </div>
+        <div className="portal-steps">
+          <ol className="steps" aria-label="Your progress">
+            <li className={`step ${verified ? "is-done" : "is-current"}`} aria-current={verified ? undefined : "step"}>1. Verify mobile</li>
+            <li className={`step ${verified ? "is-current" : ""}`} aria-current={verified ? "step" : undefined}>2. Review and consent</li>
+            <li className="step">3. Payment</li>
+          </ol>
+        </div>
+
+        <div className="eoi-content">
+          <dl className="portal-summary">
+            <div>
+              <dt className="portal-summary-label">EOI reference</dt>
+              <dd className="portal-summary-value">{eoi.eoiNumber}</dd>
+            </div>
+            <div>
+              <dt className="portal-summary-label">EOI amount</dt>
+              <dd className="portal-amount">{money(eoi.amount)}</dd>
+            </div>
+          </dl>
 
           {errorMessage && (
-            <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+            <p role="alert" className="alert alert-danger">
               {errorMessage}
             </p>
           )}
 
           {!verified ? (
-            <div className="space-y-5">
-              <p className="text-sm leading-6 text-slate-600">
+            <div className="portal-form">
+              <p className="portal-intro">
                 Verify the mobile number registered with your enquiry to review and submit this EOI.
               </p>
 
               {query.otp === "sent" && (
                 <>
-                  <p className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">
+                  <p className="alert">
                     An OTP has been generated. In local development, check the terminal running Next.js for the code. Production SMS delivery must be configured.
                   </p>
-                  <form action={verifyEoiOtp.bind(null, token)} className="space-y-4">
-                    <label className="block text-sm font-medium">
-                      Six-digit OTP
-                      <input name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" minLength={6} maxLength={6} required className="mt-2 w-full rounded-lg border px-4 py-3" />
+                  <form action={verifyEoiOtp.bind(null, token)} className="portal-form">
+                    <label className="field">
+                      <span className="field-label">Six-digit OTP</span>
+                      <input name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" minLength={6} maxLength={6} required />
                     </label>
-                    <button className="w-full rounded-lg bg-slate-900 px-4 py-3 font-semibold text-white">Verify OTP</button>
+                    <button type="submit" className="btn btn-lg btn-block">Verify OTP</button>
                   </form>
                 </>
               )}
 
-              <form action={requestEoiOtp.bind(null, token)} className="space-y-4 border-t pt-5">
-                <label className="block text-sm font-medium">
-                  Registered mobile number
-                  <input name="mobileNumber" type="tel" inputMode="numeric" autoComplete="tel" pattern="[0-9]{10,15}" minLength={10} maxLength={15} required className="mt-2 w-full rounded-lg border px-4 py-3" placeholder="Enter registered mobile number" />
+              <form action={requestEoiOtp.bind(null, token)} className="portal-form portal-divider">
+                <label className="field">
+                  <span className="field-label">Registered mobile number</span>
+                  <input name="mobileNumber" type="tel" inputMode="numeric" autoComplete="tel" pattern="[0-9]{10,15}" minLength={10} maxLength={15} required placeholder="Enter registered mobile number" />
                 </label>
-                <button className="w-full rounded-lg bg-slate-900 px-4 py-3 font-semibold text-white">
+                <button type="submit" className={`btn btn-lg btn-block${query.otp === "sent" ? " btn-secondary" : ""}`}>
                   {query.otp === "sent" ? "Request new OTP" : "Send verification code"}
                 </button>
               </form>
@@ -158,21 +180,21 @@ export default async function CustomerEoiPage({
           ) : (
             <>
               <div>
-                <h2 className="text-lg font-semibold">Review your details</h2>
-                <p className="mt-1 text-sm text-slate-600">
+                <h2 className="portal-section-title">Review your details</h2>
+                <p className="portal-intro mt-1">
                   Your registered name, email, and mobile are shown for confirmation. Your registered details cannot be changed here.
                 </p>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block text-sm font-medium">Full name<input readOnly value={eoi.customer.fullName} className="mt-2 w-full rounded-lg border bg-slate-100 px-4 py-3 text-slate-600" /></label>
-                <label className="block text-sm font-medium">Registered mobile<input readOnly value={eoi.customer.mobileNumber} className="mt-2 w-full rounded-lg border bg-slate-100 px-4 py-3 text-slate-600" /></label>
-                <label className="block text-sm font-medium">Email ID<input readOnly value={eoi.customer.email ?? "Not provided"} className="mt-2 w-full rounded-lg border bg-slate-100 px-4 py-3 text-slate-600" /></label>
-                <label className="block text-sm font-medium">Alternative email (optional)<input name="alternateEmail" form="eoi-submit" type="email" maxLength={191} className="mt-2 w-full rounded-lg border px-4 py-3" placeholder="Alternative email" /></label>
-                <label className="block text-sm font-medium">Alternative mobile (optional)<input name="alternateMobile" form="eoi-submit" type="tel" inputMode="tel" maxLength={20} className="mt-2 w-full rounded-lg border px-4 py-3" placeholder="Alternative mobile" /></label>
-                <label className="block text-sm font-medium">
-                  Preferred apartment size
-                  <select name="preferredUnitType" form="eoi-submit" defaultValue="" className="mt-2 w-full rounded-lg border bg-white px-4 py-3">
+              <div className="field-grid">
+                <label className="field"><span className="field-label">Full name</span><input readOnly value={eoi.customer.fullName} /></label>
+                <label className="field"><span className="field-label">Registered mobile</span><input readOnly value={eoi.customer.mobileNumber} /></label>
+                <label className="field"><span className="field-label">Email ID</span><input readOnly value={eoi.customer.email ?? "Not provided"} /></label>
+                <label className="field"><span className="field-label">Alternative email (optional)</span><input name="alternateEmail" form="eoi-submit" type="email" maxLength={191} placeholder="Alternative email" /></label>
+                <label className="field"><span className="field-label">Alternative mobile (optional)</span><input name="alternateMobile" form="eoi-submit" type="tel" inputMode="tel" maxLength={20} placeholder="Alternative mobile" /></label>
+                <label className="field">
+                  <span className="field-label">Preferred apartment size</span>
+                  <select name="preferredUnitType" form="eoi-submit" defaultValue="">
                     <option value="">Select preference (optional)</option>
                     {unitTypes.map((type) => <option key={type} value={type}>{type}</option>)}
                   </select>
@@ -197,12 +219,12 @@ export default async function CustomerEoiPage({
               </form>
             </>
           )}
-
-          <p className="text-xs leading-5 text-slate-500">
-            Keep this link private. If you need help, contact your sales representative.
-          </p>
         </div>
       </section>
+
+      <p className="portal-footer portal-footer-wide">
+        Keep this link private. If you need help, contact your sales representative.
+      </p>
     </main>
   );
 }
