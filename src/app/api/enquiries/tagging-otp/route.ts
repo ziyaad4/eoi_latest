@@ -20,6 +20,7 @@ const SOURCE_VALIDITY_MS = 60 * 24 * 60 * 60 * 1000;
 
 type OtpChallenge = {
   id: string;
+  taggedById: string;
   fullName: string;
   mobileNumber: string;
   email: string;
@@ -39,6 +40,7 @@ type OtpChallenge = {
   otpHash: string;
   expiresAt: number;
   attempts: number;
+  salesExecutiveId: string;
 };
 
 // Development-only challenge storage.
@@ -66,7 +68,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!can(staff.role, "enquiry:create")) {
+  if (!can(staff.role, "customer:tag")) {
     return NextResponse.json(
       { error: "Forbidden." },
       { status: 403 },
@@ -93,6 +95,7 @@ export async function POST(request: Request) {
 
   const {
     action,
+    salesExecutiveId,
     fullName,
     mobileNumber,
     email,
@@ -125,8 +128,12 @@ export async function POST(request: Request) {
 
   // STEP 1: Request OTP
   if (action === "request") {
+    
     if (
-      typeof fullName !== "string" ||
+      typeof salesExecutiveId !== "string" ||
+      !salesExecutiveId.trim() ||
+      salesExecutiveId.length > 191 ||
+       typeof fullName !== "string" ||
       !fullName.trim() ||
       fullName.trim().length > 191 ||
       (email !== undefined &&
@@ -182,6 +189,21 @@ export async function POST(request: Request) {
         { status: 404 },
       );
     }
+    const salesExecutive = await prisma.staffUser.findFirst({
+  where: {
+    id: salesExecutiveId,
+    role: "SALES_EXECUTIVE",
+    isActive: true,
+  },
+  select: { id: true },
+});
+
+if (!salesExecutive) {
+  return NextResponse.json(
+    { error: "Selected Sales Executive was not found or is inactive." },
+    { status: 400 },
+  );
+}
 
     if (attendingSmId) {
       const manager = await prisma.staffUser.findFirst({
@@ -209,6 +231,8 @@ export async function POST(request: Request) {
 
     challenges.set(id, {
       id,
+      taggedById: staff.id,
+      salesExecutiveId: salesExecutive.id,
       fullName: fullName.trim(),
       mobileNumber,
       email: typeof email === "string" ? email.trim() : "",
@@ -255,6 +279,7 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
+    
 
     const id = jar.get(OTP_COOKIE)?.value;
     const challenge = id ? challenges.get(id) : undefined;
@@ -269,6 +294,12 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
+    if (challenge.taggedById !== staff.id) {
+  return NextResponse.json(
+    { error: "Only the staff member who requested this OTP can verify it." },
+    { status: 403 },
+  );
+}
 
     if (Date.now() > challenge.expiresAt) {
       challenges.delete(challenge.id);
@@ -317,6 +348,24 @@ export async function POST(request: Request) {
           { status: 400 },
         );
       }
+      const activeSalesExecutive = await prisma.staffUser.findFirst({
+  where: {
+    id: challenge.salesExecutiveId,
+    role: "SALES_EXECUTIVE",
+    isActive: true,
+  },
+  select: { id: true },
+});
+
+if (!activeSalesExecutive) {
+  return NextResponse.json(
+    {
+      error:
+        "The selected Sales Executive is no longer active. Request a new OTP.",
+    },
+    { status: 400 },
+  );
+}
 
       const result = await prisma.$transaction(async (tx) => {
         const customer = await tx.customer.findUnique({
@@ -404,7 +453,8 @@ export async function POST(request: Request) {
         }
 
         const enquiryData = {
-          assignedStaffId: staff.id,
+          taggedById: challenge.taggedById,
+          assignedStaffId: challenge.salesExecutiveId,
           source: challenge.source,
           notes: challenge.notes || null,
           customerSourceType: challenge.customerSourceType,
@@ -491,6 +541,7 @@ export async function POST(request: Request) {
       );
     }
   }
+  
 
   return NextResponse.json(
     { error: "Action must be 'request' or 'verify'." },

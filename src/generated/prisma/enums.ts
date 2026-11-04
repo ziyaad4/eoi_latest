@@ -32,7 +32,8 @@ export const StaffRole = {
   SALES_EXECUTIVE: 'SALES_EXECUTIVE',
   FINANCE: 'FINANCE',
   SALES_MANAGER: 'SALES_MANAGER',
-  ADMIN: 'ADMIN'
+  ADMIN: 'ADMIN',
+  GRE: 'GRE'
 } as const
 
 export type StaffRole = (typeof StaffRole)[keyof typeof StaffRole]

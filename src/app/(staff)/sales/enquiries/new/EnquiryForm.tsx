@@ -15,7 +15,13 @@ type CustomerLookup = {
   hasOtherProjectEnquiry: boolean;
 };
 
-export default function EnquiryForm({ projects }: { projects: Project[] }) {
+export default function EnquiryForm({
+  projects,
+  salesExecutives,
+}: {
+  projects: Project[];
+  salesExecutives: SalesExecutive[];
+}) {
   const [fullName, setFullName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
   const [email, setEmail] = useState("");
@@ -36,6 +42,9 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
   const [checkingLookup, setCheckingLookup] = useState(false);
   const [requestingOtp, setRequestingOtp] = useState(false);
   const [verifyingOtp, setVerifyingOtp] = useState(false);
+  const [salesExecutiveId, setSalesExecutiveId] = useState(
+  salesExecutives[0]?.id ?? ""
+);
 
   function showError(message: string) { setSuccess(""); setError(message); }
   function showSuccess(message: string) { setError(""); setSuccess(message); }
@@ -44,14 +53,17 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
   async function handleLookup() {
     closeNotification();
     setLookup(null);
-    if (!mobileNumber.trim() || !projectId) {
-      showError("Enter a mobile number and select a project first.");
-      return;
-    }
+    if (!/^\d{10}$/.test(mobileNumber)) {
+  showError("Enter a valid 10-digit mobile number.");
+  return;
+}
     setCheckingLookup(true);
     try {
-      const params = new URLSearchParams({ mobileNumber: mobileNumber.trim(), projectId });
-      const response = await fetch(`/api/enquiries/lookup?${params.toString()}`);
+const params = new URLSearchParams({
+  mobileNumber: `+91${mobileNumber.trim()}`,
+  projectId,
+});      
+const response = await fetch(`/api/enquiries/lookup?${params.toString()}`);
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Could not look up the customer.");
       setLookup(data as CustomerLookup);
@@ -65,10 +77,19 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
 
   async function handleRequestOtp() {
     closeNotification();
-    if (!fullName.trim() || !mobileNumber.trim() || !projectId) {
+    if (
+  !fullName.trim() ||
+  !mobileNumber.trim() ||
+  !projectId ||
+  !salesExecutiveId
+) {
       showError("Enter the customer&apos;s name, mobile number and project.");
       return;
     }
+    if (!/^\d{10}$/.test(mobileNumber)) {
+  showError("Enter a valid 10-digit mobile number.");
+  return;
+}
     setRequestingOtp(true);
     try {
       const response = await fetch("/api/enquiries/tagging-otp", {
@@ -76,8 +97,9 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "request",
+          salesExecutiveId,
           fullName: fullName.trim(),
-          mobileNumber: mobileNumber.trim(),
+          mobileNumber: `+91${mobileNumber.trim()}`,
           email: email.trim(),
           projectId,
           residenceType,
@@ -110,8 +132,12 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
       const response = await fetch("/api/enquiries/tagging-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "verify", mobileNumber: mobileNumber.trim(), projectId, otp }),
-      });
+body: JSON.stringify({
+  action: "verify",
+  mobileNumber: `+91${mobileNumber.trim()}`,
+  projectId,
+  otp,
+}),      });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "OTP verification failed.");
       setOtpVerified(true);
@@ -156,10 +182,30 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
           <label className="enquiry-field" htmlFor="customer-full-name"><span>Customer full name <b>*</b></span>
             <input id="customer-full-name" required value={fullName} onChange={e => setFullName(e.target.value)} maxLength={191} placeholder="Enter full name" autoComplete="name"/>
           </label>
-          <label className="enquiry-field" htmlFor="customer-mobile"><span>Mobile number <b>*</b></span>
-            <input id="customer-mobile" required type="tel" value={mobileNumber} onChange={e => {setMobileNumber(e.target.value);resetCustomerVerification();}} maxLength={20} placeholder="Enter mobile number" autoComplete="tel"/>
-            <small>Use the number the customer can access for OTP verification.</small>
-          </label>
+          <label className="enquiry-field" htmlFor="customer-mobile">
+  <span>Mobile number <b>*</b></span>
+
+  <div className="mobile-input-wrapper">
+    <span className="mobile-country-code">+91</span>
+
+    <input
+      id="customer-mobile"
+      required
+      type="tel"
+      value={mobileNumber}
+      onChange={(e) => {
+        const value = e.target.value.replace(/\D/g, "").slice(0, 10);
+        setMobileNumber(value);
+        resetCustomerVerification();
+      }}
+      maxLength={10}
+      placeholder="Enter 10-digit mobile number"
+      autoComplete="tel-national"
+    />
+  </div>
+
+  <small>Enter the customer's 10-digit mobile number.</small>
+</label>
           <label className="enquiry-field enquiry-field-wide" htmlFor="customer-email"><span>Email address <small>Optional</small></span>
             <input id="customer-email" type="email" value={email} onChange={e => setEmail(e.target.value)} maxLength={191} placeholder="customer@example.com" autoComplete="email"/>
           </label>
@@ -171,6 +217,23 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
           <span className="enquiry-section-index">02</span>
           <div><h2>Project and customer profile</h2><p>Choose the active project and capture the customer&apos;s profile.</p></div>
         </div>
+        <label className="enquiry-field enquiry-field-wide" htmlFor="sales-executive">
+  <span>Assign to Sales Executive <b>*</b></span>
+  <select
+    id="sales-executive"
+    required
+    value={salesExecutiveId}
+    disabled={otpRequested}
+    onChange={(e) => setSalesExecutiveId(e.target.value)}
+  >
+    <option value="">Select Sales Executive</option>
+    {salesExecutives.map((executive) => (
+      <option key={executive.id} value={executive.id}>
+        {executive.fullName}
+      </option>
+    ))}
+  </select>
+</label>
         <div className="enquiry-fields-grid">
           <label className="enquiry-field enquiry-field-wide" htmlFor="enquiry-project"><span>Project <b>*</b></span>
             <select id="enquiry-project" required value={projectId} onChange={e => {setProjectId(e.target.value);resetCustomerVerification();}}>
@@ -220,7 +283,7 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
         </div>
         <div className="enquiry-verification-card">
           <div className="enquiry-verification-copy"><strong>Check existing customer</strong><p>We will look up the mobile number against the selected project. This check does not create a new enquiry.</p></div>
-          <button type="button" className="btn btn-secondary" onClick={handleLookup} disabled={checkingLookup || !mobileNumber.trim() || !projectId}>
+          <button type="button" className="btn btn-secondary" onClick={handleLookup} disabled={checkingLookup || !/^\d{10}$/.test(mobileNumber) || !projectId}>
             {checkingLookup ? "Checking customer…" : "Check customer"}
           </button>
         </div>
@@ -240,7 +303,13 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
 
         <div className="enquiry-otp-card">
           <div className="enquiry-verification-copy"><strong>Verify customer mobile</strong><p>Request a one-time password, then enter the six-digit code shared by the customer.</p></div>
-          {!otpRequested ? <button type="button" className="btn" onClick={handleRequestOtp} disabled={!fullName.trim() || !mobileNumber.trim() || !projectId || requestingOtp}>
+          {!otpRequested ? <button type="button" className="btn" onClick={handleRequestOtp} disabled={
+  !fullName.trim() ||
+  !/^\d{10}$/.test(mobileNumber) ||
+  !projectId ||
+  !salesExecutiveId ||
+  requestingOtp
+}>
             {requestingOtp ? "Requesting OTP…" : "Request OTP"}
           </button> : <div className="enquiry-otp-entry">
             <label className="enquiry-field" htmlFor="customer-otp"><span>6-digit OTP <b>*</b></span>
@@ -253,8 +322,20 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
           {otpVerified && <p className="enquiry-verified-note">Customer mobile verified and tagged to the selected project.</p>}
           {createdEnquiry && <div className="enquiry-created-confirmation" role="status">
             <div><strong>Enquiry saved successfully</strong><span>{createdEnquiry.enquiryNumber} · {createdEnquiry.status.replaceAll("_", " ")}</span></div>
-            <a className="btn btn-secondary" href={`/sales/enquiries/${createdEnquiry.id}`}>View enquiry</a>
-          </div>}
+<span className="enquiry-assignment-confirmation">
+  Assigned to {
+    salesExecutives.find(
+      (executive) => executive.id === salesExecutiveId
+    )?.fullName
+  }
+</span> 
+<a
+      href={`/sales/enquiries/${createdEnquiry.id}/walk-in`}
+      className="btn"
+    >
+      Open Walk-in Form
+    </a>
+         </div>}
         </div>
       </section>
 
@@ -265,3 +346,7 @@ export default function EnquiryForm({ projects }: { projects: Project[] }) {
     </form>
   );
 }
+type SalesExecutive = {
+  id: string;
+  fullName: string;
+};

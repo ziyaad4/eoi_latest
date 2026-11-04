@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 
 type WalkInFormProps = {
   enquiryId: string;
+  isGre: boolean;
   customer: {
     fullName: string;
     mobileNumber: string;
@@ -52,13 +53,34 @@ const initialForm: FormData = {
   otherLocations: "",
 };
 
+function calculateAge(dateOfBirth: string): string {
+  if (!dateOfBirth) return "";
+
+  const dob = new Date(`${dateOfBirth}T00:00:00`);
+  const today = new Date();
+
+  let age = today.getFullYear() - dob.getFullYear();
+
+  const hasHadBirthday =
+    today.getMonth() > dob.getMonth() ||
+    (today.getMonth() === dob.getMonth() &&
+      today.getDate() >= dob.getDate());
+
+  if (!hasHadBirthday) age--;
+
+  return age >= 0 ? String(age) : "";
+}
+
 export default function WalkInForm({
   enquiryId,
   customer,
   project,
+  isGre
+  
 }: WalkInFormProps) {
   const router = useRouter();
   const isNRI = customer.residenceType === "NRI";
+  
 
   const [form, setForm] = useState<FormData>(initialForm);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -287,9 +309,13 @@ export default function WalkInForm({
 
       // Redirect to enquiry detail page
       setTimeout(() => {
-        router.push(`/sales/enquiries/${enquiryId}`);
-        router.refresh();
-      }, 1200);
+  router.push(
+    isGre
+      ? "/gre/tagging"
+      : `/sales/enquiries/${enquiryId}`
+  );
+  router.refresh();
+}, 1200);
     } catch (error) {
       console.error("Walk-in submission error:", error);
 
@@ -437,30 +463,39 @@ export default function WalkInForm({
             </div>
 
             <div>
-              <label className={labelClass}>Date of Birth</label>
-              <input
-                type="date"
-                className={inputClass}
-                value={form.dateOfBirth}
-                onChange={(e) =>
-                  updateField("dateOfBirth", e.target.value)
-                }
-                disabled={!isLoaded || isSubmitting}
-              />
-            </div>
+  <label className={labelClass}>Date of Birth *</label>
+  <input required
+    type="date"
+    className={inputClass}
+    value={form.dateOfBirth}
+    onChange={(e) => {
+      const dob = e.target.value;
 
-            <div>
-              <label className={labelClass}>Age</label>
-              <input
-                type="number"
-                min="1"
-                max="120"
-                className={inputClass}
-                value={form.age}
-                onChange={(e) => updateField("age", e.target.value)}
-                disabled={!isLoaded || isSubmitting}
-              />
-            </div>
+      updateField("dateOfBirth", dob);
+      updateField("age", calculateAge(dob));
+    }}
+    disabled={!isLoaded || isSubmitting}
+  />
+</div>
+
+<div>
+  <label className={labelClass}>Age</label>
+  <input
+    type="number"
+    min="1"
+    max="120"
+    className={inputClass}
+    value={form.age}
+    onChange={(e) => updateField("age", e.target.value)}
+    readOnly={Boolean(form.dateOfBirth)}
+    disabled={!isLoaded || isSubmitting}
+    placeholder={
+      form.dateOfBirth
+        ? "Calculated from date of birth"
+        : "Enter age if DOB is unavailable"
+    }
+  />
+</div>
 
             <div>
               <label className={labelClass}>Pin Code *</label>
@@ -552,30 +587,39 @@ export default function WalkInForm({
             </div>
 
             <div>
-              <label className={labelClass}>Date of Birth</label>
-              <input
-                type="date"
-                className={inputClass}
-                value={form.dateOfBirth}
-                onChange={(e) =>
-                  updateField("dateOfBirth", e.target.value)
-                }
-                disabled={!isLoaded || isSubmitting}
-              />
-            </div>
+  <label className={labelClass}>Date of Birth *</label>
+  <input
+    type="date"
+    className={inputClass}
+    value={form.dateOfBirth}
+    onChange={(e) => {
+      const dob = e.target.value;
 
-            <div>
-              <label className={labelClass}>Age</label>
-              <input
-                type="number"
-                min="1"
-                max="120"
-                className={inputClass}
-                value={form.age}
-                onChange={(e) => updateField("age", e.target.value)}
-                disabled={!isLoaded || isSubmitting}
-              />
-            </div>
+      updateField("dateOfBirth", dob);
+      updateField("age", calculateAge(dob));
+    }}
+    disabled={!isLoaded || isSubmitting}
+  />
+</div>
+
+<div>
+  <label className={labelClass}>Age</label>
+  <input
+    type="number"
+    min="1"
+    max="120"
+    className={inputClass}
+    value={form.age}
+    onChange={(e) => updateField("age", e.target.value)}
+    readOnly={Boolean(form.dateOfBirth)}
+    disabled={!isLoaded || isSubmitting}
+    placeholder={
+      form.dateOfBirth
+        ? "Calculated from date of birth"
+        : "Enter age if DOB is unavailable"
+    }
+  />
+</div>
           </div>
         </section>
       )}

@@ -25,6 +25,7 @@ enum StaffRole {
   FINANCE
   SALES_MANAGER
   ADMIN
+  GRE
 }
 
 enum EnquirySource {
@@ -197,6 +198,7 @@ model StaffUser {
   createdAt           DateTime          @default(now())
   updatedAt           DateTime          @updatedAt
   attendingEnquiries  Enquiry[]         @relation("AttendingSM")
+  taggedEnquiries     Enquiry[]         @relation("TaggedEnquiries")
 
   @@map("StaffUser")
 }
@@ -288,10 +290,13 @@ model Enquiry {
   attendingSM        StaffUser?          @relation("AttendingSM", fields: [attendingSmId], references: [id], onDelete: SetNull)
 
   lastOtpTaggedAt DateTime?
+  taggedById      String?
+  taggedBy        StaffUser? @relation("TaggedEnquiries", fields: [taggedById], references: [id], onDelete: SetNull)
 
   @@index([customerId, createdAt])
   @@index([projectId, status])
   @@index([assignedStaffId, status])
+  @@index([taggedById, createdAt])
 }
 
 model EOI {

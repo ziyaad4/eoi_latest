@@ -32,6 +32,7 @@ export async function GET(
       select: {
         id: true,
         assignedStaffId: true,
+        taggedById: true,
         customer: {
           select: { residenceType: true },
         },
@@ -46,15 +47,19 @@ export async function GET(
       );
     }
 
-    if (
-      !can(staff.role, "enquiry:read:team") &&
-      enquiry.assignedStaffId !== staff.id
-    ) {
-      return NextResponse.json(
-        { message: "Forbidden" },
-        { status: 403 }
-      );
-    }
+const isOwner = enquiry.assignedStaffId === staff.id;
+
+const isTagger =
+  staff.role === "GRE" && enquiry.taggedById === staff.id;
+
+const hasTeamAccess = can(staff.role, "enquiry:read:team");
+
+if (!hasTeamAccess && !isOwner && !isTagger) {
+  return NextResponse.json(
+    { message: "Forbidden" },
+    { status: 403 }
+  );
+}
 
     return NextResponse.json({
       form: enquiry.walkInForm,
@@ -91,6 +96,7 @@ export async function PATCH(
       select: {
         id: true,
         assignedStaffId: true,
+        taggedById: true,
         customer: {
           select: { residenceType: true },
         },
@@ -103,16 +109,19 @@ export async function PATCH(
         { status: 404 }
       );
     }
+const isOwner = enquiry.assignedStaffId === staff.id;
 
-    if (
-      !can(staff.role, "enquiry:read:team") &&
-      enquiry.assignedStaffId !== staff.id
-    ) {
-      return NextResponse.json(
-        { message: "Forbidden" },
-        { status: 403 }
-      );
-    }
+const isTagger =
+  staff.role === "GRE" && enquiry.taggedById === staff.id;
+
+const hasTeamAccess = can(staff.role, "enquiry:read:team");
+
+if (!hasTeamAccess && !isOwner && !isTagger) {
+  return NextResponse.json(
+    { message: "Forbidden" },
+    { status: 403 }
+  );
+}
 
     const allowedFields = [
       "professionWithCompany",
@@ -253,6 +262,7 @@ export async function POST(
       select: {
         id: true,
         assignedStaffId: true,
+        taggedById: true,
         customer: {
           select: {
             residenceType: true,
@@ -269,15 +279,19 @@ export async function POST(
       );
     }
 
-    if (
-      !can(staff.role, "enquiry:read:team") &&
-      enquiry.assignedStaffId !== staff.id
-    ) {
-      return NextResponse.json(
-        { message: "Forbidden" },
-        { status: 403 }
-      );
-    }
+   const isOwner = enquiry.assignedStaffId === staff.id;
+
+const isTagger =
+  staff.role === "GRE" && enquiry.taggedById === staff.id;
+
+const hasTeamAccess = can(staff.role, "enquiry:read:team");
+
+if (!hasTeamAccess && !isOwner && !isTagger) {
+  return NextResponse.json(
+    { message: "Forbidden" },
+    { status: 403 }
+  );
+}
 
     const residenceType = enquiry.customer.residenceType;
 
@@ -290,8 +304,8 @@ export async function POST(
 
     const requiredFields: string[] = [];
 
-    if (!body.dateOfBirth && !body.age) {
-      requiredFields.push("Date of Birth or Age");
+    if (!body.dateOfBirth ) {
+      requiredFields.push("Date of Birth");
     }
 
     if (residenceType !== "NRI" && !body.pinCode?.trim()) {
@@ -320,41 +334,40 @@ export async function POST(
       );
     }
 
-    const dateOfBirth = body.dateOfBirth
-      ? new Date(body.dateOfBirth)
-      : null;
+const dateOfBirth = new Date(body.dateOfBirth);
+    if (Number.isNaN(dateOfBirth.getTime())) {
+  return NextResponse.json(
+    { message: "Invalid date of birth." },
+    { status: 400 }
+  );
+}
 
-    if (
-      dateOfBirth &&
-      Number.isNaN(dateOfBirth.getTime())
-    ) {
-      return NextResponse.json(
-        { message: "Invalid date of birth." },
-        { status: 400 }
-      );
-    }
-
-    if (dateOfBirth && dateOfBirth > new Date()) {
+    if (dateOfBirth > new Date()) {
       return NextResponse.json(
         { message: "Date of birth cannot be in the future." },
         { status: 400 }
       );
     }
 
-    const age =
-      body.age !== "" && body.age != null
-        ? Number(body.age)
-        : null;
+    const today = new Date();
 
-    if (
-      age !== null &&
-      (!Number.isInteger(age) || age < 1 || age > 120)
-    ) {
-      return NextResponse.json(
-        { message: "Please enter a valid age." },
-        { status: 400 }
-      );
-    }
+let age = today.getFullYear() - dateOfBirth.getFullYear();
+
+const hasHadBirthday =
+  today.getMonth() > dateOfBirth.getMonth() ||
+  (today.getMonth() === dateOfBirth.getMonth() &&
+    today.getDate() >= dateOfBirth.getDate());
+
+if (!hasHadBirthday) {
+  age--;
+}
+
+if (age < 0 || age > 120) {
+  return NextResponse.json(
+    { message: "Please enter a valid Date of Birth." },
+    { status: 400 }
+  );
+}
 
     const investmentAmount =
       body.investmentAmount !== "" &&

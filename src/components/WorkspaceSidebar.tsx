@@ -13,6 +13,7 @@ const roleLabels: Record<StaffRole, string> = {
   SALES_EXECUTIVE: "Sales executive",
   SALES_MANAGER: "Sales manager",
   FINANCE: "Finance",
+  GRE: "Guest Relationship Executive",
 };
 
 const navigation: Record<StaffRole, Group[]> = {
@@ -22,13 +23,28 @@ const navigation: Record<StaffRole, Group[]> = {
       { label: "Projects & towers", href: "/admin/projects", icon: "building" },
       { label: "Inventory", href: "/admin/inventory", icon: "grid" },
       { label: "Business settings", href: "/admin/settings", icon: "settings" },
+      { label: "Customer tagging", href: "/gre/tagging", icon: "plus" },
     ]},
     { label: "People", items: [{ label: "Staff & access", href: "/admin/staff", icon: "users" }] },
+  ],
+    GRE: [
+    {
+      label: "Workspace",
+      items: [
+        { label: "Overview", href: "/gre", icon: "home" },
+      ],
+    },
+    {
+      label: "Customer management",
+      items: [
+        { label: "Customer tagging", href: "/gre/tagging", icon: "plus" },
+        { label: "My enquiries", href: "/gre/enquiries", icon: "document" },
+      ],
+    },
   ],
   SALES_EXECUTIVE: [
     { label: "Workspace", items: [{ label: "Overview", href: "/sales", icon: "home" }] },
     { label: "Sales pipeline", items: [
-      { label: "New enquiry", href: "/sales/enquiries/new", icon: "plus" },
       { label: "My EOIs", href: "/sales/eois", icon: "document" },
       { label: "Payments", href: "/sales/payments", icon: "rupee" },
       { label: "Approvals", href: "/sales/approvals", icon: "check" },
@@ -43,7 +59,6 @@ const navigation: Record<StaffRole, Group[]> = {
       { label: "Approvals queue", href: "/sales/manager/approvals", icon: "check" },
     ]},
     { label: "Sales pipeline", items: [
-      { label: "New enquiry", href: "/sales/enquiries/new", icon: "plus" },
       { label: "Payments", href: "/sales/payments", icon: "rupee" },
       { label: "Request approval", href: "/sales/approvals", icon: "arrow-up-right" },
     ]},

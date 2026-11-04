@@ -21,7 +21,11 @@ export const metadata: Metadata = {
   description: "A connected workspace for property sales, enquiries, EOIs, inventory and payment operations.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"

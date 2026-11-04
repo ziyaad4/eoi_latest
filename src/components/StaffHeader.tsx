@@ -10,6 +10,7 @@ const roleLabels: Record<StaffRole, string> = {
   SALES_EXECUTIVE: "Sales executive",
   SALES_MANAGER: "Sales manager",
   FINANCE: "Finance",
+  GRE: "Guest Relationship Executive",
 };
 
 export default function StaffHeader({ fullName, role }: { fullName: string; role: StaffRole }) {

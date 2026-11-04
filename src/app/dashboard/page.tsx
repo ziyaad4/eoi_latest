@@ -27,6 +27,9 @@ export default async function DashboardPage() {
     case "FINANCE":
       redirect("/finance");
 
+    case "GRE":
+      redirect("/gre")
+
     default:
       return (
         <main>

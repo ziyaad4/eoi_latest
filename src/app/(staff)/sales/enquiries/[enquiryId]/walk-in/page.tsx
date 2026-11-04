@@ -33,6 +33,7 @@ export default async function WalkInPage({ params }: PageProps) {
       id: true,
       enquiryNumber: true,
       assignedStaffId: true,
+      taggedById: true,
       customer: {
         select: {
           fullName: true,
@@ -55,12 +56,16 @@ export default async function WalkInPage({ params }: PageProps) {
     notFound();
   }
 
-  const isOwner = enquiry.assignedStaffId === staff.id;
+const isOwner = enquiry.assignedStaffId === staff.id;
 
-  if (!can(staff.role, "enquiry:read:team") && !isOwner) {
-    notFound();
-  }
+const isTagger =
+  staff.role === "GRE" && enquiry.taggedById === staff.id;
 
+const hasTeamAccess = can(staff.role, "enquiry:read:team");
+
+if (!hasTeamAccess && !isOwner && !isTagger) {
+  notFound();
+}
   if (!enquiry.customer.residenceType) {
     notFound();
   }
@@ -70,6 +75,8 @@ export default async function WalkInPage({ params }: PageProps) {
   <main className="min-h-screen bg-gray-50 px-4 py-8">
     <WalkInForm
       enquiryId={enquiry.id}
+      isGre={staff.role === "GRE"}
+
       customer={{
         fullName: enquiry.customer.fullName,
         mobileNumber: enquiry.customer.mobileNumber,

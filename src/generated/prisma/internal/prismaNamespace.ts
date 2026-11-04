@@ -1660,7 +1660,8 @@ export const EnquiryScalarFieldEnum = {
   customerSourceType: 'customerSourceType',
   sourceDetails: 'sourceDetails',
   attendingSmId: 'attendingSmId',
-  lastOtpTaggedAt: 'lastOtpTaggedAt'
+  lastOtpTaggedAt: 'lastOtpTaggedAt',
+  taggedById: 'taggedById'
 } as const
 
 export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeof EnquiryScalarFieldEnum]
@@ -1921,7 +1922,8 @@ export const EnquiryOrderByRelevanceFieldEnum = {
   assignedStaffId: 'assignedStaffId',
   notes: 'notes',
   sourceDetails: 'sourceDetails',
-  attendingSmId: 'attendingSmId'
+  attendingSmId: 'attendingSmId',
+  taggedById: 'taggedById'
 } as const
 
 export type EnquiryOrderByRelevanceFieldEnum = (typeof EnquiryOrderByRelevanceFieldEnum)[keyof typeof EnquiryOrderByRelevanceFieldEnum]

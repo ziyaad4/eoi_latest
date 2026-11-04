@@ -17,11 +17,18 @@ export const permissions = [
   "staff:manage",
   "settings:manage",
   "audit:read",
+  "customer:tag",
 ] as const;
 
 export type Permission = (typeof permissions)[number];
 
 const rolePermissions: Record<StaffRole, Permission[]> = {
+  GRE: [
+    "enquiry:create",
+    "enquiry:read:own",
+    "customer:tag",
+  ],
+
   SALES_EXECUTIVE: [
     "enquiry:create",
     "enquiry:read:own",
@@ -31,6 +38,7 @@ const rolePermissions: Record<StaffRole, Permission[]> = {
     "payment:record",
     "approval:request",
   ],
+
   SALES_MANAGER: [
     "enquiry:create",
     "enquiry:read:own",
@@ -43,11 +51,13 @@ const rolePermissions: Record<StaffRole, Permission[]> = {
     "approval:request",
     "approval:decide",
   ],
+
   FINANCE: [
     "payment:record",
     "payment:realise",
     "refund:approve",
   ],
+
   ADMIN: [...permissions],
 };
 
