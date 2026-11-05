@@ -121,3 +121,13 @@ export type InventoryHold = Prisma.InventoryHoldModel
  * 
  */
 export type WalkInForm = Prisma.WalkInFormModel
+/**
+ * Model InterestedLocation
+ * 
+ */
+export type InterestedLocation = Prisma.InterestedLocationModel
+/**
+ * Model WalkInFormLocation
+ * 
+ */
+export type WalkInFormLocation = Prisma.WalkInFormLocationModel

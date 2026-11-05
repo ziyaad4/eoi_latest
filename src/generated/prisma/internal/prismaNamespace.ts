@@ -412,7 +412,9 @@ export const ModelName = {
   ApprovalRequest: 'ApprovalRequest',
   Offer: 'Offer',
   InventoryHold: 'InventoryHold',
-  WalkInForm: 'WalkInForm'
+  WalkInForm: 'WalkInForm',
+  InterestedLocation: 'InterestedLocation',
+  WalkInFormLocation: 'WalkInFormLocation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -428,7 +430,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "project" | "tower" | "inventoryUnit" | "staffUser" | "session" | "account" | "verification" | "customer" | "enquiry" | "eOI" | "eOILine" | "payment" | "approvalRequest" | "offer" | "inventoryHold" | "walkInForm"
+    modelProps: "project" | "tower" | "inventoryUnit" | "staffUser" | "session" | "account" | "verification" | "customer" | "enquiry" | "eOI" | "eOILine" | "payment" | "approvalRequest" | "offer" | "inventoryHold" | "walkInForm" | "interestedLocation" | "walkInFormLocation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1488,6 +1490,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    InterestedLocation: {
+      payload: Prisma.$InterestedLocationPayload<ExtArgs>
+      fields: Prisma.InterestedLocationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InterestedLocationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterestedLocationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InterestedLocationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterestedLocationPayload>
+        }
+        findFirst: {
+          args: Prisma.InterestedLocationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterestedLocationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InterestedLocationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterestedLocationPayload>
+        }
+        findMany: {
+          args: Prisma.InterestedLocationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterestedLocationPayload>[]
+        }
+        create: {
+          args: Prisma.InterestedLocationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterestedLocationPayload>
+        }
+        createMany: {
+          args: Prisma.InterestedLocationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.InterestedLocationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterestedLocationPayload>
+        }
+        update: {
+          args: Prisma.InterestedLocationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterestedLocationPayload>
+        }
+        deleteMany: {
+          args: Prisma.InterestedLocationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InterestedLocationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.InterestedLocationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterestedLocationPayload>
+        }
+        aggregate: {
+          args: Prisma.InterestedLocationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInterestedLocation>
+        }
+        groupBy: {
+          args: Prisma.InterestedLocationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InterestedLocationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InterestedLocationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InterestedLocationCountAggregateOutputType> | number
+        }
+      }
+    }
+    WalkInFormLocation: {
+      payload: Prisma.$WalkInFormLocationPayload<ExtArgs>
+      fields: Prisma.WalkInFormLocationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WalkInFormLocationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormLocationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WalkInFormLocationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormLocationPayload>
+        }
+        findFirst: {
+          args: Prisma.WalkInFormLocationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormLocationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WalkInFormLocationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormLocationPayload>
+        }
+        findMany: {
+          args: Prisma.WalkInFormLocationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormLocationPayload>[]
+        }
+        create: {
+          args: Prisma.WalkInFormLocationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormLocationPayload>
+        }
+        createMany: {
+          args: Prisma.WalkInFormLocationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.WalkInFormLocationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormLocationPayload>
+        }
+        update: {
+          args: Prisma.WalkInFormLocationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormLocationPayload>
+        }
+        deleteMany: {
+          args: Prisma.WalkInFormLocationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WalkInFormLocationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.WalkInFormLocationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalkInFormLocationPayload>
+        }
+        aggregate: {
+          args: Prisma.WalkInFormLocationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWalkInFormLocation>
+        }
+        groupBy: {
+          args: Prisma.WalkInFormLocationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WalkInFormLocationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WalkInFormLocationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WalkInFormLocationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1811,6 +1945,29 @@ export const WalkInFormScalarFieldEnum = {
 export type WalkInFormScalarFieldEnum = (typeof WalkInFormScalarFieldEnum)[keyof typeof WalkInFormScalarFieldEnum]
 
 
+export const InterestedLocationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  city: 'city',
+  state: 'state',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InterestedLocationScalarFieldEnum = (typeof InterestedLocationScalarFieldEnum)[keyof typeof InterestedLocationScalarFieldEnum]
+
+
+export const WalkInFormLocationScalarFieldEnum = {
+  id: 'id',
+  walkInFormId: 'walkInFormId',
+  locationId: 'locationId',
+  createdAt: 'createdAt'
+} as const
+
+export type WalkInFormLocationScalarFieldEnum = (typeof WalkInFormLocationScalarFieldEnum)[keyof typeof WalkInFormLocationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2024,6 +2181,25 @@ export const WalkInFormOrderByRelevanceFieldEnum = {
 } as const
 
 export type WalkInFormOrderByRelevanceFieldEnum = (typeof WalkInFormOrderByRelevanceFieldEnum)[keyof typeof WalkInFormOrderByRelevanceFieldEnum]
+
+
+export const InterestedLocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  city: 'city',
+  state: 'state'
+} as const
+
+export type InterestedLocationOrderByRelevanceFieldEnum = (typeof InterestedLocationOrderByRelevanceFieldEnum)[keyof typeof InterestedLocationOrderByRelevanceFieldEnum]
+
+
+export const WalkInFormLocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  walkInFormId: 'walkInFormId',
+  locationId: 'locationId'
+} as const
+
+export type WalkInFormLocationOrderByRelevanceFieldEnum = (typeof WalkInFormLocationOrderByRelevanceFieldEnum)[keyof typeof WalkInFormLocationOrderByRelevanceFieldEnum]
 
 
 
@@ -2352,6 +2528,8 @@ export type GlobalOmitConfig = {
   offer?: Prisma.OfferOmit
   inventoryHold?: Prisma.InventoryHoldOmit
   walkInForm?: Prisma.WalkInFormOmit
+  interestedLocation?: Prisma.InterestedLocationOmit
+  walkInFormLocation?: Prisma.WalkInFormLocationOmit
 }
 
 /* Types for Logging */

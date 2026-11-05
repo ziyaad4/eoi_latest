@@ -19,6 +19,14 @@ type WalkInFormProps = {
   };
 };
 
+type InterestedLocation = {
+  id: string;
+  name: string;
+  city: string;
+  state: string;
+  isActive: boolean;
+};
+
 type FormData = {
   professionWithCompany: string;
   dateOfBirth: string;
@@ -83,6 +91,9 @@ export default function WalkInForm({
   
 
   const [form, setForm] = useState<FormData>(initialForm);
+  const [availableLocations, setAvailableLocations] = useState<InterestedLocation[]>([]);
+  const [selectedLocationIds, setSelectedLocationIds] = useState<string[]>([]);
+  const [locationSearch, setLocationSearch] = useState("");
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
   const [saveStatus, setSaveStatus] = useState("Loading...");
@@ -90,6 +101,7 @@ export default function WalkInForm({
   const [notification, setNotification] = useState("");
   const [notificationType, setNotificationType] =
     useState<"success" | "error">("success");
+  const [pinCodeStatus, setPinCodeStatus] = useState("");
 
   const revision = useRef(0);
 
@@ -107,6 +119,26 @@ export default function WalkInForm({
 
         const result = await response.json();
         const saved = result.form;
+        if (!cancelled) {
+          const savedLocationDetails =
+            saved?.selectedLocations?.map(
+              (item: { location: InterestedLocation }) => item.location
+            ) ?? [];
+
+          const locationMap = new Map<string, InterestedLocation>(
+            [
+              ...(result.availableLocations ?? []),
+              ...savedLocationDetails,
+            ].map((location: InterestedLocation) => [location.id, location] as const)
+          );
+
+          setAvailableLocations(Array.from(locationMap.values()));
+          setSelectedLocationIds(
+            saved?.selectedLocations?.map(
+              (item: { locationId: string }) => item.locationId
+            ) ?? []
+          );
+        }
 
         if (cancelled) return;
 
@@ -154,6 +186,69 @@ export default function WalkInForm({
     };
   }, [enquiryId]);
 
+  // Look up the PIN code after the user enters all six digits.
+  useEffect(() => {
+    if (!isLoaded || isNRI) return;
+
+    const pinCode = form.pinCode.trim();
+
+    if (!pinCode) {
+      setPinCodeStatus("");
+      return;
+    }
+
+    // Keep previously saved or manually corrected City and State values.
+    if (form.city.trim() && form.state.trim()) {
+      return;
+    }
+
+    if (!/^\d{6}$/.test(pinCode)) {
+      setPinCodeStatus("Enter a 6-digit PIN code.");
+      return;
+    }
+
+    const controller = new AbortController();
+
+    const timer = setTimeout(async () => {
+      setPinCodeStatus("Looking up PIN code...");
+
+      try {
+        const response = await fetch(
+          `/api/postal-pincode/${pinCode}`,
+          { signal: controller.signal }
+        );
+        const result = await response.json();
+
+        if (!response.ok) {
+          setPinCodeStatus(
+            result.message || "Unable to find this PIN code."
+          );
+          return;
+        }
+
+        setForm((previous) => ({
+          ...previous,
+          city: result.city,
+          state: result.state,
+        }));
+        revision.current += 1;
+        setHasChanges(true);
+        setSaveStatus("Unsaved changes");
+        setPinCodeStatus("City and State filled automatically. You can edit them if needed.");
+      } catch (error) {
+        if (controller.signal.aborted) return;
+
+        console.error("PIN code lookup error:", error);
+        setPinCodeStatus("Lookup failed. Please enter City and State manually.");
+      }
+    }, 400);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [form.pinCode, form.city, form.state, isLoaded, isNRI]);
+
   // Update form fields
   function updateField(field: keyof FormData, value: string) {
     revision.current += 1;
@@ -161,11 +256,26 @@ export default function WalkInForm({
     setForm((previous) => ({
       ...previous,
       [field]: value,
+      ...(field === "pinCode" ? { city: "", state: "" } : {}),
     }));
 
     setHasChanges(true);
     setSaveStatus("Unsaved changes");
   }
+
+  function updateSelectedLocations(locationId: string) {
+  revision.current += 1;
+
+  setSelectedLocationIds((previous) =>
+    previous.includes(locationId)
+      ? previous.filter((id) => id !== locationId)
+      : [...previous, locationId]
+  );
+
+  setHasChanges(true);
+  setSaveStatus("Unsaved changes");
+}
+
 
   // Save draft manually
   async function handleSaveDraft() {
@@ -181,7 +291,10 @@ export default function WalkInForm({
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+  ...form,
+  selectedLocationIds,
+}),
       });
 
       const result = await response.json();
@@ -222,7 +335,10 @@ export default function WalkInForm({
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(form),
+          body: JSON.stringify({
+  ...form,
+  selectedLocationIds,
+}),
         });
 
         if (!response.ok) {
@@ -242,8 +358,14 @@ export default function WalkInForm({
     }, 1000);
 
     return () => clearTimeout(timer);
-  }, [form, enquiryId, isLoaded, hasChanges, isSubmitting]);
-
+}, [
+  form,
+  selectedLocationIds,
+  enquiryId,
+  isLoaded,
+  hasChanges,
+  isSubmitting,
+]);
   // Submit form
   async function handleSubmit() {
     if (!isLoaded || isSubmitting) return;
@@ -254,8 +376,10 @@ export default function WalkInForm({
       missingFields.push("Date of Birth or Age");
     }
 
-    if (!isNRI && !form.pinCode.trim()) {
-      missingFields.push("Pin Code");
+    if (!isNRI && !/^\d{6}$/.test(form.pinCode.trim())) {
+      missingFields.push(
+        form.pinCode.trim() ? "Valid 6-digit Pin Code" : "Pin Code"
+      );
     }
 
     if (isNRI && !form.nriAlternativeMobile.trim()) {
@@ -287,7 +411,10 @@ export default function WalkInForm({
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+  ...form,
+  selectedLocationIds,
+}),
       });
 
       const result = await response.json();
@@ -335,6 +462,18 @@ export default function WalkInForm({
 
   const labelClass =
     "mb-1.5 block text-sm font-medium text-gray-700";
+
+  const filteredLocations = availableLocations.filter((location) => {
+    const isVisible = location.isActive || selectedLocationIds.includes(location.id);
+    const searchText = locationSearch.trim().toLowerCase();
+    const matchesSearch =
+      !searchText ||
+      `${location.name} ${location.city} ${location.state}`
+        .toLowerCase()
+        .includes(searchText);
+
+    return isVisible && matchesSearch;
+  });
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -500,16 +639,29 @@ export default function WalkInForm({
             <div>
               <label className={labelClass}>Pin Code *</label>
               <input
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]{6}"
                 className={inputClass}
                 value={form.pinCode}
-                onChange={(e) => updateField("pinCode", e.target.value)}
-                maxLength={10}
+                onChange={(e) =>
+                  updateField(
+                    "pinCode",
+                    e.target.value.replace(/\D/g, "").slice(0, 6)
+                  )
+                }
+                maxLength={6}
                 disabled={!isLoaded || isSubmitting}
               />
+              {pinCodeStatus && (
+                <p className="mt-1.5 text-xs text-gray-500" role="status">
+                  {pinCodeStatus}
+                </p>
+              )}
             </div>
 
             <div>
-              <label className={labelClass}>City</label>
+              <label className={labelClass}>City / District</label>
               <input
                 className={inputClass}
                 value={form.city}
@@ -717,15 +869,50 @@ export default function WalkInForm({
             <label className={labelClass}>
               Other Locations Interested In
             </label>
-            <textarea
-              rows={2}
+            <input
+              type="search"
               className={inputClass}
-              value={form.otherLocations}
-              onChange={(e) =>
-                updateField("otherLocations", e.target.value)
-              }
+              placeholder="Search by location, city or state..."
+              value={locationSearch}
+              onChange={(e) => setLocationSearch(e.target.value)}
               disabled={!isLoaded || isSubmitting}
             />
+
+            <div className="mt-3 max-h-64 space-y-2 overflow-y-auto rounded-lg border border-gray-200 p-3">
+              {filteredLocations.length > 0 ? (
+                filteredLocations.map((location) => (
+                  <label
+                    key={location.id}
+                    className="flex cursor-pointer items-start gap-3 rounded-md p-2 hover:bg-gray-50"
+                  >
+                    <input
+                      type="checkbox"
+                      className="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                      checked={selectedLocationIds.includes(location.id)}
+                      onChange={() => updateSelectedLocations(location.id)}
+                      disabled={!isLoaded || isSubmitting}
+                    />
+                    <span className="text-sm text-gray-700">
+                      <span className="font-medium">{location.name}</span>
+                      <span className="block text-xs text-gray-500">
+                        {location.city}, {location.state}
+                        {!location.isActive ? " · Inactive (previously selected)" : ""}
+                      </span>
+                    </span>
+                  </label>
+                ))
+              ) : (
+                <p className="p-2 text-sm text-gray-500">
+                  {availableLocations.length === 0
+                    ? "No active locations have been added yet."
+                    : "No matching locations found."}
+                </p>
+              )}
+            </div>
+
+            <p className="mt-2 text-xs text-gray-500">
+              {selectedLocationIds.length} location(s) selected. You can select multiple locations.
+            </p>
           </div>
         </div>
       </section>

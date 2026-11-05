@@ -1,0 +1,103 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
+
+import { getCurrentStaff } from "../../../../lib/current-staff";
+import { can } from "../../../../lib/permissions";
+import { prisma } from "../../../../lib/prisma";
+
+export const instant = false;
+
+export default async function MyEnquiriesPage() {
+  await connection();
+
+  const staff = await getCurrentStaff();
+  if (!staff) redirect("/");
+
+  if (!can(staff.role, "enquiry:read:own")) {
+    redirect("/dashboard");
+  }
+
+  const enquiries = await prisma.enquiry.findMany({
+    where: { assignedStaffId: staff.id },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      enquiryNumber: true,
+      status: true,
+      source: true,
+      createdAt: true,
+      walkInForm: { select: { status: true } },
+      customer: {
+        select: {
+          fullName: true,
+          mobileNumber: true,
+          residenceType: true,
+        },
+      },
+      project: { select: { code: true, name: true } },
+      _count: { select: { eois: true } },
+    },
+  });
+
+  return (
+    <main className="sales-dashboard manager-dashboard">
+      <Link href="/sales" className="finance-back-link">← Sales overview</Link>
+      <p className="sales-eyebrow">SALES WORKSPACE</p>
+      <h1>My enquiries</h1>
+      <p className="sales-subtitle">
+        Track your assigned customers, open their enquiry details and complete their Walk-in Forms.
+      </p>
+
+      <div className="manager-list">
+        {enquiries.map((enquiry) => (
+          <article className="manager-list-card" key={enquiry.id}>
+            <div className="manager-list-heading">
+              <div>
+                <p className="manager-list-kicker">{enquiry.enquiryNumber}</p>
+                <h2>{enquiry.customer.fullName}</h2>
+              </div>
+              <span className="manager-status">{enquiry.status.replaceAll("_", " ")}</span>
+            </div>
+
+            <dl>
+              <div><dt>Mobile</dt><dd>{enquiry.customer.mobileNumber}</dd></div>
+              <div><dt>Project</dt><dd>{enquiry.project.code} — {enquiry.project.name}</dd></div>
+              <div><dt>Source</dt><dd>{enquiry.source.replaceAll("_", " ")}</dd></div>
+              <div><dt>EOIs</dt><dd>{enquiry._count.eois}</dd></div>
+              <div><dt>Created</dt><dd>{enquiry.createdAt.toLocaleDateString("en-IN")}</dd></div>
+            </dl>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href={`/sales/enquiries/${enquiry.id}`} className="sales-workflow-link">
+                Open enquiry →
+              </Link>
+              {enquiry.customer.residenceType ? (
+                <Link
+                  href={`/sales/enquiries/${enquiry.id}/walk-in`}
+                  className="sales-workflow-link"
+                >
+                  {!enquiry.walkInForm
+                    ? "Open Walk-in Form →"
+                    : enquiry.walkInForm.status === "COMPLETED"
+                      ? "View Walk-in Form →"
+                      : "Continue Walk-in Form →"}
+                </Link>
+              ) : (
+                <span className="text-sm text-gray-500">
+                  Walk-in Form unavailable — customer residence type is missing
+                </span>
+              )}
+            </div>
+          </article>
+        ))}
+        {enquiries.length === 0 && (
+          <section className="new-enquiry-empty">
+            <strong>No assigned enquiries yet</strong>
+            <p>Enquiries assigned to you will appear here.</p>
+          </section>
+        )}
+      </div>
+    </main>
+  );
+}

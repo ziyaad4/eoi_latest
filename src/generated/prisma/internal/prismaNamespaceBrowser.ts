@@ -66,7 +66,9 @@ export const ModelName = {
   ApprovalRequest: 'ApprovalRequest',
   Offer: 'Offer',
   InventoryHold: 'InventoryHold',
-  WalkInForm: 'WalkInForm'
+  WalkInForm: 'WalkInForm',
+  InterestedLocation: 'InterestedLocation',
+  WalkInFormLocation: 'WalkInFormLocation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -369,6 +371,29 @@ export const WalkInFormScalarFieldEnum = {
 export type WalkInFormScalarFieldEnum = (typeof WalkInFormScalarFieldEnum)[keyof typeof WalkInFormScalarFieldEnum]
 
 
+export const InterestedLocationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  city: 'city',
+  state: 'state',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InterestedLocationScalarFieldEnum = (typeof InterestedLocationScalarFieldEnum)[keyof typeof InterestedLocationScalarFieldEnum]
+
+
+export const WalkInFormLocationScalarFieldEnum = {
+  id: 'id',
+  walkInFormId: 'walkInFormId',
+  locationId: 'locationId',
+  createdAt: 'createdAt'
+} as const
+
+export type WalkInFormLocationScalarFieldEnum = (typeof WalkInFormLocationScalarFieldEnum)[keyof typeof WalkInFormLocationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -582,4 +607,23 @@ export const WalkInFormOrderByRelevanceFieldEnum = {
 } as const
 
 export type WalkInFormOrderByRelevanceFieldEnum = (typeof WalkInFormOrderByRelevanceFieldEnum)[keyof typeof WalkInFormOrderByRelevanceFieldEnum]
+
+
+export const InterestedLocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  city: 'city',
+  state: 'state'
+} as const
+
+export type InterestedLocationOrderByRelevanceFieldEnum = (typeof InterestedLocationOrderByRelevanceFieldEnum)[keyof typeof InterestedLocationOrderByRelevanceFieldEnum]
+
+
+export const WalkInFormLocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  walkInFormId: 'walkInFormId',
+  locationId: 'locationId'
+} as const
+
+export type WalkInFormLocationOrderByRelevanceFieldEnum = (typeof WalkInFormLocationOrderByRelevanceFieldEnum)[keyof typeof WalkInFormLocationOrderByRelevanceFieldEnum]
 

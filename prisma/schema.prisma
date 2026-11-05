@@ -475,6 +475,40 @@ model WalkInForm {
   enquiry   Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  selectedLocations WalkInFormLocation[]
 
   @@index([status])
 }
+
+
+model InterestedLocation {
+  id        String   @id @default(cuid())
+  name      String   @db.VarChar(191)
+  city      String   @db.VarChar(100)
+  state     String   @db.VarChar(100)
+  isActive  Boolean  @default(true)
+
+  walkInForms WalkInFormLocation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([name, city, state])
+  @@index([isActive])
+}
+
+model WalkInFormLocation {
+  id           String @id @default(cuid())
+  walkInFormId String
+  locationId   String
+
+  walkInForm WalkInForm       @relation(fields: [walkInFormId], references: [id], onDelete: Cascade)
+  location   InterestedLocation @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@unique([walkInFormId, locationId])
+  @@index([locationId])
+}
+
+

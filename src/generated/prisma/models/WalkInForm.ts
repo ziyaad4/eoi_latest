@@ -349,6 +349,7 @@ export type WalkInFormWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"WalkInForm"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WalkInForm"> | Date | string
   enquiry?: Prisma.XOR<Prisma.EnquiryScalarRelationFilter, Prisma.EnquiryWhereInput>
+  selectedLocations?: Prisma.WalkInFormLocationListRelationFilter
 }
 
 export type WalkInFormOrderByWithRelationInput = {
@@ -374,6 +375,7 @@ export type WalkInFormOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   enquiry?: Prisma.EnquiryOrderByWithRelationInput
+  selectedLocations?: Prisma.WalkInFormLocationOrderByRelationAggregateInput
   _relevance?: Prisma.WalkInFormOrderByRelevanceInput
 }
 
@@ -403,6 +405,7 @@ export type WalkInFormWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"WalkInForm"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WalkInForm"> | Date | string
   enquiry?: Prisma.XOR<Prisma.EnquiryScalarRelationFilter, Prisma.EnquiryWhereInput>
+  selectedLocations?: Prisma.WalkInFormLocationListRelationFilter
 }, "id" | "enquiryId">
 
 export type WalkInFormOrderByWithAggregationInput = {
@@ -483,6 +486,7 @@ export type WalkInFormCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   enquiry: Prisma.EnquiryCreateNestedOneWithoutWalkInFormInput
+  selectedLocations?: Prisma.WalkInFormLocationCreateNestedManyWithoutWalkInFormInput
 }
 
 export type WalkInFormUncheckedCreateInput = {
@@ -507,6 +511,7 @@ export type WalkInFormUncheckedCreateInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  selectedLocations?: Prisma.WalkInFormLocationUncheckedCreateNestedManyWithoutWalkInFormInput
 }
 
 export type WalkInFormUpdateInput = {
@@ -531,6 +536,7 @@ export type WalkInFormUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enquiry?: Prisma.EnquiryUpdateOneRequiredWithoutWalkInFormNestedInput
+  selectedLocations?: Prisma.WalkInFormLocationUpdateManyWithoutWalkInFormNestedInput
 }
 
 export type WalkInFormUncheckedUpdateInput = {
@@ -555,6 +561,7 @@ export type WalkInFormUncheckedUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  selectedLocations?: Prisma.WalkInFormLocationUncheckedUpdateManyWithoutWalkInFormNestedInput
 }
 
 export type WalkInFormCreateManyInput = {
@@ -721,6 +728,11 @@ export type WalkInFormSumOrderByAggregateInput = {
   investmentAmount?: Prisma.SortOrder
 }
 
+export type WalkInFormScalarRelationFilter = {
+  is?: Prisma.WalkInFormWhereInput
+  isNot?: Prisma.WalkInFormWhereInput
+}
+
 export type WalkInFormCreateNestedOneWithoutEnquiryInput = {
   create?: Prisma.XOR<Prisma.WalkInFormCreateWithoutEnquiryInput, Prisma.WalkInFormUncheckedCreateWithoutEnquiryInput>
   connectOrCreate?: Prisma.WalkInFormCreateOrConnectWithoutEnquiryInput
@@ -757,6 +769,20 @@ export type EnumWalkInFormStatusFieldUpdateOperationsInput = {
   set?: $Enums.WalkInFormStatus
 }
 
+export type WalkInFormCreateNestedOneWithoutSelectedLocationsInput = {
+  create?: Prisma.XOR<Prisma.WalkInFormCreateWithoutSelectedLocationsInput, Prisma.WalkInFormUncheckedCreateWithoutSelectedLocationsInput>
+  connectOrCreate?: Prisma.WalkInFormCreateOrConnectWithoutSelectedLocationsInput
+  connect?: Prisma.WalkInFormWhereUniqueInput
+}
+
+export type WalkInFormUpdateOneRequiredWithoutSelectedLocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.WalkInFormCreateWithoutSelectedLocationsInput, Prisma.WalkInFormUncheckedCreateWithoutSelectedLocationsInput>
+  connectOrCreate?: Prisma.WalkInFormCreateOrConnectWithoutSelectedLocationsInput
+  upsert?: Prisma.WalkInFormUpsertWithoutSelectedLocationsInput
+  connect?: Prisma.WalkInFormWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WalkInFormUpdateToOneWithWhereWithoutSelectedLocationsInput, Prisma.WalkInFormUpdateWithoutSelectedLocationsInput>, Prisma.WalkInFormUncheckedUpdateWithoutSelectedLocationsInput>
+}
+
 export type WalkInFormCreateWithoutEnquiryInput = {
   id?: string
   professionWithCompany?: string | null
@@ -778,6 +804,7 @@ export type WalkInFormCreateWithoutEnquiryInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  selectedLocations?: Prisma.WalkInFormLocationCreateNestedManyWithoutWalkInFormInput
 }
 
 export type WalkInFormUncheckedCreateWithoutEnquiryInput = {
@@ -801,6 +828,7 @@ export type WalkInFormUncheckedCreateWithoutEnquiryInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  selectedLocations?: Prisma.WalkInFormLocationUncheckedCreateNestedManyWithoutWalkInFormInput
 }
 
 export type WalkInFormCreateOrConnectWithoutEnquiryInput = {
@@ -840,6 +868,7 @@ export type WalkInFormUpdateWithoutEnquiryInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  selectedLocations?: Prisma.WalkInFormLocationUpdateManyWithoutWalkInFormNestedInput
 }
 
 export type WalkInFormUncheckedUpdateWithoutEnquiryInput = {
@@ -863,8 +892,150 @@ export type WalkInFormUncheckedUpdateWithoutEnquiryInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  selectedLocations?: Prisma.WalkInFormLocationUncheckedUpdateManyWithoutWalkInFormNestedInput
 }
 
+export type WalkInFormCreateWithoutSelectedLocationsInput = {
+  id?: string
+  professionWithCompany?: string | null
+  dateOfBirth?: Date | string | null
+  age?: number | null
+  address?: string | null
+  pinCode?: string | null
+  city?: string | null
+  state?: string | null
+  nriAlternativeMobile?: string | null
+  internationalMarket?: string | null
+  investmentAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  purposeOfBuying?: string | null
+  possessionTimeline?: string | null
+  realEstateType?: string | null
+  typology?: string | null
+  otherLocations?: string | null
+  status?: $Enums.WalkInFormStatus
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enquiry: Prisma.EnquiryCreateNestedOneWithoutWalkInFormInput
+}
+
+export type WalkInFormUncheckedCreateWithoutSelectedLocationsInput = {
+  id?: string
+  enquiryId: string
+  professionWithCompany?: string | null
+  dateOfBirth?: Date | string | null
+  age?: number | null
+  address?: string | null
+  pinCode?: string | null
+  city?: string | null
+  state?: string | null
+  nriAlternativeMobile?: string | null
+  internationalMarket?: string | null
+  investmentAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  purposeOfBuying?: string | null
+  possessionTimeline?: string | null
+  realEstateType?: string | null
+  typology?: string | null
+  otherLocations?: string | null
+  status?: $Enums.WalkInFormStatus
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type WalkInFormCreateOrConnectWithoutSelectedLocationsInput = {
+  where: Prisma.WalkInFormWhereUniqueInput
+  create: Prisma.XOR<Prisma.WalkInFormCreateWithoutSelectedLocationsInput, Prisma.WalkInFormUncheckedCreateWithoutSelectedLocationsInput>
+}
+
+export type WalkInFormUpsertWithoutSelectedLocationsInput = {
+  update: Prisma.XOR<Prisma.WalkInFormUpdateWithoutSelectedLocationsInput, Prisma.WalkInFormUncheckedUpdateWithoutSelectedLocationsInput>
+  create: Prisma.XOR<Prisma.WalkInFormCreateWithoutSelectedLocationsInput, Prisma.WalkInFormUncheckedCreateWithoutSelectedLocationsInput>
+  where?: Prisma.WalkInFormWhereInput
+}
+
+export type WalkInFormUpdateToOneWithWhereWithoutSelectedLocationsInput = {
+  where?: Prisma.WalkInFormWhereInput
+  data: Prisma.XOR<Prisma.WalkInFormUpdateWithoutSelectedLocationsInput, Prisma.WalkInFormUncheckedUpdateWithoutSelectedLocationsInput>
+}
+
+export type WalkInFormUpdateWithoutSelectedLocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  professionWithCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nriAlternativeMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internationalMarket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  investmentAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  purposeOfBuying?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  possessionTimeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  realEstateType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otherLocations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumWalkInFormStatusFieldUpdateOperationsInput | $Enums.WalkInFormStatus
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enquiry?: Prisma.EnquiryUpdateOneRequiredWithoutWalkInFormNestedInput
+}
+
+export type WalkInFormUncheckedUpdateWithoutSelectedLocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  enquiryId?: Prisma.StringFieldUpdateOperationsInput | string
+  professionWithCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nriAlternativeMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internationalMarket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  investmentAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  purposeOfBuying?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  possessionTimeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  realEstateType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otherLocations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumWalkInFormStatusFieldUpdateOperationsInput | $Enums.WalkInFormStatus
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type WalkInFormCountOutputType
+ */
+
+export type WalkInFormCountOutputType = {
+  selectedLocations: number
+}
+
+export type WalkInFormCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  selectedLocations?: boolean | WalkInFormCountOutputTypeCountSelectedLocationsArgs
+}
+
+/**
+ * WalkInFormCountOutputType without action
+ */
+export type WalkInFormCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WalkInFormCountOutputType
+   */
+  select?: Prisma.WalkInFormCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * WalkInFormCountOutputType without action
+ */
+export type WalkInFormCountOutputTypeCountSelectedLocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WalkInFormLocationWhereInput
+}
 
 
 export type WalkInFormSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -890,6 +1061,8 @@ export type WalkInFormSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   enquiry?: boolean | Prisma.EnquiryDefaultArgs<ExtArgs>
+  selectedLocations?: boolean | Prisma.WalkInForm$selectedLocationsArgs<ExtArgs>
+  _count?: boolean | Prisma.WalkInFormCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["walkInForm"]>
 
 
@@ -921,12 +1094,15 @@ export type WalkInFormSelectScalar = {
 export type WalkInFormOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "enquiryId" | "professionWithCompany" | "dateOfBirth" | "age" | "address" | "pinCode" | "city" | "state" | "nriAlternativeMobile" | "internationalMarket" | "investmentAmount" | "purposeOfBuying" | "possessionTimeline" | "realEstateType" | "typology" | "otherLocations" | "status" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["walkInForm"]>
 export type WalkInFormInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enquiry?: boolean | Prisma.EnquiryDefaultArgs<ExtArgs>
+  selectedLocations?: boolean | Prisma.WalkInForm$selectedLocationsArgs<ExtArgs>
+  _count?: boolean | Prisma.WalkInFormCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $WalkInFormPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WalkInForm"
   objects: {
     enquiry: Prisma.$EnquiryPayload<ExtArgs>
+    selectedLocations: Prisma.$WalkInFormLocationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1291,6 +1467,7 @@ readonly fields: WalkInFormFieldRefs;
 export interface Prisma__WalkInFormClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   enquiry<T extends Prisma.EnquiryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EnquiryDefaultArgs<ExtArgs>>): Prisma.Prisma__EnquiryClient<runtime.Types.Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  selectedLocations<T extends Prisma.WalkInForm$selectedLocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WalkInForm$selectedLocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WalkInFormLocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1686,6 +1863,30 @@ export type WalkInFormDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many WalkInForms to delete.
    */
   limit?: number
+}
+
+/**
+ * WalkInForm.selectedLocations
+ */
+export type WalkInForm$selectedLocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WalkInFormLocation
+   */
+  select?: Prisma.WalkInFormLocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WalkInFormLocation
+   */
+  omit?: Prisma.WalkInFormLocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WalkInFormLocationInclude<ExtArgs> | null
+  where?: Prisma.WalkInFormLocationWhereInput
+  orderBy?: Prisma.WalkInFormLocationOrderByWithRelationInput | Prisma.WalkInFormLocationOrderByWithRelationInput[]
+  cursor?: Prisma.WalkInFormLocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WalkInFormLocationScalarFieldEnum | Prisma.WalkInFormLocationScalarFieldEnum[]
 }
 
 /**

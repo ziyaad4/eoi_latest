@@ -5,6 +5,7 @@ import { getCurrentStaff } from "../../../lib/current-staff";
 export const instant = false;
 const workflow = [
   { title: "New enquiry", description: "Capture a customer and understand what they are looking for.", href: "/sales/enquiries/new", action: "Create enquiry", icon: "＋", group: "Start here" },
+  { title: "My enquiries", description: "Review assigned customers and complete their Walk-in Forms.", href: "/sales/enquiries", action: "View enquiries", icon: "▤", group: "Manage sales" },
   { title: "Payments", description: "Generate payment links and record offline instruments for finance review.", href: "/sales/payments", action: "Manage payments", icon: "₹", group: "Manage sales" },
   { title: "My EOIs", description: "Follow each expression of interest from submission to payment and flat selection.", href: "/sales/eois", action: "View EOIs", icon: "▤", group: "Manage sales" },
   { title: "Flat selection", description: "Choose available inventory after payment has been realised.", href: "/sales/eois", action: "Find eligible EOIs", icon: "⌂", group: "Manage sales" },

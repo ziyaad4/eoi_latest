@@ -36,6 +36,11 @@ export default async function EnquiryDetailPage({
       source: true,
       status: true,
       notes: true,
+      walkInForm: {
+        select: {
+          status: true,
+        },
+      },
       createdAt: true,
       customer: {
         select: {
@@ -43,6 +48,7 @@ export default async function EnquiryDetailPage({
           mobileNumber: true,
           email: true,
           mobileVerified: true,
+          residenceType: true,
         },
       },
       project: {
@@ -166,9 +172,21 @@ export default async function EnquiryDetailPage({
           <p className="mt-1 whitespace-pre-wrap">
             {enquiry.notes || "No notes added"}
           </p>
-          <div className="mt-6 border-t border-gray-200 pt-5">
-  <CreateEoiButton enquiryId={enquiry.id} />
-</div>
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gray-200 pt-5">
+            {enquiry.customer.residenceType && (
+              <Link
+                href={`/sales/enquiries/${enquiry.id}/walk-in`}
+                className="inline-flex items-center justify-center rounded-lg border border-blue-700 px-4 py-2 text-sm font-medium text-blue-700 transition hover:bg-blue-50"
+              >
+                {!enquiry.walkInForm
+                  ? "Open Walk-in Form"
+                  : enquiry.walkInForm.status === "COMPLETED"
+                    ? "View Walk-in Form"
+                    : "Continue Walk-in Form"}
+              </Link>
+            )}
+            <CreateEoiButton enquiryId={enquiry.id} />
+          </div>
         </div>
       </div>
     </main>

@@ -45,6 +45,7 @@ const navigation: Record<StaffRole, Group[]> = {
   SALES_EXECUTIVE: [
     { label: "Workspace", items: [{ label: "Overview", href: "/sales", icon: "home" }] },
     { label: "Sales pipeline", items: [
+      { label: "My enquiries", href: "/sales/enquiries", icon: "document" },
       { label: "My EOIs", href: "/sales/eois", icon: "document" },
       { label: "Payments", href: "/sales/payments", icon: "rupee" },
       { label: "Approvals", href: "/sales/approvals", icon: "check" },
@@ -59,6 +60,7 @@ const navigation: Record<StaffRole, Group[]> = {
       { label: "Approvals queue", href: "/sales/manager/approvals", icon: "check" },
     ]},
     { label: "Sales pipeline", items: [
+      { label: "My enquiries", href: "/sales/enquiries", icon: "document" },
       { label: "Payments", href: "/sales/payments", icon: "rupee" },
       { label: "Request approval", href: "/sales/approvals", icon: "arrow-up-right" },
     ]},

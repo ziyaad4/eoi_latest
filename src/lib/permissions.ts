@@ -16,6 +16,7 @@ export const permissions = [
   "approval:decide",
   "staff:manage",
   "settings:manage",
+  "locations:manage",
   "audit:read",
   "customer:tag",
 ] as const;

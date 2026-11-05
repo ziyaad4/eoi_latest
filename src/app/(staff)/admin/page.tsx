@@ -115,6 +115,12 @@ export default async function AdminPage() {
             <p>Manage availability, holds, and sold units.</p>
           </Link>
 
+        <Link className="action-card" href="/admin/locations">
+          <span>Locations</span>
+          <strong>Manage interested locations</strong>
+          <p>Maintain locations available in Walk-in Forms.</p>
+        </Link>
+
           <Link className="action-card" href="/admin/settings">
             <span>Settings</span>
             <strong>Configure business rules</strong>

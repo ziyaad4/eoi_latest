@@ -2,6 +2,7 @@
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import InventoryCsvActions from "./InventoryCsvActions";
+import ProjectTowerFields from "./ProjectTowerFields";
 
 import {
   ProjectStatus,
@@ -229,30 +230,11 @@ export default async function PropertyManagementPage({
           <h2>Add inventory unit</h2>
 
           <form action={createInventoryUnit}>
-            <label htmlFor="unit-project">Property</label>
-            <select
-              id="unit-project"
-              name="projectId"
-              defaultValue=""
-              required
-            >
-              <option value="" disabled>Select property</option>
-              {properties.map((property) => (
-                <option key={property.id} value={property.id}>
-                  {property.name} ({property.code})
-                </option>
-              ))}
-            </select>
-
-            <label htmlFor="unit-tower">Tower</label>
-            <select id="unit-tower" name="towerId" defaultValue="">
-              <option value="">No tower / not applicable</option>
-              {towers.map((tower) => (
-                <option key={tower.id} value={tower.id}>
-                  {tower.project.name} — {tower.name} ({tower.code})
-                </option>
-              ))}
-            </select>
+            <ProjectTowerFields
+              projects={properties}
+              towers={towers}
+              idPrefix="unit"
+            />
 
             <label htmlFor="unit-code">Unit number</label>
             <input
@@ -414,37 +396,13 @@ export default async function PropertyManagementPage({
                           value={unit.id}
                         />
 
-                        <label htmlFor={`edit-project-${unit.id}`}>
-                          Property
-                        </label>
-                        <select
-                          id={`edit-project-${unit.id}`}
-                          name="projectId"
-                          defaultValue={unit.projectId}
-                          required
-                        >
-                          {properties.map((property) => (
-                            <option key={property.id} value={property.id}>
-                              {property.name} ({property.code})
-                            </option>
-                          ))}
-                        </select>
-
-                        <label htmlFor={`edit-tower-${unit.id}`}>
-                          Tower
-                        </label>
-                        <select
-                          id={`edit-tower-${unit.id}`}
-                          name="towerId"
-                          defaultValue={unit.towerId ?? ""}
-                        >
-                          <option value="">No tower / not applicable</option>
-                          {towers.map((tower) => (
-                            <option key={tower.id} value={tower.id}>
-                              {tower.project.name} — {tower.name} ({tower.code})
-                            </option>
-                          ))}
-                        </select>
+                        <ProjectTowerFields
+                          projects={properties}
+                          towers={towers}
+                          initialProjectId={unit.projectId}
+                          initialTowerId={unit.towerId}
+                          idPrefix={`edit-${unit.id}`}
+                        />
 
                         <label htmlFor={`edit-code-${unit.id}`}>
                           Unit number

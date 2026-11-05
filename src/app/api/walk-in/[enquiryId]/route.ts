@@ -10,6 +10,54 @@ type RouteParams = {
   params: Promise<{ enquiryId: string }>;
 };
 
+async function getValidatedSelectedLocationIds(
+  enquiryId: string,
+  body: Record<string, unknown>
+): Promise<string[] | undefined | null> {
+  if (!Object.prototype.hasOwnProperty.call(body, "selectedLocationIds")) {
+    return undefined;
+  }
+
+  const value = body.selectedLocationIds;
+
+  if (
+    !Array.isArray(value) ||
+    !value.every((id): id is string => typeof id === "string" && id.length > 0) ||
+    new Set(value).size !== value.length
+  ) {
+    return null;
+  }
+
+  const ids = value as string[];
+
+  if (ids.length === 0) return [];
+
+  const existingForm = await prisma.walkInForm.findUnique({
+    where: { enquiryId },
+    select: {
+      selectedLocations: {
+        select: { locationId: true },
+      },
+    },
+  });
+
+  const previouslySelectedIds =
+    existingForm?.selectedLocations.map((item) => item.locationId) ?? [];
+
+  const validLocations = await prisma.interestedLocation.findMany({
+    where: {
+      id: { in: ids },
+      OR: [
+        { isActive: true },
+        { id: { in: previouslySelectedIds } },
+      ],
+    },
+    select: { id: true },
+  });
+
+  return validLocations.length === ids.length ? ids : null;
+}
+
 export async function GET(
   _request: NextRequest,
   { params }: RouteParams
@@ -30,14 +78,33 @@ export async function GET(
     const enquiry = await prisma.enquiry.findUnique({
       where: { id: enquiryId },
       select: {
-        id: true,
-        assignedStaffId: true,
-        taggedById: true,
-        customer: {
-          select: { residenceType: true },
+  id: true,
+  assignedStaffId: true,
+  taggedById: true,
+  customer: {
+    select: {
+      residenceType: true,
+    },
+  },
+  walkInForm: {
+    include: {
+      selectedLocations: {
+        select: {
+          locationId: true,
+          location: {
+            select: {
+              id: true,
+              name: true,
+              city: true,
+              state: true,
+              isActive: true,
+            },
+          },
         },
-        walkInForm: true,
       },
+    },
+  },
+},
     });
 
     if (!enquiry) {
@@ -61,9 +128,28 @@ if (!hasTeamAccess && !isOwner && !isTagger) {
   );
 }
 
-    return NextResponse.json({
-      form: enquiry.walkInForm,
-    });
+    const availableLocations = await prisma.interestedLocation.findMany({
+  where: {
+    isActive: true,
+  },
+  select: {
+    id: true,
+    name: true,
+    city: true,
+    state: true,
+    isActive: true,
+  },
+  orderBy: [
+    { state: "asc" },
+    { city: "asc" },
+    { name: "asc" },
+  ],
+});
+
+return NextResponse.json({
+  form: enquiry.walkInForm,
+  availableLocations,
+});
   } catch (error) {
     console.error("Walk-in form GET error:", error);
 
@@ -122,6 +208,18 @@ if (!hasTeamAccess && !isOwner && !isTagger) {
     { status: 403 }
   );
 }
+
+    const selectedLocationIds = await getValidatedSelectedLocationIds(
+      enquiryId,
+      body
+    );
+
+    if (selectedLocationIds === null) {
+      return NextResponse.json(
+        { message: "Invalid or inactive interested location selected." },
+        { status: 400 }
+      );
+    }
 
     const allowedFields = [
       "professionWithCompany",
@@ -217,13 +315,38 @@ if (!hasTeamAccess && !isOwner && !isTagger) {
       }
     }
 
-    const form = await prisma.walkInForm.upsert({
-      where: { enquiryId },
-      create: {
-        enquiryId,
-        ...data,
-      },
-      update: data,
+    const form = await prisma.$transaction(async (tx) => {
+      const savedForm = await tx.walkInForm.upsert({
+        where: { enquiryId },
+        create: {
+          enquiryId,
+          ...data,
+        },
+        update: data,
+      });
+
+      if (selectedLocationIds !== undefined) {
+        await tx.walkInFormLocation.deleteMany({
+          where: {
+            walkInFormId: savedForm.id,
+            ...(selectedLocationIds.length > 0
+              ? { locationId: { notIn: selectedLocationIds } }
+              : {}),
+          },
+        });
+
+        if (selectedLocationIds.length > 0) {
+          await tx.walkInFormLocation.createMany({
+            data: selectedLocationIds.map((locationId) => ({
+              walkInFormId: savedForm.id,
+              locationId,
+            })),
+            skipDuplicates: true,
+          });
+        }
+      }
+
+      return savedForm;
     });
 
     return NextResponse.json({
@@ -293,6 +416,18 @@ if (!hasTeamAccess && !isOwner && !isTagger) {
   );
 }
 
+    const selectedLocationIds = await getValidatedSelectedLocationIds(
+      enquiryId,
+      body
+    );
+
+    if (selectedLocationIds === null) {
+      return NextResponse.json(
+        { message: "Invalid or inactive interested location selected." },
+        { status: 400 }
+      );
+    }
+
     const residenceType = enquiry.customer.residenceType;
 
     if (!residenceType) {
@@ -308,8 +443,12 @@ if (!hasTeamAccess && !isOwner && !isTagger) {
       requiredFields.push("Date of Birth");
     }
 
-    if (residenceType !== "NRI" && !body.pinCode?.trim()) {
-      requiredFields.push("Pin Code");
+    if (residenceType !== "NRI") {
+      if (!body.pinCode?.trim()) {
+        requiredFields.push("Pin Code");
+      } else if (!/^\d{6}$/.test(body.pinCode.trim())) {
+        requiredFields.push("Valid 6-digit Pin Code");
+      }
     }
 
     if (residenceType === "NRI" && !body.nriAlternativeMobile?.trim()) {
@@ -405,13 +544,38 @@ if (age < 0 || age > 120) {
       completedAt: new Date(),
     };
 
-    const form = await prisma.walkInForm.upsert({
-      where: { enquiryId },
-      create: {
-        enquiryId,
-        ...formData,
-      },
-      update: formData,
+    const form = await prisma.$transaction(async (tx) => {
+      const savedForm = await tx.walkInForm.upsert({
+        where: { enquiryId },
+        create: {
+          enquiryId,
+          ...formData,
+        },
+        update: formData,
+      });
+
+      if (selectedLocationIds !== undefined) {
+        await tx.walkInFormLocation.deleteMany({
+          where: {
+            walkInFormId: savedForm.id,
+            ...(selectedLocationIds.length > 0
+              ? { locationId: { notIn: selectedLocationIds } }
+              : {}),
+          },
+        });
+
+        if (selectedLocationIds.length > 0) {
+          await tx.walkInFormLocation.createMany({
+            data: selectedLocationIds.map((locationId) => ({
+              walkInFormId: savedForm.id,
+              locationId,
+            })),
+            skipDuplicates: true,
+          });
+        }
+      }
+
+      return savedForm;
     });
 
     return NextResponse.json({
