@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState, useTransition } from "react";
 import { saveFlatSelection } from "./actions";
 import styles from "./FlatSelectionClient.module.css";
@@ -158,15 +157,6 @@ export default function FlatSelectionClient({
   return (
     <main className={styles.page}>
       <header className={styles.customerHeader}>
-        <Image
-          src="/login/aqua-central-lake.jpg"
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 1240px"
-          className={styles.headerImage}
-        />
-        <div className={styles.headerTint} />
         <div className={styles.customerIdentity}>
           <div className={styles.avatar} aria-hidden="true">
             {customerName.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
@@ -337,12 +327,7 @@ export default function FlatSelectionClient({
             </div>
           ) : (
             <div className={styles.selectionPrompt}>
-              <span className={styles.selectionIllustration} aria-hidden="true">
-                <svg viewBox="0 0 64 64">
-                  <path d="M12 52V16a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v36" />
-                  <path d="M8 52h48M22 22h8v9h-8zM36 22h8v9h-8zM27 52V39h10v13" />
-                </svg>
-              </span>
+              <span className={styles.selectionIllustration} aria-hidden="true">⌂</span>
               <strong>Select a unit to see its details</strong>
               <span>Choose any available tile in the inventory.</span>
             </div>

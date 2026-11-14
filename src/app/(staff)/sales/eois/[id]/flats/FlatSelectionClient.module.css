@@ -1,8 +1,9 @@
 .page {
+  box-sizing: border-box;
   width: 100%;
-  max-width: 1440px;
+  max-width: 1440px !important;
   margin: 0 auto;
-  padding: 28px 34px 56px;
+  padding: 28px 34px 56px !important;
   color: var(--ink);
 }
 
@@ -17,25 +18,22 @@
   padding: 28px 30px;
   border: 1px solid rgba(255,255,255,.18);
   border-radius: var(--radius-lg);
-  background: #173d3d;
+  background: #173d3d url("/login/aqua-central-lake.jpg") center 55% / cover no-repeat;
   color: #fff;
   isolation: isolate;
 }
 
-.headerImage {
-  z-index: -2;
-  object-fit: cover;
-  object-position: center 55%;
-}
-
-.headerTint {
+.customerHeader::before {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: rgba(7, 38, 40, .5);
+  background: rgba(7, 38, 40, .56);
+  content: "";
 }
 
 .customerIdentity {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-width: 0;
   align-items: center;
@@ -96,6 +94,8 @@
 }
 
 .paidChip {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   min-height: 32px;
   flex: 0 0 auto;
