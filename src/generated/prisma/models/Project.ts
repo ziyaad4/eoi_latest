@@ -234,8 +234,20 @@ export type ProjectWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   towers?: Prisma.TowerListRelationFilter
   units?: Prisma.InventoryUnitListRelationFilter
+  unitTypes?: Prisma.UnitTypeListRelationFilter
+  eoiAmounts?: Prisma.EoiAmountListRelationFilter
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestListRelationFilter
   enquiries?: Prisma.EnquiryListRelationFilter
   eois?: Prisma.EOIListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
+  allotmentSchedules?: Prisma.AllotmentScheduleListRelationFilter
+  allotmentSettings?: Prisma.XOR<Prisma.ProjectSettingsNullableScalarRelationFilter, Prisma.ProjectSettingsWhereInput> | null
+  staffAccess?: Prisma.ProjectStaffAccessListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
+  projectCharges?: Prisma.ProjectChargeListRelationFilter
+  discountOptions?: Prisma.DiscountOptionListRelationFilter
+  paymentPlans?: Prisma.ProjectPaymentPlanListRelationFilter
+  promoCodes?: Prisma.PromoCodeListRelationFilter
 }
 
 export type ProjectOrderByWithRelationInput = {
@@ -248,8 +260,20 @@ export type ProjectOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   towers?: Prisma.TowerOrderByRelationAggregateInput
   units?: Prisma.InventoryUnitOrderByRelationAggregateInput
+  unitTypes?: Prisma.UnitTypeOrderByRelationAggregateInput
+  eoiAmounts?: Prisma.EoiAmountOrderByRelationAggregateInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestOrderByRelationAggregateInput
   enquiries?: Prisma.EnquiryOrderByRelationAggregateInput
   eois?: Prisma.EOIOrderByRelationAggregateInput
+  offers?: Prisma.OfferOrderByRelationAggregateInput
+  allotmentSchedules?: Prisma.AllotmentScheduleOrderByRelationAggregateInput
+  allotmentSettings?: Prisma.ProjectSettingsOrderByWithRelationInput
+  staffAccess?: Prisma.ProjectStaffAccessOrderByRelationAggregateInput
+  auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  projectCharges?: Prisma.ProjectChargeOrderByRelationAggregateInput
+  discountOptions?: Prisma.DiscountOptionOrderByRelationAggregateInput
+  paymentPlans?: Prisma.ProjectPaymentPlanOrderByRelationAggregateInput
+  promoCodes?: Prisma.PromoCodeOrderByRelationAggregateInput
   _relevance?: Prisma.ProjectOrderByRelevanceInput
 }
 
@@ -266,8 +290,20 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   towers?: Prisma.TowerListRelationFilter
   units?: Prisma.InventoryUnitListRelationFilter
+  unitTypes?: Prisma.UnitTypeListRelationFilter
+  eoiAmounts?: Prisma.EoiAmountListRelationFilter
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestListRelationFilter
   enquiries?: Prisma.EnquiryListRelationFilter
   eois?: Prisma.EOIListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
+  allotmentSchedules?: Prisma.AllotmentScheduleListRelationFilter
+  allotmentSettings?: Prisma.XOR<Prisma.ProjectSettingsNullableScalarRelationFilter, Prisma.ProjectSettingsWhereInput> | null
+  staffAccess?: Prisma.ProjectStaffAccessListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
+  projectCharges?: Prisma.ProjectChargeListRelationFilter
+  discountOptions?: Prisma.DiscountOptionListRelationFilter
+  paymentPlans?: Prisma.ProjectPaymentPlanListRelationFilter
+  promoCodes?: Prisma.PromoCodeListRelationFilter
 }, "id" | "code">
 
 export type ProjectOrderByWithAggregationInput = {
@@ -308,8 +344,20 @@ export type ProjectCreateInput = {
   updatedAt?: Date | string
   towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
   units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
   eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateInput = {
@@ -322,8 +370,20 @@ export type ProjectUncheckedCreateInput = {
   updatedAt?: Date | string
   towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
   units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUpdateInput = {
@@ -336,8 +396,20 @@ export type ProjectUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
   units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
   enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
   eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateInput = {
@@ -350,8 +422,20 @@ export type ProjectUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
   units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
   eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyInput = {
@@ -433,6 +517,11 @@ export type ProjectScalarRelationFilter = {
   isNot?: Prisma.ProjectWhereInput
 }
 
+export type ProjectNullableScalarRelationFilter = {
+  is?: Prisma.ProjectWhereInput | null
+  isNot?: Prisma.ProjectWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -509,6 +598,176 @@ export type ProjectUpdateOneRequiredWithoutEoisNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutEoisInput, Prisma.ProjectUpdateWithoutEoisInput>, Prisma.ProjectUncheckedUpdateWithoutEoisInput>
 }
 
+export type ProjectCreateNestedOneWithoutOffersInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutOffersInput, Prisma.ProjectUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutOffersInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutOffersInput, Prisma.ProjectUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutOffersInput
+  upsert?: Prisma.ProjectUpsertWithoutOffersInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutOffersInput, Prisma.ProjectUpdateWithoutOffersInput>, Prisma.ProjectUncheckedUpdateWithoutOffersInput>
+}
+
+export type ProjectCreateNestedOneWithoutAllotmentSchedulesInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAllotmentSchedulesInput, Prisma.ProjectUncheckedCreateWithoutAllotmentSchedulesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAllotmentSchedulesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutAllotmentSchedulesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAllotmentSchedulesInput, Prisma.ProjectUncheckedCreateWithoutAllotmentSchedulesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAllotmentSchedulesInput
+  upsert?: Prisma.ProjectUpsertWithoutAllotmentSchedulesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutAllotmentSchedulesInput, Prisma.ProjectUpdateWithoutAllotmentSchedulesInput>, Prisma.ProjectUncheckedUpdateWithoutAllotmentSchedulesInput>
+}
+
+export type ProjectCreateNestedOneWithoutAllotmentSettingsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAllotmentSettingsInput, Prisma.ProjectUncheckedCreateWithoutAllotmentSettingsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAllotmentSettingsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutAllotmentSettingsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAllotmentSettingsInput, Prisma.ProjectUncheckedCreateWithoutAllotmentSettingsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAllotmentSettingsInput
+  upsert?: Prisma.ProjectUpsertWithoutAllotmentSettingsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutAllotmentSettingsInput, Prisma.ProjectUpdateWithoutAllotmentSettingsInput>, Prisma.ProjectUncheckedUpdateWithoutAllotmentSettingsInput>
+}
+
+export type ProjectCreateNestedOneWithoutStaffAccessInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutStaffAccessInput, Prisma.ProjectUncheckedCreateWithoutStaffAccessInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutStaffAccessInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutStaffAccessNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutStaffAccessInput, Prisma.ProjectUncheckedCreateWithoutStaffAccessInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutStaffAccessInput
+  upsert?: Prisma.ProjectUpsertWithoutStaffAccessInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutStaffAccessInput, Prisma.ProjectUpdateWithoutStaffAccessInput>, Prisma.ProjectUncheckedUpdateWithoutStaffAccessInput>
+}
+
+export type ProjectCreateNestedOneWithoutAuditLogsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAuditLogsInput, Prisma.ProjectUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAuditLogsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneWithoutAuditLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAuditLogsInput, Prisma.ProjectUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAuditLogsInput
+  upsert?: Prisma.ProjectUpsertWithoutAuditLogsInput
+  disconnect?: Prisma.ProjectWhereInput | boolean
+  delete?: Prisma.ProjectWhereInput | boolean
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.ProjectUpdateWithoutAuditLogsInput>, Prisma.ProjectUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type ProjectCreateNestedOneWithoutProjectChargesInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutProjectChargesInput, Prisma.ProjectUncheckedCreateWithoutProjectChargesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutProjectChargesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutProjectChargesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutProjectChargesInput, Prisma.ProjectUncheckedCreateWithoutProjectChargesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutProjectChargesInput
+  upsert?: Prisma.ProjectUpsertWithoutProjectChargesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutProjectChargesInput, Prisma.ProjectUpdateWithoutProjectChargesInput>, Prisma.ProjectUncheckedUpdateWithoutProjectChargesInput>
+}
+
+export type ProjectCreateNestedOneWithoutDiscountOptionsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutDiscountOptionsInput, Prisma.ProjectUncheckedCreateWithoutDiscountOptionsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutDiscountOptionsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutDiscountOptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutDiscountOptionsInput, Prisma.ProjectUncheckedCreateWithoutDiscountOptionsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutDiscountOptionsInput
+  upsert?: Prisma.ProjectUpsertWithoutDiscountOptionsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutDiscountOptionsInput, Prisma.ProjectUpdateWithoutDiscountOptionsInput>, Prisma.ProjectUncheckedUpdateWithoutDiscountOptionsInput>
+}
+
+export type ProjectCreateNestedOneWithoutPaymentPlansInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPaymentPlansInput, Prisma.ProjectUncheckedCreateWithoutPaymentPlansInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPaymentPlansInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutPaymentPlansNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPaymentPlansInput, Prisma.ProjectUncheckedCreateWithoutPaymentPlansInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPaymentPlansInput
+  upsert?: Prisma.ProjectUpsertWithoutPaymentPlansInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutPaymentPlansInput, Prisma.ProjectUpdateWithoutPaymentPlansInput>, Prisma.ProjectUncheckedUpdateWithoutPaymentPlansInput>
+}
+
+export type ProjectCreateNestedOneWithoutPromoCodesInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPromoCodesInput, Prisma.ProjectUncheckedCreateWithoutPromoCodesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPromoCodesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutPromoCodesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPromoCodesInput, Prisma.ProjectUncheckedCreateWithoutPromoCodesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPromoCodesInput
+  upsert?: Prisma.ProjectUpsertWithoutPromoCodesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutPromoCodesInput, Prisma.ProjectUpdateWithoutPromoCodesInput>, Prisma.ProjectUncheckedUpdateWithoutPromoCodesInput>
+}
+
+export type ProjectCreateNestedOneWithoutUnitTypesInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutUnitTypesInput, Prisma.ProjectUncheckedCreateWithoutUnitTypesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutUnitTypesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutUnitTypesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutUnitTypesInput, Prisma.ProjectUncheckedCreateWithoutUnitTypesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutUnitTypesInput
+  upsert?: Prisma.ProjectUpsertWithoutUnitTypesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutUnitTypesInput, Prisma.ProjectUpdateWithoutUnitTypesInput>, Prisma.ProjectUncheckedUpdateWithoutUnitTypesInput>
+}
+
+export type ProjectCreateNestedOneWithoutEoiAmountsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutEoiAmountsInput, Prisma.ProjectUncheckedCreateWithoutEoiAmountsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutEoiAmountsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutEoiAmountsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutEoiAmountsInput, Prisma.ProjectUncheckedCreateWithoutEoiAmountsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutEoiAmountsInput
+  upsert?: Prisma.ProjectUpsertWithoutEoiAmountsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutEoiAmountsInput, Prisma.ProjectUpdateWithoutEoiAmountsInput>, Prisma.ProjectUncheckedUpdateWithoutEoiAmountsInput>
+}
+
+export type ProjectCreateNestedOneWithoutEoiAmountChangeRequestsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutEoiAmountChangeRequestsInput, Prisma.ProjectUncheckedCreateWithoutEoiAmountChangeRequestsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutEoiAmountChangeRequestsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutEoiAmountChangeRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutEoiAmountChangeRequestsInput, Prisma.ProjectUncheckedCreateWithoutEoiAmountChangeRequestsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutEoiAmountChangeRequestsInput
+  upsert?: Prisma.ProjectUpsertWithoutEoiAmountChangeRequestsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutEoiAmountChangeRequestsInput, Prisma.ProjectUpdateWithoutEoiAmountChangeRequestsInput>, Prisma.ProjectUncheckedUpdateWithoutEoiAmountChangeRequestsInput>
+}
+
 export type ProjectCreateWithoutTowersInput = {
   id?: string
   code: string
@@ -518,8 +777,20 @@ export type ProjectCreateWithoutTowersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
   eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutTowersInput = {
@@ -531,8 +802,20 @@ export type ProjectUncheckedCreateWithoutTowersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutTowersInput = {
@@ -560,8 +843,20 @@ export type ProjectUpdateWithoutTowersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
   enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
   eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutTowersInput = {
@@ -573,8 +868,20 @@ export type ProjectUncheckedUpdateWithoutTowersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
   eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutUnitsInput = {
@@ -586,8 +893,20 @@ export type ProjectCreateWithoutUnitsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
   eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutUnitsInput = {
@@ -599,8 +918,20 @@ export type ProjectUncheckedCreateWithoutUnitsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutUnitsInput = {
@@ -628,8 +959,20 @@ export type ProjectUpdateWithoutUnitsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
   enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
   eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutUnitsInput = {
@@ -641,8 +984,20 @@ export type ProjectUncheckedUpdateWithoutUnitsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
   eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutEnquiriesInput = {
@@ -655,7 +1010,19 @@ export type ProjectCreateWithoutEnquiriesInput = {
   updatedAt?: Date | string
   towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
   units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
   eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutEnquiriesInput = {
@@ -668,7 +1035,19 @@ export type ProjectUncheckedCreateWithoutEnquiriesInput = {
   updatedAt?: Date | string
   towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
   units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutEnquiriesInput = {
@@ -697,7 +1076,19 @@ export type ProjectUpdateWithoutEnquiriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
   units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
   eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutEnquiriesInput = {
@@ -710,7 +1101,19 @@ export type ProjectUncheckedUpdateWithoutEnquiriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
   units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
   eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutEoisInput = {
@@ -723,7 +1126,19 @@ export type ProjectCreateWithoutEoisInput = {
   updatedAt?: Date | string
   towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
   units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutEoisInput = {
@@ -736,7 +1151,19 @@ export type ProjectUncheckedCreateWithoutEoisInput = {
   updatedAt?: Date | string
   towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
   units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutEoisInput = {
@@ -765,7 +1192,19 @@ export type ProjectUpdateWithoutEoisInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
   units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
   enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutEoisInput = {
@@ -778,7 +1217,1411 @@ export type ProjectUncheckedUpdateWithoutEoisInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
   units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutOffersInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutOffersInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutOffersInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutOffersInput, Prisma.ProjectUncheckedCreateWithoutOffersInput>
+}
+
+export type ProjectUpsertWithoutOffersInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutOffersInput, Prisma.ProjectUncheckedUpdateWithoutOffersInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutOffersInput, Prisma.ProjectUncheckedCreateWithoutOffersInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutOffersInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutOffersInput, Prisma.ProjectUncheckedUpdateWithoutOffersInput>
+}
+
+export type ProjectUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutAllotmentSchedulesInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutAllotmentSchedulesInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutAllotmentSchedulesInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutAllotmentSchedulesInput, Prisma.ProjectUncheckedCreateWithoutAllotmentSchedulesInput>
+}
+
+export type ProjectUpsertWithoutAllotmentSchedulesInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutAllotmentSchedulesInput, Prisma.ProjectUncheckedUpdateWithoutAllotmentSchedulesInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutAllotmentSchedulesInput, Prisma.ProjectUncheckedCreateWithoutAllotmentSchedulesInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutAllotmentSchedulesInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutAllotmentSchedulesInput, Prisma.ProjectUncheckedUpdateWithoutAllotmentSchedulesInput>
+}
+
+export type ProjectUpdateWithoutAllotmentSchedulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutAllotmentSchedulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutAllotmentSettingsInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutAllotmentSettingsInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutAllotmentSettingsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutAllotmentSettingsInput, Prisma.ProjectUncheckedCreateWithoutAllotmentSettingsInput>
+}
+
+export type ProjectUpsertWithoutAllotmentSettingsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutAllotmentSettingsInput, Prisma.ProjectUncheckedUpdateWithoutAllotmentSettingsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutAllotmentSettingsInput, Prisma.ProjectUncheckedCreateWithoutAllotmentSettingsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutAllotmentSettingsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutAllotmentSettingsInput, Prisma.ProjectUncheckedUpdateWithoutAllotmentSettingsInput>
+}
+
+export type ProjectUpdateWithoutAllotmentSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutAllotmentSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutStaffAccessInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutStaffAccessInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutStaffAccessInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutStaffAccessInput, Prisma.ProjectUncheckedCreateWithoutStaffAccessInput>
+}
+
+export type ProjectUpsertWithoutStaffAccessInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutStaffAccessInput, Prisma.ProjectUncheckedUpdateWithoutStaffAccessInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutStaffAccessInput, Prisma.ProjectUncheckedCreateWithoutStaffAccessInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutStaffAccessInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutStaffAccessInput, Prisma.ProjectUncheckedUpdateWithoutStaffAccessInput>
+}
+
+export type ProjectUpdateWithoutStaffAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutStaffAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutAuditLogsInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutAuditLogsInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutAuditLogsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutAuditLogsInput, Prisma.ProjectUncheckedCreateWithoutAuditLogsInput>
+}
+
+export type ProjectUpsertWithoutAuditLogsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutAuditLogsInput, Prisma.ProjectUncheckedUpdateWithoutAuditLogsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutAuditLogsInput, Prisma.ProjectUncheckedCreateWithoutAuditLogsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutAuditLogsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutAuditLogsInput, Prisma.ProjectUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type ProjectUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutProjectChargesInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutProjectChargesInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutProjectChargesInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutProjectChargesInput, Prisma.ProjectUncheckedCreateWithoutProjectChargesInput>
+}
+
+export type ProjectUpsertWithoutProjectChargesInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutProjectChargesInput, Prisma.ProjectUncheckedUpdateWithoutProjectChargesInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutProjectChargesInput, Prisma.ProjectUncheckedCreateWithoutProjectChargesInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutProjectChargesInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutProjectChargesInput, Prisma.ProjectUncheckedUpdateWithoutProjectChargesInput>
+}
+
+export type ProjectUpdateWithoutProjectChargesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutProjectChargesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutDiscountOptionsInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutDiscountOptionsInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutDiscountOptionsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutDiscountOptionsInput, Prisma.ProjectUncheckedCreateWithoutDiscountOptionsInput>
+}
+
+export type ProjectUpsertWithoutDiscountOptionsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutDiscountOptionsInput, Prisma.ProjectUncheckedUpdateWithoutDiscountOptionsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutDiscountOptionsInput, Prisma.ProjectUncheckedCreateWithoutDiscountOptionsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutDiscountOptionsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutDiscountOptionsInput, Prisma.ProjectUncheckedUpdateWithoutDiscountOptionsInput>
+}
+
+export type ProjectUpdateWithoutDiscountOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutDiscountOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutPaymentPlansInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutPaymentPlansInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutPaymentPlansInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPaymentPlansInput, Prisma.ProjectUncheckedCreateWithoutPaymentPlansInput>
+}
+
+export type ProjectUpsertWithoutPaymentPlansInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutPaymentPlansInput, Prisma.ProjectUncheckedUpdateWithoutPaymentPlansInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPaymentPlansInput, Prisma.ProjectUncheckedCreateWithoutPaymentPlansInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutPaymentPlansInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutPaymentPlansInput, Prisma.ProjectUncheckedUpdateWithoutPaymentPlansInput>
+}
+
+export type ProjectUpdateWithoutPaymentPlansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutPaymentPlansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutPromoCodesInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutPromoCodesInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutPromoCodesInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPromoCodesInput, Prisma.ProjectUncheckedCreateWithoutPromoCodesInput>
+}
+
+export type ProjectUpsertWithoutPromoCodesInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutPromoCodesInput, Prisma.ProjectUncheckedUpdateWithoutPromoCodesInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPromoCodesInput, Prisma.ProjectUncheckedCreateWithoutPromoCodesInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutPromoCodesInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutPromoCodesInput, Prisma.ProjectUncheckedUpdateWithoutPromoCodesInput>
+}
+
+export type ProjectUpdateWithoutPromoCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutPromoCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutUnitTypesInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutUnitTypesInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutUnitTypesInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutUnitTypesInput, Prisma.ProjectUncheckedCreateWithoutUnitTypesInput>
+}
+
+export type ProjectUpsertWithoutUnitTypesInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutUnitTypesInput, Prisma.ProjectUncheckedUpdateWithoutUnitTypesInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutUnitTypesInput, Prisma.ProjectUncheckedCreateWithoutUnitTypesInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutUnitTypesInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutUnitTypesInput, Prisma.ProjectUncheckedUpdateWithoutUnitTypesInput>
+}
+
+export type ProjectUpdateWithoutUnitTypesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutUnitTypesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutEoiAmountsInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutEoiAmountsInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutEoiAmountsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutEoiAmountsInput, Prisma.ProjectUncheckedCreateWithoutEoiAmountsInput>
+}
+
+export type ProjectUpsertWithoutEoiAmountsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutEoiAmountsInput, Prisma.ProjectUncheckedUpdateWithoutEoiAmountsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutEoiAmountsInput, Prisma.ProjectUncheckedCreateWithoutEoiAmountsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutEoiAmountsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutEoiAmountsInput, Prisma.ProjectUncheckedUpdateWithoutEoiAmountsInput>
+}
+
+export type ProjectUpdateWithoutEoiAmountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutEoiAmountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutEoiAmountChangeRequestsInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutEoiAmountChangeRequestsInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutEoiAmountChangeRequestsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutEoiAmountChangeRequestsInput, Prisma.ProjectUncheckedCreateWithoutEoiAmountChangeRequestsInput>
+}
+
+export type ProjectUpsertWithoutEoiAmountChangeRequestsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutEoiAmountChangeRequestsInput, Prisma.ProjectUncheckedUpdateWithoutEoiAmountChangeRequestsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutEoiAmountChangeRequestsInput, Prisma.ProjectUncheckedCreateWithoutEoiAmountChangeRequestsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutEoiAmountChangeRequestsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutEoiAmountChangeRequestsInput, Prisma.ProjectUncheckedUpdateWithoutEoiAmountChangeRequestsInput>
+}
+
+export type ProjectUpdateWithoutEoiAmountChangeRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutEoiAmountChangeRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 
@@ -789,15 +2632,37 @@ export type ProjectUncheckedUpdateWithoutEoisInput = {
 export type ProjectCountOutputType = {
   towers: number
   units: number
+  unitTypes: number
+  eoiAmounts: number
+  eoiAmountChangeRequests: number
   enquiries: number
   eois: number
+  offers: number
+  allotmentSchedules: number
+  staffAccess: number
+  auditLogs: number
+  projectCharges: number
+  discountOptions: number
+  paymentPlans: number
+  promoCodes: number
 }
 
 export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   towers?: boolean | ProjectCountOutputTypeCountTowersArgs
   units?: boolean | ProjectCountOutputTypeCountUnitsArgs
+  unitTypes?: boolean | ProjectCountOutputTypeCountUnitTypesArgs
+  eoiAmounts?: boolean | ProjectCountOutputTypeCountEoiAmountsArgs
+  eoiAmountChangeRequests?: boolean | ProjectCountOutputTypeCountEoiAmountChangeRequestsArgs
   enquiries?: boolean | ProjectCountOutputTypeCountEnquiriesArgs
   eois?: boolean | ProjectCountOutputTypeCountEoisArgs
+  offers?: boolean | ProjectCountOutputTypeCountOffersArgs
+  allotmentSchedules?: boolean | ProjectCountOutputTypeCountAllotmentSchedulesArgs
+  staffAccess?: boolean | ProjectCountOutputTypeCountStaffAccessArgs
+  auditLogs?: boolean | ProjectCountOutputTypeCountAuditLogsArgs
+  projectCharges?: boolean | ProjectCountOutputTypeCountProjectChargesArgs
+  discountOptions?: boolean | ProjectCountOutputTypeCountDiscountOptionsArgs
+  paymentPlans?: boolean | ProjectCountOutputTypeCountPaymentPlansArgs
+  promoCodes?: boolean | ProjectCountOutputTypeCountPromoCodesArgs
 }
 
 /**
@@ -827,6 +2692,27 @@ export type ProjectCountOutputTypeCountUnitsArgs<ExtArgs extends runtime.Types.E
 /**
  * ProjectCountOutputType without action
  */
+export type ProjectCountOutputTypeCountUnitTypesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UnitTypeWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountEoiAmountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EoiAmountWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountEoiAmountChangeRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EoiAmountChangeRequestWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
 export type ProjectCountOutputTypeCountEnquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EnquiryWhereInput
 }
@@ -836,6 +2722,62 @@ export type ProjectCountOutputTypeCountEnquiriesArgs<ExtArgs extends runtime.Typ
  */
 export type ProjectCountOutputTypeCountEoisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EOIWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountAllotmentSchedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AllotmentScheduleWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountStaffAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectStaffAccessWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountProjectChargesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectChargeWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountDiscountOptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DiscountOptionWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountPaymentPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectPaymentPlanWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountPromoCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PromoCodeWhereInput
 }
 
 
@@ -849,8 +2791,20 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   towers?: boolean | Prisma.Project$towersArgs<ExtArgs>
   units?: boolean | Prisma.Project$unitsArgs<ExtArgs>
+  unitTypes?: boolean | Prisma.Project$unitTypesArgs<ExtArgs>
+  eoiAmounts?: boolean | Prisma.Project$eoiAmountsArgs<ExtArgs>
+  eoiAmountChangeRequests?: boolean | Prisma.Project$eoiAmountChangeRequestsArgs<ExtArgs>
   enquiries?: boolean | Prisma.Project$enquiriesArgs<ExtArgs>
   eois?: boolean | Prisma.Project$eoisArgs<ExtArgs>
+  offers?: boolean | Prisma.Project$offersArgs<ExtArgs>
+  allotmentSchedules?: boolean | Prisma.Project$allotmentSchedulesArgs<ExtArgs>
+  allotmentSettings?: boolean | Prisma.Project$allotmentSettingsArgs<ExtArgs>
+  staffAccess?: boolean | Prisma.Project$staffAccessArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.Project$auditLogsArgs<ExtArgs>
+  projectCharges?: boolean | Prisma.Project$projectChargesArgs<ExtArgs>
+  discountOptions?: boolean | Prisma.Project$discountOptionsArgs<ExtArgs>
+  paymentPlans?: boolean | Prisma.Project$paymentPlansArgs<ExtArgs>
+  promoCodes?: boolean | Prisma.Project$promoCodesArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
@@ -870,8 +2824,20 @@ export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   towers?: boolean | Prisma.Project$towersArgs<ExtArgs>
   units?: boolean | Prisma.Project$unitsArgs<ExtArgs>
+  unitTypes?: boolean | Prisma.Project$unitTypesArgs<ExtArgs>
+  eoiAmounts?: boolean | Prisma.Project$eoiAmountsArgs<ExtArgs>
+  eoiAmountChangeRequests?: boolean | Prisma.Project$eoiAmountChangeRequestsArgs<ExtArgs>
   enquiries?: boolean | Prisma.Project$enquiriesArgs<ExtArgs>
   eois?: boolean | Prisma.Project$eoisArgs<ExtArgs>
+  offers?: boolean | Prisma.Project$offersArgs<ExtArgs>
+  allotmentSchedules?: boolean | Prisma.Project$allotmentSchedulesArgs<ExtArgs>
+  allotmentSettings?: boolean | Prisma.Project$allotmentSettingsArgs<ExtArgs>
+  staffAccess?: boolean | Prisma.Project$staffAccessArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.Project$auditLogsArgs<ExtArgs>
+  projectCharges?: boolean | Prisma.Project$projectChargesArgs<ExtArgs>
+  discountOptions?: boolean | Prisma.Project$discountOptionsArgs<ExtArgs>
+  paymentPlans?: boolean | Prisma.Project$paymentPlansArgs<ExtArgs>
+  promoCodes?: boolean | Prisma.Project$promoCodesArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -880,8 +2846,20 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     towers: Prisma.$TowerPayload<ExtArgs>[]
     units: Prisma.$InventoryUnitPayload<ExtArgs>[]
+    unitTypes: Prisma.$UnitTypePayload<ExtArgs>[]
+    eoiAmounts: Prisma.$EoiAmountPayload<ExtArgs>[]
+    eoiAmountChangeRequests: Prisma.$EoiAmountChangeRequestPayload<ExtArgs>[]
     enquiries: Prisma.$EnquiryPayload<ExtArgs>[]
     eois: Prisma.$EOIPayload<ExtArgs>[]
+    offers: Prisma.$OfferPayload<ExtArgs>[]
+    allotmentSchedules: Prisma.$AllotmentSchedulePayload<ExtArgs>[]
+    allotmentSettings: Prisma.$ProjectSettingsPayload<ExtArgs> | null
+    staffAccess: Prisma.$ProjectStaffAccessPayload<ExtArgs>[]
+    auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    projectCharges: Prisma.$ProjectChargePayload<ExtArgs>[]
+    discountOptions: Prisma.$DiscountOptionPayload<ExtArgs>[]
+    paymentPlans: Prisma.$ProjectPaymentPlanPayload<ExtArgs>[]
+    promoCodes: Prisma.$PromoCodePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1233,8 +3211,20 @@ export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   towers<T extends Prisma.Project$towersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$towersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TowerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   units<T extends Prisma.Project$unitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$unitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryUnitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  unitTypes<T extends Prisma.Project$unitTypesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$unitTypesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UnitTypePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  eoiAmounts<T extends Prisma.Project$eoiAmountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$eoiAmountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EoiAmountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  eoiAmountChangeRequests<T extends Prisma.Project$eoiAmountChangeRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$eoiAmountChangeRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EoiAmountChangeRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   enquiries<T extends Prisma.Project$enquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$enquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eois<T extends Prisma.Project$eoisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$eoisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EOIPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offers<T extends Prisma.Project$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  allotmentSchedules<T extends Prisma.Project$allotmentSchedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$allotmentSchedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AllotmentSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  allotmentSettings<T extends Prisma.Project$allotmentSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$allotmentSettingsArgs<ExtArgs>>): Prisma.Prisma__ProjectSettingsClient<runtime.Types.Result.GetResult<Prisma.$ProjectSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  staffAccess<T extends Prisma.Project$staffAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$staffAccessArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectStaffAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogs<T extends Prisma.Project$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projectCharges<T extends Prisma.Project$projectChargesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$projectChargesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectChargePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  discountOptions<T extends Prisma.Project$discountOptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$discountOptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscountOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  paymentPlans<T extends Prisma.Project$paymentPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$paymentPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPaymentPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  promoCodes<T extends Prisma.Project$promoCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$promoCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PromoCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1667,6 +3657,78 @@ export type Project$unitsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
+ * Project.unitTypes
+ */
+export type Project$unitTypesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UnitType
+   */
+  select?: Prisma.UnitTypeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UnitType
+   */
+  omit?: Prisma.UnitTypeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UnitTypeInclude<ExtArgs> | null
+  where?: Prisma.UnitTypeWhereInput
+  orderBy?: Prisma.UnitTypeOrderByWithRelationInput | Prisma.UnitTypeOrderByWithRelationInput[]
+  cursor?: Prisma.UnitTypeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UnitTypeScalarFieldEnum | Prisma.UnitTypeScalarFieldEnum[]
+}
+
+/**
+ * Project.eoiAmounts
+ */
+export type Project$eoiAmountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EoiAmount
+   */
+  select?: Prisma.EoiAmountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EoiAmount
+   */
+  omit?: Prisma.EoiAmountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EoiAmountInclude<ExtArgs> | null
+  where?: Prisma.EoiAmountWhereInput
+  orderBy?: Prisma.EoiAmountOrderByWithRelationInput | Prisma.EoiAmountOrderByWithRelationInput[]
+  cursor?: Prisma.EoiAmountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EoiAmountScalarFieldEnum | Prisma.EoiAmountScalarFieldEnum[]
+}
+
+/**
+ * Project.eoiAmountChangeRequests
+ */
+export type Project$eoiAmountChangeRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EoiAmountChangeRequest
+   */
+  select?: Prisma.EoiAmountChangeRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EoiAmountChangeRequest
+   */
+  omit?: Prisma.EoiAmountChangeRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EoiAmountChangeRequestInclude<ExtArgs> | null
+  where?: Prisma.EoiAmountChangeRequestWhereInput
+  orderBy?: Prisma.EoiAmountChangeRequestOrderByWithRelationInput | Prisma.EoiAmountChangeRequestOrderByWithRelationInput[]
+  cursor?: Prisma.EoiAmountChangeRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EoiAmountChangeRequestScalarFieldEnum | Prisma.EoiAmountChangeRequestScalarFieldEnum[]
+}
+
+/**
  * Project.enquiries
  */
 export type Project$enquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1712,6 +3774,217 @@ export type Project$eoisArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.EOIScalarFieldEnum | Prisma.EOIScalarFieldEnum[]
+}
+
+/**
+ * Project.offers
+ */
+export type Project$offersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
+}
+
+/**
+ * Project.allotmentSchedules
+ */
+export type Project$allotmentSchedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AllotmentSchedule
+   */
+  select?: Prisma.AllotmentScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AllotmentSchedule
+   */
+  omit?: Prisma.AllotmentScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AllotmentScheduleInclude<ExtArgs> | null
+  where?: Prisma.AllotmentScheduleWhereInput
+  orderBy?: Prisma.AllotmentScheduleOrderByWithRelationInput | Prisma.AllotmentScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.AllotmentScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AllotmentScheduleScalarFieldEnum | Prisma.AllotmentScheduleScalarFieldEnum[]
+}
+
+/**
+ * Project.allotmentSettings
+ */
+export type Project$allotmentSettingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectSettings
+   */
+  select?: Prisma.ProjectSettingsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectSettings
+   */
+  omit?: Prisma.ProjectSettingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectSettingsInclude<ExtArgs> | null
+  where?: Prisma.ProjectSettingsWhereInput
+}
+
+/**
+ * Project.staffAccess
+ */
+export type Project$staffAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectStaffAccess
+   */
+  select?: Prisma.ProjectStaffAccessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectStaffAccess
+   */
+  omit?: Prisma.ProjectStaffAccessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectStaffAccessInclude<ExtArgs> | null
+  where?: Prisma.ProjectStaffAccessWhereInput
+  orderBy?: Prisma.ProjectStaffAccessOrderByWithRelationInput | Prisma.ProjectStaffAccessOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectStaffAccessWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectStaffAccessScalarFieldEnum | Prisma.ProjectStaffAccessScalarFieldEnum[]
+}
+
+/**
+ * Project.auditLogs
+ */
+export type Project$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLog
+   */
+  select?: Prisma.AuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLog
+   */
+  omit?: Prisma.AuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogInclude<ExtArgs> | null
+  where?: Prisma.AuditLogWhereInput
+  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * Project.projectCharges
+ */
+export type Project$projectChargesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectCharge
+   */
+  select?: Prisma.ProjectChargeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectCharge
+   */
+  omit?: Prisma.ProjectChargeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectChargeInclude<ExtArgs> | null
+  where?: Prisma.ProjectChargeWhereInput
+  orderBy?: Prisma.ProjectChargeOrderByWithRelationInput | Prisma.ProjectChargeOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectChargeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectChargeScalarFieldEnum | Prisma.ProjectChargeScalarFieldEnum[]
+}
+
+/**
+ * Project.discountOptions
+ */
+export type Project$discountOptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DiscountOption
+   */
+  select?: Prisma.DiscountOptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DiscountOption
+   */
+  omit?: Prisma.DiscountOptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DiscountOptionInclude<ExtArgs> | null
+  where?: Prisma.DiscountOptionWhereInput
+  orderBy?: Prisma.DiscountOptionOrderByWithRelationInput | Prisma.DiscountOptionOrderByWithRelationInput[]
+  cursor?: Prisma.DiscountOptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DiscountOptionScalarFieldEnum | Prisma.DiscountOptionScalarFieldEnum[]
+}
+
+/**
+ * Project.paymentPlans
+ */
+export type Project$paymentPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectPaymentPlan
+   */
+  select?: Prisma.ProjectPaymentPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectPaymentPlan
+   */
+  omit?: Prisma.ProjectPaymentPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectPaymentPlanInclude<ExtArgs> | null
+  where?: Prisma.ProjectPaymentPlanWhereInput
+  orderBy?: Prisma.ProjectPaymentPlanOrderByWithRelationInput | Prisma.ProjectPaymentPlanOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectPaymentPlanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectPaymentPlanScalarFieldEnum | Prisma.ProjectPaymentPlanScalarFieldEnum[]
+}
+
+/**
+ * Project.promoCodes
+ */
+export type Project$promoCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PromoCode
+   */
+  select?: Prisma.PromoCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PromoCode
+   */
+  omit?: Prisma.PromoCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PromoCodeInclude<ExtArgs> | null
+  where?: Prisma.PromoCodeWhereInput
+  orderBy?: Prisma.PromoCodeOrderByWithRelationInput | Prisma.PromoCodeOrderByWithRelationInput[]
+  cursor?: Prisma.PromoCodeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PromoCodeScalarFieldEnum | Prisma.PromoCodeScalarFieldEnum[]
 }
 
 /**

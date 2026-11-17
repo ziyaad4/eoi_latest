@@ -5,6 +5,7 @@ import Razorpay from "razorpay";
 import { PaymentStatus } from "../../../../generated/prisma/client";
 import { prisma } from "../../../../lib/prisma";
 import { getVerificationSession, isVerificationSession } from "../../../../lib/verification";
+import { sendPaymentReceiptEmail } from "../../../../lib/payment-receipt-email";
 
 export async function POST(request: Request) {
   try {
@@ -54,7 +55,14 @@ export async function POST(request: Request) {
         status: true,
         instrumentType: true,
         gatewayPaymentId: true,
-        eoi: { select: { customerId: true } },
+        eoi: {
+          select: {
+            customerId: true,
+            eoiNumber: true,
+            customer: { select: { fullName: true, email: true } },
+            project: { select: { name: true } },
+          },
+        },
       },
     });
 
@@ -137,6 +145,24 @@ export async function POST(request: Request) {
         return NextResponse.json({ success: true, alreadyPaid: true });
       }
       return NextResponse.json({ error: "Payment state changed. Please check your payment status." }, { status: 409 });
+    }
+
+    if (payment.eoi.customer.email) {
+      try {
+        await sendPaymentReceiptEmail({
+          to: payment.eoi.customer.email,
+          customerName: payment.eoi.customer.fullName,
+          projectName: payment.eoi.project.name,
+          eoiNumber: payment.eoi.eoiNumber,
+          amountPaid: new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(payment.amountDue)),
+          paymentMethod: "Razorpay",
+          paymentReference: paymentId,
+          paidAt: new Date(),
+        });
+      } catch (emailError) {
+        // A mail failure must never reverse or misreport a verified gateway payment.
+        console.error("Payment verified, but receipt email could not be sent:", emailError);
+      }
     }
 
     return NextResponse.json({ success: true });

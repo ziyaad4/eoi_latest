@@ -7,6 +7,7 @@ import {
   isVerificationSession,
 } from "../../../lib/verification";
 import { requestEoiOtp, verifyEoiOtp, submitCustomerEoi } from "./actions";
+import UnitTypePriceSelector from "./UnitTypePriceSelector";
 
 export const instant = false;
 
@@ -26,13 +27,6 @@ function message(error?: string) {
     "payment-exists": "A payment has already been recorded for this EOI.",
   };
   return error ? messages[error] ?? null : null;
-}
-
-function money(value: unknown) {
-  const n = Number(value);
-  return Number.isFinite(n)
-    ? new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(n)
-    : "To be confirmed";
 }
 
 function InvalidLink() {
@@ -72,17 +66,33 @@ export default async function CustomerEoiPage({
       customerId: true,
       customer: { select: { fullName: true, mobileNumber: true, email: true } },
       project: {
-        select: {
-          name: true,
-          code: true,
-          status: true,
-          units: {
-            where: { status: "AVAILABLE" },
-            select: { type: true, areaSqFt: true },
-            distinct: ["type"],
+  select: {
+    name: true,
+    code: true,
+    status: true,
+    unitTypes: {
+      where: { active: true },
+      select: {
+        id: true,
+        name: true,
+        eoiAmounts: {
+          where: {
+            status: "ACTIVE",
+            amountPaise: {
+              gt: 0n,
+            },
+          },
+          select: {
+            id: true,
+            amountPaise: true,
+            version: true,
+            currentForUnitTypeId: true,
           },
         },
       },
+    },
+  },
+},
       payment: { select: { status: true, instrumentType: true } },
     },
   });
@@ -103,13 +113,29 @@ export default async function CustomerEoiPage({
     eoi.customerId,
   );
   const errorMessage = message(query.error);
-  const unitTypes = [...new Set(eoi.project.units.map((unit) => unit.type.trim()).filter(Boolean))].sort();
+const unitTypes = eoi.project.unitTypes
+  .map((unitType) => {
+    const price = unitType.eoiAmounts.find(
+      (amount) => amount.currentForUnitTypeId === unitType.id,
+    );
 
+    if (!price) return null;
+
+    return {
+      id: unitType.id,
+      name: unitType.name,
+      amountPaise: price.amountPaise.toString(),
+      eoiAmountId: price.id,
+      pricingVersion: price.version,
+    };
+  })
+  .filter((unitType) => unitType !== null)
+  .sort((a, b) => a.name.localeCompare(b.name));
   return (
     <main className="eoi-page">
       <div className="portal-brand portal-brand-wide">
-        <span className="portal-brand-mark" aria-hidden="true">E</span>
-        EstateOS
+        <span className="portal-brand-mark" aria-hidden="true">A</span>
+        Arvind SmartSpaces
         <small>Customer portal</small>
       </div>
 
@@ -134,10 +160,7 @@ export default async function CustomerEoiPage({
               <dt className="portal-summary-label">EOI reference</dt>
               <dd className="portal-summary-value">{eoi.eoiNumber}</dd>
             </div>
-            <div>
-              <dt className="portal-summary-label">EOI amount</dt>
-              <dd className="portal-amount">{money(eoi.amount)}</dd>
-            </div>
+
           </dl>
 
           {errorMessage && (
@@ -192,13 +215,7 @@ export default async function CustomerEoiPage({
                 <label className="field"><span className="field-label">Email ID</span><input readOnly value={eoi.customer.email ?? "Not provided"} /></label>
                 <label className="field"><span className="field-label">Alternative email (optional)</span><input name="alternateEmail" form="eoi-submit" type="email" maxLength={191} placeholder="Alternative email" /></label>
                 <label className="field"><span className="field-label">Alternative mobile (optional)</span><input name="alternateMobile" form="eoi-submit" type="tel" inputMode="tel" maxLength={20} placeholder="Alternative mobile" /></label>
-                <label className="field">
-                  <span className="field-label">Preferred apartment size</span>
-                  <select name="preferredUnitType" form="eoi-submit" defaultValue="">
-                    <option value="">Select preference (optional)</option>
-                    {unitTypes.map((type) => <option key={type} value={type}>{type}</option>)}
-                  </select>
-                </label>
+                <UnitTypePriceSelector unitTypes={unitTypes} />
               </div>
 
               <form id="eoi-submit" action={submitCustomerEoi.bind(null, token)} className="eoi-consent-form">

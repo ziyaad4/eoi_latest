@@ -18,6 +18,8 @@ export default async function FinanceDashboardPage() {
   if (!staff) redirect("/");
   if (!can(staff.role, "payment:realise")) notFound();
 
+  const realizedStatuses: EOIStatus[] = [EOIStatus.PAYMENT_REALIZED, EOIStatus.KYC_PENDING, EOIStatus.ALLOTMENT_PENDING, EOIStatus.ALLOTTED];
+
   const [payments, pendingCount, paidCount, failedCount, expiredCount, realizedAggregate] = await Promise.all([
     prisma.payment.findMany({
       orderBy: { createdAt: "desc" },
@@ -32,7 +34,7 @@ export default async function FinanceDashboardPage() {
     prisma.payment.count({ where: { status: PaymentStatus.FAILED } }),
     prisma.payment.count({ where: { status: PaymentStatus.EXPIRED } }),
     prisma.payment.aggregate({
-      where: { eoi: { status: EOIStatus.PAYMENT_REALIZED } },
+      where: { eoi: { status: { in: realizedStatuses } } },
       _sum: { amountPaid: true },
       _count: { id: true },
     }),
@@ -82,7 +84,8 @@ export default async function FinanceDashboardPage() {
         </div>
         <div className="finance-recent-list">
           {payments.map((payment) => {
-            const needsReview = payment.eoi.status !== EOIStatus.PAYMENT_REALIZED &&
+            const paymentRealized = realizedStatuses.includes(payment.eoi.status);
+            const needsReview = !paymentRealized &&
               ((payment.status === PaymentStatus.PENDING && payment.instrumentType !== null) ||
                (payment.status === PaymentStatus.PAID && payment.instrumentType === null));
             return (
@@ -93,7 +96,7 @@ export default async function FinanceDashboardPage() {
                   <p>{payment.eoi.customer.fullName} · {payment.eoi.project.code} — {payment.eoi.project.name}</p>
                 </div>
                 <div className="finance-recent-amount"><span>Amount recorded</span><strong>{money(payment.amountPaid)}</strong></div>
-                <StatusChip status={payment.eoi.status === EOIStatus.PAYMENT_REALIZED ? "PAYMENT_REALIZED" : payment.status} />
+                <StatusChip status={paymentRealized ? payment.eoi.status : payment.status} />
                 {needsReview && <Link className="btn btn-secondary" href="/finance/payments?view=review">Review payment</Link>}
               </article>
             );

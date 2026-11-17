@@ -341,8 +341,12 @@ export default function WalkInForm({
 }),
         });
 
+        const result = await response.json();
+
         if (!response.ok) {
-          throw new Error("Failed to save draft");
+          throw new Error(
+            result.message || `Failed to save draft (HTTP ${response.status})`
+          );
         }
 
         if (revision.current === currentRevision) {

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Arvind SmartSpaces</title>
+  <rect width="512" height="512" rx="112" fill="#234C3D"/>
+  <path d="M104 236 256 112l152 124v164H104z" fill="none" stroke="#fff" stroke-width="28" stroke-linejoin="round"/>
+  <path d="M198 400V282h116v118M222 282v-42h68v42" fill="none" stroke="#fff" stroke-width="24" stroke-linejoin="round"/>
+  <path d="m176 224 80-66 80 66" fill="none" stroke="#C9DCCF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,9 +1,6 @@
 
 import { prisma } from "./prisma";
-import {
-  InventoryHoldStatus,
-  UnitStatus,
-} from "../generated/prisma/client";
+import { InventoryHoldStatus } from "../generated/prisma/client";
 
 export async function getInventoryAvailability(projectId: string) {
   if (!projectId.trim()) {
@@ -31,7 +28,7 @@ export async function getInventoryAvailability(projectId: string) {
       inventoryHolds: {
         where: {
           status: InventoryHoldStatus.ACTIVE,
-          expiresAt: { gt: now },
+          OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
         },
         orderBy: { expiresAt: "desc" },
         take: 1,
@@ -48,21 +45,7 @@ export async function getInventoryAvailability(projectId: string) {
   return units.map((unit) => {
     const activeHold = unit.inventoryHolds[0] ?? null;
 
-    let availability:
-      | "AVAILABLE"
-      | "HELD"
-      | "SOLD"
-      | "UNAVAILABLE";
-
-    if (unit.status === UnitStatus.SOLD) {
-      availability = "SOLD";
-    } else if (unit.status !== UnitStatus.AVAILABLE) {
-      availability = "UNAVAILABLE";
-    } else if (activeHold) {
-      availability = "HELD";
-    } else {
-      availability = "AVAILABLE";
-    }
+    const availability = unit.status;
 
     return {
       id: unit.id,

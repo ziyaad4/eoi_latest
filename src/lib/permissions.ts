@@ -9,6 +9,7 @@ export const permissions = [
   "eoi:read:team",
   "inventory:hold",
   "inventory:manage",
+  "inventory:approve:extended-hold",
   "payment:record",
   "payment:realise",
   "refund:approve",
@@ -19,6 +20,18 @@ export const permissions = [
   "locations:manage",
   "audit:read",
   "customer:tag",
+  "allotment:read",
+  "allotment:manage",
+  "allotment:hold",
+  "allotment:hold:extended",
+  "allotment:hold:manage",
+  "cost-sheet:manage",
+  "booking:approve:below-threshold",
+  "unit:release:failed",
+  "payment:verify:offer",
+  "project-settings:manage",
+  "audit:read:project",
+  "kyc:manual:review",
 ] as const;
 
 export type Permission = (typeof permissions)[number];
@@ -51,11 +64,37 @@ const rolePermissions: Record<StaffRole, Permission[]> = {
     "payment:record",
     "approval:request",
     "approval:decide",
+    "allotment:read",
+    "allotment:manage",
+    "allotment:hold",
+    "cost-sheet:manage",
+  ],
+
+  SITE_HEAD: [
+    "inventory:approve:extended-hold",
+    "allotment:read",
+    "allotment:hold:extended",
+    "allotment:hold:manage",
+    "booking:approve:below-threshold",
+    "unit:release:failed",
+    "approval:decide",
+    "kyc:manual:review",
+  ],
+
+  RSH: [
+    "allotment:read",
+    "allotment:hold:extended",
+    "allotment:hold:manage",
+    "booking:approve:below-threshold",
+    "unit:release:failed",
+    "approval:decide",
+    "kyc:manual:review",
   ],
 
   FINANCE: [
     "payment:record",
     "payment:realise",
+    "payment:verify:offer",
     "refund:approve",
   ],
 

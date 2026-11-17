@@ -2,6 +2,8 @@
 
 import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
+import { getActiveEoiPrice } from "../../../lib/eoi-pricing";
+import { validateEoiOptionalFields } from "../../../lib/eoi-form-validation";
 import { EOIStatus, PaymentStatus } from "../../../generated/prisma/client";
 import { prisma } from "../../../lib/prisma";
 import {
@@ -24,6 +26,12 @@ import {
 } from "../../../lib/verification";
 
 const TERMS_VERSION = "EOI-TERMS-DRAFT-1";
+function paiseToRupeesDecimal(paise: bigint): string {
+  const rupees = paise / 100n;
+  const remainingPaise = (paise % 100n).toString().padStart(2, "0");
+
+  return `${rupees}.${remainingPaise}`;
+}
 
 async function getEoi(token: string) {
   if (!/^[a-f0-9]{64}$/.test(token)) return null;
@@ -131,20 +139,19 @@ export async function verifyEoiOtp(token: string, formData: FormData) {
 
 export async function submitCustomerEoi(token: string, formData: FormData) {
   if (!/^[a-f0-9]{64}$/.test(token)) redirect("/eoi");
-  const alternateEmailValue = formData.get("alternateEmail");
-  const alternateMobileValue = formData.get("alternateMobile");
-  const preferredUnitTypeValue = formData.get("preferredUnitType");
-  const consent = formData.get("consent");
+ const consent = formData.get("consent");
 
-  const alternateEmail = typeof alternateEmailValue === "string" ? alternateEmailValue.trim() : "";
-  const alternateMobile = typeof alternateMobileValue === "string" ? alternateMobileValue.replace(/\s+/g, "") : "";
-  const preferredUnitType = typeof preferredUnitTypeValue === "string" ? preferredUnitTypeValue.trim() : "";
+const fields = validateEoiOptionalFields(
+  formData.get("alternateEmail"),
+  formData.get("alternateMobile"),
+  formData.get("unitTypeId"),
+);
 
-  if ((alternateEmail && (alternateEmail.length > 191 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(alternateEmail))) ||
-      (alternateMobile && !/^\+?[0-9]{10,15}$/.test(alternateMobile)) ||
-      preferredUnitType.length > 100 || consent !== "yes") {
-    redirect(`/eoi/${token}?verified=1&error=invalid-form`);
-  }
+if (!fields || consent !== "yes") {
+  redirect(`/eoi/${token}?verified=1&error=invalid-form`);
+}
+
+const { alternateEmail, alternateMobile, unitTypeId } = fields;
 
   const eoi = await getEoi(token);
   if (!eoi || eoi.project.status !== "ACTIVE" || eoi.status === EOIStatus.CANCELLED) {
@@ -158,9 +165,6 @@ export async function submitCustomerEoi(token: string, formData: FormData) {
   if (eoi.customer.mobileVerified !== true) {
     redirect(`/eoi/${token}?error=mobile-not-verified`);
   }
-  if (!eoi.amount || !eoi.amount.greaterThan(0)) {
-    redirect(`/eoi/${token}?error=invalid-amount`);
-  }
 
   const paymentToken = randomBytes(32).toString("hex");
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
@@ -169,43 +173,104 @@ export async function submitCustomerEoi(token: string, formData: FormData) {
   let redirectUrl = paymentUrl;
   try {
     await prisma.$transaction(async (tx) => {
-      await tx.$queryRaw<{ id: string }[]> `
-        SELECT id FROM EOI WHERE id = ${eoi.id} FOR UPDATE
-      `;
-      const current = await tx.eOI.findUnique({
-        where: { id: eoi.id },
-        select: { status: true, amount: true, termsAcceptedAt: true, payment: { select: { status: true, paymentLink: true, instrumentType: true } } },
-      });
-      if (!current || current.status === EOIStatus.CANCELLED) throw new Error("EOI_UNAVAILABLE");
-      if (current.payment?.instrumentType || current.payment?.status === PaymentStatus.PAID) throw new Error("PAYMENT_ALREADY_RECORDED");
-      if (!current.amount || !current.amount.greaterThan(0)) throw new Error("INVALID_AMOUNT");
-      if (current.termsAcceptedAt && current.payment?.paymentLink) {
-        redirectUrl = current.payment.paymentLink;
-        return;
-      }
-      await tx.eOI.update({
-        where: { id: eoi.id },
-        data: {
-          alternateEmail: alternateEmail || null,
-          alternateMobile: alternateMobile || null,
-          preferredUnitType: preferredUnitType || null,
-          termsAcceptedAt: new Date(),
-          termsVersion: TERMS_VERSION,
-          submittedAt: new Date(),
-          status: EOIStatus.PAYMENT_PENDING,
+  await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM EOI WHERE id = ${eoi.id} FOR UPDATE
+  `;
+
+  const current = await tx.eOI.findUnique({
+    where: { id: eoi.id },
+    select: {
+      status: true,
+      projectId: true,
+      termsAcceptedAt: true,
+      payment: {
+        select: {
+          status: true,
+          instrumentType: true,
+          gatewayOrderId: true,
+          gatewayPaymentId: true,
         },
-      });
-      await tx.payment.upsert({
-        where: { eoiId: eoi.id },
-        create: { eoiId: eoi.id, amountDue: current.amount, amountPaid: 0, status: PaymentStatus.LINK_CREATED, paymentLink: paymentUrl },
-        update: { amountDue: current.amount, amountPaid: 0, status: PaymentStatus.LINK_CREATED, paymentLink: paymentUrl, gatewayOrderId: null, gatewayPaymentId: null, paidAt: null },
-      });
-    });
+      },
+    },
+  });
+
+  if (!current || current.status === EOIStatus.CANCELLED) {
+    throw new Error("EOI_UNAVAILABLE");
+  }
+
+  if (
+    current.payment?.instrumentType ||
+    current.payment?.status === PaymentStatus.PAID ||
+    current.payment?.status === PaymentStatus.PENDING ||
+    current.payment?.gatewayOrderId ||
+    current.payment?.gatewayPaymentId
+  ) {
+    throw new Error("PAYMENT_ALREADY_RECORDED");
+  }
+
+  const pricing = await getActiveEoiPrice(
+    tx,
+    current.projectId,
+    unitTypeId,
+  );
+
+  if (!pricing) {
+    throw new Error("INVALID_UNIT_TYPE");
+  }
+
+  const amount = paiseToRupeesDecimal(pricing.amountPaise);
+
+  await tx.eOI.update({
+    where: { id: eoi.id },
+    data: {
+      alternateEmail: alternateEmail || null,
+      alternateMobile: alternateMobile || null,
+
+      preferredUnitType: pricing.unitTypeName,
+      unitTypeId: pricing.unitTypeId,
+      eoiAmountId: pricing.eoiAmountId,
+      amountChargedPaise: pricing.amountPaise,
+      pricingVersion: pricing.pricingVersion,
+
+      // Keep the legacy amount synchronized for existing payment flows.
+      amount,
+
+      termsAcceptedAt: new Date(),
+      termsVersion: TERMS_VERSION,
+      submittedAt: new Date(),
+      status: EOIStatus.PAYMENT_PENDING,
+    },
+  });
+
+  await tx.payment.upsert({
+    where: { eoiId: eoi.id },
+    create: {
+      eoiId: eoi.id,
+      amountDue: amount,
+      amountPaid: 0,
+      status: PaymentStatus.LINK_CREATED,
+      paymentLink: paymentUrl,
+    },
+    update: {
+      amountDue: amount,
+      amountPaid: 0,
+      status: PaymentStatus.LINK_CREATED,
+      paymentLink: paymentUrl,
+      gatewayOrderId: null,
+      gatewayPaymentId: null,
+      paidAt: null,
+    },
+  });
+});
   } catch (error) {
     if (error instanceof Error && error.message === "EOI_UNAVAILABLE") redirect(`/eoi/${token}?error=link-unavailable`);
     if (error instanceof Error && error.message === "PAYMENT_ALREADY_RECORDED") redirect(`/eoi/${token}?error=payment-exists`);
     if (error instanceof Error && error.message === "INVALID_AMOUNT") redirect(`/eoi/${token}?error=invalid-amount`);
+    if (error instanceof Error && error.message === "INVALID_UNIT_TYPE") {
+      redirect(`/eoi/${token}?verified=1&error=invalid-form`);}
     throw error;
+
+    
   }
 
   await clearVerificationSession("eoi");

@@ -38,7 +38,7 @@ export async function createOffer(formData: FormData) {
 
   const eoi = await prisma.eOI.findUnique({
     where: { id: eoiId },
-    select: { id: true, eoiNumber: true, createdById: true, status: true, lines: { where: { status: "SELECTED" }, select: { inventoryUnitId: true, inventoryUnit: { select: { id: true, code: true, price: true } } } } },
+    select: { id: true, eoiNumber: true, customerId: true, projectId: true, enquiryId: true, createdById: true, status: true, lines: { where: { status: "SELECTED" }, select: { inventoryUnitId: true, inventoryUnit: { select: { id: true, code: true, price: true } } } } },
   });
   if (!eoi || eoi.status === "CANCELLED" || (!can(staff.role, "eoi:read:team") && eoi.createdById !== staff.id)) {
     redirect("/sales/eois?error=eoi-not-found");
@@ -68,7 +68,8 @@ export async function createOffer(formData: FormData) {
     const created = await tx.offer.create({
       data: {
         offerNumber: `OFR-${Date.now()}-${randomBytes(2).toString("hex").toUpperCase()}`,
-        eoiId, inventoryUnitId, revision, baseAmount: base.toFixed(2),
+        eoiId, enquiryId: eoi.enquiryId, customerId: eoi.customerId, projectId: eoi.projectId,
+        inventoryUnitId, revision, baseAmount: base.toFixed(2),
         discountAmount: discount.toFixed(2), finalAmount: finalAmount.toFixed(2),
         validUntil, terms: terms || null,
         status: discountRequiresApproval ? OfferStatus.PENDING_APPROVAL : OfferStatus.APPROVED,

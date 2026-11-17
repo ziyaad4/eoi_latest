@@ -56,6 +56,7 @@ export default async function FlatSelectionPage({
   });
 
   if (!eoi) notFound();
+  if (eoi.status !== "ALLOTMENT_PENDING") notFound();
 
   // Do not expose inactive projects through this workflow.
   if (eoi.project.status !== "ACTIVE") notFound();

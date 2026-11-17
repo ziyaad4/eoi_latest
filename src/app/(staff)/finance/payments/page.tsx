@@ -5,7 +5,7 @@ import { EOIStatus, PaymentStatus } from "../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { can } from "../../../../lib/permissions";
 import { prisma } from "../../../../lib/prisma";
-import { realizePayment } from "../actions";
+import { deferFailedEoiPaymentForAllotment, realizePayment, resendPaymentReceipt } from "../actions";
 import StatusChip from "../../../../components/StatusChip";
 
 export const instant = false;
@@ -35,23 +35,27 @@ export default async function FinancePaymentsPage({
         gatewayOrderId: true, gatewayPaymentId: true,
         eoi: { select: {
           id: true, eoiNumber: true, status: true,
-          customer: { select: { fullName: true, mobileNumber: true } },
+          customer: { select: { fullName: true, mobileNumber: true, email: true } },
           project: { select: { name: true, code: true } },
         } },
       },
     }),
   ]);
 
+  const deferredLogs = await prisma.auditLog.findMany({ where: { entityType: "EOI", action: "FINANCE_EOI_PAYMENT_DEFERRED" }, select: { entityId: true } });
+  const deferredEoiIds = new Set(deferredLogs.map((log) => log.entityId));
+
   const view: View = ["review", "realized", "failed", "all"].includes(params.view ?? "")
     ? (params.view as View) : "review";
   const query = (params.q ?? "").trim().toLocaleLowerCase();
 
+  const realizedStatuses: EOIStatus[] = [EOIStatus.PAYMENT_REALIZED, EOIStatus.KYC_PENDING, EOIStatus.ALLOTMENT_PENDING, EOIStatus.ALLOTTED];
+  const isRealized = (payment: typeof payments[number]) =>
+    realizedStatuses.includes(payment.eoi.status);
   const needsReview = (payment: typeof payments[number]) =>
-    payment.eoi.status !== EOIStatus.PAYMENT_REALIZED &&
+    !isRealized(payment) &&
     ((payment.status === PaymentStatus.PENDING && payment.instrumentType !== null) ||
       (payment.status === PaymentStatus.PAID && payment.instrumentType === null));
-  const isRealized = (payment: typeof payments[number]) =>
-    payment.eoi.status === EOIStatus.PAYMENT_REALIZED;
   const isFailed = (payment: typeof payments[number]) =>
     payment.status === PaymentStatus.FAILED || payment.status === PaymentStatus.EXPIRED;
 
@@ -74,7 +78,13 @@ export default async function FinancePaymentsPage({
 
   const errors: Record<string, string> = {
     "payment-not-found": "That payment could not be found.",
+    "deferral-details-required": "Enter a reason of at least 5 characters to defer this payment.",
+    "deferral-payment-not-failed": "Only a failed EOI payment can be deferred.",
     "payment-not-pending": "That payment has already been reviewed or its status has changed.",
+    "receipt-unavailable": "A receipt is available only for a payment marked as paid.",
+    "receipt-no-email": "No email address is saved for this customer.",
+    "receipt-email-not-configured": "Receipt email could not be sent because SMTP is not configured.",
+    "receipt-send-failed": "Could not resend the receipt email. Check the server logs and SMTP settings.",
   };
   const labels: Record<View, string> = {
     review: "Payment review queue",
@@ -92,6 +102,8 @@ export default async function FinancePaymentsPage({
       </header>
 
       {params.success === "payment-realized" && <p role="status" className="alert alert-success">Payment marked as realized. The EOI has been updated.</p>}
+      {params.success === "payment-deferred" && <p role="status" className="alert alert-success">Payment deferred for allotment-day consideration. It remains unrealised.</p>}
+      {params.success === "receipt-resent" && <p role="status" className="alert alert-success">Receipt email sent successfully.</p>}
       {params.error && errors[params.error] && <p role="alert" className="alert alert-danger">{errors[params.error]}</p>}
 
       <section className="finance-review-stats" aria-label="Payment summary">
@@ -126,10 +138,10 @@ export default async function FinancePaymentsPage({
               <article className="finance-payment-record" key={payment.id}>
                 <div className="finance-payment-record-heading">
                   <div><span className="finance-record-label">{payment.instrumentType ? payment.instrumentType.replaceAll("_", " ") : "Online payment"}</span><h3>{payment.eoi.eoiNumber}</h3></div>
-                  <StatusChip status={isRealized(payment) ? "PAYMENT_REALIZED" : payment.status} />
+                  <StatusChip status={isRealized(payment) ? payment.eoi.status : payment.status} />
                 </div>
                 <div className="finance-payment-record-grid">
-                  <div><span>Customer</span><strong>{payment.eoi.customer.fullName}</strong><small>{payment.eoi.customer.mobileNumber}</small></div>
+                  <div><span>Customer</span><strong>{payment.eoi.customer.fullName}</strong><small>{payment.eoi.customer.mobileNumber}</small><small>{payment.eoi.customer.email || "No email saved"}</small></div>
                   <div><span>Project</span><strong>{payment.eoi.project.code} — {payment.eoi.project.name}</strong></div>
                   <div><span>Amount due</span><strong>{money(payment.amountDue)}</strong></div>
                   <div><span>Amount recorded</span><strong>{money(payment.amountPaid)}</strong></div>
@@ -152,6 +164,16 @@ export default async function FinancePaymentsPage({
                 <div className="finance-payment-record-footer">
                   <p>{review ? (payment.instrumentType ? "Confirm only after the cheque or demand draft has cleared." : "Gateway reports this payment as captured. Confirm the transaction before marking the EOI realized.") : isRealized(payment) ? "Realization is recorded against this EOI." : "This payment is failed or expired. The current data model does not provide a retry, bounce-clearance or inventory-release action here."}</p>
                   {review && <form action={realizePayment}><input type="hidden" name="paymentId" value={payment.id} /><button type="submit" className="btn">Confirm funds realized</button></form>}
+                  {staff.role === "FINANCE" && payment.status === PaymentStatus.FAILED && !deferredEoiIds.has(payment.eoi.id) && <form action={deferFailedEoiPaymentForAllotment} style={{ display: "grid", gap: 8, width: "min(100%, 420px)" }}><input type="hidden" name="paymentId" value={payment.id} /><label>Defer to allotment day — reason<textarea name="reason" required minLength={5} maxLength={1000} rows={2} placeholder="Explain why Finance is allowing this failed payment to be considered on allotment day." /></label><button type="submit" className="btn btn-secondary">Mark deferred for allotment day</button></form>}
+                  {deferredEoiIds.has(payment.eoi.id) && <strong>Deferred for allotment day · payment remains FAILED / unrealised</strong>}
+                  {!review && payment.status === PaymentStatus.PAID && (
+                    <form action={resendPaymentReceipt}>
+                      <input type="hidden" name="paymentId" value={payment.id} />
+                      <button type="submit" className="btn btn-secondary" disabled={!payment.eoi.customer.email}>
+                        Resend receipt
+                      </button>
+                    </form>
+                  )}
                 </div>
               </article>
             );

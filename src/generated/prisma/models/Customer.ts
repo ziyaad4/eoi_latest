@@ -208,6 +208,9 @@ export type CustomerWhereInput = {
   residenceType?: Prisma.EnumResidenceTypeNullableFilter<"Customer"> | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryListRelationFilter
   eois?: Prisma.EOIListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
+  allotmentParticipants?: Prisma.AllotmentParticipantListRelationFilter
+  bookingApplicants?: Prisma.BookingApplicantListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -221,6 +224,9 @@ export type CustomerOrderByWithRelationInput = {
   residenceType?: Prisma.SortOrderInput | Prisma.SortOrder
   enquiries?: Prisma.EnquiryOrderByRelationAggregateInput
   eois?: Prisma.EOIOrderByRelationAggregateInput
+  offers?: Prisma.OfferOrderByRelationAggregateInput
+  allotmentParticipants?: Prisma.AllotmentParticipantOrderByRelationAggregateInput
+  bookingApplicants?: Prisma.BookingApplicantOrderByRelationAggregateInput
   _relevance?: Prisma.CustomerOrderByRelevanceInput
 }
 
@@ -238,6 +244,9 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   residenceType?: Prisma.EnumResidenceTypeNullableFilter<"Customer"> | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryListRelationFilter
   eois?: Prisma.EOIListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
+  allotmentParticipants?: Prisma.AllotmentParticipantListRelationFilter
+  bookingApplicants?: Prisma.BookingApplicantListRelationFilter
 }, "id" | "mobileNumber">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -279,6 +288,9 @@ export type CustomerCreateInput = {
   residenceType?: $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
   eois?: Prisma.EOICreateNestedManyWithoutCustomerInput
+  offers?: Prisma.OfferCreateNestedManyWithoutCustomerInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutCustomerInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -292,6 +304,9 @@ export type CustomerUncheckedCreateInput = {
   residenceType?: $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutCustomerInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCustomerInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutCustomerInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -305,6 +320,9 @@ export type CustomerUpdateInput = {
   residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
   eois?: Prisma.EOIUpdateManyWithoutCustomerNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutCustomerNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutCustomerNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -318,6 +336,9 @@ export type CustomerUncheckedUpdateInput = {
   residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
   eois?: Prisma.EOIUncheckedUpdateManyWithoutCustomerNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutCustomerNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutCustomerNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -397,6 +418,11 @@ export type CustomerScalarRelationFilter = {
   isNot?: Prisma.CustomerWhereInput
 }
 
+export type CustomerNullableScalarRelationFilter = {
+  is?: Prisma.CustomerWhereInput | null
+  isNot?: Prisma.CustomerWhereInput | null
+}
+
 export type NullableEnumResidenceTypeFieldUpdateOperationsInput = {
   set?: $Enums.ResidenceType | null
 }
@@ -429,6 +455,50 @@ export type CustomerUpdateOneRequiredWithoutEoisNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutEoisInput, Prisma.CustomerUpdateWithoutEoisInput>, Prisma.CustomerUncheckedUpdateWithoutEoisInput>
 }
 
+export type CustomerCreateNestedOneWithoutOffersInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutOffersInput, Prisma.CustomerUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutOffersInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutOffersInput, Prisma.CustomerUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutOffersInput
+  upsert?: Prisma.CustomerUpsertWithoutOffersInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutOffersInput, Prisma.CustomerUpdateWithoutOffersInput>, Prisma.CustomerUncheckedUpdateWithoutOffersInput>
+}
+
+export type CustomerCreateNestedOneWithoutAllotmentParticipantsInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutAllotmentParticipantsInput, Prisma.CustomerUncheckedCreateWithoutAllotmentParticipantsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutAllotmentParticipantsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutAllotmentParticipantsNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutAllotmentParticipantsInput, Prisma.CustomerUncheckedCreateWithoutAllotmentParticipantsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutAllotmentParticipantsInput
+  upsert?: Prisma.CustomerUpsertWithoutAllotmentParticipantsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutAllotmentParticipantsInput, Prisma.CustomerUpdateWithoutAllotmentParticipantsInput>, Prisma.CustomerUncheckedUpdateWithoutAllotmentParticipantsInput>
+}
+
+export type CustomerCreateNestedOneWithoutBookingApplicantsInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutBookingApplicantsInput, Prisma.CustomerUncheckedCreateWithoutBookingApplicantsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutBookingApplicantsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneWithoutBookingApplicantsNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutBookingApplicantsInput, Prisma.CustomerUncheckedCreateWithoutBookingApplicantsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutBookingApplicantsInput
+  upsert?: Prisma.CustomerUpsertWithoutBookingApplicantsInput
+  disconnect?: Prisma.CustomerWhereInput | boolean
+  delete?: Prisma.CustomerWhereInput | boolean
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutBookingApplicantsInput, Prisma.CustomerUpdateWithoutBookingApplicantsInput>, Prisma.CustomerUncheckedUpdateWithoutBookingApplicantsInput>
+}
+
 export type CustomerCreateWithoutEnquiriesInput = {
   id?: string
   fullName: string
@@ -439,6 +509,9 @@ export type CustomerCreateWithoutEnquiriesInput = {
   updatedAt?: Date | string
   residenceType?: $Enums.ResidenceType | null
   eois?: Prisma.EOICreateNestedManyWithoutCustomerInput
+  offers?: Prisma.OfferCreateNestedManyWithoutCustomerInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutCustomerInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutEnquiriesInput = {
@@ -451,6 +524,9 @@ export type CustomerUncheckedCreateWithoutEnquiriesInput = {
   updatedAt?: Date | string
   residenceType?: $Enums.ResidenceType | null
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutCustomerInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCustomerInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutCustomerInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutEnquiriesInput = {
@@ -479,6 +555,9 @@ export type CustomerUpdateWithoutEnquiriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   eois?: Prisma.EOIUpdateManyWithoutCustomerNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutCustomerNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutCustomerNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutEnquiriesInput = {
@@ -491,6 +570,9 @@ export type CustomerUncheckedUpdateWithoutEnquiriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   eois?: Prisma.EOIUncheckedUpdateManyWithoutCustomerNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutCustomerNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutCustomerNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutEoisInput = {
@@ -503,6 +585,9 @@ export type CustomerCreateWithoutEoisInput = {
   updatedAt?: Date | string
   residenceType?: $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
+  offers?: Prisma.OfferCreateNestedManyWithoutCustomerInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutCustomerInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutEoisInput = {
@@ -515,6 +600,9 @@ export type CustomerUncheckedCreateWithoutEoisInput = {
   updatedAt?: Date | string
   residenceType?: $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCustomerInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutCustomerInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutEoisInput = {
@@ -543,6 +631,9 @@ export type CustomerUpdateWithoutEoisInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutCustomerNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutCustomerNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutEoisInput = {
@@ -555,6 +646,237 @@ export type CustomerUncheckedUpdateWithoutEoisInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutCustomerNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutCustomerNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutOffersInput = {
+  id?: string
+  fullName: string
+  mobileNumber: string
+  email?: string | null
+  mobileVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
+  eois?: Prisma.EOICreateNestedManyWithoutCustomerInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutCustomerInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutOffersInput = {
+  id?: string
+  fullName: string
+  mobileNumber: string
+  email?: string | null
+  mobileVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutCustomerInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutCustomerInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutOffersInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutOffersInput, Prisma.CustomerUncheckedCreateWithoutOffersInput>
+}
+
+export type CustomerUpsertWithoutOffersInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutOffersInput, Prisma.CustomerUncheckedUpdateWithoutOffersInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutOffersInput, Prisma.CustomerUncheckedCreateWithoutOffersInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutOffersInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutOffersInput, Prisma.CustomerUncheckedUpdateWithoutOffersInput>
+}
+
+export type CustomerUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutCustomerNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutCustomerNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutCustomerNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutCustomerNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutAllotmentParticipantsInput = {
+  id?: string
+  fullName: string
+  mobileNumber: string
+  email?: string | null
+  mobileVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
+  eois?: Prisma.EOICreateNestedManyWithoutCustomerInput
+  offers?: Prisma.OfferCreateNestedManyWithoutCustomerInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutAllotmentParticipantsInput = {
+  id?: string
+  fullName: string
+  mobileNumber: string
+  email?: string | null
+  mobileVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutCustomerInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCustomerInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutAllotmentParticipantsInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutAllotmentParticipantsInput, Prisma.CustomerUncheckedCreateWithoutAllotmentParticipantsInput>
+}
+
+export type CustomerUpsertWithoutAllotmentParticipantsInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutAllotmentParticipantsInput, Prisma.CustomerUncheckedUpdateWithoutAllotmentParticipantsInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutAllotmentParticipantsInput, Prisma.CustomerUncheckedCreateWithoutAllotmentParticipantsInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutAllotmentParticipantsInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutAllotmentParticipantsInput, Prisma.CustomerUncheckedUpdateWithoutAllotmentParticipantsInput>
+}
+
+export type CustomerUpdateWithoutAllotmentParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutCustomerNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutCustomerNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutAllotmentParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutCustomerNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutCustomerNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutBookingApplicantsInput = {
+  id?: string
+  fullName: string
+  mobileNumber: string
+  email?: string | null
+  mobileVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
+  eois?: Prisma.EOICreateNestedManyWithoutCustomerInput
+  offers?: Prisma.OfferCreateNestedManyWithoutCustomerInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutBookingApplicantsInput = {
+  id?: string
+  fullName: string
+  mobileNumber: string
+  email?: string | null
+  mobileVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  residenceType?: $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutCustomerInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCustomerInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutBookingApplicantsInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutBookingApplicantsInput, Prisma.CustomerUncheckedCreateWithoutBookingApplicantsInput>
+}
+
+export type CustomerUpsertWithoutBookingApplicantsInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutBookingApplicantsInput, Prisma.CustomerUncheckedUpdateWithoutBookingApplicantsInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutBookingApplicantsInput, Prisma.CustomerUncheckedCreateWithoutBookingApplicantsInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutBookingApplicantsInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutBookingApplicantsInput, Prisma.CustomerUncheckedUpdateWithoutBookingApplicantsInput>
+}
+
+export type CustomerUpdateWithoutBookingApplicantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutCustomerNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutCustomerNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutBookingApplicantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residenceType?: Prisma.NullableEnumResidenceTypeFieldUpdateOperationsInput | $Enums.ResidenceType | null
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutCustomerNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutCustomerNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 
@@ -565,11 +887,17 @@ export type CustomerUncheckedUpdateWithoutEoisInput = {
 export type CustomerCountOutputType = {
   enquiries: number
   eois: number
+  offers: number
+  allotmentParticipants: number
+  bookingApplicants: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enquiries?: boolean | CustomerCountOutputTypeCountEnquiriesArgs
   eois?: boolean | CustomerCountOutputTypeCountEoisArgs
+  offers?: boolean | CustomerCountOutputTypeCountOffersArgs
+  allotmentParticipants?: boolean | CustomerCountOutputTypeCountAllotmentParticipantsArgs
+  bookingApplicants?: boolean | CustomerCountOutputTypeCountBookingApplicantsArgs
 }
 
 /**
@@ -596,6 +924,27 @@ export type CustomerCountOutputTypeCountEoisArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.EOIWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountAllotmentParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AllotmentParticipantWhereInput
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountBookingApplicantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookingApplicantWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -608,6 +957,9 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   residenceType?: boolean
   enquiries?: boolean | Prisma.Customer$enquiriesArgs<ExtArgs>
   eois?: boolean | Prisma.Customer$eoisArgs<ExtArgs>
+  offers?: boolean | Prisma.Customer$offersArgs<ExtArgs>
+  allotmentParticipants?: boolean | Prisma.Customer$allotmentParticipantsArgs<ExtArgs>
+  bookingApplicants?: boolean | Prisma.Customer$bookingApplicantsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -628,6 +980,9 @@ export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enquiries?: boolean | Prisma.Customer$enquiriesArgs<ExtArgs>
   eois?: boolean | Prisma.Customer$eoisArgs<ExtArgs>
+  offers?: boolean | Prisma.Customer$offersArgs<ExtArgs>
+  allotmentParticipants?: boolean | Prisma.Customer$allotmentParticipantsArgs<ExtArgs>
+  bookingApplicants?: boolean | Prisma.Customer$bookingApplicantsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -636,6 +991,9 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     enquiries: Prisma.$EnquiryPayload<ExtArgs>[]
     eois: Prisma.$EOIPayload<ExtArgs>[]
+    offers: Prisma.$OfferPayload<ExtArgs>[]
+    allotmentParticipants: Prisma.$AllotmentParticipantPayload<ExtArgs>[]
+    bookingApplicants: Prisma.$BookingApplicantPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -988,6 +1346,9 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   enquiries<T extends Prisma.Customer$enquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$enquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eois<T extends Prisma.Customer$eoisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$eoisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EOIPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offers<T extends Prisma.Customer$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  allotmentParticipants<T extends Prisma.Customer$allotmentParticipantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$allotmentParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AllotmentParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookingApplicants<T extends Prisma.Customer$bookingApplicantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$bookingApplicantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingApplicantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1418,6 +1779,78 @@ export type Customer$eoisArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.EOIScalarFieldEnum | Prisma.EOIScalarFieldEnum[]
+}
+
+/**
+ * Customer.offers
+ */
+export type Customer$offersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
+}
+
+/**
+ * Customer.allotmentParticipants
+ */
+export type Customer$allotmentParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AllotmentParticipant
+   */
+  select?: Prisma.AllotmentParticipantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AllotmentParticipant
+   */
+  omit?: Prisma.AllotmentParticipantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AllotmentParticipantInclude<ExtArgs> | null
+  where?: Prisma.AllotmentParticipantWhereInput
+  orderBy?: Prisma.AllotmentParticipantOrderByWithRelationInput | Prisma.AllotmentParticipantOrderByWithRelationInput[]
+  cursor?: Prisma.AllotmentParticipantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AllotmentParticipantScalarFieldEnum | Prisma.AllotmentParticipantScalarFieldEnum[]
+}
+
+/**
+ * Customer.bookingApplicants
+ */
+export type Customer$bookingApplicantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookingApplicant
+   */
+  select?: Prisma.BookingApplicantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookingApplicant
+   */
+  omit?: Prisma.BookingApplicantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingApplicantInclude<ExtArgs> | null
+  where?: Prisma.BookingApplicantWhereInput
+  orderBy?: Prisma.BookingApplicantOrderByWithRelationInput | Prisma.BookingApplicantOrderByWithRelationInput[]
+  cursor?: Prisma.BookingApplicantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookingApplicantScalarFieldEnum | Prisma.BookingApplicantScalarFieldEnum[]
 }
 
 /**

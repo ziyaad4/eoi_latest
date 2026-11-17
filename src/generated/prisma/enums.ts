@@ -32,8 +32,10 @@ export const StaffRole = {
   SALES_EXECUTIVE: 'SALES_EXECUTIVE',
   FINANCE: 'FINANCE',
   SALES_MANAGER: 'SALES_MANAGER',
+  SITE_HEAD: 'SITE_HEAD',
   ADMIN: 'ADMIN',
-  GRE: 'GRE'
+  GRE: 'GRE',
+  RSH: 'RSH'
 } as const
 
 export type StaffRole = (typeof StaffRole)[keyof typeof StaffRole]
@@ -125,6 +127,9 @@ export const ApprovalRequestType = {
   EOI_CANCELLATION: 'EOI_CANCELLATION',
   REFUND: 'REFUND',
   INVENTORY_HOLD: 'INVENTORY_HOLD',
+  BOOKING_THRESHOLD: 'BOOKING_THRESHOLD',
+  UNIT_RELEASE: 'UNIT_RELEASE',
+  MANAGEMENT_HOLD: 'MANAGEMENT_HOLD',
   OTHER: 'OTHER'
 } as const
 
@@ -140,7 +145,41 @@ export const ApprovalRequestStatus = {
 export type ApprovalRequestStatus = (typeof ApprovalRequestStatus)[keyof typeof ApprovalRequestStatus]
 
 
+export const EoiAmountStatus = {
+  ACTIVE: 'ACTIVE',
+  SUPERSEDED: 'SUPERSEDED'
+} as const
+
+export type EoiAmountStatus = (typeof EoiAmountStatus)[keyof typeof EoiAmountStatus]
+
+
+export const EoiAmountChangeRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type EoiAmountChangeRequestStatus = (typeof EoiAmountChangeRequestStatus)[keyof typeof EoiAmountChangeRequestStatus]
+
+
+export const EoiAmountApprovalRole = {
+  SITE_HEAD: 'SITE_HEAD',
+  RSH: 'RSH'
+} as const
+
+export type EoiAmountApprovalRole = (typeof EoiAmountApprovalRole)[keyof typeof EoiAmountApprovalRole]
+
+
+export const EoiAmountApprovalDecision = {
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type EoiAmountApprovalDecision = (typeof EoiAmountApprovalDecision)[keyof typeof EoiAmountApprovalDecision]
+
+
 export const InventoryHoldStatus = {
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
   ACTIVE: 'ACTIVE',
   EXPIRED: 'EXPIRED',
   RELEASED: 'RELEASED',
@@ -148,6 +187,54 @@ export const InventoryHoldStatus = {
 } as const
 
 export type InventoryHoldStatus = (typeof InventoryHoldStatus)[keyof typeof InventoryHoldStatus]
+
+
+export const InventoryHoldType = {
+  DISCUSSION: 'DISCUSSION',
+  MANAGEMENT: 'MANAGEMENT',
+  SALES_MANAGER: 'SALES_MANAGER'
+} as const
+
+export type InventoryHoldType = (typeof InventoryHoldType)[keyof typeof InventoryHoldType]
+
+
+export const AllotmentFormat = {
+  PHYSICAL: 'PHYSICAL',
+  VIDEO_CALL: 'VIDEO_CALL'
+} as const
+
+export type AllotmentFormat = (typeof AllotmentFormat)[keyof typeof AllotmentFormat]
+
+
+export const AllotmentScheduleStatus = {
+  DRAFT: 'DRAFT',
+  SCHEDULED: 'SCHEDULED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type AllotmentScheduleStatus = (typeof AllotmentScheduleStatus)[keyof typeof AllotmentScheduleStatus]
+
+
+export const AllotmentInvitationStage = {
+  DAYS_7_BEFORE: 'DAYS_7_BEFORE',
+  DAYS_3_BEFORE: 'DAYS_3_BEFORE',
+  HOURS_24_BEFORE: 'HOURS_24_BEFORE'
+} as const
+
+export type AllotmentInvitationStage = (typeof AllotmentInvitationStage)[keyof typeof AllotmentInvitationStage]
+
+
+export const AllotmentInvitationStatus = {
+  PENDING: 'PENDING',
+  READY: 'READY',
+  SENDING: 'SENDING',
+  SENT: 'SENT',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type AllotmentInvitationStatus = (typeof AllotmentInvitationStatus)[keyof typeof AllotmentInvitationStatus]
 
 
 export const ResidenceType = {
@@ -174,3 +261,156 @@ export const WalkInFormStatus = {
 } as const
 
 export type WalkInFormStatus = (typeof WalkInFormStatus)[keyof typeof WalkInFormStatus]
+
+
+export const KycStatus = {
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  REVIEW_REQUIRED: 'REVIEW_REQUIRED'
+} as const
+
+export type KycStatus = (typeof KycStatus)[keyof typeof KycStatus]
+
+
+export const KycType = {
+  PAN: 'PAN',
+  AADHAAR: 'AADHAAR'
+} as const
+
+export type KycType = (typeof KycType)[keyof typeof KycType]
+
+
+export const KycVerificationStatus = {
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  VERIFIED: 'VERIFIED',
+  FAILED: 'FAILED',
+  REVIEW_REQUIRED: 'REVIEW_REQUIRED'
+} as const
+
+export type KycVerificationStatus = (typeof KycVerificationStatus)[keyof typeof KycVerificationStatus]
+
+
+export const AllotmentPhase = {
+  EOI: 'EOI',
+  DIRECT: 'DIRECT'
+} as const
+
+export type AllotmentPhase = (typeof AllotmentPhase)[keyof typeof AllotmentPhase]
+
+
+export const AllotmentWorkflowStage = {
+  ENTRY: 'ENTRY',
+  UNIT: 'UNIT',
+  COST_SHEET: 'COST_SHEET',
+  PAYMENT: 'PAYMENT',
+  KYC_AND_SIGN: 'KYC_AND_SIGN',
+  CLOSED_WON: 'CLOSED_WON'
+} as const
+
+export type AllotmentWorkflowStage = (typeof AllotmentWorkflowStage)[keyof typeof AllotmentWorkflowStage]
+
+
+export const CostSheetStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  REVOKED: 'REVOKED'
+} as const
+
+export type CostSheetStatus = (typeof CostSheetStatus)[keyof typeof CostSheetStatus]
+
+
+export const CustomerLinkPurpose = {
+  BOOKING: 'BOOKING',
+  BALANCE_PAYMENT: 'BALANCE_PAYMENT'
+} as const
+
+export type CustomerLinkPurpose = (typeof CustomerLinkPurpose)[keyof typeof CustomerLinkPurpose]
+
+
+export const OfferPaymentMethod = {
+  RAZORPAY: 'RAZORPAY',
+  CHEQUE: 'CHEQUE',
+  DEMAND_DRAFT: 'DEMAND_DRAFT',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  UPI: 'UPI',
+  CASH: 'CASH',
+  OTHER: 'OTHER'
+} as const
+
+export type OfferPaymentMethod = (typeof OfferPaymentMethod)[keyof typeof OfferPaymentMethod]
+
+
+export const OfferPaymentStatus = {
+  CREATED: 'CREATED',
+  PENDING: 'PENDING',
+  ACKNOWLEDGED: 'ACKNOWLEDGED',
+  REALISED: 'REALISED',
+  BOUNCED: 'BOUNCED',
+  FAILED: 'FAILED',
+  REFUNDED: 'REFUNDED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type OfferPaymentStatus = (typeof OfferPaymentStatus)[keyof typeof OfferPaymentStatus]
+
+
+export const ApplicantKycStatus = {
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  VERIFIED: 'VERIFIED',
+  FAILED: 'FAILED',
+  MANUAL_REVIEW: 'MANUAL_REVIEW'
+} as const
+
+export type ApplicantKycStatus = (typeof ApplicantKycStatus)[keyof typeof ApplicantKycStatus]
+
+
+export const KycDocumentType = {
+  PAN: 'PAN',
+  AADHAAR: 'AADHAAR',
+  PASSPORT: 'PASSPORT',
+  OCI: 'OCI',
+  PAN_ACKNOWLEDGEMENT: 'PAN_ACKNOWLEDGEMENT',
+  NRI_STATUS_PROOF: 'NRI_STATUS_PROOF',
+  INTERNATIONAL_ADDRESS_PROOF: 'INTERNATIONAL_ADDRESS_PROOF',
+  APPLICANT_PHOTO: 'APPLICANT_PHOTO',
+  ADDRESS_PROOF: 'ADDRESS_PROOF',
+  OTHER: 'OTHER'
+} as const
+
+export type KycDocumentType = (typeof KycDocumentType)[keyof typeof KycDocumentType]
+
+
+export const ConsentPolicyType = {
+  COST_SHEET: 'COST_SHEET',
+  TERMS_AND_CONDITIONS: 'TERMS_AND_CONDITIONS',
+  PRIVACY: 'PRIVACY',
+  E_SIGN: 'E_SIGN'
+} as const
+
+export type ConsentPolicyType = (typeof ConsentPolicyType)[keyof typeof ConsentPolicyType]
+
+
+export const NotificationJobStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  SENT: 'SENT',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type NotificationJobStatus = (typeof NotificationJobStatus)[keyof typeof NotificationJobStatus]
+
+
+export const OfferPaymentPurpose = {
+  BOOKING: 'BOOKING',
+  BALANCE: 'BALANCE',
+  OTHER: 'OTHER'
+} as const
+
+export type OfferPaymentPurpose = (typeof OfferPaymentPurpose)[keyof typeof OfferPaymentPurpose]

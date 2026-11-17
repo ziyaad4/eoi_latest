@@ -31,6 +31,8 @@ export async function GET() {
     },
   });
 
+  const realizedStatuses: EOIStatus[] = [EOIStatus.PAYMENT_REALIZED, EOIStatus.KYC_PENDING, EOIStatus.ALLOTMENT_PENDING, EOIStatus.ALLOTTED];
+
   const headers = [
     "Payment ID", "EOI Number", "Customer", "Mobile", "Project Code",
     "Project Name", "Payment Method", "Instrument Number", "Bank",
@@ -39,7 +41,8 @@ export async function GET() {
     "Recorded At", "Paid At",
   ];
   const rows = payments.map((payment) => {
-    const review = payment.eoi.status !== EOIStatus.PAYMENT_REALIZED &&
+    const isRealized = realizedStatuses.includes(payment.eoi.status);
+    const review = !isRealized &&
       ((payment.status === PaymentStatus.PENDING && payment.instrumentType !== null) ||
        (payment.status === PaymentStatus.PAID && payment.instrumentType === null));
     return [
@@ -49,7 +52,7 @@ export async function GET() {
       payment.instrumentNumber, payment.instrumentBank,
       payment.instrumentDate?.toISOString().slice(0, 10),
       payment.amountDue.toString(), payment.amountPaid.toString(),
-      payment.status, payment.eoi.status, review ? "AWAITING_REVIEW" : payment.eoi.status === EOIStatus.PAYMENT_REALIZED ? "REALIZED" : "HISTORY_OR_EXCEPTION",
+      payment.status, payment.eoi.status, review ? "AWAITING_REVIEW" : isRealized ? "REALIZED" : "HISTORY_OR_EXCEPTION",
       payment.gatewayOrderId, payment.gatewayPaymentId,
       payment.createdAt.toISOString(), payment.paidAt?.toISOString(),
     ];
@@ -60,7 +63,7 @@ export async function GET() {
     status: 200,
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="estateos-payment-register.csv"',
+      "Content-Disposition": 'attachment; filename="arvind-smartspaces-payment-register.csv"',
       "Cache-Control": "no-store",
     },
   });

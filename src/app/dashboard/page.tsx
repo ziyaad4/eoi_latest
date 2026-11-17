@@ -28,7 +28,13 @@ export default async function DashboardPage() {
       redirect("/finance");
 
     case "GRE":
-      redirect("/gre")
+      redirect("/gre");
+
+    case "SITE_HEAD":
+      redirect("/allotment/eoi-selection");
+
+    case "RSH":
+      redirect("/allotment/eoi-selection");
 
     default:
       return (

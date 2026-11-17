@@ -28,10 +28,15 @@ export type InventoryHoldMinAggregateOutputType = {
   id: string | null
   inventoryUnitId: string | null
   eoiId: string | null
+  offerId: string | null
+  approvalRequestId: string | null
+  holdType: $Enums.InventoryHoldType | null
   status: $Enums.InventoryHoldStatus | null
   heldAt: Date | null
   expiresAt: Date | null
   releasedAt: Date | null
+  requestedById: string | null
+  approvedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -40,10 +45,15 @@ export type InventoryHoldMaxAggregateOutputType = {
   id: string | null
   inventoryUnitId: string | null
   eoiId: string | null
+  offerId: string | null
+  approvalRequestId: string | null
+  holdType: $Enums.InventoryHoldType | null
   status: $Enums.InventoryHoldStatus | null
   heldAt: Date | null
   expiresAt: Date | null
   releasedAt: Date | null
+  requestedById: string | null
+  approvedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,10 +62,15 @@ export type InventoryHoldCountAggregateOutputType = {
   id: number
   inventoryUnitId: number
   eoiId: number
+  offerId: number
+  approvalRequestId: number
+  holdType: number
   status: number
   heldAt: number
   expiresAt: number
   releasedAt: number
+  requestedById: number
+  approvedById: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,10 +81,15 @@ export type InventoryHoldMinAggregateInputType = {
   id?: true
   inventoryUnitId?: true
   eoiId?: true
+  offerId?: true
+  approvalRequestId?: true
+  holdType?: true
   status?: true
   heldAt?: true
   expiresAt?: true
   releasedAt?: true
+  requestedById?: true
+  approvedById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -78,10 +98,15 @@ export type InventoryHoldMaxAggregateInputType = {
   id?: true
   inventoryUnitId?: true
   eoiId?: true
+  offerId?: true
+  approvalRequestId?: true
+  holdType?: true
   status?: true
   heldAt?: true
   expiresAt?: true
   releasedAt?: true
+  requestedById?: true
+  approvedById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -90,10 +115,15 @@ export type InventoryHoldCountAggregateInputType = {
   id?: true
   inventoryUnitId?: true
   eoiId?: true
+  offerId?: true
+  approvalRequestId?: true
+  holdType?: true
   status?: true
   heldAt?: true
   expiresAt?: true
   releasedAt?: true
+  requestedById?: true
+  approvedById?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -174,11 +204,16 @@ export type InventoryHoldGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 export type InventoryHoldGroupByOutputType = {
   id: string
   inventoryUnitId: string
-  eoiId: string
+  eoiId: string | null
+  offerId: string | null
+  approvalRequestId: string | null
+  holdType: $Enums.InventoryHoldType
   status: $Enums.InventoryHoldStatus
   heldAt: Date
-  expiresAt: Date
+  expiresAt: Date | null
   releasedAt: Date | null
+  requestedById: string | null
+  approvedById: string | null
   createdAt: Date
   updatedAt: Date
   _count: InventoryHoldCountAggregateOutputType | null
@@ -207,57 +242,89 @@ export type InventoryHoldWhereInput = {
   NOT?: Prisma.InventoryHoldWhereInput | Prisma.InventoryHoldWhereInput[]
   id?: Prisma.StringFilter<"InventoryHold"> | string
   inventoryUnitId?: Prisma.StringFilter<"InventoryHold"> | string
-  eoiId?: Prisma.StringFilter<"InventoryHold"> | string
+  eoiId?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  offerId?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  approvalRequestId?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFilter<"InventoryHold"> | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFilter<"InventoryHold"> | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
-  expiresAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
+  expiresAt?: Prisma.DateTimeNullableFilter<"InventoryHold"> | Date | string | null
   releasedAt?: Prisma.DateTimeNullableFilter<"InventoryHold"> | Date | string | null
+  requestedById?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  approvedById?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
   createdAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
   inventoryUnit?: Prisma.XOR<Prisma.InventoryUnitScalarRelationFilter, Prisma.InventoryUnitWhereInput>
-  eoi?: Prisma.XOR<Prisma.EOIScalarRelationFilter, Prisma.EOIWhereInput>
+  eoi?: Prisma.XOR<Prisma.EOINullableScalarRelationFilter, Prisma.EOIWhereInput> | null
+  offer?: Prisma.XOR<Prisma.OfferNullableScalarRelationFilter, Prisma.OfferWhereInput> | null
+  approvalRequest?: Prisma.XOR<Prisma.ApprovalRequestNullableScalarRelationFilter, Prisma.ApprovalRequestWhereInput> | null
+  requestedBy?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
+  approvedBy?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
 }
 
 export type InventoryHoldOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   inventoryUnitId?: Prisma.SortOrder
-  eoiId?: Prisma.SortOrder
+  eoiId?: Prisma.SortOrderInput | Prisma.SortOrder
+  offerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvalRequestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  holdType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   heldAt?: Prisma.SortOrder
-  expiresAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   releasedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   inventoryUnit?: Prisma.InventoryUnitOrderByWithRelationInput
   eoi?: Prisma.EOIOrderByWithRelationInput
+  offer?: Prisma.OfferOrderByWithRelationInput
+  approvalRequest?: Prisma.ApprovalRequestOrderByWithRelationInput
+  requestedBy?: Prisma.StaffUserOrderByWithRelationInput
+  approvedBy?: Prisma.StaffUserOrderByWithRelationInput
   _relevance?: Prisma.InventoryHoldOrderByRelevanceInput
 }
 
 export type InventoryHoldWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  approvalRequestId?: string
   AND?: Prisma.InventoryHoldWhereInput | Prisma.InventoryHoldWhereInput[]
   OR?: Prisma.InventoryHoldWhereInput[]
   NOT?: Prisma.InventoryHoldWhereInput | Prisma.InventoryHoldWhereInput[]
   inventoryUnitId?: Prisma.StringFilter<"InventoryHold"> | string
-  eoiId?: Prisma.StringFilter<"InventoryHold"> | string
+  eoiId?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  offerId?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFilter<"InventoryHold"> | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFilter<"InventoryHold"> | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
-  expiresAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
+  expiresAt?: Prisma.DateTimeNullableFilter<"InventoryHold"> | Date | string | null
   releasedAt?: Prisma.DateTimeNullableFilter<"InventoryHold"> | Date | string | null
+  requestedById?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  approvedById?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
   createdAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
   inventoryUnit?: Prisma.XOR<Prisma.InventoryUnitScalarRelationFilter, Prisma.InventoryUnitWhereInput>
-  eoi?: Prisma.XOR<Prisma.EOIScalarRelationFilter, Prisma.EOIWhereInput>
-}, "id">
+  eoi?: Prisma.XOR<Prisma.EOINullableScalarRelationFilter, Prisma.EOIWhereInput> | null
+  offer?: Prisma.XOR<Prisma.OfferNullableScalarRelationFilter, Prisma.OfferWhereInput> | null
+  approvalRequest?: Prisma.XOR<Prisma.ApprovalRequestNullableScalarRelationFilter, Prisma.ApprovalRequestWhereInput> | null
+  requestedBy?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
+  approvedBy?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
+}, "id" | "approvalRequestId">
 
 export type InventoryHoldOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   inventoryUnitId?: Prisma.SortOrder
-  eoiId?: Prisma.SortOrder
+  eoiId?: Prisma.SortOrderInput | Prisma.SortOrder
+  offerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvalRequestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  holdType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   heldAt?: Prisma.SortOrder
-  expiresAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   releasedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.InventoryHoldCountOrderByAggregateInput
@@ -271,59 +338,84 @@ export type InventoryHoldScalarWhereWithAggregatesInput = {
   NOT?: Prisma.InventoryHoldScalarWhereWithAggregatesInput | Prisma.InventoryHoldScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"InventoryHold"> | string
   inventoryUnitId?: Prisma.StringWithAggregatesFilter<"InventoryHold"> | string
-  eoiId?: Prisma.StringWithAggregatesFilter<"InventoryHold"> | string
+  eoiId?: Prisma.StringNullableWithAggregatesFilter<"InventoryHold"> | string | null
+  offerId?: Prisma.StringNullableWithAggregatesFilter<"InventoryHold"> | string | null
+  approvalRequestId?: Prisma.StringNullableWithAggregatesFilter<"InventoryHold"> | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeWithAggregatesFilter<"InventoryHold"> | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusWithAggregatesFilter<"InventoryHold"> | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeWithAggregatesFilter<"InventoryHold"> | Date | string
-  expiresAt?: Prisma.DateTimeWithAggregatesFilter<"InventoryHold"> | Date | string
+  expiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"InventoryHold"> | Date | string | null
   releasedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"InventoryHold"> | Date | string | null
+  requestedById?: Prisma.StringNullableWithAggregatesFilter<"InventoryHold"> | string | null
+  approvedById?: Prisma.StringNullableWithAggregatesFilter<"InventoryHold"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"InventoryHold"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"InventoryHold"> | Date | string
 }
 
 export type InventoryHoldCreateInput = {
   id?: string
+  holdType?: $Enums.InventoryHoldType
   status?: $Enums.InventoryHoldStatus
   heldAt?: Date | string
-  expiresAt: Date | string
+  expiresAt?: Date | string | null
   releasedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inventoryUnit: Prisma.InventoryUnitCreateNestedOneWithoutInventoryHoldsInput
-  eoi: Prisma.EOICreateNestedOneWithoutInventoryHoldsInput
+  eoi?: Prisma.EOICreateNestedOneWithoutInventoryHoldsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutInventoryHoldsInput
+  approvalRequest?: Prisma.ApprovalRequestCreateNestedOneWithoutInventoryHoldInput
+  requestedBy?: Prisma.StaffUserCreateNestedOneWithoutRequestedInventoryHoldsInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedInventoryHoldsInput
 }
 
 export type InventoryHoldUncheckedCreateInput = {
   id?: string
   inventoryUnitId: string
-  eoiId: string
+  eoiId?: string | null
+  offerId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
   status?: $Enums.InventoryHoldStatus
   heldAt?: Date | string
-  expiresAt: Date | string
+  expiresAt?: Date | string | null
   releasedAt?: Date | string | null
+  requestedById?: string | null
+  approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type InventoryHoldUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryUnit?: Prisma.InventoryUnitUpdateOneRequiredWithoutInventoryHoldsNestedInput
-  eoi?: Prisma.EOIUpdateOneRequiredWithoutInventoryHoldsNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutInventoryHoldsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutInventoryHoldsNestedInput
+  approvalRequest?: Prisma.ApprovalRequestUpdateOneWithoutInventoryHoldNestedInput
+  requestedBy?: Prisma.StaffUserUpdateOneWithoutRequestedInventoryHoldsNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedInventoryHoldsNestedInput
 }
 
 export type InventoryHoldUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -331,20 +423,26 @@ export type InventoryHoldUncheckedUpdateInput = {
 export type InventoryHoldCreateManyInput = {
   id?: string
   inventoryUnitId: string
-  eoiId: string
+  eoiId?: string | null
+  offerId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
   status?: $Enums.InventoryHoldStatus
   heldAt?: Date | string
-  expiresAt: Date | string
+  expiresAt?: Date | string | null
   releasedAt?: Date | string | null
+  requestedById?: string | null
+  approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type InventoryHoldUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -353,11 +451,16 @@ export type InventoryHoldUpdateManyMutationInput = {
 export type InventoryHoldUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -372,6 +475,11 @@ export type InventoryHoldOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type InventoryHoldNullableScalarRelationFilter = {
+  is?: Prisma.InventoryHoldWhereInput | null
+  isNot?: Prisma.InventoryHoldWhereInput | null
+}
+
 export type InventoryHoldOrderByRelevanceInput = {
   fields: Prisma.InventoryHoldOrderByRelevanceFieldEnum | Prisma.InventoryHoldOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
@@ -382,10 +490,15 @@ export type InventoryHoldCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   inventoryUnitId?: Prisma.SortOrder
   eoiId?: Prisma.SortOrder
+  offerId?: Prisma.SortOrder
+  approvalRequestId?: Prisma.SortOrder
+  holdType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   heldAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   releasedAt?: Prisma.SortOrder
+  requestedById?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -394,10 +507,15 @@ export type InventoryHoldMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   inventoryUnitId?: Prisma.SortOrder
   eoiId?: Prisma.SortOrder
+  offerId?: Prisma.SortOrder
+  approvalRequestId?: Prisma.SortOrder
+  holdType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   heldAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   releasedAt?: Prisma.SortOrder
+  requestedById?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -406,10 +524,15 @@ export type InventoryHoldMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   inventoryUnitId?: Prisma.SortOrder
   eoiId?: Prisma.SortOrder
+  offerId?: Prisma.SortOrder
+  approvalRequestId?: Prisma.SortOrder
+  holdType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   heldAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   releasedAt?: Prisma.SortOrder
+  requestedById?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -456,6 +579,90 @@ export type InventoryHoldUncheckedUpdateManyWithoutInventoryUnitNestedInput = {
   deleteMany?: Prisma.InventoryHoldScalarWhereInput | Prisma.InventoryHoldScalarWhereInput[]
 }
 
+export type InventoryHoldCreateNestedManyWithoutRequestedByInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutRequestedByInput, Prisma.InventoryHoldUncheckedCreateWithoutRequestedByInput> | Prisma.InventoryHoldCreateWithoutRequestedByInput[] | Prisma.InventoryHoldUncheckedCreateWithoutRequestedByInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutRequestedByInput | Prisma.InventoryHoldCreateOrConnectWithoutRequestedByInput[]
+  createMany?: Prisma.InventoryHoldCreateManyRequestedByInputEnvelope
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+}
+
+export type InventoryHoldCreateNestedManyWithoutApprovedByInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovedByInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovedByInput> | Prisma.InventoryHoldCreateWithoutApprovedByInput[] | Prisma.InventoryHoldUncheckedCreateWithoutApprovedByInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutApprovedByInput | Prisma.InventoryHoldCreateOrConnectWithoutApprovedByInput[]
+  createMany?: Prisma.InventoryHoldCreateManyApprovedByInputEnvelope
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+}
+
+export type InventoryHoldUncheckedCreateNestedManyWithoutRequestedByInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutRequestedByInput, Prisma.InventoryHoldUncheckedCreateWithoutRequestedByInput> | Prisma.InventoryHoldCreateWithoutRequestedByInput[] | Prisma.InventoryHoldUncheckedCreateWithoutRequestedByInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutRequestedByInput | Prisma.InventoryHoldCreateOrConnectWithoutRequestedByInput[]
+  createMany?: Prisma.InventoryHoldCreateManyRequestedByInputEnvelope
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+}
+
+export type InventoryHoldUncheckedCreateNestedManyWithoutApprovedByInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovedByInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovedByInput> | Prisma.InventoryHoldCreateWithoutApprovedByInput[] | Prisma.InventoryHoldUncheckedCreateWithoutApprovedByInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutApprovedByInput | Prisma.InventoryHoldCreateOrConnectWithoutApprovedByInput[]
+  createMany?: Prisma.InventoryHoldCreateManyApprovedByInputEnvelope
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+}
+
+export type InventoryHoldUpdateManyWithoutRequestedByNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutRequestedByInput, Prisma.InventoryHoldUncheckedCreateWithoutRequestedByInput> | Prisma.InventoryHoldCreateWithoutRequestedByInput[] | Prisma.InventoryHoldUncheckedCreateWithoutRequestedByInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutRequestedByInput | Prisma.InventoryHoldCreateOrConnectWithoutRequestedByInput[]
+  upsert?: Prisma.InventoryHoldUpsertWithWhereUniqueWithoutRequestedByInput | Prisma.InventoryHoldUpsertWithWhereUniqueWithoutRequestedByInput[]
+  createMany?: Prisma.InventoryHoldCreateManyRequestedByInputEnvelope
+  set?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  disconnect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  delete?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  update?: Prisma.InventoryHoldUpdateWithWhereUniqueWithoutRequestedByInput | Prisma.InventoryHoldUpdateWithWhereUniqueWithoutRequestedByInput[]
+  updateMany?: Prisma.InventoryHoldUpdateManyWithWhereWithoutRequestedByInput | Prisma.InventoryHoldUpdateManyWithWhereWithoutRequestedByInput[]
+  deleteMany?: Prisma.InventoryHoldScalarWhereInput | Prisma.InventoryHoldScalarWhereInput[]
+}
+
+export type InventoryHoldUpdateManyWithoutApprovedByNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovedByInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovedByInput> | Prisma.InventoryHoldCreateWithoutApprovedByInput[] | Prisma.InventoryHoldUncheckedCreateWithoutApprovedByInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutApprovedByInput | Prisma.InventoryHoldCreateOrConnectWithoutApprovedByInput[]
+  upsert?: Prisma.InventoryHoldUpsertWithWhereUniqueWithoutApprovedByInput | Prisma.InventoryHoldUpsertWithWhereUniqueWithoutApprovedByInput[]
+  createMany?: Prisma.InventoryHoldCreateManyApprovedByInputEnvelope
+  set?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  disconnect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  delete?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  update?: Prisma.InventoryHoldUpdateWithWhereUniqueWithoutApprovedByInput | Prisma.InventoryHoldUpdateWithWhereUniqueWithoutApprovedByInput[]
+  updateMany?: Prisma.InventoryHoldUpdateManyWithWhereWithoutApprovedByInput | Prisma.InventoryHoldUpdateManyWithWhereWithoutApprovedByInput[]
+  deleteMany?: Prisma.InventoryHoldScalarWhereInput | Prisma.InventoryHoldScalarWhereInput[]
+}
+
+export type InventoryHoldUncheckedUpdateManyWithoutRequestedByNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutRequestedByInput, Prisma.InventoryHoldUncheckedCreateWithoutRequestedByInput> | Prisma.InventoryHoldCreateWithoutRequestedByInput[] | Prisma.InventoryHoldUncheckedCreateWithoutRequestedByInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutRequestedByInput | Prisma.InventoryHoldCreateOrConnectWithoutRequestedByInput[]
+  upsert?: Prisma.InventoryHoldUpsertWithWhereUniqueWithoutRequestedByInput | Prisma.InventoryHoldUpsertWithWhereUniqueWithoutRequestedByInput[]
+  createMany?: Prisma.InventoryHoldCreateManyRequestedByInputEnvelope
+  set?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  disconnect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  delete?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  update?: Prisma.InventoryHoldUpdateWithWhereUniqueWithoutRequestedByInput | Prisma.InventoryHoldUpdateWithWhereUniqueWithoutRequestedByInput[]
+  updateMany?: Prisma.InventoryHoldUpdateManyWithWhereWithoutRequestedByInput | Prisma.InventoryHoldUpdateManyWithWhereWithoutRequestedByInput[]
+  deleteMany?: Prisma.InventoryHoldScalarWhereInput | Prisma.InventoryHoldScalarWhereInput[]
+}
+
+export type InventoryHoldUncheckedUpdateManyWithoutApprovedByNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovedByInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovedByInput> | Prisma.InventoryHoldCreateWithoutApprovedByInput[] | Prisma.InventoryHoldUncheckedCreateWithoutApprovedByInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutApprovedByInput | Prisma.InventoryHoldCreateOrConnectWithoutApprovedByInput[]
+  upsert?: Prisma.InventoryHoldUpsertWithWhereUniqueWithoutApprovedByInput | Prisma.InventoryHoldUpsertWithWhereUniqueWithoutApprovedByInput[]
+  createMany?: Prisma.InventoryHoldCreateManyApprovedByInputEnvelope
+  set?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  disconnect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  delete?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  update?: Prisma.InventoryHoldUpdateWithWhereUniqueWithoutApprovedByInput | Prisma.InventoryHoldUpdateWithWhereUniqueWithoutApprovedByInput[]
+  updateMany?: Prisma.InventoryHoldUpdateManyWithWhereWithoutApprovedByInput | Prisma.InventoryHoldUpdateManyWithWhereWithoutApprovedByInput[]
+  deleteMany?: Prisma.InventoryHoldScalarWhereInput | Prisma.InventoryHoldScalarWhereInput[]
+}
+
 export type InventoryHoldCreateNestedManyWithoutEoiInput = {
   create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutEoiInput, Prisma.InventoryHoldUncheckedCreateWithoutEoiInput> | Prisma.InventoryHoldCreateWithoutEoiInput[] | Prisma.InventoryHoldUncheckedCreateWithoutEoiInput[]
   connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutEoiInput | Prisma.InventoryHoldCreateOrConnectWithoutEoiInput[]
@@ -498,28 +705,116 @@ export type InventoryHoldUncheckedUpdateManyWithoutEoiNestedInput = {
   deleteMany?: Prisma.InventoryHoldScalarWhereInput | Prisma.InventoryHoldScalarWhereInput[]
 }
 
+export type InventoryHoldCreateNestedOneWithoutApprovalRequestInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovalRequestInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovalRequestInput>
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutApprovalRequestInput
+  connect?: Prisma.InventoryHoldWhereUniqueInput
+}
+
+export type InventoryHoldUncheckedCreateNestedOneWithoutApprovalRequestInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovalRequestInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovalRequestInput>
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutApprovalRequestInput
+  connect?: Prisma.InventoryHoldWhereUniqueInput
+}
+
+export type InventoryHoldUpdateOneWithoutApprovalRequestNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovalRequestInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovalRequestInput>
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutApprovalRequestInput
+  upsert?: Prisma.InventoryHoldUpsertWithoutApprovalRequestInput
+  disconnect?: Prisma.InventoryHoldWhereInput | boolean
+  delete?: Prisma.InventoryHoldWhereInput | boolean
+  connect?: Prisma.InventoryHoldWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryHoldUpdateToOneWithWhereWithoutApprovalRequestInput, Prisma.InventoryHoldUpdateWithoutApprovalRequestInput>, Prisma.InventoryHoldUncheckedUpdateWithoutApprovalRequestInput>
+}
+
+export type InventoryHoldUncheckedUpdateOneWithoutApprovalRequestNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovalRequestInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovalRequestInput>
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutApprovalRequestInput
+  upsert?: Prisma.InventoryHoldUpsertWithoutApprovalRequestInput
+  disconnect?: Prisma.InventoryHoldWhereInput | boolean
+  delete?: Prisma.InventoryHoldWhereInput | boolean
+  connect?: Prisma.InventoryHoldWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryHoldUpdateToOneWithWhereWithoutApprovalRequestInput, Prisma.InventoryHoldUpdateWithoutApprovalRequestInput>, Prisma.InventoryHoldUncheckedUpdateWithoutApprovalRequestInput>
+}
+
+export type InventoryHoldCreateNestedManyWithoutOfferInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutOfferInput, Prisma.InventoryHoldUncheckedCreateWithoutOfferInput> | Prisma.InventoryHoldCreateWithoutOfferInput[] | Prisma.InventoryHoldUncheckedCreateWithoutOfferInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutOfferInput | Prisma.InventoryHoldCreateOrConnectWithoutOfferInput[]
+  createMany?: Prisma.InventoryHoldCreateManyOfferInputEnvelope
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+}
+
+export type InventoryHoldUncheckedCreateNestedManyWithoutOfferInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutOfferInput, Prisma.InventoryHoldUncheckedCreateWithoutOfferInput> | Prisma.InventoryHoldCreateWithoutOfferInput[] | Prisma.InventoryHoldUncheckedCreateWithoutOfferInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutOfferInput | Prisma.InventoryHoldCreateOrConnectWithoutOfferInput[]
+  createMany?: Prisma.InventoryHoldCreateManyOfferInputEnvelope
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+}
+
+export type InventoryHoldUpdateManyWithoutOfferNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutOfferInput, Prisma.InventoryHoldUncheckedCreateWithoutOfferInput> | Prisma.InventoryHoldCreateWithoutOfferInput[] | Prisma.InventoryHoldUncheckedCreateWithoutOfferInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutOfferInput | Prisma.InventoryHoldCreateOrConnectWithoutOfferInput[]
+  upsert?: Prisma.InventoryHoldUpsertWithWhereUniqueWithoutOfferInput | Prisma.InventoryHoldUpsertWithWhereUniqueWithoutOfferInput[]
+  createMany?: Prisma.InventoryHoldCreateManyOfferInputEnvelope
+  set?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  disconnect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  delete?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  update?: Prisma.InventoryHoldUpdateWithWhereUniqueWithoutOfferInput | Prisma.InventoryHoldUpdateWithWhereUniqueWithoutOfferInput[]
+  updateMany?: Prisma.InventoryHoldUpdateManyWithWhereWithoutOfferInput | Prisma.InventoryHoldUpdateManyWithWhereWithoutOfferInput[]
+  deleteMany?: Prisma.InventoryHoldScalarWhereInput | Prisma.InventoryHoldScalarWhereInput[]
+}
+
+export type InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryHoldCreateWithoutOfferInput, Prisma.InventoryHoldUncheckedCreateWithoutOfferInput> | Prisma.InventoryHoldCreateWithoutOfferInput[] | Prisma.InventoryHoldUncheckedCreateWithoutOfferInput[]
+  connectOrCreate?: Prisma.InventoryHoldCreateOrConnectWithoutOfferInput | Prisma.InventoryHoldCreateOrConnectWithoutOfferInput[]
+  upsert?: Prisma.InventoryHoldUpsertWithWhereUniqueWithoutOfferInput | Prisma.InventoryHoldUpsertWithWhereUniqueWithoutOfferInput[]
+  createMany?: Prisma.InventoryHoldCreateManyOfferInputEnvelope
+  set?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  disconnect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  delete?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  connect?: Prisma.InventoryHoldWhereUniqueInput | Prisma.InventoryHoldWhereUniqueInput[]
+  update?: Prisma.InventoryHoldUpdateWithWhereUniqueWithoutOfferInput | Prisma.InventoryHoldUpdateWithWhereUniqueWithoutOfferInput[]
+  updateMany?: Prisma.InventoryHoldUpdateManyWithWhereWithoutOfferInput | Prisma.InventoryHoldUpdateManyWithWhereWithoutOfferInput[]
+  deleteMany?: Prisma.InventoryHoldScalarWhereInput | Prisma.InventoryHoldScalarWhereInput[]
+}
+
+export type EnumInventoryHoldTypeFieldUpdateOperationsInput = {
+  set?: $Enums.InventoryHoldType
+}
+
 export type EnumInventoryHoldStatusFieldUpdateOperationsInput = {
   set?: $Enums.InventoryHoldStatus
 }
 
 export type InventoryHoldCreateWithoutInventoryUnitInput = {
   id?: string
+  holdType?: $Enums.InventoryHoldType
   status?: $Enums.InventoryHoldStatus
   heldAt?: Date | string
-  expiresAt: Date | string
+  expiresAt?: Date | string | null
   releasedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  eoi: Prisma.EOICreateNestedOneWithoutInventoryHoldsInput
+  eoi?: Prisma.EOICreateNestedOneWithoutInventoryHoldsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutInventoryHoldsInput
+  approvalRequest?: Prisma.ApprovalRequestCreateNestedOneWithoutInventoryHoldInput
+  requestedBy?: Prisma.StaffUserCreateNestedOneWithoutRequestedInventoryHoldsInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedInventoryHoldsInput
 }
 
 export type InventoryHoldUncheckedCreateWithoutInventoryUnitInput = {
   id?: string
-  eoiId: string
+  eoiId?: string | null
+  offerId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
   status?: $Enums.InventoryHoldStatus
   heldAt?: Date | string
-  expiresAt: Date | string
+  expiresAt?: Date | string | null
   releasedAt?: Date | string | null
+  requestedById?: string | null
+  approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -556,33 +851,164 @@ export type InventoryHoldScalarWhereInput = {
   NOT?: Prisma.InventoryHoldScalarWhereInput | Prisma.InventoryHoldScalarWhereInput[]
   id?: Prisma.StringFilter<"InventoryHold"> | string
   inventoryUnitId?: Prisma.StringFilter<"InventoryHold"> | string
-  eoiId?: Prisma.StringFilter<"InventoryHold"> | string
+  eoiId?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  offerId?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  approvalRequestId?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFilter<"InventoryHold"> | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFilter<"InventoryHold"> | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
-  expiresAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
+  expiresAt?: Prisma.DateTimeNullableFilter<"InventoryHold"> | Date | string | null
   releasedAt?: Prisma.DateTimeNullableFilter<"InventoryHold"> | Date | string | null
+  requestedById?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
+  approvedById?: Prisma.StringNullableFilter<"InventoryHold"> | string | null
   createdAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InventoryHold"> | Date | string
 }
 
-export type InventoryHoldCreateWithoutEoiInput = {
+export type InventoryHoldCreateWithoutRequestedByInput = {
   id?: string
+  holdType?: $Enums.InventoryHoldType
   status?: $Enums.InventoryHoldStatus
   heldAt?: Date | string
-  expiresAt: Date | string
+  expiresAt?: Date | string | null
   releasedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inventoryUnit: Prisma.InventoryUnitCreateNestedOneWithoutInventoryHoldsInput
+  eoi?: Prisma.EOICreateNestedOneWithoutInventoryHoldsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutInventoryHoldsInput
+  approvalRequest?: Prisma.ApprovalRequestCreateNestedOneWithoutInventoryHoldInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedInventoryHoldsInput
+}
+
+export type InventoryHoldUncheckedCreateWithoutRequestedByInput = {
+  id?: string
+  inventoryUnitId: string
+  eoiId?: string | null
+  offerId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InventoryHoldCreateOrConnectWithoutRequestedByInput = {
+  where: Prisma.InventoryHoldWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryHoldCreateWithoutRequestedByInput, Prisma.InventoryHoldUncheckedCreateWithoutRequestedByInput>
+}
+
+export type InventoryHoldCreateManyRequestedByInputEnvelope = {
+  data: Prisma.InventoryHoldCreateManyRequestedByInput | Prisma.InventoryHoldCreateManyRequestedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type InventoryHoldCreateWithoutApprovedByInput = {
+  id?: string
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryUnit: Prisma.InventoryUnitCreateNestedOneWithoutInventoryHoldsInput
+  eoi?: Prisma.EOICreateNestedOneWithoutInventoryHoldsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutInventoryHoldsInput
+  approvalRequest?: Prisma.ApprovalRequestCreateNestedOneWithoutInventoryHoldInput
+  requestedBy?: Prisma.StaffUserCreateNestedOneWithoutRequestedInventoryHoldsInput
+}
+
+export type InventoryHoldUncheckedCreateWithoutApprovedByInput = {
+  id?: string
+  inventoryUnitId: string
+  eoiId?: string | null
+  offerId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  requestedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InventoryHoldCreateOrConnectWithoutApprovedByInput = {
+  where: Prisma.InventoryHoldWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovedByInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovedByInput>
+}
+
+export type InventoryHoldCreateManyApprovedByInputEnvelope = {
+  data: Prisma.InventoryHoldCreateManyApprovedByInput | Prisma.InventoryHoldCreateManyApprovedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type InventoryHoldUpsertWithWhereUniqueWithoutRequestedByInput = {
+  where: Prisma.InventoryHoldWhereUniqueInput
+  update: Prisma.XOR<Prisma.InventoryHoldUpdateWithoutRequestedByInput, Prisma.InventoryHoldUncheckedUpdateWithoutRequestedByInput>
+  create: Prisma.XOR<Prisma.InventoryHoldCreateWithoutRequestedByInput, Prisma.InventoryHoldUncheckedCreateWithoutRequestedByInput>
+}
+
+export type InventoryHoldUpdateWithWhereUniqueWithoutRequestedByInput = {
+  where: Prisma.InventoryHoldWhereUniqueInput
+  data: Prisma.XOR<Prisma.InventoryHoldUpdateWithoutRequestedByInput, Prisma.InventoryHoldUncheckedUpdateWithoutRequestedByInput>
+}
+
+export type InventoryHoldUpdateManyWithWhereWithoutRequestedByInput = {
+  where: Prisma.InventoryHoldScalarWhereInput
+  data: Prisma.XOR<Prisma.InventoryHoldUpdateManyMutationInput, Prisma.InventoryHoldUncheckedUpdateManyWithoutRequestedByInput>
+}
+
+export type InventoryHoldUpsertWithWhereUniqueWithoutApprovedByInput = {
+  where: Prisma.InventoryHoldWhereUniqueInput
+  update: Prisma.XOR<Prisma.InventoryHoldUpdateWithoutApprovedByInput, Prisma.InventoryHoldUncheckedUpdateWithoutApprovedByInput>
+  create: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovedByInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovedByInput>
+}
+
+export type InventoryHoldUpdateWithWhereUniqueWithoutApprovedByInput = {
+  where: Prisma.InventoryHoldWhereUniqueInput
+  data: Prisma.XOR<Prisma.InventoryHoldUpdateWithoutApprovedByInput, Prisma.InventoryHoldUncheckedUpdateWithoutApprovedByInput>
+}
+
+export type InventoryHoldUpdateManyWithWhereWithoutApprovedByInput = {
+  where: Prisma.InventoryHoldScalarWhereInput
+  data: Prisma.XOR<Prisma.InventoryHoldUpdateManyMutationInput, Prisma.InventoryHoldUncheckedUpdateManyWithoutApprovedByInput>
+}
+
+export type InventoryHoldCreateWithoutEoiInput = {
+  id?: string
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryUnit: Prisma.InventoryUnitCreateNestedOneWithoutInventoryHoldsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutInventoryHoldsInput
+  approvalRequest?: Prisma.ApprovalRequestCreateNestedOneWithoutInventoryHoldInput
+  requestedBy?: Prisma.StaffUserCreateNestedOneWithoutRequestedInventoryHoldsInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedInventoryHoldsInput
 }
 
 export type InventoryHoldUncheckedCreateWithoutEoiInput = {
   id?: string
   inventoryUnitId: string
+  offerId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
   status?: $Enums.InventoryHoldStatus
   heldAt?: Date | string
-  expiresAt: Date | string
+  expiresAt?: Date | string | null
   releasedAt?: Date | string | null
+  requestedById?: string | null
+  approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -613,46 +1039,332 @@ export type InventoryHoldUpdateManyWithWhereWithoutEoiInput = {
   data: Prisma.XOR<Prisma.InventoryHoldUpdateManyMutationInput, Prisma.InventoryHoldUncheckedUpdateManyWithoutEoiInput>
 }
 
-export type InventoryHoldCreateManyInventoryUnitInput = {
+export type InventoryHoldCreateWithoutApprovalRequestInput = {
   id?: string
-  eoiId: string
+  holdType?: $Enums.InventoryHoldType
   status?: $Enums.InventoryHoldStatus
   heldAt?: Date | string
-  expiresAt: Date | string
+  expiresAt?: Date | string | null
   releasedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryUnit: Prisma.InventoryUnitCreateNestedOneWithoutInventoryHoldsInput
+  eoi?: Prisma.EOICreateNestedOneWithoutInventoryHoldsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutInventoryHoldsInput
+  requestedBy?: Prisma.StaffUserCreateNestedOneWithoutRequestedInventoryHoldsInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedInventoryHoldsInput
+}
+
+export type InventoryHoldUncheckedCreateWithoutApprovalRequestInput = {
+  id?: string
+  inventoryUnitId: string
+  eoiId?: string | null
+  offerId?: string | null
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  requestedById?: string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InventoryHoldCreateOrConnectWithoutApprovalRequestInput = {
+  where: Prisma.InventoryHoldWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovalRequestInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovalRequestInput>
+}
+
+export type InventoryHoldUpsertWithoutApprovalRequestInput = {
+  update: Prisma.XOR<Prisma.InventoryHoldUpdateWithoutApprovalRequestInput, Prisma.InventoryHoldUncheckedUpdateWithoutApprovalRequestInput>
+  create: Prisma.XOR<Prisma.InventoryHoldCreateWithoutApprovalRequestInput, Prisma.InventoryHoldUncheckedCreateWithoutApprovalRequestInput>
+  where?: Prisma.InventoryHoldWhereInput
+}
+
+export type InventoryHoldUpdateToOneWithWhereWithoutApprovalRequestInput = {
+  where?: Prisma.InventoryHoldWhereInput
+  data: Prisma.XOR<Prisma.InventoryHoldUpdateWithoutApprovalRequestInput, Prisma.InventoryHoldUncheckedUpdateWithoutApprovalRequestInput>
+}
+
+export type InventoryHoldUpdateWithoutApprovalRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneRequiredWithoutInventoryHoldsNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutInventoryHoldsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutInventoryHoldsNestedInput
+  requestedBy?: Prisma.StaffUserUpdateOneWithoutRequestedInventoryHoldsNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedInventoryHoldsNestedInput
+}
+
+export type InventoryHoldUncheckedUpdateWithoutApprovalRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryHoldCreateWithoutOfferInput = {
+  id?: string
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryUnit: Prisma.InventoryUnitCreateNestedOneWithoutInventoryHoldsInput
+  eoi?: Prisma.EOICreateNestedOneWithoutInventoryHoldsInput
+  approvalRequest?: Prisma.ApprovalRequestCreateNestedOneWithoutInventoryHoldInput
+  requestedBy?: Prisma.StaffUserCreateNestedOneWithoutRequestedInventoryHoldsInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedInventoryHoldsInput
+}
+
+export type InventoryHoldUncheckedCreateWithoutOfferInput = {
+  id?: string
+  inventoryUnitId: string
+  eoiId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  requestedById?: string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InventoryHoldCreateOrConnectWithoutOfferInput = {
+  where: Prisma.InventoryHoldWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryHoldCreateWithoutOfferInput, Prisma.InventoryHoldUncheckedCreateWithoutOfferInput>
+}
+
+export type InventoryHoldCreateManyOfferInputEnvelope = {
+  data: Prisma.InventoryHoldCreateManyOfferInput | Prisma.InventoryHoldCreateManyOfferInput[]
+  skipDuplicates?: boolean
+}
+
+export type InventoryHoldUpsertWithWhereUniqueWithoutOfferInput = {
+  where: Prisma.InventoryHoldWhereUniqueInput
+  update: Prisma.XOR<Prisma.InventoryHoldUpdateWithoutOfferInput, Prisma.InventoryHoldUncheckedUpdateWithoutOfferInput>
+  create: Prisma.XOR<Prisma.InventoryHoldCreateWithoutOfferInput, Prisma.InventoryHoldUncheckedCreateWithoutOfferInput>
+}
+
+export type InventoryHoldUpdateWithWhereUniqueWithoutOfferInput = {
+  where: Prisma.InventoryHoldWhereUniqueInput
+  data: Prisma.XOR<Prisma.InventoryHoldUpdateWithoutOfferInput, Prisma.InventoryHoldUncheckedUpdateWithoutOfferInput>
+}
+
+export type InventoryHoldUpdateManyWithWhereWithoutOfferInput = {
+  where: Prisma.InventoryHoldScalarWhereInput
+  data: Prisma.XOR<Prisma.InventoryHoldUpdateManyMutationInput, Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferInput>
+}
+
+export type InventoryHoldCreateManyInventoryUnitInput = {
+  id?: string
+  eoiId?: string | null
+  offerId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  requestedById?: string | null
+  approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type InventoryHoldUpdateWithoutInventoryUnitInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  eoi?: Prisma.EOIUpdateOneRequiredWithoutInventoryHoldsNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutInventoryHoldsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutInventoryHoldsNestedInput
+  approvalRequest?: Prisma.ApprovalRequestUpdateOneWithoutInventoryHoldNestedInput
+  requestedBy?: Prisma.StaffUserUpdateOneWithoutRequestedInventoryHoldsNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedInventoryHoldsNestedInput
 }
 
 export type InventoryHoldUncheckedUpdateWithoutInventoryUnitInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type InventoryHoldUncheckedUpdateManyWithoutInventoryUnitInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryHoldCreateManyRequestedByInput = {
+  id?: string
+  inventoryUnitId: string
+  eoiId?: string | null
+  offerId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InventoryHoldCreateManyApprovedByInput = {
+  id?: string
+  inventoryUnitId: string
+  eoiId?: string | null
+  offerId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  requestedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InventoryHoldUpdateWithoutRequestedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneRequiredWithoutInventoryHoldsNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutInventoryHoldsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutInventoryHoldsNestedInput
+  approvalRequest?: Prisma.ApprovalRequestUpdateOneWithoutInventoryHoldNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedInventoryHoldsNestedInput
+}
+
+export type InventoryHoldUncheckedUpdateWithoutRequestedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryHoldUncheckedUpdateManyWithoutRequestedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryHoldUpdateWithoutApprovedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneRequiredWithoutInventoryHoldsNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutInventoryHoldsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutInventoryHoldsNestedInput
+  approvalRequest?: Prisma.ApprovalRequestUpdateOneWithoutInventoryHoldNestedInput
+  requestedBy?: Prisma.StaffUserUpdateOneWithoutRequestedInventoryHoldsNestedInput
+}
+
+export type InventoryHoldUncheckedUpdateWithoutApprovedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryHoldUncheckedUpdateManyWithoutApprovedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -660,32 +1372,47 @@ export type InventoryHoldUncheckedUpdateManyWithoutInventoryUnitInput = {
 export type InventoryHoldCreateManyEoiInput = {
   id?: string
   inventoryUnitId: string
+  offerId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
   status?: $Enums.InventoryHoldStatus
   heldAt?: Date | string
-  expiresAt: Date | string
+  expiresAt?: Date | string | null
   releasedAt?: Date | string | null
+  requestedById?: string | null
+  approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type InventoryHoldUpdateWithoutEoiInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryUnit?: Prisma.InventoryUnitUpdateOneRequiredWithoutInventoryHoldsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutInventoryHoldsNestedInput
+  approvalRequest?: Prisma.ApprovalRequestUpdateOneWithoutInventoryHoldNestedInput
+  requestedBy?: Prisma.StaffUserUpdateOneWithoutRequestedInventoryHoldsNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedInventoryHoldsNestedInput
 }
 
 export type InventoryHoldUncheckedUpdateWithoutEoiInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -693,10 +1420,79 @@ export type InventoryHoldUncheckedUpdateWithoutEoiInput = {
 export type InventoryHoldUncheckedUpdateManyWithoutEoiInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
   status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
   heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryHoldCreateManyOfferInput = {
+  id?: string
+  inventoryUnitId: string
+  eoiId?: string | null
+  approvalRequestId?: string | null
+  holdType?: $Enums.InventoryHoldType
+  status?: $Enums.InventoryHoldStatus
+  heldAt?: Date | string
+  expiresAt?: Date | string | null
+  releasedAt?: Date | string | null
+  requestedById?: string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InventoryHoldUpdateWithoutOfferInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneRequiredWithoutInventoryHoldsNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutInventoryHoldsNestedInput
+  approvalRequest?: Prisma.ApprovalRequestUpdateOneWithoutInventoryHoldNestedInput
+  requestedBy?: Prisma.StaffUserUpdateOneWithoutRequestedInventoryHoldsNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedInventoryHoldsNestedInput
+}
+
+export type InventoryHoldUncheckedUpdateWithoutOfferInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryHoldUncheckedUpdateManyWithoutOfferInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdType?: Prisma.EnumInventoryHoldTypeFieldUpdateOperationsInput | $Enums.InventoryHoldType
+  status?: Prisma.EnumInventoryHoldStatusFieldUpdateOperationsInput | $Enums.InventoryHoldStatus
+  heldAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -707,14 +1503,23 @@ export type InventoryHoldSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   inventoryUnitId?: boolean
   eoiId?: boolean
+  offerId?: boolean
+  approvalRequestId?: boolean
+  holdType?: boolean
   status?: boolean
   heldAt?: boolean
   expiresAt?: boolean
   releasedAt?: boolean
+  requestedById?: boolean
+  approvedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   inventoryUnit?: boolean | Prisma.InventoryUnitDefaultArgs<ExtArgs>
-  eoi?: boolean | Prisma.EOIDefaultArgs<ExtArgs>
+  eoi?: boolean | Prisma.InventoryHold$eoiArgs<ExtArgs>
+  offer?: boolean | Prisma.InventoryHold$offerArgs<ExtArgs>
+  approvalRequest?: boolean | Prisma.InventoryHold$approvalRequestArgs<ExtArgs>
+  requestedBy?: boolean | Prisma.InventoryHold$requestedByArgs<ExtArgs>
+  approvedBy?: boolean | Prisma.InventoryHold$approvedByArgs<ExtArgs>
 }, ExtArgs["result"]["inventoryHold"]>
 
 
@@ -723,34 +1528,52 @@ export type InventoryHoldSelectScalar = {
   id?: boolean
   inventoryUnitId?: boolean
   eoiId?: boolean
+  offerId?: boolean
+  approvalRequestId?: boolean
+  holdType?: boolean
   status?: boolean
   heldAt?: boolean
   expiresAt?: boolean
   releasedAt?: boolean
+  requestedById?: boolean
+  approvedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type InventoryHoldOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "inventoryUnitId" | "eoiId" | "status" | "heldAt" | "expiresAt" | "releasedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["inventoryHold"]>
+export type InventoryHoldOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "inventoryUnitId" | "eoiId" | "offerId" | "approvalRequestId" | "holdType" | "status" | "heldAt" | "expiresAt" | "releasedAt" | "requestedById" | "approvedById" | "createdAt" | "updatedAt", ExtArgs["result"]["inventoryHold"]>
 export type InventoryHoldInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   inventoryUnit?: boolean | Prisma.InventoryUnitDefaultArgs<ExtArgs>
-  eoi?: boolean | Prisma.EOIDefaultArgs<ExtArgs>
+  eoi?: boolean | Prisma.InventoryHold$eoiArgs<ExtArgs>
+  offer?: boolean | Prisma.InventoryHold$offerArgs<ExtArgs>
+  approvalRequest?: boolean | Prisma.InventoryHold$approvalRequestArgs<ExtArgs>
+  requestedBy?: boolean | Prisma.InventoryHold$requestedByArgs<ExtArgs>
+  approvedBy?: boolean | Prisma.InventoryHold$approvedByArgs<ExtArgs>
 }
 
 export type $InventoryHoldPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "InventoryHold"
   objects: {
     inventoryUnit: Prisma.$InventoryUnitPayload<ExtArgs>
-    eoi: Prisma.$EOIPayload<ExtArgs>
+    eoi: Prisma.$EOIPayload<ExtArgs> | null
+    offer: Prisma.$OfferPayload<ExtArgs> | null
+    approvalRequest: Prisma.$ApprovalRequestPayload<ExtArgs> | null
+    requestedBy: Prisma.$StaffUserPayload<ExtArgs> | null
+    approvedBy: Prisma.$StaffUserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     inventoryUnitId: string
-    eoiId: string
+    eoiId: string | null
+    offerId: string | null
+    approvalRequestId: string | null
+    holdType: $Enums.InventoryHoldType
     status: $Enums.InventoryHoldStatus
     heldAt: Date
-    expiresAt: Date
+    expiresAt: Date | null
     releasedAt: Date | null
+    requestedById: string | null
+    approvedById: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["inventoryHold"]>
@@ -1094,7 +1917,11 @@ readonly fields: InventoryHoldFieldRefs;
 export interface Prisma__InventoryHoldClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   inventoryUnit<T extends Prisma.InventoryUnitDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryUnitDefaultArgs<ExtArgs>>): Prisma.Prisma__InventoryUnitClient<runtime.Types.Result.GetResult<Prisma.$InventoryUnitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  eoi<T extends Prisma.EOIDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EOIDefaultArgs<ExtArgs>>): Prisma.Prisma__EOIClient<runtime.Types.Result.GetResult<Prisma.$EOIPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  eoi<T extends Prisma.InventoryHold$eoiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryHold$eoiArgs<ExtArgs>>): Prisma.Prisma__EOIClient<runtime.Types.Result.GetResult<Prisma.$EOIPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  offer<T extends Prisma.InventoryHold$offerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryHold$offerArgs<ExtArgs>>): Prisma.Prisma__OfferClient<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  approvalRequest<T extends Prisma.InventoryHold$approvalRequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryHold$approvalRequestArgs<ExtArgs>>): Prisma.Prisma__ApprovalRequestClient<runtime.Types.Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  requestedBy<T extends Prisma.InventoryHold$requestedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryHold$requestedByArgs<ExtArgs>>): Prisma.Prisma__StaffUserClient<runtime.Types.Result.GetResult<Prisma.$StaffUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  approvedBy<T extends Prisma.InventoryHold$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryHold$approvedByArgs<ExtArgs>>): Prisma.Prisma__StaffUserClient<runtime.Types.Result.GetResult<Prisma.$StaffUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1127,10 +1954,15 @@ export interface InventoryHoldFieldRefs {
   readonly id: Prisma.FieldRef<"InventoryHold", 'String'>
   readonly inventoryUnitId: Prisma.FieldRef<"InventoryHold", 'String'>
   readonly eoiId: Prisma.FieldRef<"InventoryHold", 'String'>
+  readonly offerId: Prisma.FieldRef<"InventoryHold", 'String'>
+  readonly approvalRequestId: Prisma.FieldRef<"InventoryHold", 'String'>
+  readonly holdType: Prisma.FieldRef<"InventoryHold", 'InventoryHoldType'>
   readonly status: Prisma.FieldRef<"InventoryHold", 'InventoryHoldStatus'>
   readonly heldAt: Prisma.FieldRef<"InventoryHold", 'DateTime'>
   readonly expiresAt: Prisma.FieldRef<"InventoryHold", 'DateTime'>
   readonly releasedAt: Prisma.FieldRef<"InventoryHold", 'DateTime'>
+  readonly requestedById: Prisma.FieldRef<"InventoryHold", 'String'>
+  readonly approvedById: Prisma.FieldRef<"InventoryHold", 'String'>
   readonly createdAt: Prisma.FieldRef<"InventoryHold", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"InventoryHold", 'DateTime'>
 }
@@ -1478,6 +2310,101 @@ export type InventoryHoldDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many InventoryHolds to delete.
    */
   limit?: number
+}
+
+/**
+ * InventoryHold.eoi
+ */
+export type InventoryHold$eoiArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EOI
+   */
+  select?: Prisma.EOISelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EOI
+   */
+  omit?: Prisma.EOIOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EOIInclude<ExtArgs> | null
+  where?: Prisma.EOIWhereInput
+}
+
+/**
+ * InventoryHold.offer
+ */
+export type InventoryHold$offerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+}
+
+/**
+ * InventoryHold.approvalRequest
+ */
+export type InventoryHold$approvalRequestArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApprovalRequest
+   */
+  select?: Prisma.ApprovalRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApprovalRequest
+   */
+  omit?: Prisma.ApprovalRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApprovalRequestInclude<ExtArgs> | null
+  where?: Prisma.ApprovalRequestWhereInput
+}
+
+/**
+ * InventoryHold.requestedBy
+ */
+export type InventoryHold$requestedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffUser
+   */
+  select?: Prisma.StaffUserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffUser
+   */
+  omit?: Prisma.StaffUserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffUserInclude<ExtArgs> | null
+  where?: Prisma.StaffUserWhereInput
+}
+
+/**
+ * InventoryHold.approvedBy
+ */
+export type InventoryHold$approvedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffUser
+   */
+  select?: Prisma.StaffUserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffUser
+   */
+  omit?: Prisma.StaffUserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffUserInclude<ExtArgs> | null
+  where?: Prisma.StaffUserWhereInput
 }
 
 /**

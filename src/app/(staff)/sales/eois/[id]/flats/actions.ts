@@ -44,11 +44,15 @@ export async function saveFlatSelection(
         select: {
           id: true,
           projectId: true,
+          status: true,
         },
       });
 
       if (!eoi) {
         throw new Error("EOI_NOT_FOUND");
+      }
+      if (eoi.status !== "ALLOTMENT_PENDING") {
+        throw new Error("KYC_NOT_COMPLETED");
       }
 
       const units = await tx.inventoryUnit.findMany({
@@ -123,6 +127,7 @@ export async function saveFlatSelection(
       INVALID_UNITS: "One or more flats do not belong to this project.",
       UNIT_UNAVAILABLE: "A selected flat is no longer available.",
       UNIT_HELD: "A selected flat is held for another EOI.",
+      KYC_NOT_COMPLETED: "Complete PAN and Aadhaar KYC before selecting a flat.",
     };
 
     const key = error instanceof Error ? error.message : "";

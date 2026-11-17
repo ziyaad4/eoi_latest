@@ -44,6 +44,9 @@ export type OfferMinAggregateOutputType = {
   id: string | null
   offerNumber: string | null
   eoiId: string | null
+  enquiryId: string | null
+  customerId: string | null
+  projectId: string | null
   inventoryUnitId: string | null
   revision: number | null
   status: $Enums.OfferStatus | null
@@ -57,6 +60,8 @@ export type OfferMinAggregateOutputType = {
   approvedById: string | null
   approvedAt: Date | null
   acceptedAt: Date | null
+  workflowStage: $Enums.AllotmentWorkflowStage | null
+  closedWonAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -65,6 +70,9 @@ export type OfferMaxAggregateOutputType = {
   id: string | null
   offerNumber: string | null
   eoiId: string | null
+  enquiryId: string | null
+  customerId: string | null
+  projectId: string | null
   inventoryUnitId: string | null
   revision: number | null
   status: $Enums.OfferStatus | null
@@ -78,6 +86,8 @@ export type OfferMaxAggregateOutputType = {
   approvedById: string | null
   approvedAt: Date | null
   acceptedAt: Date | null
+  workflowStage: $Enums.AllotmentWorkflowStage | null
+  closedWonAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -86,6 +96,9 @@ export type OfferCountAggregateOutputType = {
   id: number
   offerNumber: number
   eoiId: number
+  enquiryId: number
+  customerId: number
+  projectId: number
   inventoryUnitId: number
   revision: number
   status: number
@@ -99,6 +112,8 @@ export type OfferCountAggregateOutputType = {
   approvedById: number
   approvedAt: number
   acceptedAt: number
+  workflowStage: number
+  closedWonAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -123,6 +138,9 @@ export type OfferMinAggregateInputType = {
   id?: true
   offerNumber?: true
   eoiId?: true
+  enquiryId?: true
+  customerId?: true
+  projectId?: true
   inventoryUnitId?: true
   revision?: true
   status?: true
@@ -136,6 +154,8 @@ export type OfferMinAggregateInputType = {
   approvedById?: true
   approvedAt?: true
   acceptedAt?: true
+  workflowStage?: true
+  closedWonAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -144,6 +164,9 @@ export type OfferMaxAggregateInputType = {
   id?: true
   offerNumber?: true
   eoiId?: true
+  enquiryId?: true
+  customerId?: true
+  projectId?: true
   inventoryUnitId?: true
   revision?: true
   status?: true
@@ -157,6 +180,8 @@ export type OfferMaxAggregateInputType = {
   approvedById?: true
   approvedAt?: true
   acceptedAt?: true
+  workflowStage?: true
+  closedWonAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -165,6 +190,9 @@ export type OfferCountAggregateInputType = {
   id?: true
   offerNumber?: true
   eoiId?: true
+  enquiryId?: true
+  customerId?: true
+  projectId?: true
   inventoryUnitId?: true
   revision?: true
   status?: true
@@ -178,6 +206,8 @@ export type OfferCountAggregateInputType = {
   approvedById?: true
   approvedAt?: true
   acceptedAt?: true
+  workflowStage?: true
+  closedWonAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -272,7 +302,10 @@ export type OfferGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type OfferGroupByOutputType = {
   id: string
   offerNumber: string
-  eoiId: string
+  eoiId: string | null
+  enquiryId: string | null
+  customerId: string
+  projectId: string
   inventoryUnitId: string | null
   revision: number
   status: $Enums.OfferStatus
@@ -286,6 +319,8 @@ export type OfferGroupByOutputType = {
   approvedById: string | null
   approvedAt: Date | null
   acceptedAt: Date | null
+  workflowStage: $Enums.AllotmentWorkflowStage
+  closedWonAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: OfferCountAggregateOutputType | null
@@ -316,7 +351,10 @@ export type OfferWhereInput = {
   NOT?: Prisma.OfferWhereInput | Prisma.OfferWhereInput[]
   id?: Prisma.StringFilter<"Offer"> | string
   offerNumber?: Prisma.StringFilter<"Offer"> | string
-  eoiId?: Prisma.StringFilter<"Offer"> | string
+  eoiId?: Prisma.StringNullableFilter<"Offer"> | string | null
+  enquiryId?: Prisma.StringNullableFilter<"Offer"> | string | null
+  customerId?: Prisma.StringFilter<"Offer"> | string
+  projectId?: Prisma.StringFilter<"Offer"> | string
   inventoryUnitId?: Prisma.StringNullableFilter<"Offer"> | string | null
   revision?: Prisma.IntFilter<"Offer"> | number
   status?: Prisma.EnumOfferStatusFilter<"Offer"> | $Enums.OfferStatus
@@ -330,19 +368,36 @@ export type OfferWhereInput = {
   approvedById?: Prisma.StringNullableFilter<"Offer"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   acceptedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFilter<"Offer"> | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
-  eoi?: Prisma.XOR<Prisma.EOIScalarRelationFilter, Prisma.EOIWhereInput>
+  eoi?: Prisma.XOR<Prisma.EOINullableScalarRelationFilter, Prisma.EOIWhereInput> | null
+  enquiry?: Prisma.XOR<Prisma.EnquiryNullableScalarRelationFilter, Prisma.EnquiryWhereInput> | null
+  customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
+  project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   inventoryUnit?: Prisma.XOR<Prisma.InventoryUnitNullableScalarRelationFilter, Prisma.InventoryUnitWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.StaffUserScalarRelationFilter, Prisma.StaffUserWhereInput>
   approvedBy?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
   approvalRequests?: Prisma.ApprovalRequestListRelationFilter
+  inventoryHolds?: Prisma.InventoryHoldListRelationFilter
+  costSheets?: Prisma.CostSheetListRelationFilter
+  customerLinks?: Prisma.CustomerLinkListRelationFilter
+  bookingApplicants?: Prisma.BookingApplicantListRelationFilter
+  consentRecords?: Prisma.ConsentRecordListRelationFilter
+  bookingPayments?: Prisma.OfferPaymentListRelationFilter
+  notificationJobs?: Prisma.AllotmentNotificationJobListRelationFilter
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeListRelationFilter
+  allotmentParticipants?: Prisma.AllotmentParticipantListRelationFilter
 }
 
 export type OfferOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   offerNumber?: Prisma.SortOrder
-  eoiId?: Prisma.SortOrder
+  eoiId?: Prisma.SortOrderInput | Prisma.SortOrder
+  enquiryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   inventoryUnitId?: Prisma.SortOrderInput | Prisma.SortOrder
   revision?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -356,13 +411,27 @@ export type OfferOrderByWithRelationInput = {
   approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  workflowStage?: Prisma.SortOrder
+  closedWonAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   eoi?: Prisma.EOIOrderByWithRelationInput
+  enquiry?: Prisma.EnquiryOrderByWithRelationInput
+  customer?: Prisma.CustomerOrderByWithRelationInput
+  project?: Prisma.ProjectOrderByWithRelationInput
   inventoryUnit?: Prisma.InventoryUnitOrderByWithRelationInput
   createdBy?: Prisma.StaffUserOrderByWithRelationInput
   approvedBy?: Prisma.StaffUserOrderByWithRelationInput
   approvalRequests?: Prisma.ApprovalRequestOrderByRelationAggregateInput
+  inventoryHolds?: Prisma.InventoryHoldOrderByRelationAggregateInput
+  costSheets?: Prisma.CostSheetOrderByRelationAggregateInput
+  customerLinks?: Prisma.CustomerLinkOrderByRelationAggregateInput
+  bookingApplicants?: Prisma.BookingApplicantOrderByRelationAggregateInput
+  consentRecords?: Prisma.ConsentRecordOrderByRelationAggregateInput
+  bookingPayments?: Prisma.OfferPaymentOrderByRelationAggregateInput
+  notificationJobs?: Prisma.AllotmentNotificationJobOrderByRelationAggregateInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeOrderByRelationAggregateInput
+  allotmentParticipants?: Prisma.AllotmentParticipantOrderByRelationAggregateInput
   _relevance?: Prisma.OfferOrderByRelevanceInput
 }
 
@@ -373,7 +442,10 @@ export type OfferWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.OfferWhereInput | Prisma.OfferWhereInput[]
   OR?: Prisma.OfferWhereInput[]
   NOT?: Prisma.OfferWhereInput | Prisma.OfferWhereInput[]
-  eoiId?: Prisma.StringFilter<"Offer"> | string
+  eoiId?: Prisma.StringNullableFilter<"Offer"> | string | null
+  enquiryId?: Prisma.StringNullableFilter<"Offer"> | string | null
+  customerId?: Prisma.StringFilter<"Offer"> | string
+  projectId?: Prisma.StringFilter<"Offer"> | string
   inventoryUnitId?: Prisma.StringNullableFilter<"Offer"> | string | null
   revision?: Prisma.IntFilter<"Offer"> | number
   status?: Prisma.EnumOfferStatusFilter<"Offer"> | $Enums.OfferStatus
@@ -387,19 +459,36 @@ export type OfferWhereUniqueInput = Prisma.AtLeast<{
   approvedById?: Prisma.StringNullableFilter<"Offer"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   acceptedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFilter<"Offer"> | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
-  eoi?: Prisma.XOR<Prisma.EOIScalarRelationFilter, Prisma.EOIWhereInput>
+  eoi?: Prisma.XOR<Prisma.EOINullableScalarRelationFilter, Prisma.EOIWhereInput> | null
+  enquiry?: Prisma.XOR<Prisma.EnquiryNullableScalarRelationFilter, Prisma.EnquiryWhereInput> | null
+  customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
+  project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   inventoryUnit?: Prisma.XOR<Prisma.InventoryUnitNullableScalarRelationFilter, Prisma.InventoryUnitWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.StaffUserScalarRelationFilter, Prisma.StaffUserWhereInput>
   approvedBy?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
   approvalRequests?: Prisma.ApprovalRequestListRelationFilter
+  inventoryHolds?: Prisma.InventoryHoldListRelationFilter
+  costSheets?: Prisma.CostSheetListRelationFilter
+  customerLinks?: Prisma.CustomerLinkListRelationFilter
+  bookingApplicants?: Prisma.BookingApplicantListRelationFilter
+  consentRecords?: Prisma.ConsentRecordListRelationFilter
+  bookingPayments?: Prisma.OfferPaymentListRelationFilter
+  notificationJobs?: Prisma.AllotmentNotificationJobListRelationFilter
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeListRelationFilter
+  allotmentParticipants?: Prisma.AllotmentParticipantListRelationFilter
 }, "id" | "offerNumber" | "eoiId_revision">
 
 export type OfferOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   offerNumber?: Prisma.SortOrder
-  eoiId?: Prisma.SortOrder
+  eoiId?: Prisma.SortOrderInput | Prisma.SortOrder
+  enquiryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   inventoryUnitId?: Prisma.SortOrderInput | Prisma.SortOrder
   revision?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -413,6 +502,8 @@ export type OfferOrderByWithAggregationInput = {
   approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  workflowStage?: Prisma.SortOrder
+  closedWonAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OfferCountOrderByAggregateInput
@@ -428,7 +519,10 @@ export type OfferScalarWhereWithAggregatesInput = {
   NOT?: Prisma.OfferScalarWhereWithAggregatesInput | Prisma.OfferScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Offer"> | string
   offerNumber?: Prisma.StringWithAggregatesFilter<"Offer"> | string
-  eoiId?: Prisma.StringWithAggregatesFilter<"Offer"> | string
+  eoiId?: Prisma.StringNullableWithAggregatesFilter<"Offer"> | string | null
+  enquiryId?: Prisma.StringNullableWithAggregatesFilter<"Offer"> | string | null
+  customerId?: Prisma.StringWithAggregatesFilter<"Offer"> | string
+  projectId?: Prisma.StringWithAggregatesFilter<"Offer"> | string
   inventoryUnitId?: Prisma.StringNullableWithAggregatesFilter<"Offer"> | string | null
   revision?: Prisma.IntWithAggregatesFilter<"Offer"> | number
   status?: Prisma.EnumOfferStatusWithAggregatesFilter<"Offer"> | $Enums.OfferStatus
@@ -442,6 +536,8 @@ export type OfferScalarWhereWithAggregatesInput = {
   approvedById?: Prisma.StringNullableWithAggregatesFilter<"Offer"> | string | null
   approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Offer"> | Date | string | null
   acceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Offer"> | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageWithAggregatesFilter<"Offer"> | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Offer"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Offer"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Offer"> | Date | string
 }
@@ -459,19 +555,36 @@ export type OfferCreateInput = {
   notes?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  eoi: Prisma.EOICreateNestedOneWithoutOffersInput
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
   inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
   createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
   approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
 }
 
 export type OfferUncheckedCreateInput = {
   id?: string
   offerNumber: string
-  eoiId: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
   inventoryUnitId?: string | null
   revision?: number
   status?: $Enums.OfferStatus
@@ -485,9 +598,20 @@ export type OfferUncheckedCreateInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
 }
 
 export type OfferUpdateInput = {
@@ -503,19 +627,36 @@ export type OfferUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  eoi?: Prisma.EOIUpdateOneRequiredWithoutOffersNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
   inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
   createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
   approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -529,15 +670,29 @@ export type OfferUncheckedUpdateInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferCreateManyInput = {
   id?: string
   offerNumber: string
-  eoiId: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
   inventoryUnitId?: string | null
   revision?: number
   status?: $Enums.OfferStatus
@@ -551,6 +706,8 @@ export type OfferCreateManyInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -568,6 +725,8 @@ export type OfferUpdateManyMutationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -575,7 +734,10 @@ export type OfferUpdateManyMutationInput = {
 export type OfferUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -589,6 +751,8 @@ export type OfferUncheckedUpdateManyInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -623,6 +787,9 @@ export type OfferCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   offerNumber?: Prisma.SortOrder
   eoiId?: Prisma.SortOrder
+  enquiryId?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   inventoryUnitId?: Prisma.SortOrder
   revision?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -636,6 +803,8 @@ export type OfferCountOrderByAggregateInput = {
   approvedById?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
+  workflowStage?: Prisma.SortOrder
+  closedWonAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -651,6 +820,9 @@ export type OfferMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   offerNumber?: Prisma.SortOrder
   eoiId?: Prisma.SortOrder
+  enquiryId?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   inventoryUnitId?: Prisma.SortOrder
   revision?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -664,6 +836,8 @@ export type OfferMaxOrderByAggregateInput = {
   approvedById?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
+  workflowStage?: Prisma.SortOrder
+  closedWonAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -672,6 +846,9 @@ export type OfferMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   offerNumber?: Prisma.SortOrder
   eoiId?: Prisma.SortOrder
+  enquiryId?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   inventoryUnitId?: Prisma.SortOrder
   revision?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -685,6 +862,8 @@ export type OfferMinOrderByAggregateInput = {
   approvedById?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
+  workflowStage?: Prisma.SortOrder
+  closedWonAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -694,6 +873,53 @@ export type OfferSumOrderByAggregateInput = {
   baseAmount?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
   finalAmount?: Prisma.SortOrder
+}
+
+export type OfferScalarRelationFilter = {
+  is?: Prisma.OfferWhereInput
+  isNot?: Prisma.OfferWhereInput
+}
+
+export type OfferCreateNestedManyWithoutProjectInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutProjectInput, Prisma.OfferUncheckedCreateWithoutProjectInput> | Prisma.OfferCreateWithoutProjectInput[] | Prisma.OfferUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutProjectInput | Prisma.OfferCreateOrConnectWithoutProjectInput[]
+  createMany?: Prisma.OfferCreateManyProjectInputEnvelope
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+}
+
+export type OfferUncheckedCreateNestedManyWithoutProjectInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutProjectInput, Prisma.OfferUncheckedCreateWithoutProjectInput> | Prisma.OfferCreateWithoutProjectInput[] | Prisma.OfferUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutProjectInput | Prisma.OfferCreateOrConnectWithoutProjectInput[]
+  createMany?: Prisma.OfferCreateManyProjectInputEnvelope
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+}
+
+export type OfferUpdateManyWithoutProjectNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutProjectInput, Prisma.OfferUncheckedCreateWithoutProjectInput> | Prisma.OfferCreateWithoutProjectInput[] | Prisma.OfferUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutProjectInput | Prisma.OfferCreateOrConnectWithoutProjectInput[]
+  upsert?: Prisma.OfferUpsertWithWhereUniqueWithoutProjectInput | Prisma.OfferUpsertWithWhereUniqueWithoutProjectInput[]
+  createMany?: Prisma.OfferCreateManyProjectInputEnvelope
+  set?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  disconnect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  delete?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  update?: Prisma.OfferUpdateWithWhereUniqueWithoutProjectInput | Prisma.OfferUpdateWithWhereUniqueWithoutProjectInput[]
+  updateMany?: Prisma.OfferUpdateManyWithWhereWithoutProjectInput | Prisma.OfferUpdateManyWithWhereWithoutProjectInput[]
+  deleteMany?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
+}
+
+export type OfferUncheckedUpdateManyWithoutProjectNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutProjectInput, Prisma.OfferUncheckedCreateWithoutProjectInput> | Prisma.OfferCreateWithoutProjectInput[] | Prisma.OfferUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutProjectInput | Prisma.OfferCreateOrConnectWithoutProjectInput[]
+  upsert?: Prisma.OfferUpsertWithWhereUniqueWithoutProjectInput | Prisma.OfferUpsertWithWhereUniqueWithoutProjectInput[]
+  createMany?: Prisma.OfferCreateManyProjectInputEnvelope
+  set?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  disconnect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  delete?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  update?: Prisma.OfferUpdateWithWhereUniqueWithoutProjectInput | Prisma.OfferUpdateWithWhereUniqueWithoutProjectInput[]
+  updateMany?: Prisma.OfferUpdateManyWithWhereWithoutProjectInput | Prisma.OfferUpdateManyWithWhereWithoutProjectInput[]
+  deleteMany?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
 }
 
 export type OfferCreateNestedManyWithoutInventoryUnitInput = {
@@ -822,6 +1048,90 @@ export type OfferUncheckedUpdateManyWithoutApprovedByNestedInput = {
   deleteMany?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
 }
 
+export type OfferCreateNestedManyWithoutCustomerInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutCustomerInput, Prisma.OfferUncheckedCreateWithoutCustomerInput> | Prisma.OfferCreateWithoutCustomerInput[] | Prisma.OfferUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutCustomerInput | Prisma.OfferCreateOrConnectWithoutCustomerInput[]
+  createMany?: Prisma.OfferCreateManyCustomerInputEnvelope
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+}
+
+export type OfferUncheckedCreateNestedManyWithoutCustomerInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutCustomerInput, Prisma.OfferUncheckedCreateWithoutCustomerInput> | Prisma.OfferCreateWithoutCustomerInput[] | Prisma.OfferUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutCustomerInput | Prisma.OfferCreateOrConnectWithoutCustomerInput[]
+  createMany?: Prisma.OfferCreateManyCustomerInputEnvelope
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+}
+
+export type OfferUpdateManyWithoutCustomerNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutCustomerInput, Prisma.OfferUncheckedCreateWithoutCustomerInput> | Prisma.OfferCreateWithoutCustomerInput[] | Prisma.OfferUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutCustomerInput | Prisma.OfferCreateOrConnectWithoutCustomerInput[]
+  upsert?: Prisma.OfferUpsertWithWhereUniqueWithoutCustomerInput | Prisma.OfferUpsertWithWhereUniqueWithoutCustomerInput[]
+  createMany?: Prisma.OfferCreateManyCustomerInputEnvelope
+  set?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  disconnect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  delete?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  update?: Prisma.OfferUpdateWithWhereUniqueWithoutCustomerInput | Prisma.OfferUpdateWithWhereUniqueWithoutCustomerInput[]
+  updateMany?: Prisma.OfferUpdateManyWithWhereWithoutCustomerInput | Prisma.OfferUpdateManyWithWhereWithoutCustomerInput[]
+  deleteMany?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
+}
+
+export type OfferUncheckedUpdateManyWithoutCustomerNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutCustomerInput, Prisma.OfferUncheckedCreateWithoutCustomerInput> | Prisma.OfferCreateWithoutCustomerInput[] | Prisma.OfferUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutCustomerInput | Prisma.OfferCreateOrConnectWithoutCustomerInput[]
+  upsert?: Prisma.OfferUpsertWithWhereUniqueWithoutCustomerInput | Prisma.OfferUpsertWithWhereUniqueWithoutCustomerInput[]
+  createMany?: Prisma.OfferCreateManyCustomerInputEnvelope
+  set?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  disconnect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  delete?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  update?: Prisma.OfferUpdateWithWhereUniqueWithoutCustomerInput | Prisma.OfferUpdateWithWhereUniqueWithoutCustomerInput[]
+  updateMany?: Prisma.OfferUpdateManyWithWhereWithoutCustomerInput | Prisma.OfferUpdateManyWithWhereWithoutCustomerInput[]
+  deleteMany?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
+}
+
+export type OfferCreateNestedManyWithoutEnquiryInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutEnquiryInput, Prisma.OfferUncheckedCreateWithoutEnquiryInput> | Prisma.OfferCreateWithoutEnquiryInput[] | Prisma.OfferUncheckedCreateWithoutEnquiryInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutEnquiryInput | Prisma.OfferCreateOrConnectWithoutEnquiryInput[]
+  createMany?: Prisma.OfferCreateManyEnquiryInputEnvelope
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+}
+
+export type OfferUncheckedCreateNestedManyWithoutEnquiryInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutEnquiryInput, Prisma.OfferUncheckedCreateWithoutEnquiryInput> | Prisma.OfferCreateWithoutEnquiryInput[] | Prisma.OfferUncheckedCreateWithoutEnquiryInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutEnquiryInput | Prisma.OfferCreateOrConnectWithoutEnquiryInput[]
+  createMany?: Prisma.OfferCreateManyEnquiryInputEnvelope
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+}
+
+export type OfferUpdateManyWithoutEnquiryNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutEnquiryInput, Prisma.OfferUncheckedCreateWithoutEnquiryInput> | Prisma.OfferCreateWithoutEnquiryInput[] | Prisma.OfferUncheckedCreateWithoutEnquiryInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutEnquiryInput | Prisma.OfferCreateOrConnectWithoutEnquiryInput[]
+  upsert?: Prisma.OfferUpsertWithWhereUniqueWithoutEnquiryInput | Prisma.OfferUpsertWithWhereUniqueWithoutEnquiryInput[]
+  createMany?: Prisma.OfferCreateManyEnquiryInputEnvelope
+  set?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  disconnect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  delete?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  update?: Prisma.OfferUpdateWithWhereUniqueWithoutEnquiryInput | Prisma.OfferUpdateWithWhereUniqueWithoutEnquiryInput[]
+  updateMany?: Prisma.OfferUpdateManyWithWhereWithoutEnquiryInput | Prisma.OfferUpdateManyWithWhereWithoutEnquiryInput[]
+  deleteMany?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
+}
+
+export type OfferUncheckedUpdateManyWithoutEnquiryNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutEnquiryInput, Prisma.OfferUncheckedCreateWithoutEnquiryInput> | Prisma.OfferCreateWithoutEnquiryInput[] | Prisma.OfferUncheckedCreateWithoutEnquiryInput[]
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutEnquiryInput | Prisma.OfferCreateOrConnectWithoutEnquiryInput[]
+  upsert?: Prisma.OfferUpsertWithWhereUniqueWithoutEnquiryInput | Prisma.OfferUpsertWithWhereUniqueWithoutEnquiryInput[]
+  createMany?: Prisma.OfferCreateManyEnquiryInputEnvelope
+  set?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  disconnect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  delete?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  connect?: Prisma.OfferWhereUniqueInput | Prisma.OfferWhereUniqueInput[]
+  update?: Prisma.OfferUpdateWithWhereUniqueWithoutEnquiryInput | Prisma.OfferUpdateWithWhereUniqueWithoutEnquiryInput[]
+  updateMany?: Prisma.OfferUpdateManyWithWhereWithoutEnquiryInput | Prisma.OfferUpdateManyWithWhereWithoutEnquiryInput[]
+  deleteMany?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
+}
+
 export type OfferCreateNestedManyWithoutEoiInput = {
   create?: Prisma.XOR<Prisma.OfferCreateWithoutEoiInput, Prisma.OfferUncheckedCreateWithoutEoiInput> | Prisma.OfferCreateWithoutEoiInput[] | Prisma.OfferUncheckedCreateWithoutEoiInput[]
   connectOrCreate?: Prisma.OfferCreateOrConnectWithoutEoiInput | Prisma.OfferCreateOrConnectWithoutEoiInput[]
@@ -880,16 +1190,267 @@ export type OfferUpdateOneWithoutApprovalRequestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutApprovalRequestsInput, Prisma.OfferUpdateWithoutApprovalRequestsInput>, Prisma.OfferUncheckedUpdateWithoutApprovalRequestsInput>
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EnumOfferStatusFieldUpdateOperationsInput = {
   set?: $Enums.OfferStatus
+}
+
+export type EnumAllotmentWorkflowStageFieldUpdateOperationsInput = {
+  set?: $Enums.AllotmentWorkflowStage
+}
+
+export type OfferCreateNestedOneWithoutInventoryHoldsInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutInventoryHoldsInput, Prisma.OfferUncheckedCreateWithoutInventoryHoldsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutInventoryHoldsInput
+  connect?: Prisma.OfferWhereUniqueInput
+}
+
+export type OfferUpdateOneWithoutInventoryHoldsNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutInventoryHoldsInput, Prisma.OfferUncheckedCreateWithoutInventoryHoldsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutInventoryHoldsInput
+  upsert?: Prisma.OfferUpsertWithoutInventoryHoldsInput
+  disconnect?: Prisma.OfferWhereInput | boolean
+  delete?: Prisma.OfferWhereInput | boolean
+  connect?: Prisma.OfferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutInventoryHoldsInput, Prisma.OfferUpdateWithoutInventoryHoldsInput>, Prisma.OfferUncheckedUpdateWithoutInventoryHoldsInput>
+}
+
+export type OfferCreateNestedOneWithoutAllotmentParticipantsInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutAllotmentParticipantsInput, Prisma.OfferUncheckedCreateWithoutAllotmentParticipantsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutAllotmentParticipantsInput
+  connect?: Prisma.OfferWhereUniqueInput
+}
+
+export type OfferUpdateOneWithoutAllotmentParticipantsNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutAllotmentParticipantsInput, Prisma.OfferUncheckedCreateWithoutAllotmentParticipantsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutAllotmentParticipantsInput
+  upsert?: Prisma.OfferUpsertWithoutAllotmentParticipantsInput
+  disconnect?: Prisma.OfferWhereInput | boolean
+  delete?: Prisma.OfferWhereInput | boolean
+  connect?: Prisma.OfferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutAllotmentParticipantsInput, Prisma.OfferUpdateWithoutAllotmentParticipantsInput>, Prisma.OfferUncheckedUpdateWithoutAllotmentParticipantsInput>
+}
+
+export type OfferCreateNestedOneWithoutCostSheetsInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutCostSheetsInput, Prisma.OfferUncheckedCreateWithoutCostSheetsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutCostSheetsInput
+  connect?: Prisma.OfferWhereUniqueInput
+}
+
+export type OfferUpdateOneRequiredWithoutCostSheetsNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutCostSheetsInput, Prisma.OfferUncheckedCreateWithoutCostSheetsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutCostSheetsInput
+  upsert?: Prisma.OfferUpsertWithoutCostSheetsInput
+  connect?: Prisma.OfferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutCostSheetsInput, Prisma.OfferUpdateWithoutCostSheetsInput>, Prisma.OfferUncheckedUpdateWithoutCostSheetsInput>
+}
+
+export type OfferCreateNestedOneWithoutCustomerLinksInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutCustomerLinksInput, Prisma.OfferUncheckedCreateWithoutCustomerLinksInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutCustomerLinksInput
+  connect?: Prisma.OfferWhereUniqueInput
+}
+
+export type OfferUpdateOneRequiredWithoutCustomerLinksNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutCustomerLinksInput, Prisma.OfferUncheckedCreateWithoutCustomerLinksInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutCustomerLinksInput
+  upsert?: Prisma.OfferUpsertWithoutCustomerLinksInput
+  connect?: Prisma.OfferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutCustomerLinksInput, Prisma.OfferUpdateWithoutCustomerLinksInput>, Prisma.OfferUncheckedUpdateWithoutCustomerLinksInput>
+}
+
+export type OfferCreateNestedOneWithoutBookingApplicantsInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutBookingApplicantsInput, Prisma.OfferUncheckedCreateWithoutBookingApplicantsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutBookingApplicantsInput
+  connect?: Prisma.OfferWhereUniqueInput
+}
+
+export type OfferUpdateOneRequiredWithoutBookingApplicantsNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutBookingApplicantsInput, Prisma.OfferUncheckedCreateWithoutBookingApplicantsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutBookingApplicantsInput
+  upsert?: Prisma.OfferUpsertWithoutBookingApplicantsInput
+  connect?: Prisma.OfferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutBookingApplicantsInput, Prisma.OfferUpdateWithoutBookingApplicantsInput>, Prisma.OfferUncheckedUpdateWithoutBookingApplicantsInput>
+}
+
+export type OfferCreateNestedOneWithoutConsentRecordsInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutConsentRecordsInput, Prisma.OfferUncheckedCreateWithoutConsentRecordsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutConsentRecordsInput
+  connect?: Prisma.OfferWhereUniqueInput
+}
+
+export type OfferUpdateOneRequiredWithoutConsentRecordsNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutConsentRecordsInput, Prisma.OfferUncheckedCreateWithoutConsentRecordsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutConsentRecordsInput
+  upsert?: Prisma.OfferUpsertWithoutConsentRecordsInput
+  connect?: Prisma.OfferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutConsentRecordsInput, Prisma.OfferUpdateWithoutConsentRecordsInput>, Prisma.OfferUncheckedUpdateWithoutConsentRecordsInput>
+}
+
+export type OfferCreateNestedOneWithoutBookingPaymentsInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutBookingPaymentsInput, Prisma.OfferUncheckedCreateWithoutBookingPaymentsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutBookingPaymentsInput
+  connect?: Prisma.OfferWhereUniqueInput
+}
+
+export type OfferUpdateOneRequiredWithoutBookingPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutBookingPaymentsInput, Prisma.OfferUncheckedCreateWithoutBookingPaymentsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutBookingPaymentsInput
+  upsert?: Prisma.OfferUpsertWithoutBookingPaymentsInput
+  connect?: Prisma.OfferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutBookingPaymentsInput, Prisma.OfferUpdateWithoutBookingPaymentsInput>, Prisma.OfferUncheckedUpdateWithoutBookingPaymentsInput>
+}
+
+export type OfferCreateNestedOneWithoutNotificationJobsInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutNotificationJobsInput, Prisma.OfferUncheckedCreateWithoutNotificationJobsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutNotificationJobsInput
+  connect?: Prisma.OfferWhereUniqueInput
+}
+
+export type OfferUpdateOneRequiredWithoutNotificationJobsNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutNotificationJobsInput, Prisma.OfferUncheckedCreateWithoutNotificationJobsInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutNotificationJobsInput
+  upsert?: Prisma.OfferUpsertWithoutNotificationJobsInput
+  connect?: Prisma.OfferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutNotificationJobsInput, Prisma.OfferUpdateWithoutNotificationJobsInput>, Prisma.OfferUncheckedUpdateWithoutNotificationJobsInput>
+}
+
+export type OfferCreateNestedOneWithoutCustomerOtpChallengesInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutCustomerOtpChallengesInput, Prisma.OfferUncheckedCreateWithoutCustomerOtpChallengesInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutCustomerOtpChallengesInput
+  connect?: Prisma.OfferWhereUniqueInput
+}
+
+export type OfferUpdateOneRequiredWithoutCustomerOtpChallengesNestedInput = {
+  create?: Prisma.XOR<Prisma.OfferCreateWithoutCustomerOtpChallengesInput, Prisma.OfferUncheckedCreateWithoutCustomerOtpChallengesInput>
+  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutCustomerOtpChallengesInput
+  upsert?: Prisma.OfferUpsertWithoutCustomerOtpChallengesInput
+  connect?: Prisma.OfferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutCustomerOtpChallengesInput, Prisma.OfferUpdateWithoutCustomerOtpChallengesInput>, Prisma.OfferUncheckedUpdateWithoutCustomerOtpChallengesInput>
+}
+
+export type OfferCreateWithoutProjectInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutProjectInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutProjectInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutProjectInput, Prisma.OfferUncheckedCreateWithoutProjectInput>
+}
+
+export type OfferCreateManyProjectInputEnvelope = {
+  data: Prisma.OfferCreateManyProjectInput | Prisma.OfferCreateManyProjectInput[]
+  skipDuplicates?: boolean
+}
+
+export type OfferUpsertWithWhereUniqueWithoutProjectInput = {
+  where: Prisma.OfferWhereUniqueInput
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutProjectInput, Prisma.OfferUncheckedUpdateWithoutProjectInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutProjectInput, Prisma.OfferUncheckedCreateWithoutProjectInput>
+}
+
+export type OfferUpdateWithWhereUniqueWithoutProjectInput = {
+  where: Prisma.OfferWhereUniqueInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutProjectInput, Prisma.OfferUncheckedUpdateWithoutProjectInput>
+}
+
+export type OfferUpdateManyWithWhereWithoutProjectInput = {
+  where: Prisma.OfferScalarWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateManyMutationInput, Prisma.OfferUncheckedUpdateManyWithoutProjectInput>
+}
+
+export type OfferScalarWhereInput = {
+  AND?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
+  OR?: Prisma.OfferScalarWhereInput[]
+  NOT?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
+  id?: Prisma.StringFilter<"Offer"> | string
+  offerNumber?: Prisma.StringFilter<"Offer"> | string
+  eoiId?: Prisma.StringNullableFilter<"Offer"> | string | null
+  enquiryId?: Prisma.StringNullableFilter<"Offer"> | string | null
+  customerId?: Prisma.StringFilter<"Offer"> | string
+  projectId?: Prisma.StringFilter<"Offer"> | string
+  inventoryUnitId?: Prisma.StringNullableFilter<"Offer"> | string | null
+  revision?: Prisma.IntFilter<"Offer"> | number
+  status?: Prisma.EnumOfferStatusFilter<"Offer"> | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
+  terms?: Prisma.StringNullableFilter<"Offer"> | string | null
+  notes?: Prisma.StringNullableFilter<"Offer"> | string | null
+  createdById?: Prisma.StringFilter<"Offer"> | string
+  approvedById?: Prisma.StringNullableFilter<"Offer"> | string | null
+  approvedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
+  acceptedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFilter<"Offer"> | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
 }
 
 export type OfferCreateWithoutInventoryUnitInput = {
@@ -905,18 +1466,35 @@ export type OfferCreateWithoutInventoryUnitInput = {
   notes?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  eoi: Prisma.EOICreateNestedOneWithoutOffersInput
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
   createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
   approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
 }
 
 export type OfferUncheckedCreateWithoutInventoryUnitInput = {
   id?: string
   offerNumber: string
-  eoiId: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
   revision?: number
   status?: $Enums.OfferStatus
   baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -929,9 +1507,20 @@ export type OfferUncheckedCreateWithoutInventoryUnitInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
 }
 
 export type OfferCreateOrConnectWithoutInventoryUnitInput = {
@@ -960,30 +1549,6 @@ export type OfferUpdateManyWithWhereWithoutInventoryUnitInput = {
   data: Prisma.XOR<Prisma.OfferUpdateManyMutationInput, Prisma.OfferUncheckedUpdateManyWithoutInventoryUnitInput>
 }
 
-export type OfferScalarWhereInput = {
-  AND?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
-  OR?: Prisma.OfferScalarWhereInput[]
-  NOT?: Prisma.OfferScalarWhereInput | Prisma.OfferScalarWhereInput[]
-  id?: Prisma.StringFilter<"Offer"> | string
-  offerNumber?: Prisma.StringFilter<"Offer"> | string
-  eoiId?: Prisma.StringFilter<"Offer"> | string
-  inventoryUnitId?: Prisma.StringNullableFilter<"Offer"> | string | null
-  revision?: Prisma.IntFilter<"Offer"> | number
-  status?: Prisma.EnumOfferStatusFilter<"Offer"> | $Enums.OfferStatus
-  baseAmount?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  finalAmount?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  validUntil?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
-  terms?: Prisma.StringNullableFilter<"Offer"> | string | null
-  notes?: Prisma.StringNullableFilter<"Offer"> | string | null
-  createdById?: Prisma.StringFilter<"Offer"> | string
-  approvedById?: Prisma.StringNullableFilter<"Offer"> | string | null
-  approvedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
-  acceptedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
-}
-
 export type OfferCreateWithoutCreatedByInput = {
   id?: string
   offerNumber: string
@@ -997,18 +1562,35 @@ export type OfferCreateWithoutCreatedByInput = {
   notes?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  eoi: Prisma.EOICreateNestedOneWithoutOffersInput
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
   inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
   approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
 }
 
 export type OfferUncheckedCreateWithoutCreatedByInput = {
   id?: string
   offerNumber: string
-  eoiId: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
   inventoryUnitId?: string | null
   revision?: number
   status?: $Enums.OfferStatus
@@ -1021,9 +1603,20 @@ export type OfferUncheckedCreateWithoutCreatedByInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
 }
 
 export type OfferCreateOrConnectWithoutCreatedByInput = {
@@ -1049,18 +1642,35 @@ export type OfferCreateWithoutApprovedByInput = {
   notes?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  eoi: Prisma.EOICreateNestedOneWithoutOffersInput
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
   inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
   createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
 }
 
 export type OfferUncheckedCreateWithoutApprovedByInput = {
   id?: string
   offerNumber: string
-  eoiId: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
   inventoryUnitId?: string | null
   revision?: number
   status?: $Enums.OfferStatus
@@ -1073,9 +1683,20 @@ export type OfferUncheckedCreateWithoutApprovedByInput = {
   createdById: string
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
 }
 
 export type OfferCreateOrConnectWithoutApprovedByInput = {
@@ -1120,7 +1741,7 @@ export type OfferUpdateManyWithWhereWithoutApprovedByInput = {
   data: Prisma.XOR<Prisma.OfferUpdateManyMutationInput, Prisma.OfferUncheckedUpdateManyWithoutApprovedByInput>
 }
 
-export type OfferCreateWithoutEoiInput = {
+export type OfferCreateWithoutCustomerInput = {
   id?: string
   offerNumber: string
   revision?: number
@@ -1133,17 +1754,34 @@ export type OfferCreateWithoutEoiInput = {
   notes?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
   inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
   createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
   approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
 }
 
-export type OfferUncheckedCreateWithoutEoiInput = {
+export type OfferUncheckedCreateWithoutCustomerInput = {
   id?: string
   offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  projectId: string
   inventoryUnitId?: string | null
   revision?: number
   status?: $Enums.OfferStatus
@@ -1157,9 +1795,212 @@ export type OfferUncheckedCreateWithoutEoiInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutCustomerInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutCustomerInput, Prisma.OfferUncheckedCreateWithoutCustomerInput>
+}
+
+export type OfferCreateManyCustomerInputEnvelope = {
+  data: Prisma.OfferCreateManyCustomerInput | Prisma.OfferCreateManyCustomerInput[]
+  skipDuplicates?: boolean
+}
+
+export type OfferUpsertWithWhereUniqueWithoutCustomerInput = {
+  where: Prisma.OfferWhereUniqueInput
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutCustomerInput, Prisma.OfferUncheckedUpdateWithoutCustomerInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutCustomerInput, Prisma.OfferUncheckedCreateWithoutCustomerInput>
+}
+
+export type OfferUpdateWithWhereUniqueWithoutCustomerInput = {
+  where: Prisma.OfferWhereUniqueInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutCustomerInput, Prisma.OfferUncheckedUpdateWithoutCustomerInput>
+}
+
+export type OfferUpdateManyWithWhereWithoutCustomerInput = {
+  where: Prisma.OfferScalarWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateManyMutationInput, Prisma.OfferUncheckedUpdateManyWithoutCustomerInput>
+}
+
+export type OfferCreateWithoutEnquiryInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutEnquiryInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutEnquiryInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutEnquiryInput, Prisma.OfferUncheckedCreateWithoutEnquiryInput>
+}
+
+export type OfferCreateManyEnquiryInputEnvelope = {
+  data: Prisma.OfferCreateManyEnquiryInput | Prisma.OfferCreateManyEnquiryInput[]
+  skipDuplicates?: boolean
+}
+
+export type OfferUpsertWithWhereUniqueWithoutEnquiryInput = {
+  where: Prisma.OfferWhereUniqueInput
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutEnquiryInput, Prisma.OfferUncheckedUpdateWithoutEnquiryInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutEnquiryInput, Prisma.OfferUncheckedCreateWithoutEnquiryInput>
+}
+
+export type OfferUpdateWithWhereUniqueWithoutEnquiryInput = {
+  where: Prisma.OfferWhereUniqueInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutEnquiryInput, Prisma.OfferUncheckedUpdateWithoutEnquiryInput>
+}
+
+export type OfferUpdateManyWithWhereWithoutEnquiryInput = {
+  where: Prisma.OfferScalarWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateManyMutationInput, Prisma.OfferUncheckedUpdateManyWithoutEnquiryInput>
+}
+
+export type OfferCreateWithoutEoiInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutEoiInput = {
+  id?: string
+  offerNumber: string
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
 }
 
 export type OfferCreateOrConnectWithoutEoiInput = {
@@ -1201,18 +2042,35 @@ export type OfferCreateWithoutApprovalRequestsInput = {
   notes?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  eoi: Prisma.EOICreateNestedOneWithoutOffersInput
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
   inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
   createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
   approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
 }
 
 export type OfferUncheckedCreateWithoutApprovalRequestsInput = {
   id?: string
   offerNumber: string
-  eoiId: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
   inventoryUnitId?: string | null
   revision?: number
   status?: $Enums.OfferStatus
@@ -1226,8 +2084,19 @@ export type OfferUncheckedCreateWithoutApprovalRequestsInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
 }
 
 export type OfferCreateOrConnectWithoutApprovalRequestsInput = {
@@ -1259,18 +2128,35 @@ export type OfferUpdateWithoutApprovalRequestsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  eoi?: Prisma.EOIUpdateOneRequiredWithoutOffersNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
   inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
   createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
   approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateWithoutApprovalRequestsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -1284,14 +2170,64 @@ export type OfferUncheckedUpdateWithoutApprovalRequestsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
 }
 
-export type OfferCreateManyInventoryUnitInput = {
+export type OfferCreateWithoutInventoryHoldsInput = {
   id?: string
   offerNumber: string
-  eoiId: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutInventoryHoldsInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
   revision?: number
   status?: $Enums.OfferStatus
   baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1304,6 +2240,1496 @@ export type OfferCreateManyInventoryUnitInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutInventoryHoldsInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutInventoryHoldsInput, Prisma.OfferUncheckedCreateWithoutInventoryHoldsInput>
+}
+
+export type OfferUpsertWithoutInventoryHoldsInput = {
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutInventoryHoldsInput, Prisma.OfferUncheckedUpdateWithoutInventoryHoldsInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutInventoryHoldsInput, Prisma.OfferUncheckedCreateWithoutInventoryHoldsInput>
+  where?: Prisma.OfferWhereInput
+}
+
+export type OfferUpdateToOneWithWhereWithoutInventoryHoldsInput = {
+  where?: Prisma.OfferWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutInventoryHoldsInput, Prisma.OfferUncheckedUpdateWithoutInventoryHoldsInput>
+}
+
+export type OfferUpdateWithoutInventoryHoldsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutInventoryHoldsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferCreateWithoutAllotmentParticipantsInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutAllotmentParticipantsInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutAllotmentParticipantsInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutAllotmentParticipantsInput, Prisma.OfferUncheckedCreateWithoutAllotmentParticipantsInput>
+}
+
+export type OfferUpsertWithoutAllotmentParticipantsInput = {
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutAllotmentParticipantsInput, Prisma.OfferUncheckedUpdateWithoutAllotmentParticipantsInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutAllotmentParticipantsInput, Prisma.OfferUncheckedCreateWithoutAllotmentParticipantsInput>
+  where?: Prisma.OfferWhereInput
+}
+
+export type OfferUpdateToOneWithWhereWithoutAllotmentParticipantsInput = {
+  where?: Prisma.OfferWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutAllotmentParticipantsInput, Prisma.OfferUncheckedUpdateWithoutAllotmentParticipantsInput>
+}
+
+export type OfferUpdateWithoutAllotmentParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutAllotmentParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferCreateWithoutCostSheetsInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutCostSheetsInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutCostSheetsInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutCostSheetsInput, Prisma.OfferUncheckedCreateWithoutCostSheetsInput>
+}
+
+export type OfferUpsertWithoutCostSheetsInput = {
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutCostSheetsInput, Prisma.OfferUncheckedUpdateWithoutCostSheetsInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutCostSheetsInput, Prisma.OfferUncheckedCreateWithoutCostSheetsInput>
+  where?: Prisma.OfferWhereInput
+}
+
+export type OfferUpdateToOneWithWhereWithoutCostSheetsInput = {
+  where?: Prisma.OfferWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutCostSheetsInput, Prisma.OfferUncheckedUpdateWithoutCostSheetsInput>
+}
+
+export type OfferUpdateWithoutCostSheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutCostSheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferCreateWithoutCustomerLinksInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutCustomerLinksInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutCustomerLinksInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutCustomerLinksInput, Prisma.OfferUncheckedCreateWithoutCustomerLinksInput>
+}
+
+export type OfferUpsertWithoutCustomerLinksInput = {
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutCustomerLinksInput, Prisma.OfferUncheckedUpdateWithoutCustomerLinksInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutCustomerLinksInput, Prisma.OfferUncheckedCreateWithoutCustomerLinksInput>
+  where?: Prisma.OfferWhereInput
+}
+
+export type OfferUpdateToOneWithWhereWithoutCustomerLinksInput = {
+  where?: Prisma.OfferWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutCustomerLinksInput, Prisma.OfferUncheckedUpdateWithoutCustomerLinksInput>
+}
+
+export type OfferUpdateWithoutCustomerLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutCustomerLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferCreateWithoutBookingApplicantsInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutBookingApplicantsInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutBookingApplicantsInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutBookingApplicantsInput, Prisma.OfferUncheckedCreateWithoutBookingApplicantsInput>
+}
+
+export type OfferUpsertWithoutBookingApplicantsInput = {
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutBookingApplicantsInput, Prisma.OfferUncheckedUpdateWithoutBookingApplicantsInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutBookingApplicantsInput, Prisma.OfferUncheckedCreateWithoutBookingApplicantsInput>
+  where?: Prisma.OfferWhereInput
+}
+
+export type OfferUpdateToOneWithWhereWithoutBookingApplicantsInput = {
+  where?: Prisma.OfferWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutBookingApplicantsInput, Prisma.OfferUncheckedUpdateWithoutBookingApplicantsInput>
+}
+
+export type OfferUpdateWithoutBookingApplicantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutBookingApplicantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferCreateWithoutConsentRecordsInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutConsentRecordsInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutConsentRecordsInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutConsentRecordsInput, Prisma.OfferUncheckedCreateWithoutConsentRecordsInput>
+}
+
+export type OfferUpsertWithoutConsentRecordsInput = {
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutConsentRecordsInput, Prisma.OfferUncheckedUpdateWithoutConsentRecordsInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutConsentRecordsInput, Prisma.OfferUncheckedCreateWithoutConsentRecordsInput>
+  where?: Prisma.OfferWhereInput
+}
+
+export type OfferUpdateToOneWithWhereWithoutConsentRecordsInput = {
+  where?: Prisma.OfferWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutConsentRecordsInput, Prisma.OfferUncheckedUpdateWithoutConsentRecordsInput>
+}
+
+export type OfferUpdateWithoutConsentRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutConsentRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferCreateWithoutBookingPaymentsInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutBookingPaymentsInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutBookingPaymentsInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutBookingPaymentsInput, Prisma.OfferUncheckedCreateWithoutBookingPaymentsInput>
+}
+
+export type OfferUpsertWithoutBookingPaymentsInput = {
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutBookingPaymentsInput, Prisma.OfferUncheckedUpdateWithoutBookingPaymentsInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutBookingPaymentsInput, Prisma.OfferUncheckedCreateWithoutBookingPaymentsInput>
+  where?: Prisma.OfferWhereInput
+}
+
+export type OfferUpdateToOneWithWhereWithoutBookingPaymentsInput = {
+  where?: Prisma.OfferWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutBookingPaymentsInput, Prisma.OfferUncheckedUpdateWithoutBookingPaymentsInput>
+}
+
+export type OfferUpdateWithoutBookingPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutBookingPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferCreateWithoutNotificationJobsInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutNotificationJobsInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutNotificationJobsInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutNotificationJobsInput, Prisma.OfferUncheckedCreateWithoutNotificationJobsInput>
+}
+
+export type OfferUpsertWithoutNotificationJobsInput = {
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutNotificationJobsInput, Prisma.OfferUncheckedUpdateWithoutNotificationJobsInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutNotificationJobsInput, Prisma.OfferUncheckedCreateWithoutNotificationJobsInput>
+  where?: Prisma.OfferWhereInput
+}
+
+export type OfferUpdateToOneWithWhereWithoutNotificationJobsInput = {
+  where?: Prisma.OfferWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutNotificationJobsInput, Prisma.OfferUncheckedUpdateWithoutNotificationJobsInput>
+}
+
+export type OfferUpdateWithoutNotificationJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutNotificationJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferCreateWithoutCustomerOtpChallengesInput = {
+  id?: string
+  offerNumber: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
+  enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutOffersInput
+  project: Prisma.ProjectCreateNestedOneWithoutOffersInput
+  inventoryUnit?: Prisma.InventoryUnitCreateNestedOneWithoutOffersInput
+  createdBy: Prisma.StaffUserCreateNestedOneWithoutCreatedOffersInput
+  approvedBy?: Prisma.StaffUserCreateNestedOneWithoutApprovedOffersInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantCreateNestedManyWithoutOfferInput
+}
+
+export type OfferUncheckedCreateWithoutCustomerOtpChallengesInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
+  costSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutOfferInput
+  customerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutOfferInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedCreateNestedManyWithoutOfferInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutOfferInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutOfferInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedCreateNestedManyWithoutOfferInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedCreateNestedManyWithoutOfferInput
+}
+
+export type OfferCreateOrConnectWithoutCustomerOtpChallengesInput = {
+  where: Prisma.OfferWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfferCreateWithoutCustomerOtpChallengesInput, Prisma.OfferUncheckedCreateWithoutCustomerOtpChallengesInput>
+}
+
+export type OfferUpsertWithoutCustomerOtpChallengesInput = {
+  update: Prisma.XOR<Prisma.OfferUpdateWithoutCustomerOtpChallengesInput, Prisma.OfferUncheckedUpdateWithoutCustomerOtpChallengesInput>
+  create: Prisma.XOR<Prisma.OfferCreateWithoutCustomerOtpChallengesInput, Prisma.OfferUncheckedCreateWithoutCustomerOtpChallengesInput>
+  where?: Prisma.OfferWhereInput
+}
+
+export type OfferUpdateToOneWithWhereWithoutCustomerOtpChallengesInput = {
+  where?: Prisma.OfferWhereInput
+  data: Prisma.XOR<Prisma.OfferUpdateWithoutCustomerOtpChallengesInput, Prisma.OfferUncheckedUpdateWithoutCustomerOtpChallengesInput>
+}
+
+export type OfferUpdateWithoutCustomerOtpChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutCustomerOtpChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferCreateManyProjectInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OfferUpdateWithoutProjectInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutProjectInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateManyWithoutProjectInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OfferCreateManyInventoryUnitInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1321,18 +3747,35 @@ export type OfferUpdateWithoutInventoryUnitInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  eoi?: Prisma.EOIUpdateOneRequiredWithoutOffersNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
   createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
   approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateWithoutInventoryUnitInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
   baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1345,15 +3788,29 @@ export type OfferUncheckedUpdateWithoutInventoryUnitInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateManyWithoutInventoryUnitInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
   baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1366,6 +3823,8 @@ export type OfferUncheckedUpdateManyWithoutInventoryUnitInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1373,7 +3832,10 @@ export type OfferUncheckedUpdateManyWithoutInventoryUnitInput = {
 export type OfferCreateManyCreatedByInput = {
   id?: string
   offerNumber: string
-  eoiId: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
   inventoryUnitId?: string | null
   revision?: number
   status?: $Enums.OfferStatus
@@ -1386,6 +3848,8 @@ export type OfferCreateManyCreatedByInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1393,7 +3857,10 @@ export type OfferCreateManyCreatedByInput = {
 export type OfferCreateManyApprovedByInput = {
   id?: string
   offerNumber: string
-  eoiId: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
   inventoryUnitId?: string | null
   revision?: number
   status?: $Enums.OfferStatus
@@ -1406,6 +3873,8 @@ export type OfferCreateManyApprovedByInput = {
   createdById: string
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1423,18 +3892,35 @@ export type OfferUpdateWithoutCreatedByInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  eoi?: Prisma.EOIUpdateOneRequiredWithoutOffersNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
   inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
   approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -1447,15 +3933,29 @@ export type OfferUncheckedUpdateWithoutCreatedByInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -1468,6 +3968,8 @@ export type OfferUncheckedUpdateManyWithoutCreatedByInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1485,18 +3987,35 @@ export type OfferUpdateWithoutApprovedByInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  eoi?: Prisma.EOIUpdateOneRequiredWithoutOffersNestedInput
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
   inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
   createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateWithoutApprovedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -1509,15 +4028,29 @@ export type OfferUncheckedUpdateWithoutApprovedByInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateManyWithoutApprovedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  eoiId?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -1530,13 +4063,18 @@ export type OfferUncheckedUpdateManyWithoutApprovedByInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type OfferCreateManyEoiInput = {
+export type OfferCreateManyCustomerInput = {
   id?: string
   offerNumber: string
+  eoiId?: string | null
+  enquiryId?: string | null
+  projectId: string
   inventoryUnitId?: string | null
   revision?: number
   status?: $Enums.OfferStatus
@@ -1550,6 +4088,248 @@ export type OfferCreateManyEoiInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OfferUpdateWithoutCustomerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutCustomerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateManyWithoutCustomerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OfferCreateManyEnquiryInput = {
+  id?: string
+  offerNumber: string
+  eoiId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OfferUpdateWithoutEnquiryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
+  inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
+  createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
+  approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateWithoutEnquiryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
+}
+
+export type OfferUncheckedUpdateManyWithoutEnquiryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  eoiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OfferCreateManyEoiInput = {
+  id?: string
+  offerNumber: string
+  enquiryId?: string | null
+  customerId: string
+  projectId: string
+  inventoryUnitId?: string | null
+  revision?: number
+  status?: $Enums.OfferStatus
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  validUntil?: Date | string | null
+  terms?: string | null
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  acceptedAt?: Date | string | null
+  workflowStage?: $Enums.AllotmentWorkflowStage
+  closedWonAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1567,17 +4347,34 @@ export type OfferUpdateWithoutEoiInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutOffersNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutOffersNestedInput
   inventoryUnit?: Prisma.InventoryUnitUpdateOneWithoutOffersNestedInput
   createdBy?: Prisma.StaffUserUpdateOneRequiredWithoutCreatedOffersNestedInput
   approvedBy?: Prisma.StaffUserUpdateOneWithoutApprovedOffersNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateWithoutEoiInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -1591,14 +4388,28 @@ export type OfferUncheckedUpdateWithoutEoiInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
+  costSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutOfferNestedInput
+  customerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutOfferNestedInput
+  bookingApplicants?: Prisma.BookingApplicantUncheckedUpdateManyWithoutOfferNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutOfferNestedInput
+  bookingPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutOfferNestedInput
+  notificationJobs?: Prisma.AllotmentNotificationJobUncheckedUpdateManyWithoutOfferNestedInput
+  customerOtpChallenges?: Prisma.CustomerOtpChallengeUncheckedUpdateManyWithoutOfferNestedInput
+  allotmentParticipants?: Prisma.AllotmentParticipantUncheckedUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateManyWithoutEoiInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  enquiryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryUnitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -1612,6 +4423,8 @@ export type OfferUncheckedUpdateManyWithoutEoiInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
+  closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1623,10 +4436,28 @@ export type OfferUncheckedUpdateManyWithoutEoiInput = {
 
 export type OfferCountOutputType = {
   approvalRequests: number
+  inventoryHolds: number
+  costSheets: number
+  customerLinks: number
+  bookingApplicants: number
+  consentRecords: number
+  bookingPayments: number
+  notificationJobs: number
+  customerOtpChallenges: number
+  allotmentParticipants: number
 }
 
 export type OfferCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   approvalRequests?: boolean | OfferCountOutputTypeCountApprovalRequestsArgs
+  inventoryHolds?: boolean | OfferCountOutputTypeCountInventoryHoldsArgs
+  costSheets?: boolean | OfferCountOutputTypeCountCostSheetsArgs
+  customerLinks?: boolean | OfferCountOutputTypeCountCustomerLinksArgs
+  bookingApplicants?: boolean | OfferCountOutputTypeCountBookingApplicantsArgs
+  consentRecords?: boolean | OfferCountOutputTypeCountConsentRecordsArgs
+  bookingPayments?: boolean | OfferCountOutputTypeCountBookingPaymentsArgs
+  notificationJobs?: boolean | OfferCountOutputTypeCountNotificationJobsArgs
+  customerOtpChallenges?: boolean | OfferCountOutputTypeCountCustomerOtpChallengesArgs
+  allotmentParticipants?: boolean | OfferCountOutputTypeCountAllotmentParticipantsArgs
 }
 
 /**
@@ -1646,11 +4477,77 @@ export type OfferCountOutputTypeCountApprovalRequestsArgs<ExtArgs extends runtim
   where?: Prisma.ApprovalRequestWhereInput
 }
 
+/**
+ * OfferCountOutputType without action
+ */
+export type OfferCountOutputTypeCountInventoryHoldsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryHoldWhereInput
+}
+
+/**
+ * OfferCountOutputType without action
+ */
+export type OfferCountOutputTypeCountCostSheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CostSheetWhereInput
+}
+
+/**
+ * OfferCountOutputType without action
+ */
+export type OfferCountOutputTypeCountCustomerLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerLinkWhereInput
+}
+
+/**
+ * OfferCountOutputType without action
+ */
+export type OfferCountOutputTypeCountBookingApplicantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookingApplicantWhereInput
+}
+
+/**
+ * OfferCountOutputType without action
+ */
+export type OfferCountOutputTypeCountConsentRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConsentRecordWhereInput
+}
+
+/**
+ * OfferCountOutputType without action
+ */
+export type OfferCountOutputTypeCountBookingPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferPaymentWhereInput
+}
+
+/**
+ * OfferCountOutputType without action
+ */
+export type OfferCountOutputTypeCountNotificationJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AllotmentNotificationJobWhereInput
+}
+
+/**
+ * OfferCountOutputType without action
+ */
+export type OfferCountOutputTypeCountCustomerOtpChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerOtpChallengeWhereInput
+}
+
+/**
+ * OfferCountOutputType without action
+ */
+export type OfferCountOutputTypeCountAllotmentParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AllotmentParticipantWhereInput
+}
+
 
 export type OfferSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   offerNumber?: boolean
   eoiId?: boolean
+  enquiryId?: boolean
+  customerId?: boolean
+  projectId?: boolean
   inventoryUnitId?: boolean
   revision?: boolean
   status?: boolean
@@ -1664,13 +4561,27 @@ export type OfferSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   approvedById?: boolean
   approvedAt?: boolean
   acceptedAt?: boolean
+  workflowStage?: boolean
+  closedWonAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  eoi?: boolean | Prisma.EOIDefaultArgs<ExtArgs>
+  eoi?: boolean | Prisma.Offer$eoiArgs<ExtArgs>
+  enquiry?: boolean | Prisma.Offer$enquiryArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   inventoryUnit?: boolean | Prisma.Offer$inventoryUnitArgs<ExtArgs>
   createdBy?: boolean | Prisma.StaffUserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.Offer$approvedByArgs<ExtArgs>
   approvalRequests?: boolean | Prisma.Offer$approvalRequestsArgs<ExtArgs>
+  inventoryHolds?: boolean | Prisma.Offer$inventoryHoldsArgs<ExtArgs>
+  costSheets?: boolean | Prisma.Offer$costSheetsArgs<ExtArgs>
+  customerLinks?: boolean | Prisma.Offer$customerLinksArgs<ExtArgs>
+  bookingApplicants?: boolean | Prisma.Offer$bookingApplicantsArgs<ExtArgs>
+  consentRecords?: boolean | Prisma.Offer$consentRecordsArgs<ExtArgs>
+  bookingPayments?: boolean | Prisma.Offer$bookingPaymentsArgs<ExtArgs>
+  notificationJobs?: boolean | Prisma.Offer$notificationJobsArgs<ExtArgs>
+  customerOtpChallenges?: boolean | Prisma.Offer$customerOtpChallengesArgs<ExtArgs>
+  allotmentParticipants?: boolean | Prisma.Offer$allotmentParticipantsArgs<ExtArgs>
   _count?: boolean | Prisma.OfferCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["offer"]>
 
@@ -1680,6 +4591,9 @@ export type OfferSelectScalar = {
   id?: boolean
   offerNumber?: boolean
   eoiId?: boolean
+  enquiryId?: boolean
+  customerId?: boolean
+  projectId?: boolean
   inventoryUnitId?: boolean
   revision?: boolean
   status?: boolean
@@ -1693,33 +4607,62 @@ export type OfferSelectScalar = {
   approvedById?: boolean
   approvedAt?: boolean
   acceptedAt?: boolean
+  workflowStage?: boolean
+  closedWonAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OfferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "offerNumber" | "eoiId" | "inventoryUnitId" | "revision" | "status" | "baseAmount" | "discountAmount" | "finalAmount" | "validUntil" | "terms" | "notes" | "createdById" | "approvedById" | "approvedAt" | "acceptedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["offer"]>
+export type OfferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "offerNumber" | "eoiId" | "enquiryId" | "customerId" | "projectId" | "inventoryUnitId" | "revision" | "status" | "baseAmount" | "discountAmount" | "finalAmount" | "validUntil" | "terms" | "notes" | "createdById" | "approvedById" | "approvedAt" | "acceptedAt" | "workflowStage" | "closedWonAt" | "createdAt" | "updatedAt", ExtArgs["result"]["offer"]>
 export type OfferInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  eoi?: boolean | Prisma.EOIDefaultArgs<ExtArgs>
+  eoi?: boolean | Prisma.Offer$eoiArgs<ExtArgs>
+  enquiry?: boolean | Prisma.Offer$enquiryArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   inventoryUnit?: boolean | Prisma.Offer$inventoryUnitArgs<ExtArgs>
   createdBy?: boolean | Prisma.StaffUserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.Offer$approvedByArgs<ExtArgs>
   approvalRequests?: boolean | Prisma.Offer$approvalRequestsArgs<ExtArgs>
+  inventoryHolds?: boolean | Prisma.Offer$inventoryHoldsArgs<ExtArgs>
+  costSheets?: boolean | Prisma.Offer$costSheetsArgs<ExtArgs>
+  customerLinks?: boolean | Prisma.Offer$customerLinksArgs<ExtArgs>
+  bookingApplicants?: boolean | Prisma.Offer$bookingApplicantsArgs<ExtArgs>
+  consentRecords?: boolean | Prisma.Offer$consentRecordsArgs<ExtArgs>
+  bookingPayments?: boolean | Prisma.Offer$bookingPaymentsArgs<ExtArgs>
+  notificationJobs?: boolean | Prisma.Offer$notificationJobsArgs<ExtArgs>
+  customerOtpChallenges?: boolean | Prisma.Offer$customerOtpChallengesArgs<ExtArgs>
+  allotmentParticipants?: boolean | Prisma.Offer$allotmentParticipantsArgs<ExtArgs>
   _count?: boolean | Prisma.OfferCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $OfferPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Offer"
   objects: {
-    eoi: Prisma.$EOIPayload<ExtArgs>
+    eoi: Prisma.$EOIPayload<ExtArgs> | null
+    enquiry: Prisma.$EnquiryPayload<ExtArgs> | null
+    customer: Prisma.$CustomerPayload<ExtArgs>
+    project: Prisma.$ProjectPayload<ExtArgs>
     inventoryUnit: Prisma.$InventoryUnitPayload<ExtArgs> | null
     createdBy: Prisma.$StaffUserPayload<ExtArgs>
     approvedBy: Prisma.$StaffUserPayload<ExtArgs> | null
     approvalRequests: Prisma.$ApprovalRequestPayload<ExtArgs>[]
+    inventoryHolds: Prisma.$InventoryHoldPayload<ExtArgs>[]
+    costSheets: Prisma.$CostSheetPayload<ExtArgs>[]
+    customerLinks: Prisma.$CustomerLinkPayload<ExtArgs>[]
+    bookingApplicants: Prisma.$BookingApplicantPayload<ExtArgs>[]
+    consentRecords: Prisma.$ConsentRecordPayload<ExtArgs>[]
+    bookingPayments: Prisma.$OfferPaymentPayload<ExtArgs>[]
+    notificationJobs: Prisma.$AllotmentNotificationJobPayload<ExtArgs>[]
+    customerOtpChallenges: Prisma.$CustomerOtpChallengePayload<ExtArgs>[]
+    allotmentParticipants: Prisma.$AllotmentParticipantPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     offerNumber: string
-    eoiId: string
+    eoiId: string | null
+    enquiryId: string | null
+    customerId: string
+    projectId: string
     inventoryUnitId: string | null
     revision: number
     status: $Enums.OfferStatus
@@ -1733,6 +4676,8 @@ export type $OfferPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     approvedById: string | null
     approvedAt: Date | null
     acceptedAt: Date | null
+    workflowStage: $Enums.AllotmentWorkflowStage
+    closedWonAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["offer"]>
@@ -2075,11 +5020,23 @@ readonly fields: OfferFieldRefs;
  */
 export interface Prisma__OfferClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  eoi<T extends Prisma.EOIDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EOIDefaultArgs<ExtArgs>>): Prisma.Prisma__EOIClient<runtime.Types.Result.GetResult<Prisma.$EOIPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  eoi<T extends Prisma.Offer$eoiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$eoiArgs<ExtArgs>>): Prisma.Prisma__EOIClient<runtime.Types.Result.GetResult<Prisma.$EOIPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  enquiry<T extends Prisma.Offer$enquiryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$enquiryArgs<ExtArgs>>): Prisma.Prisma__EnquiryClient<runtime.Types.Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  customer<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  project<T extends Prisma.ProjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   inventoryUnit<T extends Prisma.Offer$inventoryUnitArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$inventoryUnitArgs<ExtArgs>>): Prisma.Prisma__InventoryUnitClient<runtime.Types.Result.GetResult<Prisma.$InventoryUnitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.StaffUserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUserDefaultArgs<ExtArgs>>): Prisma.Prisma__StaffUserClient<runtime.Types.Result.GetResult<Prisma.$StaffUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   approvedBy<T extends Prisma.Offer$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$approvedByArgs<ExtArgs>>): Prisma.Prisma__StaffUserClient<runtime.Types.Result.GetResult<Prisma.$StaffUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   approvalRequests<T extends Prisma.Offer$approvalRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$approvalRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inventoryHolds<T extends Prisma.Offer$inventoryHoldsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$inventoryHoldsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryHoldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  costSheets<T extends Prisma.Offer$costSheetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$costSheetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostSheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customerLinks<T extends Prisma.Offer$customerLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$customerLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookingApplicants<T extends Prisma.Offer$bookingApplicantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$bookingApplicantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingApplicantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  consentRecords<T extends Prisma.Offer$consentRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$consentRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookingPayments<T extends Prisma.Offer$bookingPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$bookingPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notificationJobs<T extends Prisma.Offer$notificationJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$notificationJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AllotmentNotificationJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customerOtpChallenges<T extends Prisma.Offer$customerOtpChallengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$customerOtpChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerOtpChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  allotmentParticipants<T extends Prisma.Offer$allotmentParticipantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$allotmentParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AllotmentParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2112,6 +5069,9 @@ export interface OfferFieldRefs {
   readonly id: Prisma.FieldRef<"Offer", 'String'>
   readonly offerNumber: Prisma.FieldRef<"Offer", 'String'>
   readonly eoiId: Prisma.FieldRef<"Offer", 'String'>
+  readonly enquiryId: Prisma.FieldRef<"Offer", 'String'>
+  readonly customerId: Prisma.FieldRef<"Offer", 'String'>
+  readonly projectId: Prisma.FieldRef<"Offer", 'String'>
   readonly inventoryUnitId: Prisma.FieldRef<"Offer", 'String'>
   readonly revision: Prisma.FieldRef<"Offer", 'Int'>
   readonly status: Prisma.FieldRef<"Offer", 'OfferStatus'>
@@ -2125,6 +5085,8 @@ export interface OfferFieldRefs {
   readonly approvedById: Prisma.FieldRef<"Offer", 'String'>
   readonly approvedAt: Prisma.FieldRef<"Offer", 'DateTime'>
   readonly acceptedAt: Prisma.FieldRef<"Offer", 'DateTime'>
+  readonly workflowStage: Prisma.FieldRef<"Offer", 'AllotmentWorkflowStage'>
+  readonly closedWonAt: Prisma.FieldRef<"Offer", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Offer", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Offer", 'DateTime'>
 }
@@ -2475,6 +5437,44 @@ export type OfferDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Offer.eoi
+ */
+export type Offer$eoiArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EOI
+   */
+  select?: Prisma.EOISelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EOI
+   */
+  omit?: Prisma.EOIOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EOIInclude<ExtArgs> | null
+  where?: Prisma.EOIWhereInput
+}
+
+/**
+ * Offer.enquiry
+ */
+export type Offer$enquiryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Enquiry
+   */
+  select?: Prisma.EnquirySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Enquiry
+   */
+  omit?: Prisma.EnquiryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnquiryInclude<ExtArgs> | null
+  where?: Prisma.EnquiryWhereInput
+}
+
+/**
  * Offer.inventoryUnit
  */
 export type Offer$inventoryUnitArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2534,6 +5534,222 @@ export type Offer$approvalRequestsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.ApprovalRequestScalarFieldEnum | Prisma.ApprovalRequestScalarFieldEnum[]
+}
+
+/**
+ * Offer.inventoryHolds
+ */
+export type Offer$inventoryHoldsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InventoryHold
+   */
+  select?: Prisma.InventoryHoldSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InventoryHold
+   */
+  omit?: Prisma.InventoryHoldOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryHoldInclude<ExtArgs> | null
+  where?: Prisma.InventoryHoldWhereInput
+  orderBy?: Prisma.InventoryHoldOrderByWithRelationInput | Prisma.InventoryHoldOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryHoldWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryHoldScalarFieldEnum | Prisma.InventoryHoldScalarFieldEnum[]
+}
+
+/**
+ * Offer.costSheets
+ */
+export type Offer$costSheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CostSheet
+   */
+  select?: Prisma.CostSheetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CostSheet
+   */
+  omit?: Prisma.CostSheetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CostSheetInclude<ExtArgs> | null
+  where?: Prisma.CostSheetWhereInput
+  orderBy?: Prisma.CostSheetOrderByWithRelationInput | Prisma.CostSheetOrderByWithRelationInput[]
+  cursor?: Prisma.CostSheetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CostSheetScalarFieldEnum | Prisma.CostSheetScalarFieldEnum[]
+}
+
+/**
+ * Offer.customerLinks
+ */
+export type Offer$customerLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerLink
+   */
+  select?: Prisma.CustomerLinkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerLink
+   */
+  omit?: Prisma.CustomerLinkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerLinkInclude<ExtArgs> | null
+  where?: Prisma.CustomerLinkWhereInput
+  orderBy?: Prisma.CustomerLinkOrderByWithRelationInput | Prisma.CustomerLinkOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerLinkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerLinkScalarFieldEnum | Prisma.CustomerLinkScalarFieldEnum[]
+}
+
+/**
+ * Offer.bookingApplicants
+ */
+export type Offer$bookingApplicantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookingApplicant
+   */
+  select?: Prisma.BookingApplicantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookingApplicant
+   */
+  omit?: Prisma.BookingApplicantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingApplicantInclude<ExtArgs> | null
+  where?: Prisma.BookingApplicantWhereInput
+  orderBy?: Prisma.BookingApplicantOrderByWithRelationInput | Prisma.BookingApplicantOrderByWithRelationInput[]
+  cursor?: Prisma.BookingApplicantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookingApplicantScalarFieldEnum | Prisma.BookingApplicantScalarFieldEnum[]
+}
+
+/**
+ * Offer.consentRecords
+ */
+export type Offer$consentRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ConsentRecord
+   */
+  select?: Prisma.ConsentRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ConsentRecord
+   */
+  omit?: Prisma.ConsentRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsentRecordInclude<ExtArgs> | null
+  where?: Prisma.ConsentRecordWhereInput
+  orderBy?: Prisma.ConsentRecordOrderByWithRelationInput | Prisma.ConsentRecordOrderByWithRelationInput[]
+  cursor?: Prisma.ConsentRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConsentRecordScalarFieldEnum | Prisma.ConsentRecordScalarFieldEnum[]
+}
+
+/**
+ * Offer.bookingPayments
+ */
+export type Offer$bookingPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfferPayment
+   */
+  select?: Prisma.OfferPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfferPayment
+   */
+  omit?: Prisma.OfferPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferPaymentInclude<ExtArgs> | null
+  where?: Prisma.OfferPaymentWhereInput
+  orderBy?: Prisma.OfferPaymentOrderByWithRelationInput | Prisma.OfferPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.OfferPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferPaymentScalarFieldEnum | Prisma.OfferPaymentScalarFieldEnum[]
+}
+
+/**
+ * Offer.notificationJobs
+ */
+export type Offer$notificationJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AllotmentNotificationJob
+   */
+  select?: Prisma.AllotmentNotificationJobSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AllotmentNotificationJob
+   */
+  omit?: Prisma.AllotmentNotificationJobOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AllotmentNotificationJobInclude<ExtArgs> | null
+  where?: Prisma.AllotmentNotificationJobWhereInput
+  orderBy?: Prisma.AllotmentNotificationJobOrderByWithRelationInput | Prisma.AllotmentNotificationJobOrderByWithRelationInput[]
+  cursor?: Prisma.AllotmentNotificationJobWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AllotmentNotificationJobScalarFieldEnum | Prisma.AllotmentNotificationJobScalarFieldEnum[]
+}
+
+/**
+ * Offer.customerOtpChallenges
+ */
+export type Offer$customerOtpChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerOtpChallenge
+   */
+  select?: Prisma.CustomerOtpChallengeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerOtpChallenge
+   */
+  omit?: Prisma.CustomerOtpChallengeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerOtpChallengeInclude<ExtArgs> | null
+  where?: Prisma.CustomerOtpChallengeWhereInput
+  orderBy?: Prisma.CustomerOtpChallengeOrderByWithRelationInput | Prisma.CustomerOtpChallengeOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerOtpChallengeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerOtpChallengeScalarFieldEnum | Prisma.CustomerOtpChallengeScalarFieldEnum[]
+}
+
+/**
+ * Offer.allotmentParticipants
+ */
+export type Offer$allotmentParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AllotmentParticipant
+   */
+  select?: Prisma.AllotmentParticipantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AllotmentParticipant
+   */
+  omit?: Prisma.AllotmentParticipantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AllotmentParticipantInclude<ExtArgs> | null
+  where?: Prisma.AllotmentParticipantWhereInput
+  orderBy?: Prisma.AllotmentParticipantOrderByWithRelationInput | Prisma.AllotmentParticipantOrderByWithRelationInput[]
+  cursor?: Prisma.AllotmentParticipantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AllotmentParticipantScalarFieldEnum | Prisma.AllotmentParticipantScalarFieldEnum[]
 }
 
 /**

@@ -5,14 +5,6 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["effective-medical-regression-prescription.trycloudflare.com"],
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "src/app/globals.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;

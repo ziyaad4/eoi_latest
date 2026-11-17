@@ -103,8 +103,8 @@ export default async function SalesPaymentsPage({ searchParams }: {
                 <p className="payment-helper">This records the instrument for finance review. It does not mark the payment as received.</p>
               </details>
             </div>}
-            {isPaid && <div className="payment-state-side"><StatusChip status="PAID" /><span>Payment confirmed</span></div>}
-            {hasInstrument && <div className="payment-state-side"><StatusChip status={eoi.payment?.status ?? "PENDING"} /><span>Awaiting finance confirmation</span></div>}
+            {isPaid && <div className="payment-state-side"><StatusChip status="PAID" /><span>Realised by Finance</span></div>}
+            {hasInstrument && !isPaid && <div className="payment-state-side"><StatusChip status={eoi.payment?.status ?? "PENDING"} /><span>Awaiting finance confirmation</span></div>}
             {!canRecord && !eoi.payment?.paymentLink && !hasInstrument && !isPaid && <div className="payment-state-side"><span>Payment actions are managed by an authorised team member.</span></div>}
           </article>;
         })}

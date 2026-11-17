@@ -30,12 +30,14 @@ export type InventoryUnitAvgAggregateOutputType = {
   floor: number | null
   areaSqFt: runtime.Decimal | null
   price: runtime.Decimal | null
+  version: number | null
 }
 
 export type InventoryUnitSumAggregateOutputType = {
   floor: number | null
   areaSqFt: runtime.Decimal | null
   price: runtime.Decimal | null
+  version: number | null
 }
 
 export type InventoryUnitMinAggregateOutputType = {
@@ -45,10 +47,12 @@ export type InventoryUnitMinAggregateOutputType = {
   code: string | null
   floor: number | null
   type: string | null
+  unitTypeId: string | null
   areaSqFt: runtime.Decimal | null
   facing: string | null
   price: runtime.Decimal | null
   status: $Enums.UnitStatus | null
+  version: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,10 +64,12 @@ export type InventoryUnitMaxAggregateOutputType = {
   code: string | null
   floor: number | null
   type: string | null
+  unitTypeId: string | null
   areaSqFt: runtime.Decimal | null
   facing: string | null
   price: runtime.Decimal | null
   status: $Enums.UnitStatus | null
+  version: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -75,10 +81,12 @@ export type InventoryUnitCountAggregateOutputType = {
   code: number
   floor: number
   type: number
+  unitTypeId: number
   areaSqFt: number
   facing: number
   price: number
   status: number
+  version: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -89,12 +97,14 @@ export type InventoryUnitAvgAggregateInputType = {
   floor?: true
   areaSqFt?: true
   price?: true
+  version?: true
 }
 
 export type InventoryUnitSumAggregateInputType = {
   floor?: true
   areaSqFt?: true
   price?: true
+  version?: true
 }
 
 export type InventoryUnitMinAggregateInputType = {
@@ -104,10 +114,12 @@ export type InventoryUnitMinAggregateInputType = {
   code?: true
   floor?: true
   type?: true
+  unitTypeId?: true
   areaSqFt?: true
   facing?: true
   price?: true
   status?: true
+  version?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -119,10 +131,12 @@ export type InventoryUnitMaxAggregateInputType = {
   code?: true
   floor?: true
   type?: true
+  unitTypeId?: true
   areaSqFt?: true
   facing?: true
   price?: true
   status?: true
+  version?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -134,10 +148,12 @@ export type InventoryUnitCountAggregateInputType = {
   code?: true
   floor?: true
   type?: true
+  unitTypeId?: true
   areaSqFt?: true
   facing?: true
   price?: true
   status?: true
+  version?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -236,10 +252,12 @@ export type InventoryUnitGroupByOutputType = {
   code: string
   floor: number | null
   type: string
+  unitTypeId: string | null
   areaSqFt: runtime.Decimal | null
   facing: string | null
   price: runtime.Decimal | null
   status: $Enums.UnitStatus
+  version: number
   createdAt: Date
   updatedAt: Date
   _count: InventoryUnitCountAggregateOutputType | null
@@ -274,13 +292,16 @@ export type InventoryUnitWhereInput = {
   code?: Prisma.StringFilter<"InventoryUnit"> | string
   floor?: Prisma.IntNullableFilter<"InventoryUnit"> | number | null
   type?: Prisma.StringFilter<"InventoryUnit"> | string
+  unitTypeId?: Prisma.StringNullableFilter<"InventoryUnit"> | string | null
   areaSqFt?: Prisma.DecimalNullableFilter<"InventoryUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.StringNullableFilter<"InventoryUnit"> | string | null
   price?: Prisma.DecimalNullableFilter<"InventoryUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFilter<"InventoryUnit"> | $Enums.UnitStatus
+  version?: Prisma.IntFilter<"InventoryUnit"> | number
   createdAt?: Prisma.DateTimeFilter<"InventoryUnit"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InventoryUnit"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
+  unitType?: Prisma.XOR<Prisma.UnitTypeNullableScalarRelationFilter, Prisma.UnitTypeWhereInput> | null
   tower?: Prisma.XOR<Prisma.TowerNullableScalarRelationFilter, Prisma.TowerWhereInput> | null
   eoiLines?: Prisma.EOILineListRelationFilter
   inventoryHolds?: Prisma.InventoryHoldListRelationFilter
@@ -294,13 +315,16 @@ export type InventoryUnitOrderByWithRelationInput = {
   code?: Prisma.SortOrder
   floor?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
+  unitTypeId?: Prisma.SortOrderInput | Prisma.SortOrder
   areaSqFt?: Prisma.SortOrderInput | Prisma.SortOrder
   facing?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   project?: Prisma.ProjectOrderByWithRelationInput
+  unitType?: Prisma.UnitTypeOrderByWithRelationInput
   tower?: Prisma.TowerOrderByWithRelationInput
   eoiLines?: Prisma.EOILineOrderByRelationAggregateInput
   inventoryHolds?: Prisma.InventoryHoldOrderByRelationAggregateInput
@@ -319,13 +343,16 @@ export type InventoryUnitWhereUniqueInput = Prisma.AtLeast<{
   code?: Prisma.StringFilter<"InventoryUnit"> | string
   floor?: Prisma.IntNullableFilter<"InventoryUnit"> | number | null
   type?: Prisma.StringFilter<"InventoryUnit"> | string
+  unitTypeId?: Prisma.StringNullableFilter<"InventoryUnit"> | string | null
   areaSqFt?: Prisma.DecimalNullableFilter<"InventoryUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.StringNullableFilter<"InventoryUnit"> | string | null
   price?: Prisma.DecimalNullableFilter<"InventoryUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFilter<"InventoryUnit"> | $Enums.UnitStatus
+  version?: Prisma.IntFilter<"InventoryUnit"> | number
   createdAt?: Prisma.DateTimeFilter<"InventoryUnit"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InventoryUnit"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
+  unitType?: Prisma.XOR<Prisma.UnitTypeNullableScalarRelationFilter, Prisma.UnitTypeWhereInput> | null
   tower?: Prisma.XOR<Prisma.TowerNullableScalarRelationFilter, Prisma.TowerWhereInput> | null
   eoiLines?: Prisma.EOILineListRelationFilter
   inventoryHolds?: Prisma.InventoryHoldListRelationFilter
@@ -339,10 +366,12 @@ export type InventoryUnitOrderByWithAggregationInput = {
   code?: Prisma.SortOrder
   floor?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
+  unitTypeId?: Prisma.SortOrderInput | Prisma.SortOrder
   areaSqFt?: Prisma.SortOrderInput | Prisma.SortOrder
   facing?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.InventoryUnitCountOrderByAggregateInput
@@ -362,10 +391,12 @@ export type InventoryUnitScalarWhereWithAggregatesInput = {
   code?: Prisma.StringWithAggregatesFilter<"InventoryUnit"> | string
   floor?: Prisma.IntNullableWithAggregatesFilter<"InventoryUnit"> | number | null
   type?: Prisma.StringWithAggregatesFilter<"InventoryUnit"> | string
+  unitTypeId?: Prisma.StringNullableWithAggregatesFilter<"InventoryUnit"> | string | null
   areaSqFt?: Prisma.DecimalNullableWithAggregatesFilter<"InventoryUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.StringNullableWithAggregatesFilter<"InventoryUnit"> | string | null
   price?: Prisma.DecimalNullableWithAggregatesFilter<"InventoryUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusWithAggregatesFilter<"InventoryUnit"> | $Enums.UnitStatus
+  version?: Prisma.IntWithAggregatesFilter<"InventoryUnit"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"InventoryUnit"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"InventoryUnit"> | Date | string
 }
@@ -379,9 +410,11 @@ export type InventoryUnitCreateInput = {
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutUnitsInput
+  unitType?: Prisma.UnitTypeCreateNestedOneWithoutInventoryUnitsInput
   tower?: Prisma.TowerCreateNestedOneWithoutUnitsInput
   eoiLines?: Prisma.EOILineCreateNestedManyWithoutInventoryUnitInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutInventoryUnitInput
@@ -395,10 +428,12 @@ export type InventoryUnitUncheckedCreateInput = {
   code: string
   floor?: number | null
   type: string
+  unitTypeId?: string | null
   areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   eoiLines?: Prisma.EOILineUncheckedCreateNestedManyWithoutInventoryUnitInput
@@ -415,9 +450,11 @@ export type InventoryUnitUpdateInput = {
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutUnitsNestedInput
+  unitType?: Prisma.UnitTypeUpdateOneWithoutInventoryUnitsNestedInput
   tower?: Prisma.TowerUpdateOneWithoutUnitsNestedInput
   eoiLines?: Prisma.EOILineUpdateManyWithoutInventoryUnitNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutInventoryUnitNestedInput
@@ -431,10 +468,12 @@ export type InventoryUnitUncheckedUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  unitTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoiLines?: Prisma.EOILineUncheckedUpdateManyWithoutInventoryUnitNestedInput
@@ -449,10 +488,12 @@ export type InventoryUnitCreateManyInput = {
   code: string
   floor?: number | null
   type: string
+  unitTypeId?: string | null
   areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -466,6 +507,7 @@ export type InventoryUnitUpdateManyMutationInput = {
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -477,10 +519,12 @@ export type InventoryUnitUncheckedUpdateManyInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  unitTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -513,10 +557,12 @@ export type InventoryUnitCountOrderByAggregateInput = {
   code?: Prisma.SortOrder
   floor?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  unitTypeId?: Prisma.SortOrder
   areaSqFt?: Prisma.SortOrder
   facing?: Prisma.SortOrder
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -525,6 +571,7 @@ export type InventoryUnitAvgOrderByAggregateInput = {
   floor?: Prisma.SortOrder
   areaSqFt?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type InventoryUnitMaxOrderByAggregateInput = {
@@ -534,10 +581,12 @@ export type InventoryUnitMaxOrderByAggregateInput = {
   code?: Prisma.SortOrder
   floor?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  unitTypeId?: Prisma.SortOrder
   areaSqFt?: Prisma.SortOrder
   facing?: Prisma.SortOrder
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -549,10 +598,12 @@ export type InventoryUnitMinOrderByAggregateInput = {
   code?: Prisma.SortOrder
   floor?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  unitTypeId?: Prisma.SortOrder
   areaSqFt?: Prisma.SortOrder
   facing?: Prisma.SortOrder
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -561,6 +612,7 @@ export type InventoryUnitSumOrderByAggregateInput = {
   floor?: Prisma.SortOrder
   areaSqFt?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type InventoryUnitNullableScalarRelationFilter = {
@@ -681,6 +733,14 @@ export type EnumUnitStatusFieldUpdateOperationsInput = {
   set?: $Enums.UnitStatus
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type InventoryUnitCreateNestedOneWithoutEoiLinesInput = {
   create?: Prisma.XOR<Prisma.InventoryUnitCreateWithoutEoiLinesInput, Prisma.InventoryUnitUncheckedCreateWithoutEoiLinesInput>
   connectOrCreate?: Prisma.InventoryUnitCreateOrConnectWithoutEoiLinesInput
@@ -727,6 +787,48 @@ export type InventoryUnitUpdateOneRequiredWithoutInventoryHoldsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryUnitUpdateToOneWithWhereWithoutInventoryHoldsInput, Prisma.InventoryUnitUpdateWithoutInventoryHoldsInput>, Prisma.InventoryUnitUncheckedUpdateWithoutInventoryHoldsInput>
 }
 
+export type InventoryUnitCreateNestedManyWithoutUnitTypeInput = {
+  create?: Prisma.XOR<Prisma.InventoryUnitCreateWithoutUnitTypeInput, Prisma.InventoryUnitUncheckedCreateWithoutUnitTypeInput> | Prisma.InventoryUnitCreateWithoutUnitTypeInput[] | Prisma.InventoryUnitUncheckedCreateWithoutUnitTypeInput[]
+  connectOrCreate?: Prisma.InventoryUnitCreateOrConnectWithoutUnitTypeInput | Prisma.InventoryUnitCreateOrConnectWithoutUnitTypeInput[]
+  createMany?: Prisma.InventoryUnitCreateManyUnitTypeInputEnvelope
+  connect?: Prisma.InventoryUnitWhereUniqueInput | Prisma.InventoryUnitWhereUniqueInput[]
+}
+
+export type InventoryUnitUncheckedCreateNestedManyWithoutUnitTypeInput = {
+  create?: Prisma.XOR<Prisma.InventoryUnitCreateWithoutUnitTypeInput, Prisma.InventoryUnitUncheckedCreateWithoutUnitTypeInput> | Prisma.InventoryUnitCreateWithoutUnitTypeInput[] | Prisma.InventoryUnitUncheckedCreateWithoutUnitTypeInput[]
+  connectOrCreate?: Prisma.InventoryUnitCreateOrConnectWithoutUnitTypeInput | Prisma.InventoryUnitCreateOrConnectWithoutUnitTypeInput[]
+  createMany?: Prisma.InventoryUnitCreateManyUnitTypeInputEnvelope
+  connect?: Prisma.InventoryUnitWhereUniqueInput | Prisma.InventoryUnitWhereUniqueInput[]
+}
+
+export type InventoryUnitUpdateManyWithoutUnitTypeNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryUnitCreateWithoutUnitTypeInput, Prisma.InventoryUnitUncheckedCreateWithoutUnitTypeInput> | Prisma.InventoryUnitCreateWithoutUnitTypeInput[] | Prisma.InventoryUnitUncheckedCreateWithoutUnitTypeInput[]
+  connectOrCreate?: Prisma.InventoryUnitCreateOrConnectWithoutUnitTypeInput | Prisma.InventoryUnitCreateOrConnectWithoutUnitTypeInput[]
+  upsert?: Prisma.InventoryUnitUpsertWithWhereUniqueWithoutUnitTypeInput | Prisma.InventoryUnitUpsertWithWhereUniqueWithoutUnitTypeInput[]
+  createMany?: Prisma.InventoryUnitCreateManyUnitTypeInputEnvelope
+  set?: Prisma.InventoryUnitWhereUniqueInput | Prisma.InventoryUnitWhereUniqueInput[]
+  disconnect?: Prisma.InventoryUnitWhereUniqueInput | Prisma.InventoryUnitWhereUniqueInput[]
+  delete?: Prisma.InventoryUnitWhereUniqueInput | Prisma.InventoryUnitWhereUniqueInput[]
+  connect?: Prisma.InventoryUnitWhereUniqueInput | Prisma.InventoryUnitWhereUniqueInput[]
+  update?: Prisma.InventoryUnitUpdateWithWhereUniqueWithoutUnitTypeInput | Prisma.InventoryUnitUpdateWithWhereUniqueWithoutUnitTypeInput[]
+  updateMany?: Prisma.InventoryUnitUpdateManyWithWhereWithoutUnitTypeInput | Prisma.InventoryUnitUpdateManyWithWhereWithoutUnitTypeInput[]
+  deleteMany?: Prisma.InventoryUnitScalarWhereInput | Prisma.InventoryUnitScalarWhereInput[]
+}
+
+export type InventoryUnitUncheckedUpdateManyWithoutUnitTypeNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryUnitCreateWithoutUnitTypeInput, Prisma.InventoryUnitUncheckedCreateWithoutUnitTypeInput> | Prisma.InventoryUnitCreateWithoutUnitTypeInput[] | Prisma.InventoryUnitUncheckedCreateWithoutUnitTypeInput[]
+  connectOrCreate?: Prisma.InventoryUnitCreateOrConnectWithoutUnitTypeInput | Prisma.InventoryUnitCreateOrConnectWithoutUnitTypeInput[]
+  upsert?: Prisma.InventoryUnitUpsertWithWhereUniqueWithoutUnitTypeInput | Prisma.InventoryUnitUpsertWithWhereUniqueWithoutUnitTypeInput[]
+  createMany?: Prisma.InventoryUnitCreateManyUnitTypeInputEnvelope
+  set?: Prisma.InventoryUnitWhereUniqueInput | Prisma.InventoryUnitWhereUniqueInput[]
+  disconnect?: Prisma.InventoryUnitWhereUniqueInput | Prisma.InventoryUnitWhereUniqueInput[]
+  delete?: Prisma.InventoryUnitWhereUniqueInput | Prisma.InventoryUnitWhereUniqueInput[]
+  connect?: Prisma.InventoryUnitWhereUniqueInput | Prisma.InventoryUnitWhereUniqueInput[]
+  update?: Prisma.InventoryUnitUpdateWithWhereUniqueWithoutUnitTypeInput | Prisma.InventoryUnitUpdateWithWhereUniqueWithoutUnitTypeInput[]
+  updateMany?: Prisma.InventoryUnitUpdateManyWithWhereWithoutUnitTypeInput | Prisma.InventoryUnitUpdateManyWithWhereWithoutUnitTypeInput[]
+  deleteMany?: Prisma.InventoryUnitScalarWhereInput | Prisma.InventoryUnitScalarWhereInput[]
+}
+
 export type InventoryUnitCreateWithoutProjectInput = {
   id?: string
   code: string
@@ -736,8 +838,10 @@ export type InventoryUnitCreateWithoutProjectInput = {
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  unitType?: Prisma.UnitTypeCreateNestedOneWithoutInventoryUnitsInput
   tower?: Prisma.TowerCreateNestedOneWithoutUnitsInput
   eoiLines?: Prisma.EOILineCreateNestedManyWithoutInventoryUnitInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutInventoryUnitInput
@@ -750,10 +854,12 @@ export type InventoryUnitUncheckedCreateWithoutProjectInput = {
   code: string
   floor?: number | null
   type: string
+  unitTypeId?: string | null
   areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   eoiLines?: Prisma.EOILineUncheckedCreateNestedManyWithoutInventoryUnitInput
@@ -797,10 +903,12 @@ export type InventoryUnitScalarWhereInput = {
   code?: Prisma.StringFilter<"InventoryUnit"> | string
   floor?: Prisma.IntNullableFilter<"InventoryUnit"> | number | null
   type?: Prisma.StringFilter<"InventoryUnit"> | string
+  unitTypeId?: Prisma.StringNullableFilter<"InventoryUnit"> | string | null
   areaSqFt?: Prisma.DecimalNullableFilter<"InventoryUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.StringNullableFilter<"InventoryUnit"> | string | null
   price?: Prisma.DecimalNullableFilter<"InventoryUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFilter<"InventoryUnit"> | $Enums.UnitStatus
+  version?: Prisma.IntFilter<"InventoryUnit"> | number
   createdAt?: Prisma.DateTimeFilter<"InventoryUnit"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InventoryUnit"> | Date | string
 }
@@ -814,9 +922,11 @@ export type InventoryUnitCreateWithoutTowerInput = {
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutUnitsInput
+  unitType?: Prisma.UnitTypeCreateNestedOneWithoutInventoryUnitsInput
   eoiLines?: Prisma.EOILineCreateNestedManyWithoutInventoryUnitInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutInventoryUnitInput
   offers?: Prisma.OfferCreateNestedManyWithoutInventoryUnitInput
@@ -828,10 +938,12 @@ export type InventoryUnitUncheckedCreateWithoutTowerInput = {
   code: string
   floor?: number | null
   type: string
+  unitTypeId?: string | null
   areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   eoiLines?: Prisma.EOILineUncheckedCreateNestedManyWithoutInventoryUnitInput
@@ -874,9 +986,11 @@ export type InventoryUnitCreateWithoutEoiLinesInput = {
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutUnitsInput
+  unitType?: Prisma.UnitTypeCreateNestedOneWithoutInventoryUnitsInput
   tower?: Prisma.TowerCreateNestedOneWithoutUnitsInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutInventoryUnitInput
   offers?: Prisma.OfferCreateNestedManyWithoutInventoryUnitInput
@@ -889,10 +1003,12 @@ export type InventoryUnitUncheckedCreateWithoutEoiLinesInput = {
   code: string
   floor?: number | null
   type: string
+  unitTypeId?: string | null
   areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutInventoryUnitInput
@@ -924,9 +1040,11 @@ export type InventoryUnitUpdateWithoutEoiLinesInput = {
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutUnitsNestedInput
+  unitType?: Prisma.UnitTypeUpdateOneWithoutInventoryUnitsNestedInput
   tower?: Prisma.TowerUpdateOneWithoutUnitsNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutInventoryUnitNestedInput
   offers?: Prisma.OfferUpdateManyWithoutInventoryUnitNestedInput
@@ -939,10 +1057,12 @@ export type InventoryUnitUncheckedUpdateWithoutEoiLinesInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  unitTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutInventoryUnitNestedInput
@@ -958,9 +1078,11 @@ export type InventoryUnitCreateWithoutOffersInput = {
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutUnitsInput
+  unitType?: Prisma.UnitTypeCreateNestedOneWithoutInventoryUnitsInput
   tower?: Prisma.TowerCreateNestedOneWithoutUnitsInput
   eoiLines?: Prisma.EOILineCreateNestedManyWithoutInventoryUnitInput
   inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutInventoryUnitInput
@@ -973,10 +1095,12 @@ export type InventoryUnitUncheckedCreateWithoutOffersInput = {
   code: string
   floor?: number | null
   type: string
+  unitTypeId?: string | null
   areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   eoiLines?: Prisma.EOILineUncheckedCreateNestedManyWithoutInventoryUnitInput
@@ -1008,9 +1132,11 @@ export type InventoryUnitUpdateWithoutOffersInput = {
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutUnitsNestedInput
+  unitType?: Prisma.UnitTypeUpdateOneWithoutInventoryUnitsNestedInput
   tower?: Prisma.TowerUpdateOneWithoutUnitsNestedInput
   eoiLines?: Prisma.EOILineUpdateManyWithoutInventoryUnitNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutInventoryUnitNestedInput
@@ -1023,10 +1149,12 @@ export type InventoryUnitUncheckedUpdateWithoutOffersInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  unitTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoiLines?: Prisma.EOILineUncheckedUpdateManyWithoutInventoryUnitNestedInput
@@ -1042,9 +1170,11 @@ export type InventoryUnitCreateWithoutInventoryHoldsInput = {
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutUnitsInput
+  unitType?: Prisma.UnitTypeCreateNestedOneWithoutInventoryUnitsInput
   tower?: Prisma.TowerCreateNestedOneWithoutUnitsInput
   eoiLines?: Prisma.EOILineCreateNestedManyWithoutInventoryUnitInput
   offers?: Prisma.OfferCreateNestedManyWithoutInventoryUnitInput
@@ -1057,10 +1187,12 @@ export type InventoryUnitUncheckedCreateWithoutInventoryHoldsInput = {
   code: string
   floor?: number | null
   type: string
+  unitTypeId?: string | null
   areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   eoiLines?: Prisma.EOILineUncheckedCreateNestedManyWithoutInventoryUnitInput
@@ -1092,9 +1224,11 @@ export type InventoryUnitUpdateWithoutInventoryHoldsInput = {
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutUnitsNestedInput
+  unitType?: Prisma.UnitTypeUpdateOneWithoutInventoryUnitsNestedInput
   tower?: Prisma.TowerUpdateOneWithoutUnitsNestedInput
   eoiLines?: Prisma.EOILineUpdateManyWithoutInventoryUnitNestedInput
   offers?: Prisma.OfferUpdateManyWithoutInventoryUnitNestedInput
@@ -1107,17 +1241,38 @@ export type InventoryUnitUncheckedUpdateWithoutInventoryHoldsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  unitTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoiLines?: Prisma.EOILineUncheckedUpdateManyWithoutInventoryUnitNestedInput
   offers?: Prisma.OfferUncheckedUpdateManyWithoutInventoryUnitNestedInput
 }
 
-export type InventoryUnitCreateManyProjectInput = {
+export type InventoryUnitCreateWithoutUnitTypeInput = {
+  id?: string
+  code: string
+  floor?: number | null
+  type: string
+  areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  facing?: string | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.UnitStatus
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  project: Prisma.ProjectCreateNestedOneWithoutUnitsInput
+  tower?: Prisma.TowerCreateNestedOneWithoutUnitsInput
+  eoiLines?: Prisma.EOILineCreateNestedManyWithoutInventoryUnitInput
+  inventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutInventoryUnitInput
+  offers?: Prisma.OfferCreateNestedManyWithoutInventoryUnitInput
+}
+
+export type InventoryUnitUncheckedCreateWithoutUnitTypeInput = {
   id?: string
   towerId?: string | null
   code: string
@@ -1127,6 +1282,52 @@ export type InventoryUnitCreateManyProjectInput = {
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eoiLines?: Prisma.EOILineUncheckedCreateNestedManyWithoutInventoryUnitInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutInventoryUnitInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutInventoryUnitInput
+}
+
+export type InventoryUnitCreateOrConnectWithoutUnitTypeInput = {
+  where: Prisma.InventoryUnitWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryUnitCreateWithoutUnitTypeInput, Prisma.InventoryUnitUncheckedCreateWithoutUnitTypeInput>
+}
+
+export type InventoryUnitCreateManyUnitTypeInputEnvelope = {
+  data: Prisma.InventoryUnitCreateManyUnitTypeInput | Prisma.InventoryUnitCreateManyUnitTypeInput[]
+  skipDuplicates?: boolean
+}
+
+export type InventoryUnitUpsertWithWhereUniqueWithoutUnitTypeInput = {
+  where: Prisma.InventoryUnitWhereUniqueInput
+  update: Prisma.XOR<Prisma.InventoryUnitUpdateWithoutUnitTypeInput, Prisma.InventoryUnitUncheckedUpdateWithoutUnitTypeInput>
+  create: Prisma.XOR<Prisma.InventoryUnitCreateWithoutUnitTypeInput, Prisma.InventoryUnitUncheckedCreateWithoutUnitTypeInput>
+}
+
+export type InventoryUnitUpdateWithWhereUniqueWithoutUnitTypeInput = {
+  where: Prisma.InventoryUnitWhereUniqueInput
+  data: Prisma.XOR<Prisma.InventoryUnitUpdateWithoutUnitTypeInput, Prisma.InventoryUnitUncheckedUpdateWithoutUnitTypeInput>
+}
+
+export type InventoryUnitUpdateManyWithWhereWithoutUnitTypeInput = {
+  where: Prisma.InventoryUnitScalarWhereInput
+  data: Prisma.XOR<Prisma.InventoryUnitUpdateManyMutationInput, Prisma.InventoryUnitUncheckedUpdateManyWithoutUnitTypeInput>
+}
+
+export type InventoryUnitCreateManyProjectInput = {
+  id?: string
+  towerId?: string | null
+  code: string
+  floor?: number | null
+  type: string
+  unitTypeId?: string | null
+  areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  facing?: string | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1140,8 +1341,10 @@ export type InventoryUnitUpdateWithoutProjectInput = {
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  unitType?: Prisma.UnitTypeUpdateOneWithoutInventoryUnitsNestedInput
   tower?: Prisma.TowerUpdateOneWithoutUnitsNestedInput
   eoiLines?: Prisma.EOILineUpdateManyWithoutInventoryUnitNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutInventoryUnitNestedInput
@@ -1154,10 +1357,12 @@ export type InventoryUnitUncheckedUpdateWithoutProjectInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  unitTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoiLines?: Prisma.EOILineUncheckedUpdateManyWithoutInventoryUnitNestedInput
@@ -1171,10 +1376,12 @@ export type InventoryUnitUncheckedUpdateManyWithoutProjectInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  unitTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1185,10 +1392,12 @@ export type InventoryUnitCreateManyTowerInput = {
   code: string
   floor?: number | null
   type: string
+  unitTypeId?: string | null
   areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.UnitStatus
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1202,9 +1411,11 @@ export type InventoryUnitUpdateWithoutTowerInput = {
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutUnitsNestedInput
+  unitType?: Prisma.UnitTypeUpdateOneWithoutInventoryUnitsNestedInput
   eoiLines?: Prisma.EOILineUpdateManyWithoutInventoryUnitNestedInput
   inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutInventoryUnitNestedInput
   offers?: Prisma.OfferUpdateManyWithoutInventoryUnitNestedInput
@@ -1216,10 +1427,12 @@ export type InventoryUnitUncheckedUpdateWithoutTowerInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  unitTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoiLines?: Prisma.EOILineUncheckedUpdateManyWithoutInventoryUnitNestedInput
@@ -1233,10 +1446,79 @@ export type InventoryUnitUncheckedUpdateManyWithoutTowerInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  unitTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryUnitCreateManyUnitTypeInput = {
+  id?: string
+  towerId?: string | null
+  code: string
+  floor?: number | null
+  type: string
+  areaSqFt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  facing?: string | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.UnitStatus
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InventoryUnitUpdateWithoutUnitTypeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  project?: Prisma.ProjectUpdateOneRequiredWithoutUnitsNestedInput
+  tower?: Prisma.TowerUpdateOneWithoutUnitsNestedInput
+  eoiLines?: Prisma.EOILineUpdateManyWithoutInventoryUnitNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutInventoryUnitNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutInventoryUnitNestedInput
+}
+
+export type InventoryUnitUncheckedUpdateWithoutUnitTypeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  towerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eoiLines?: Prisma.EOILineUncheckedUpdateManyWithoutInventoryUnitNestedInput
+  inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutInventoryUnitNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutInventoryUnitNestedInput
+}
+
+export type InventoryUnitUncheckedUpdateManyWithoutUnitTypeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  towerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  floor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  areaSqFt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  facing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumUnitStatusFieldUpdateOperationsInput | $Enums.UnitStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1297,13 +1579,16 @@ export type InventoryUnitSelect<ExtArgs extends runtime.Types.Extensions.Interna
   code?: boolean
   floor?: boolean
   type?: boolean
+  unitTypeId?: boolean
   areaSqFt?: boolean
   facing?: boolean
   price?: boolean
   status?: boolean
+  version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  unitType?: boolean | Prisma.InventoryUnit$unitTypeArgs<ExtArgs>
   tower?: boolean | Prisma.InventoryUnit$towerArgs<ExtArgs>
   eoiLines?: boolean | Prisma.InventoryUnit$eoiLinesArgs<ExtArgs>
   inventoryHolds?: boolean | Prisma.InventoryUnit$inventoryHoldsArgs<ExtArgs>
@@ -1320,17 +1605,20 @@ export type InventoryUnitSelectScalar = {
   code?: boolean
   floor?: boolean
   type?: boolean
+  unitTypeId?: boolean
   areaSqFt?: boolean
   facing?: boolean
   price?: boolean
   status?: boolean
+  version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type InventoryUnitOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "towerId" | "code" | "floor" | "type" | "areaSqFt" | "facing" | "price" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["inventoryUnit"]>
+export type InventoryUnitOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "towerId" | "code" | "floor" | "type" | "unitTypeId" | "areaSqFt" | "facing" | "price" | "status" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["inventoryUnit"]>
 export type InventoryUnitInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  unitType?: boolean | Prisma.InventoryUnit$unitTypeArgs<ExtArgs>
   tower?: boolean | Prisma.InventoryUnit$towerArgs<ExtArgs>
   eoiLines?: boolean | Prisma.InventoryUnit$eoiLinesArgs<ExtArgs>
   inventoryHolds?: boolean | Prisma.InventoryUnit$inventoryHoldsArgs<ExtArgs>
@@ -1342,6 +1630,7 @@ export type $InventoryUnitPayload<ExtArgs extends runtime.Types.Extensions.Inter
   name: "InventoryUnit"
   objects: {
     project: Prisma.$ProjectPayload<ExtArgs>
+    unitType: Prisma.$UnitTypePayload<ExtArgs> | null
     tower: Prisma.$TowerPayload<ExtArgs> | null
     eoiLines: Prisma.$EOILinePayload<ExtArgs>[]
     inventoryHolds: Prisma.$InventoryHoldPayload<ExtArgs>[]
@@ -1354,10 +1643,12 @@ export type $InventoryUnitPayload<ExtArgs extends runtime.Types.Extensions.Inter
     code: string
     floor: number | null
     type: string
+    unitTypeId: string | null
     areaSqFt: runtime.Decimal | null
     facing: string | null
     price: runtime.Decimal | null
     status: $Enums.UnitStatus
+    version: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["inventoryUnit"]>
@@ -1701,6 +1992,7 @@ readonly fields: InventoryUnitFieldRefs;
 export interface Prisma__InventoryUnitClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   project<T extends Prisma.ProjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  unitType<T extends Prisma.InventoryUnit$unitTypeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryUnit$unitTypeArgs<ExtArgs>>): Prisma.Prisma__UnitTypeClient<runtime.Types.Result.GetResult<Prisma.$UnitTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   tower<T extends Prisma.InventoryUnit$towerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryUnit$towerArgs<ExtArgs>>): Prisma.Prisma__TowerClient<runtime.Types.Result.GetResult<Prisma.$TowerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   eoiLines<T extends Prisma.InventoryUnit$eoiLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryUnit$eoiLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EOILinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryHolds<T extends Prisma.InventoryUnit$inventoryHoldsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryUnit$inventoryHoldsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryHoldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1740,10 +2032,12 @@ export interface InventoryUnitFieldRefs {
   readonly code: Prisma.FieldRef<"InventoryUnit", 'String'>
   readonly floor: Prisma.FieldRef<"InventoryUnit", 'Int'>
   readonly type: Prisma.FieldRef<"InventoryUnit", 'String'>
+  readonly unitTypeId: Prisma.FieldRef<"InventoryUnit", 'String'>
   readonly areaSqFt: Prisma.FieldRef<"InventoryUnit", 'Decimal'>
   readonly facing: Prisma.FieldRef<"InventoryUnit", 'String'>
   readonly price: Prisma.FieldRef<"InventoryUnit", 'Decimal'>
   readonly status: Prisma.FieldRef<"InventoryUnit", 'UnitStatus'>
+  readonly version: Prisma.FieldRef<"InventoryUnit", 'Int'>
   readonly createdAt: Prisma.FieldRef<"InventoryUnit", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"InventoryUnit", 'DateTime'>
 }
@@ -2091,6 +2385,25 @@ export type InventoryUnitDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many InventoryUnits to delete.
    */
   limit?: number
+}
+
+/**
+ * InventoryUnit.unitType
+ */
+export type InventoryUnit$unitTypeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UnitType
+   */
+  select?: Prisma.UnitTypeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UnitType
+   */
+  omit?: Prisma.UnitTypeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UnitTypeInclude<ExtArgs> | null
+  where?: Prisma.UnitTypeWhereInput
 }
 
 /**

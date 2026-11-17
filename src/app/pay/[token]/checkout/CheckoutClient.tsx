@@ -95,7 +95,7 @@ export default function CheckoutClient({
         name: order.name,
         description: order.description,
         order_id: order.orderId,
-        theme: { color: "#64283e" },
+        theme: { color: "#234c3d" },
         handler: async (response: {
           razorpay_payment_id: string;
           razorpay_order_id: string;

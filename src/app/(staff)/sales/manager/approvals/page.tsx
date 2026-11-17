@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
-import { ApprovalRequestStatus } from "../../../../../generated/prisma/client";
+import { ApprovalRequestStatus, ApprovalRequestType } from "../../../../../generated/prisma/client";
 import { approvalTypeLabels } from "../../../../../lib/approval-rules";
 import { getCurrentStaff } from "../../../../../lib/current-staff";
 import { can } from "../../../../../lib/permissions";
@@ -19,7 +19,7 @@ export default async function ManagerApprovalsPage({ searchParams }: {
   if (!can(staff.role, "approval:decide")) notFound();
   const [params, requests] = await Promise.all([
     searchParams,
-    prisma.approvalRequest.findMany({ where: { status: ApprovalRequestStatus.PENDING }, orderBy: { createdAt: "asc" }, select: {
+    prisma.approvalRequest.findMany({ where: { status: ApprovalRequestStatus.PENDING, type: { in: [ApprovalRequestType.DISCOUNT, ApprovalRequestType.EOI_CANCELLATION, ApprovalRequestType.REFUND, ApprovalRequestType.OTHER] } }, orderBy: { createdAt: "asc" }, select: {
       id: true, requestedById: true, type: true, title: true, details: true, requestedAmount: true, createdAt: true,
       requestedBy: { select: { fullName: true, role: true } }, enquiry: { select: { enquiryNumber: true } }, eoi: { select: { eoiNumber: true } },
     } }),
@@ -30,6 +30,7 @@ export default async function ManagerApprovalsPage({ searchParams }: {
   };
   return <main className="sales-dashboard manager-approvals-page">
     <Link href="/sales/manager" className="finance-back-link">← Manager overview</Link>
+    <Link href="/approvals" className="finance-back-link">Allotment approval queue →</Link>
     <header className="approvals-heading"><div><p className="sales-eyebrow">SALES MANAGER WORKSPACE / TEAM DECISIONS</p><h1>Pending approval queue</h1><p className="sales-subtitle">Review requests from your team, then approve or return them with clear feedback.</p></div><span className="approvals-heading-count">{requests.length} awaiting review</span></header>
     {params.success && <p role="status" className="alert alert-success">Request {params.success.replaceAll("-", " ")} successfully.</p>}
     {params.error && errors[params.error] && <p role="alert" className="alert alert-danger">{errors[params.error]}</p>}

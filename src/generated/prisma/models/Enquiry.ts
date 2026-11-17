@@ -266,6 +266,7 @@ export type EnquiryWhereInput = {
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   assignedStaff?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
   eois?: Prisma.EOIListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
   approvalRequests?: Prisma.ApprovalRequestListRelationFilter
   walkInForm?: Prisma.XOR<Prisma.WalkInFormNullableScalarRelationFilter, Prisma.WalkInFormWhereInput> | null
   attendingSM?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
@@ -292,6 +293,7 @@ export type EnquiryOrderByWithRelationInput = {
   project?: Prisma.ProjectOrderByWithRelationInput
   assignedStaff?: Prisma.StaffUserOrderByWithRelationInput
   eois?: Prisma.EOIOrderByRelationAggregateInput
+  offers?: Prisma.OfferOrderByRelationAggregateInput
   approvalRequests?: Prisma.ApprovalRequestOrderByRelationAggregateInput
   walkInForm?: Prisma.WalkInFormOrderByWithRelationInput
   attendingSM?: Prisma.StaffUserOrderByWithRelationInput
@@ -322,6 +324,7 @@ export type EnquiryWhereUniqueInput = Prisma.AtLeast<{
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   assignedStaff?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
   eois?: Prisma.EOIListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
   approvalRequests?: Prisma.ApprovalRequestListRelationFilter
   walkInForm?: Prisma.XOR<Prisma.WalkInFormNullableScalarRelationFilter, Prisma.WalkInFormWhereInput> | null
   attendingSM?: Prisma.XOR<Prisma.StaffUserNullableScalarRelationFilter, Prisma.StaffUserWhereInput> | null
@@ -385,6 +388,7 @@ export type EnquiryCreateInput = {
   project: Prisma.ProjectCreateNestedOneWithoutEnquiriesInput
   assignedStaff?: Prisma.StaffUserCreateNestedOneWithoutAssignedEnquiriesInput
   eois?: Prisma.EOICreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormCreateNestedOneWithoutEnquiryInput
   attendingSM?: Prisma.StaffUserCreateNestedOneWithoutAttendingEnquiriesInput
@@ -408,6 +412,7 @@ export type EnquiryUncheckedCreateInput = {
   lastOtpTaggedAt?: Date | string | null
   taggedById?: string | null
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormUncheckedCreateNestedOneWithoutEnquiryInput
 }
@@ -427,6 +432,7 @@ export type EnquiryUpdateInput = {
   project?: Prisma.ProjectUpdateOneRequiredWithoutEnquiriesNestedInput
   assignedStaff?: Prisma.StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput
   eois?: Prisma.EOIUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUpdateOneWithoutEnquiryNestedInput
   attendingSM?: Prisma.StaffUserUpdateOneWithoutAttendingEnquiriesNestedInput
@@ -450,6 +456,7 @@ export type EnquiryUncheckedUpdateInput = {
   lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   taggedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eois?: Prisma.EOIUncheckedUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUncheckedUpdateOneWithoutEnquiryNestedInput
 }
@@ -837,6 +844,22 @@ export type EnquiryUpdateOneWithoutApprovalRequestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EnquiryUpdateToOneWithWhereWithoutApprovalRequestsInput, Prisma.EnquiryUpdateWithoutApprovalRequestsInput>, Prisma.EnquiryUncheckedUpdateWithoutApprovalRequestsInput>
 }
 
+export type EnquiryCreateNestedOneWithoutOffersInput = {
+  create?: Prisma.XOR<Prisma.EnquiryCreateWithoutOffersInput, Prisma.EnquiryUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.EnquiryCreateOrConnectWithoutOffersInput
+  connect?: Prisma.EnquiryWhereUniqueInput
+}
+
+export type EnquiryUpdateOneWithoutOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.EnquiryCreateWithoutOffersInput, Prisma.EnquiryUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.EnquiryCreateOrConnectWithoutOffersInput
+  upsert?: Prisma.EnquiryUpsertWithoutOffersInput
+  disconnect?: Prisma.EnquiryWhereInput | boolean
+  delete?: Prisma.EnquiryWhereInput | boolean
+  connect?: Prisma.EnquiryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EnquiryUpdateToOneWithWhereWithoutOffersInput, Prisma.EnquiryUpdateWithoutOffersInput>, Prisma.EnquiryUncheckedUpdateWithoutOffersInput>
+}
+
 export type EnquiryCreateNestedOneWithoutWalkInFormInput = {
   create?: Prisma.XOR<Prisma.EnquiryCreateWithoutWalkInFormInput, Prisma.EnquiryUncheckedCreateWithoutWalkInFormInput>
   connectOrCreate?: Prisma.EnquiryCreateOrConnectWithoutWalkInFormInput
@@ -865,6 +888,7 @@ export type EnquiryCreateWithoutProjectInput = {
   customer: Prisma.CustomerCreateNestedOneWithoutEnquiriesInput
   assignedStaff?: Prisma.StaffUserCreateNestedOneWithoutAssignedEnquiriesInput
   eois?: Prisma.EOICreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormCreateNestedOneWithoutEnquiryInput
   attendingSM?: Prisma.StaffUserCreateNestedOneWithoutAttendingEnquiriesInput
@@ -887,6 +911,7 @@ export type EnquiryUncheckedCreateWithoutProjectInput = {
   lastOtpTaggedAt?: Date | string | null
   taggedById?: string | null
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormUncheckedCreateNestedOneWithoutEnquiryInput
 }
@@ -952,6 +977,7 @@ export type EnquiryCreateWithoutAssignedStaffInput = {
   customer: Prisma.CustomerCreateNestedOneWithoutEnquiriesInput
   project: Prisma.ProjectCreateNestedOneWithoutEnquiriesInput
   eois?: Prisma.EOICreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormCreateNestedOneWithoutEnquiryInput
   attendingSM?: Prisma.StaffUserCreateNestedOneWithoutAttendingEnquiriesInput
@@ -974,6 +1000,7 @@ export type EnquiryUncheckedCreateWithoutAssignedStaffInput = {
   lastOtpTaggedAt?: Date | string | null
   taggedById?: string | null
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormUncheckedCreateNestedOneWithoutEnquiryInput
 }
@@ -1003,6 +1030,7 @@ export type EnquiryCreateWithoutAttendingSMInput = {
   project: Prisma.ProjectCreateNestedOneWithoutEnquiriesInput
   assignedStaff?: Prisma.StaffUserCreateNestedOneWithoutAssignedEnquiriesInput
   eois?: Prisma.EOICreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormCreateNestedOneWithoutEnquiryInput
   taggedBy?: Prisma.StaffUserCreateNestedOneWithoutTaggedEnquiriesInput
@@ -1024,6 +1052,7 @@ export type EnquiryUncheckedCreateWithoutAttendingSMInput = {
   lastOtpTaggedAt?: Date | string | null
   taggedById?: string | null
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormUncheckedCreateNestedOneWithoutEnquiryInput
 }
@@ -1053,6 +1082,7 @@ export type EnquiryCreateWithoutTaggedByInput = {
   project: Prisma.ProjectCreateNestedOneWithoutEnquiriesInput
   assignedStaff?: Prisma.StaffUserCreateNestedOneWithoutAssignedEnquiriesInput
   eois?: Prisma.EOICreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormCreateNestedOneWithoutEnquiryInput
   attendingSM?: Prisma.StaffUserCreateNestedOneWithoutAttendingEnquiriesInput
@@ -1074,6 +1104,7 @@ export type EnquiryUncheckedCreateWithoutTaggedByInput = {
   attendingSmId?: string | null
   lastOtpTaggedAt?: Date | string | null
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormUncheckedCreateNestedOneWithoutEnquiryInput
 }
@@ -1150,6 +1181,7 @@ export type EnquiryCreateWithoutCustomerInput = {
   project: Prisma.ProjectCreateNestedOneWithoutEnquiriesInput
   assignedStaff?: Prisma.StaffUserCreateNestedOneWithoutAssignedEnquiriesInput
   eois?: Prisma.EOICreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormCreateNestedOneWithoutEnquiryInput
   attendingSM?: Prisma.StaffUserCreateNestedOneWithoutAttendingEnquiriesInput
@@ -1172,6 +1204,7 @@ export type EnquiryUncheckedCreateWithoutCustomerInput = {
   lastOtpTaggedAt?: Date | string | null
   taggedById?: string | null
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormUncheckedCreateNestedOneWithoutEnquiryInput
 }
@@ -1216,6 +1249,7 @@ export type EnquiryCreateWithoutEoisInput = {
   customer: Prisma.CustomerCreateNestedOneWithoutEnquiriesInput
   project: Prisma.ProjectCreateNestedOneWithoutEnquiriesInput
   assignedStaff?: Prisma.StaffUserCreateNestedOneWithoutAssignedEnquiriesInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormCreateNestedOneWithoutEnquiryInput
   attendingSM?: Prisma.StaffUserCreateNestedOneWithoutAttendingEnquiriesInput
@@ -1238,6 +1272,7 @@ export type EnquiryUncheckedCreateWithoutEoisInput = {
   attendingSmId?: string | null
   lastOtpTaggedAt?: Date | string | null
   taggedById?: string | null
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormUncheckedCreateNestedOneWithoutEnquiryInput
 }
@@ -1272,6 +1307,7 @@ export type EnquiryUpdateWithoutEoisInput = {
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEnquiriesNestedInput
   project?: Prisma.ProjectUpdateOneRequiredWithoutEnquiriesNestedInput
   assignedStaff?: Prisma.StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUpdateOneWithoutEnquiryNestedInput
   attendingSM?: Prisma.StaffUserUpdateOneWithoutAttendingEnquiriesNestedInput
@@ -1294,6 +1330,7 @@ export type EnquiryUncheckedUpdateWithoutEoisInput = {
   attendingSmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   taggedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUncheckedUpdateOneWithoutEnquiryNestedInput
 }
@@ -1313,6 +1350,7 @@ export type EnquiryCreateWithoutApprovalRequestsInput = {
   project: Prisma.ProjectCreateNestedOneWithoutEnquiriesInput
   assignedStaff?: Prisma.StaffUserCreateNestedOneWithoutAssignedEnquiriesInput
   eois?: Prisma.EOICreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormCreateNestedOneWithoutEnquiryInput
   attendingSM?: Prisma.StaffUserCreateNestedOneWithoutAttendingEnquiriesInput
   taggedBy?: Prisma.StaffUserCreateNestedOneWithoutTaggedEnquiriesInput
@@ -1335,6 +1373,7 @@ export type EnquiryUncheckedCreateWithoutApprovalRequestsInput = {
   lastOtpTaggedAt?: Date | string | null
   taggedById?: string | null
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEnquiryInput
   walkInForm?: Prisma.WalkInFormUncheckedCreateNestedOneWithoutEnquiryInput
 }
 
@@ -1369,6 +1408,7 @@ export type EnquiryUpdateWithoutApprovalRequestsInput = {
   project?: Prisma.ProjectUpdateOneRequiredWithoutEnquiriesNestedInput
   assignedStaff?: Prisma.StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput
   eois?: Prisma.EOIUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUpdateOneWithoutEnquiryNestedInput
   attendingSM?: Prisma.StaffUserUpdateOneWithoutAttendingEnquiriesNestedInput
   taggedBy?: Prisma.StaffUserUpdateOneWithoutTaggedEnquiriesNestedInput
@@ -1391,6 +1431,107 @@ export type EnquiryUncheckedUpdateWithoutApprovalRequestsInput = {
   lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   taggedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eois?: Prisma.EOIUncheckedUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEnquiryNestedInput
+  walkInForm?: Prisma.WalkInFormUncheckedUpdateOneWithoutEnquiryNestedInput
+}
+
+export type EnquiryCreateWithoutOffersInput = {
+  id?: string
+  enquiryNumber: string
+  source: $Enums.EnquirySource
+  status?: $Enums.EnquiryStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  customerSourceType?: $Enums.CustomerSourceType | null
+  sourceDetails?: string | null
+  lastOtpTaggedAt?: Date | string | null
+  customer: Prisma.CustomerCreateNestedOneWithoutEnquiriesInput
+  project: Prisma.ProjectCreateNestedOneWithoutEnquiriesInput
+  assignedStaff?: Prisma.StaffUserCreateNestedOneWithoutAssignedEnquiriesInput
+  eois?: Prisma.EOICreateNestedManyWithoutEnquiryInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEnquiryInput
+  walkInForm?: Prisma.WalkInFormCreateNestedOneWithoutEnquiryInput
+  attendingSM?: Prisma.StaffUserCreateNestedOneWithoutAttendingEnquiriesInput
+  taggedBy?: Prisma.StaffUserCreateNestedOneWithoutTaggedEnquiriesInput
+}
+
+export type EnquiryUncheckedCreateWithoutOffersInput = {
+  id?: string
+  enquiryNumber: string
+  customerId: string
+  projectId: string
+  assignedStaffId?: string | null
+  source: $Enums.EnquirySource
+  status?: $Enums.EnquiryStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  customerSourceType?: $Enums.CustomerSourceType | null
+  sourceDetails?: string | null
+  attendingSmId?: string | null
+  lastOtpTaggedAt?: Date | string | null
+  taggedById?: string | null
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutEnquiryInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEnquiryInput
+  walkInForm?: Prisma.WalkInFormUncheckedCreateNestedOneWithoutEnquiryInput
+}
+
+export type EnquiryCreateOrConnectWithoutOffersInput = {
+  where: Prisma.EnquiryWhereUniqueInput
+  create: Prisma.XOR<Prisma.EnquiryCreateWithoutOffersInput, Prisma.EnquiryUncheckedCreateWithoutOffersInput>
+}
+
+export type EnquiryUpsertWithoutOffersInput = {
+  update: Prisma.XOR<Prisma.EnquiryUpdateWithoutOffersInput, Prisma.EnquiryUncheckedUpdateWithoutOffersInput>
+  create: Prisma.XOR<Prisma.EnquiryCreateWithoutOffersInput, Prisma.EnquiryUncheckedCreateWithoutOffersInput>
+  where?: Prisma.EnquiryWhereInput
+}
+
+export type EnquiryUpdateToOneWithWhereWithoutOffersInput = {
+  where?: Prisma.EnquiryWhereInput
+  data: Prisma.XOR<Prisma.EnquiryUpdateWithoutOffersInput, Prisma.EnquiryUncheckedUpdateWithoutOffersInput>
+}
+
+export type EnquiryUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  enquiryNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumEnquirySourceFieldUpdateOperationsInput | $Enums.EnquirySource
+  status?: Prisma.EnumEnquiryStatusFieldUpdateOperationsInput | $Enums.EnquiryStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customerSourceType?: Prisma.NullableEnumCustomerSourceTypeFieldUpdateOperationsInput | $Enums.CustomerSourceType | null
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutEnquiriesNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutEnquiriesNestedInput
+  assignedStaff?: Prisma.StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutEnquiryNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEnquiryNestedInput
+  walkInForm?: Prisma.WalkInFormUpdateOneWithoutEnquiryNestedInput
+  attendingSM?: Prisma.StaffUserUpdateOneWithoutAttendingEnquiriesNestedInput
+  taggedBy?: Prisma.StaffUserUpdateOneWithoutTaggedEnquiriesNestedInput
+}
+
+export type EnquiryUncheckedUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  enquiryNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumEnquirySourceFieldUpdateOperationsInput | $Enums.EnquirySource
+  status?: Prisma.EnumEnquiryStatusFieldUpdateOperationsInput | $Enums.EnquiryStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customerSourceType?: Prisma.NullableEnumCustomerSourceTypeFieldUpdateOperationsInput | $Enums.CustomerSourceType | null
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attendingSmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  taggedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutEnquiryNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUncheckedUpdateOneWithoutEnquiryNestedInput
 }
 
@@ -1409,6 +1550,7 @@ export type EnquiryCreateWithoutWalkInFormInput = {
   project: Prisma.ProjectCreateNestedOneWithoutEnquiriesInput
   assignedStaff?: Prisma.StaffUserCreateNestedOneWithoutAssignedEnquiriesInput
   eois?: Prisma.EOICreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutEnquiryInput
   attendingSM?: Prisma.StaffUserCreateNestedOneWithoutAttendingEnquiriesInput
   taggedBy?: Prisma.StaffUserCreateNestedOneWithoutTaggedEnquiriesInput
@@ -1431,6 +1573,7 @@ export type EnquiryUncheckedCreateWithoutWalkInFormInput = {
   lastOtpTaggedAt?: Date | string | null
   taggedById?: string | null
   eois?: Prisma.EOIUncheckedCreateNestedManyWithoutEnquiryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutEnquiryInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutEnquiryInput
 }
 
@@ -1465,6 +1608,7 @@ export type EnquiryUpdateWithoutWalkInFormInput = {
   project?: Prisma.ProjectUpdateOneRequiredWithoutEnquiriesNestedInput
   assignedStaff?: Prisma.StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput
   eois?: Prisma.EOIUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEnquiryNestedInput
   attendingSM?: Prisma.StaffUserUpdateOneWithoutAttendingEnquiriesNestedInput
   taggedBy?: Prisma.StaffUserUpdateOneWithoutTaggedEnquiriesNestedInput
@@ -1487,6 +1631,7 @@ export type EnquiryUncheckedUpdateWithoutWalkInFormInput = {
   lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   taggedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eois?: Prisma.EOIUncheckedUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEnquiryNestedInput
 }
 
@@ -1521,6 +1666,7 @@ export type EnquiryUpdateWithoutProjectInput = {
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEnquiriesNestedInput
   assignedStaff?: Prisma.StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput
   eois?: Prisma.EOIUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUpdateOneWithoutEnquiryNestedInput
   attendingSM?: Prisma.StaffUserUpdateOneWithoutAttendingEnquiriesNestedInput
@@ -1543,6 +1689,7 @@ export type EnquiryUncheckedUpdateWithoutProjectInput = {
   lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   taggedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eois?: Prisma.EOIUncheckedUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUncheckedUpdateOneWithoutEnquiryNestedInput
 }
@@ -1629,6 +1776,7 @@ export type EnquiryUpdateWithoutAssignedStaffInput = {
   customer?: Prisma.CustomerUpdateOneRequiredWithoutEnquiriesNestedInput
   project?: Prisma.ProjectUpdateOneRequiredWithoutEnquiriesNestedInput
   eois?: Prisma.EOIUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUpdateOneWithoutEnquiryNestedInput
   attendingSM?: Prisma.StaffUserUpdateOneWithoutAttendingEnquiriesNestedInput
@@ -1651,6 +1799,7 @@ export type EnquiryUncheckedUpdateWithoutAssignedStaffInput = {
   lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   taggedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eois?: Prisma.EOIUncheckedUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUncheckedUpdateOneWithoutEnquiryNestedInput
 }
@@ -1687,6 +1836,7 @@ export type EnquiryUpdateWithoutAttendingSMInput = {
   project?: Prisma.ProjectUpdateOneRequiredWithoutEnquiriesNestedInput
   assignedStaff?: Prisma.StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput
   eois?: Prisma.EOIUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUpdateOneWithoutEnquiryNestedInput
   taggedBy?: Prisma.StaffUserUpdateOneWithoutTaggedEnquiriesNestedInput
@@ -1708,6 +1858,7 @@ export type EnquiryUncheckedUpdateWithoutAttendingSMInput = {
   lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   taggedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eois?: Prisma.EOIUncheckedUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUncheckedUpdateOneWithoutEnquiryNestedInput
 }
@@ -1744,6 +1895,7 @@ export type EnquiryUpdateWithoutTaggedByInput = {
   project?: Prisma.ProjectUpdateOneRequiredWithoutEnquiriesNestedInput
   assignedStaff?: Prisma.StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput
   eois?: Prisma.EOIUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUpdateOneWithoutEnquiryNestedInput
   attendingSM?: Prisma.StaffUserUpdateOneWithoutAttendingEnquiriesNestedInput
@@ -1765,6 +1917,7 @@ export type EnquiryUncheckedUpdateWithoutTaggedByInput = {
   attendingSmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eois?: Prisma.EOIUncheckedUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUncheckedUpdateOneWithoutEnquiryNestedInput
 }
@@ -1817,6 +1970,7 @@ export type EnquiryUpdateWithoutCustomerInput = {
   project?: Prisma.ProjectUpdateOneRequiredWithoutEnquiriesNestedInput
   assignedStaff?: Prisma.StaffUserUpdateOneWithoutAssignedEnquiriesNestedInput
   eois?: Prisma.EOIUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUpdateOneWithoutEnquiryNestedInput
   attendingSM?: Prisma.StaffUserUpdateOneWithoutAttendingEnquiriesNestedInput
@@ -1839,6 +1993,7 @@ export type EnquiryUncheckedUpdateWithoutCustomerInput = {
   lastOtpTaggedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   taggedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eois?: Prisma.EOIUncheckedUpdateManyWithoutEnquiryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutEnquiryNestedInput
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutEnquiryNestedInput
   walkInForm?: Prisma.WalkInFormUncheckedUpdateOneWithoutEnquiryNestedInput
 }
@@ -1867,11 +2022,13 @@ export type EnquiryUncheckedUpdateManyWithoutCustomerInput = {
 
 export type EnquiryCountOutputType = {
   eois: number
+  offers: number
   approvalRequests: number
 }
 
 export type EnquiryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   eois?: boolean | EnquiryCountOutputTypeCountEoisArgs
+  offers?: boolean | EnquiryCountOutputTypeCountOffersArgs
   approvalRequests?: boolean | EnquiryCountOutputTypeCountApprovalRequestsArgs
 }
 
@@ -1890,6 +2047,13 @@ export type EnquiryCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
  */
 export type EnquiryCountOutputTypeCountEoisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EOIWhereInput
+}
+
+/**
+ * EnquiryCountOutputType without action
+ */
+export type EnquiryCountOutputTypeCountOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
 }
 
 /**
@@ -1920,6 +2084,7 @@ export type EnquirySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   assignedStaff?: boolean | Prisma.Enquiry$assignedStaffArgs<ExtArgs>
   eois?: boolean | Prisma.Enquiry$eoisArgs<ExtArgs>
+  offers?: boolean | Prisma.Enquiry$offersArgs<ExtArgs>
   approvalRequests?: boolean | Prisma.Enquiry$approvalRequestsArgs<ExtArgs>
   walkInForm?: boolean | Prisma.Enquiry$walkInFormArgs<ExtArgs>
   attendingSM?: boolean | Prisma.Enquiry$attendingSMArgs<ExtArgs>
@@ -1953,6 +2118,7 @@ export type EnquiryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   assignedStaff?: boolean | Prisma.Enquiry$assignedStaffArgs<ExtArgs>
   eois?: boolean | Prisma.Enquiry$eoisArgs<ExtArgs>
+  offers?: boolean | Prisma.Enquiry$offersArgs<ExtArgs>
   approvalRequests?: boolean | Prisma.Enquiry$approvalRequestsArgs<ExtArgs>
   walkInForm?: boolean | Prisma.Enquiry$walkInFormArgs<ExtArgs>
   attendingSM?: boolean | Prisma.Enquiry$attendingSMArgs<ExtArgs>
@@ -1967,6 +2133,7 @@ export type $EnquiryPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     project: Prisma.$ProjectPayload<ExtArgs>
     assignedStaff: Prisma.$StaffUserPayload<ExtArgs> | null
     eois: Prisma.$EOIPayload<ExtArgs>[]
+    offers: Prisma.$OfferPayload<ExtArgs>[]
     approvalRequests: Prisma.$ApprovalRequestPayload<ExtArgs>[]
     walkInForm: Prisma.$WalkInFormPayload<ExtArgs> | null
     attendingSM: Prisma.$StaffUserPayload<ExtArgs> | null
@@ -2332,6 +2499,7 @@ export interface Prisma__EnquiryClient<T, Null = never, ExtArgs extends runtime.
   project<T extends Prisma.ProjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignedStaff<T extends Prisma.Enquiry$assignedStaffArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Enquiry$assignedStaffArgs<ExtArgs>>): Prisma.Prisma__StaffUserClient<runtime.Types.Result.GetResult<Prisma.$StaffUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   eois<T extends Prisma.Enquiry$eoisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Enquiry$eoisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EOIPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offers<T extends Prisma.Enquiry$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Enquiry$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvalRequests<T extends Prisma.Enquiry$approvalRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Enquiry$approvalRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   walkInForm<T extends Prisma.Enquiry$walkInFormArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Enquiry$walkInFormArgs<ExtArgs>>): Prisma.Prisma__WalkInFormClient<runtime.Types.Result.GetResult<Prisma.$WalkInFormPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   attendingSM<T extends Prisma.Enquiry$attendingSMArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Enquiry$attendingSMArgs<ExtArgs>>): Prisma.Prisma__StaffUserClient<runtime.Types.Result.GetResult<Prisma.$StaffUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2768,6 +2936,30 @@ export type Enquiry$eoisArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.EOIScalarFieldEnum | Prisma.EOIScalarFieldEnum[]
+}
+
+/**
+ * Enquiry.offers
+ */
+export type Enquiry$offersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
 }
 
 /**

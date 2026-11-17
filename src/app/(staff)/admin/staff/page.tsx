@@ -18,6 +18,7 @@ const staffRoleOptions = [
   [StaffRole.SALES_EXECUTIVE, "Sales Executive"],
   [StaffRole.GRE, "Guest Relationship Executive"],
   [StaffRole.SALES_MANAGER, "Sales Manager"],
+  [StaffRole.SITE_HEAD, "Site Head"],
   [StaffRole.FINANCE, "Finance"],
   [StaffRole.ADMIN, "Admin"],
 ] as const;

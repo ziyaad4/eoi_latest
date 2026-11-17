@@ -5,6 +5,8 @@ import { getCurrentStaff } from "../../../../../lib/current-staff";
 import { can } from "../../../../../lib/permissions";
 import { prisma } from "../../../../../lib/prisma";
 import CreateEoiButton from "./CreateEoiButton";
+import CreateDirectOfferButton from "./CreateDirectOfferButton";
+import { hasProjectAccess } from "../../../../../lib/allotment/policy";
 
 export const instant = false;
 
@@ -36,6 +38,7 @@ export default async function EnquiryDetailPage({
       source: true,
       status: true,
       notes: true,
+      lastOtpTaggedAt: true,
       walkInForm: {
         select: {
           status: true,
@@ -53,8 +56,12 @@ export default async function EnquiryDetailPage({
       },
       project: {
         select: {
+          id: true,
           name: true,
           code: true,
+          allotmentSettings: {
+            select: { phase: true, allotmentEndAt: true, directSwitchAt: true },
+          },
         },
       },
       assignedStaff: {
@@ -89,6 +96,15 @@ export default async function EnquiryDetailPage({
   ) {
     notFound();
   }
+
+  const now = new Date();
+  const settings = enquiry.project.allotmentSettings;
+  const directMode = !settings || settings.phase === "DIRECT" ||
+    Boolean(settings.directSwitchAt && settings.directSwitchAt <= now) ||
+    Boolean(settings.allotmentEndAt && settings.allotmentEndAt < now);
+  const canCreateDirectOffer = can(staff.role, "allotment:manage") &&
+    directMode && enquiry.customer.mobileVerified && Boolean(enquiry.lastOtpTaggedAt) &&
+    enquiry.status !== "CLOSED" && await hasProjectAccess(staff, enquiry.project.id);
 
   return (
     <main className="mx-auto max-w-4xl p-6">
@@ -186,6 +202,7 @@ export default async function EnquiryDetailPage({
               </Link>
             )}
             <CreateEoiButton enquiryId={enquiry.id} />
+            {canCreateDirectOffer && <CreateDirectOfferButton enquiryId={enquiry.id} />}
           </div>
         </div>
       </div>

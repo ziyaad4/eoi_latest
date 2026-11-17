@@ -26,7 +26,7 @@ export default async function MyEoisPage() {
       <div className="my-eoi-project"><span>Project</span><strong>{eoi.project.code}</strong><small>{eoi.project.name}</small></div>
       <div className="my-eoi-status"><span>EOI status</span><StatusChip status={eoi.status}/><span>Payment: {eoi.payment?.status?.replaceAll("_", " ") ?? "Not recorded"}</span></div>
       <div className="my-eoi-amount"><span>EOI amount</span><strong>{eoi.amount == null ? "—" : `₹${eoi.amount.toString()}`}</strong><small>{eoi.createdAt.toLocaleDateString("en-IN")}</small></div>
-      <div className="my-eoi-actions"><Link className="btn btn-secondary" href={`/sales/eois/${eoi.id}`}>View details</Link>{eoi.status === "PAYMENT_REALIZED" && <Link className="my-eoi-text-link" href={`/sales/eois/${eoi.id}/flats`}>Select flat</Link>}</div>
+      <div className="my-eoi-actions"><Link className="btn btn-secondary" href={`/sales/eois/${eoi.id}`}>View details</Link>{eoi.status === "ALLOTMENT_PENDING" && <Link className="my-eoi-text-link" href={`/sales/eois/${eoi.id}/flats`}>Select flat</Link>}</div>
     </article>)}{eois.length === 0 && <div className="empty-state"><strong>No EOIs yet</strong><span>Create an enquiry and convert it into an EOI. Your records will appear here.</span><Link className="btn" href="/sales/enquiries/new">Create an enquiry</Link></div>}</section>
   </main>;
 }

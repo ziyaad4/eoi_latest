@@ -117,6 +117,21 @@ export type Offer = Prisma.OfferModel
  */
 export type InventoryHold = Prisma.InventoryHoldModel
 /**
+ * Model AllotmentSchedule
+ * 
+ */
+export type AllotmentSchedule = Prisma.AllotmentScheduleModel
+/**
+ * Model AllotmentParticipant
+ * 
+ */
+export type AllotmentParticipant = Prisma.AllotmentParticipantModel
+/**
+ * Model AllotmentInvitation
+ * 
+ */
+export type AllotmentInvitation = Prisma.AllotmentInvitationModel
+/**
  * Model WalkInForm
  * 
  */
@@ -131,3 +146,128 @@ export type InterestedLocation = Prisma.InterestedLocationModel
  * 
  */
 export type WalkInFormLocation = Prisma.WalkInFormLocationModel
+/**
+ * Model KycCase
+ * 
+ */
+export type KycCase = Prisma.KycCaseModel
+/**
+ * Model KycVerification
+ * 
+ */
+export type KycVerification = Prisma.KycVerificationModel
+/**
+ * Model ProjectSettings
+ * 
+ */
+export type ProjectSettings = Prisma.ProjectSettingsModel
+/**
+ * Model ProjectStaffAccess
+ * 
+ */
+export type ProjectStaffAccess = Prisma.ProjectStaffAccessModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model ProjectCharge
+ * 
+ */
+export type ProjectCharge = Prisma.ProjectChargeModel
+/**
+ * Model DiscountOption
+ * 
+ */
+export type DiscountOption = Prisma.DiscountOptionModel
+/**
+ * Model ProjectPaymentPlan
+ * 
+ */
+export type ProjectPaymentPlan = Prisma.ProjectPaymentPlanModel
+/**
+ * Model PromoCode
+ * 
+ */
+export type PromoCode = Prisma.PromoCodeModel
+/**
+ * Model CostSheet
+ * 
+ */
+export type CostSheet = Prisma.CostSheetModel
+/**
+ * Model CostSheetLine
+ * 
+ */
+export type CostSheetLine = Prisma.CostSheetLineModel
+/**
+ * Model CustomerLink
+ * 
+ */
+export type CustomerLink = Prisma.CustomerLinkModel
+/**
+ * Model BookingApplicant
+ * 
+ */
+export type BookingApplicant = Prisma.BookingApplicantModel
+/**
+ * Model BookingApplicantKyc
+ * 
+ */
+export type BookingApplicantKyc = Prisma.BookingApplicantKycModel
+/**
+ * Model KycDocument
+ * 
+ */
+export type KycDocument = Prisma.KycDocumentModel
+/**
+ * Model ConsentRecord
+ * 
+ */
+export type ConsentRecord = Prisma.ConsentRecordModel
+/**
+ * Model OfferPayment
+ * 
+ */
+export type OfferPayment = Prisma.OfferPaymentModel
+/**
+ * Model AllotmentNotificationJob
+ * 
+ */
+export type AllotmentNotificationJob = Prisma.AllotmentNotificationJobModel
+/**
+ * Model AllotmentLookupAttempt
+ * 
+ */
+export type AllotmentLookupAttempt = Prisma.AllotmentLookupAttemptModel
+/**
+ * Model CustomerOtpChallenge
+ * 
+ */
+export type CustomerOtpChallenge = Prisma.CustomerOtpChallengeModel
+/**
+ * Model KycAttempt
+ * 
+ */
+export type KycAttempt = Prisma.KycAttemptModel
+/**
+ * Model UnitType
+ * 
+ */
+export type UnitType = Prisma.UnitTypeModel
+/**
+ * Model EoiAmount
+ * 
+ */
+export type EoiAmount = Prisma.EoiAmountModel
+/**
+ * Model EoiAmountChangeRequest
+ * 
+ */
+export type EoiAmountChangeRequest = Prisma.EoiAmountChangeRequestModel
+/**
+ * Model EoiAmountChangeApproval
+ * 
+ */
+export type EoiAmountChangeApproval = Prisma.EoiAmountChangeApprovalModel

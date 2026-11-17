@@ -45,8 +45,8 @@ function getErrorMessage(error: string | undefined) {
 function PortalBrand() {
   return (
     <div className="portal-brand">
-      <span className="portal-brand-mark" aria-hidden="true">E</span>
-      EstateOS
+      <span className="portal-brand-mark" aria-hidden="true">A</span>
+      Arvind SmartSpaces
       <small>Payment portal</small>
     </div>
   );

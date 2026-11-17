@@ -1,0 +1,38 @@
+.page { width: min(100%, 1440px); margin: 0 auto; padding: 28px clamp(16px, 3vw, 36px) 60px; color: var(--color-text); }
+.heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+.eyebrow { color: var(--color-accent); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.heading h1 { margin: 7px 0 5px; font-family: var(--font-display); font-size: clamp(30px, 3.5vw, 42px); font-weight: 600; }
+.heading p, .sectionHeading p { margin: 0; color: var(--color-text-muted); font-size: 12px; line-height: 1.5; }
+.projectPicker { display: flex; align-items: center; gap: 8px; }
+.projectPicker label { color: var(--color-text-subtle); font-size: 11px; font-weight: 700; }
+.projectPicker select { min-height: 42px; max-width: 260px; padding: 0 10px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 12px; }
+.projectPicker button, .secondaryButton { min-height: 42px; padding: 0 14px; border: 1px solid var(--color-border-strong); border-radius: 10px; background: var(--color-surface-muted); color: var(--color-text); font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.section { margin-top: 18px; padding: 22px; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-surface); box-shadow: var(--shadow); }
+.sectionHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.sectionHeading h2 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.formGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.formGrid label, .configForm label, .inlineForm label, .fullWidth label { display: grid; gap: 6px; color: var(--color-text); font-size: 11px; font-weight: 650; }
+.formGrid input, .formGrid select, .fullWidth input, .fullWidth textarea, .configForm input, .configForm textarea, .inlineForm select { width: 100%; min-height: 40px; padding: 9px 10px; border: 1px solid var(--color-border); border-radius: 10px; outline: none; background: var(--color-surface-muted); color: var(--color-text); font: inherit; font-size: 12px; }
+.formGrid textarea, .fullWidth textarea, .configForm textarea { min-height: auto; resize: vertical; }
+.formGrid input:focus-visible, .formGrid select:focus-visible, .fullWidth input:focus-visible, .fullWidth textarea:focus-visible, .configForm input:focus-visible, .configForm textarea:focus-visible, .inlineForm select:focus-visible { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
+.checkLabel { display: flex !important; align-items: center; gap: 9px !important; }
+.checkLabel input { width: 17px; min-height: 17px; accent-color: var(--color-primary); }
+.fullWidth { display: grid; grid-column: 1 / -1; gap: 12px; padding-top: 14px; border-top: 1px solid var(--color-border); }
+.fullWidth h3 { margin: 0; font-size: 13px; }
+.primaryButton { min-height: 44px; padding: 0 18px; border: 0; border-radius: 11px; background: var(--color-primary); color: white; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.primaryButton:hover { background: var(--color-primary-hover); }
+.primaryButton:focus-visible, .secondaryButton:focus-visible, .projectPicker button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.inlineForm { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+.inlineForm label { min-width: 230px; }
+.inlineForm .checkLabel { min-height: 42px; }
+.tableWrap { overflow-x: auto; margin-top: 16px; }
+.tableWrap table { width: 100%; border-collapse: collapse; text-align: left; }
+.tableWrap th { padding: 10px 12px; color: var(--color-text-subtle); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.tableWrap td { padding: 12px; border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 11px; }
+.configGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.configForm { display: grid; align-content: start; gap: 11px; padding: 16px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface-muted); }
+.configForm h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+.twoFields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.configForm ul { display: grid; gap: 5px; margin: 4px 0 0; padding-left: 17px; color: var(--color-text-muted); font-size: 10px; }
+@media (max-width: 900px) { .formGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .heading, .sectionHeading { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 620px) { .page { padding: 18px 12px 96px; } .formGrid, .configGrid { grid-template-columns: 1fr; } .section { padding: 16px; } .projectPicker { width: 100%; flex-wrap: wrap; } .projectPicker select { flex: 1; max-width: none; } .twoFields { grid-template-columns: 1fr; } }

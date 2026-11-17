@@ -66,9 +66,37 @@ export const ModelName = {
   ApprovalRequest: 'ApprovalRequest',
   Offer: 'Offer',
   InventoryHold: 'InventoryHold',
+  AllotmentSchedule: 'AllotmentSchedule',
+  AllotmentParticipant: 'AllotmentParticipant',
+  AllotmentInvitation: 'AllotmentInvitation',
   WalkInForm: 'WalkInForm',
   InterestedLocation: 'InterestedLocation',
-  WalkInFormLocation: 'WalkInFormLocation'
+  WalkInFormLocation: 'WalkInFormLocation',
+  KycCase: 'KycCase',
+  KycVerification: 'KycVerification',
+  ProjectSettings: 'ProjectSettings',
+  ProjectStaffAccess: 'ProjectStaffAccess',
+  AuditLog: 'AuditLog',
+  ProjectCharge: 'ProjectCharge',
+  DiscountOption: 'DiscountOption',
+  ProjectPaymentPlan: 'ProjectPaymentPlan',
+  PromoCode: 'PromoCode',
+  CostSheet: 'CostSheet',
+  CostSheetLine: 'CostSheetLine',
+  CustomerLink: 'CustomerLink',
+  BookingApplicant: 'BookingApplicant',
+  BookingApplicantKyc: 'BookingApplicantKyc',
+  KycDocument: 'KycDocument',
+  ConsentRecord: 'ConsentRecord',
+  OfferPayment: 'OfferPayment',
+  AllotmentNotificationJob: 'AllotmentNotificationJob',
+  AllotmentLookupAttempt: 'AllotmentLookupAttempt',
+  CustomerOtpChallenge: 'CustomerOtpChallenge',
+  KycAttempt: 'KycAttempt',
+  UnitType: 'UnitType',
+  EoiAmount: 'EoiAmount',
+  EoiAmountChangeRequest: 'EoiAmountChangeRequest',
+  EoiAmountChangeApproval: 'EoiAmountChangeApproval'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -119,10 +147,12 @@ export const InventoryUnitScalarFieldEnum = {
   code: 'code',
   floor: 'floor',
   type: 'type',
+  unitTypeId: 'unitTypeId',
   areaSqFt: 'areaSqFt',
   facing: 'facing',
   price: 'price',
   status: 'status',
+  version: 'version',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -241,6 +271,10 @@ export const EOIScalarFieldEnum = {
   alternateEmail: 'alternateEmail',
   alternateMobile: 'alternateMobile',
   preferredUnitType: 'preferredUnitType',
+  unitTypeId: 'unitTypeId',
+  eoiAmountId: 'eoiAmountId',
+  amountChargedPaise: 'amountChargedPaise',
+  pricingVersion: 'pricingVersion',
   termsAcceptedAt: 'termsAcceptedAt',
   termsVersion: 'termsVersion',
   createdAt: 'createdAt',
@@ -309,6 +343,9 @@ export const OfferScalarFieldEnum = {
   id: 'id',
   offerNumber: 'offerNumber',
   eoiId: 'eoiId',
+  enquiryId: 'enquiryId',
+  customerId: 'customerId',
+  projectId: 'projectId',
   inventoryUnitId: 'inventoryUnitId',
   revision: 'revision',
   status: 'status',
@@ -322,6 +359,8 @@ export const OfferScalarFieldEnum = {
   approvedById: 'approvedById',
   approvedAt: 'approvedAt',
   acceptedAt: 'acceptedAt',
+  workflowStage: 'workflowStage',
+  closedWonAt: 'closedWonAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -333,15 +372,64 @@ export const InventoryHoldScalarFieldEnum = {
   id: 'id',
   inventoryUnitId: 'inventoryUnitId',
   eoiId: 'eoiId',
+  offerId: 'offerId',
+  approvalRequestId: 'approvalRequestId',
+  holdType: 'holdType',
   status: 'status',
   heldAt: 'heldAt',
   expiresAt: 'expiresAt',
   releasedAt: 'releasedAt',
+  requestedById: 'requestedById',
+  approvedById: 'approvedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type InventoryHoldScalarFieldEnum = (typeof InventoryHoldScalarFieldEnum)[keyof typeof InventoryHoldScalarFieldEnum]
+
+
+export const AllotmentScheduleScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  allotmentDate: 'allotmentDate',
+  venue: 'venue',
+  timeSlot: 'timeSlot',
+  format: 'format',
+  status: 'status',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AllotmentScheduleScalarFieldEnum = (typeof AllotmentScheduleScalarFieldEnum)[keyof typeof AllotmentScheduleScalarFieldEnum]
+
+
+export const AllotmentParticipantScalarFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  eoiId: 'eoiId',
+  offerId: 'offerId',
+  customerId: 'customerId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AllotmentParticipantScalarFieldEnum = (typeof AllotmentParticipantScalarFieldEnum)[keyof typeof AllotmentParticipantScalarFieldEnum]
+
+
+export const AllotmentInvitationScalarFieldEnum = {
+  id: 'id',
+  participantId: 'participantId',
+  stage: 'stage',
+  scheduledAt: 'scheduledAt',
+  status: 'status',
+  sentAt: 'sentAt',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AllotmentInvitationScalarFieldEnum = (typeof AllotmentInvitationScalarFieldEnum)[keyof typeof AllotmentInvitationScalarFieldEnum]
 
 
 export const WalkInFormScalarFieldEnum = {
@@ -394,12 +482,502 @@ export const WalkInFormLocationScalarFieldEnum = {
 export type WalkInFormLocationScalarFieldEnum = (typeof WalkInFormLocationScalarFieldEnum)[keyof typeof WalkInFormLocationScalarFieldEnum]
 
 
+export const KycCaseScalarFieldEnum = {
+  id: 'id',
+  eoiId: 'eoiId',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KycCaseScalarFieldEnum = (typeof KycCaseScalarFieldEnum)[keyof typeof KycCaseScalarFieldEnum]
+
+
+export const KycVerificationScalarFieldEnum = {
+  id: 'id',
+  kycCaseId: 'kycCaseId',
+  type: 'type',
+  status: 'status',
+  provider: 'provider',
+  providerTransactionId: 'providerTransactionId',
+  verifiedAt: 'verifiedAt',
+  failureReason: 'failureReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KycVerificationScalarFieldEnum = (typeof KycVerificationScalarFieldEnum)[keyof typeof KycVerificationScalarFieldEnum]
+
+
+export const ProjectSettingsScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  phase: 'phase',
+  allotmentStartAt: 'allotmentStartAt',
+  allotmentEndAt: 'allotmentEndAt',
+  directSwitchAt: 'directSwitchAt',
+  discussionHoldMinutes: 'discussionHoldMinutes',
+  salesManagerHoldMaxMinutes: 'salesManagerHoldMaxMinutes',
+  defaultBookingPercentBasisPoints: 'defaultBookingPercentBasisPoints',
+  belowThresholdPercentBasisPoints: 'belowThresholdPercentBasisPoints',
+  autoProceedPercentBasisPoints: 'autoProceedPercentBasisPoints',
+  closedWonPercentBasisPoints: 'closedWonPercentBasisPoints',
+  bookingLinkValidityMinutes: 'bookingLinkValidityMinutes',
+  paymentLinkValidityMinutes: 'paymentLinkValidityMinutes',
+  otpValiditySeconds: 'otpValiditySeconds',
+  otpMaxAttempts: 'otpMaxAttempts',
+  reminderCadenceHours: 'reminderCadenceHours',
+  allotmentInvitationCadenceHours: 'allotmentInvitationCadenceHours',
+  approvalHierarchy: 'approvalHierarchy',
+  inventoryOpen: 'inventoryOpen',
+  termsVersion: 'termsVersion',
+  termsContent: 'termsContent',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectSettingsScalarFieldEnum = (typeof ProjectSettingsScalarFieldEnum)[keyof typeof ProjectSettingsScalarFieldEnum]
+
+
+export const ProjectStaffAccessScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  staffId: 'staffId',
+  canManage: 'canManage',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectStaffAccessScalarFieldEnum = (typeof ProjectStaffAccessScalarFieldEnum)[keyof typeof ProjectStaffAccessScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  actorId: 'actorId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  before: 'before',
+  after: 'after',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const ProjectChargeScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  code: 'code',
+  label: 'label',
+  description: 'description',
+  amountPaise: 'amountPaise',
+  percentBasisPoints: 'percentBasisPoints',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectChargeScalarFieldEnum = (typeof ProjectChargeScalarFieldEnum)[keyof typeof ProjectChargeScalarFieldEnum]
+
+
+export const DiscountOptionScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name',
+  description: 'description',
+  amountPaise: 'amountPaise',
+  percentBps: 'percentBps',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DiscountOptionScalarFieldEnum = (typeof DiscountOptionScalarFieldEnum)[keyof typeof DiscountOptionScalarFieldEnum]
+
+
+export const ProjectPaymentPlanScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name',
+  description: 'description',
+  milestones: 'milestones',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectPaymentPlanScalarFieldEnum = (typeof ProjectPaymentPlanScalarFieldEnum)[keyof typeof ProjectPaymentPlanScalarFieldEnum]
+
+
+export const PromoCodeScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  code: 'code',
+  description: 'description',
+  discountAmountPaise: 'discountAmountPaise',
+  discountPercentBps: 'discountPercentBps',
+  startsAt: 'startsAt',
+  expiresAt: 'expiresAt',
+  maxRedemptions: 'maxRedemptions',
+  redemptionCount: 'redemptionCount',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PromoCodeScalarFieldEnum = (typeof PromoCodeScalarFieldEnum)[keyof typeof PromoCodeScalarFieldEnum]
+
+
+export const CostSheetScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  approvalRequestId: 'approvalRequestId',
+  promoCodeId: 'promoCodeId',
+  revision: 'revision',
+  status: 'status',
+  currency: 'currency',
+  baseAmountPaise: 'baseAmountPaise',
+  discountAmountPaise: 'discountAmountPaise',
+  promoDiscountPaise: 'promoDiscountPaise',
+  totalAmountPaise: 'totalAmountPaise',
+  eoiPrepaymentPaise: 'eoiPrepaymentPaise',
+  bookingPercentBasisPoints: 'bookingPercentBasisPoints',
+  bookingAmountPaise: 'bookingAmountPaise',
+  dueNowPaise: 'dueNowPaise',
+  discountSnapshot: 'discountSnapshot',
+  paymentPlanSnapshot: 'paymentPlanSnapshot',
+  promoSnapshot: 'promoSnapshot',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  immutableAt: 'immutableAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CostSheetScalarFieldEnum = (typeof CostSheetScalarFieldEnum)[keyof typeof CostSheetScalarFieldEnum]
+
+
+export const CostSheetLineScalarFieldEnum = {
+  id: 'id',
+  costSheetId: 'costSheetId',
+  code: 'code',
+  label: 'label',
+  description: 'description',
+  quantity: 'quantity',
+  unitAmountPaise: 'unitAmountPaise',
+  totalAmountPaise: 'totalAmountPaise',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type CostSheetLineScalarFieldEnum = (typeof CostSheetLineScalarFieldEnum)[keyof typeof CostSheetLineScalarFieldEnum]
+
+
+export const CustomerLinkScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  costSheetId: 'costSheetId',
+  purpose: 'purpose',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  maxUses: 'maxUses',
+  useCount: 'useCount',
+  lastUsedAt: 'lastUsedAt',
+  revokedAt: 'revokedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerLinkScalarFieldEnum = (typeof CustomerLinkScalarFieldEnum)[keyof typeof CustomerLinkScalarFieldEnum]
+
+
+export const BookingApplicantScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  customerId: 'customerId',
+  fullName: 'fullName',
+  mobileNumber: 'mobileNumber',
+  email: 'email',
+  relationship: 'relationship',
+  isPrimary: 'isPrimary',
+  sortOrder: 'sortOrder',
+  mobileVerifiedAt: 'mobileVerifiedAt',
+  panStatus: 'panStatus',
+  aadhaarStatus: 'aadhaarStatus',
+  passportStatus: 'passportStatus',
+  dateOfBirth: 'dateOfBirth',
+  residenceType: 'residenceType',
+  fatherOrSpouseName: 'fatherOrSpouseName',
+  profession: 'profession',
+  designation: 'designation',
+  companyName: 'companyName',
+  industry: 'industry',
+  alternativeNumber: 'alternativeNumber',
+  alternativeEmail: 'alternativeEmail',
+  address: 'address',
+  permanentAddress: 'permanentAddress',
+  correspondenceAddress: 'correspondenceAddress',
+  internationalCorrespondenceAddress: 'internationalCorrespondenceAddress',
+  pinCode: 'pinCode',
+  city: 'city',
+  state: 'state',
+  maritalStatus: 'maritalStatus',
+  anniversaryDate: 'anniversaryDate',
+  childrenCount: 'childrenCount',
+  ethnicity: 'ethnicity',
+  nationality: 'nationality',
+  poaHolderName: 'poaHolderName',
+  passportNumberEncrypted: 'passportNumberEncrypted',
+  ociNumberEncrypted: 'ociNumberEncrypted',
+  panLast4: 'panLast4',
+  aadhaarLast4: 'aadhaarLast4',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BookingApplicantScalarFieldEnum = (typeof BookingApplicantScalarFieldEnum)[keyof typeof BookingApplicantScalarFieldEnum]
+
+
+export const BookingApplicantKycScalarFieldEnum = {
+  id: 'id',
+  applicantId: 'applicantId',
+  type: 'type',
+  status: 'status',
+  provider: 'provider',
+  providerReference: 'providerReference',
+  verifiedAt: 'verifiedAt',
+  failureReason: 'failureReason',
+  attempts: 'attempts',
+  lastAttemptAt: 'lastAttemptAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BookingApplicantKycScalarFieldEnum = (typeof BookingApplicantKycScalarFieldEnum)[keyof typeof BookingApplicantKycScalarFieldEnum]
+
+
+export const KycDocumentScalarFieldEnum = {
+  id: 'id',
+  applicantId: 'applicantId',
+  documentType: 'documentType',
+  storageKey: 'storageKey',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  checksumSha256: 'checksumSha256',
+  scanStatus: 'scanStatus',
+  uploadedAt: 'uploadedAt'
+} as const
+
+export type KycDocumentScalarFieldEnum = (typeof KycDocumentScalarFieldEnum)[keyof typeof KycDocumentScalarFieldEnum]
+
+
+export const ConsentRecordScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  applicantId: 'applicantId',
+  customerLinkId: 'customerLinkId',
+  costSheetId: 'costSheetId',
+  policyType: 'policyType',
+  policyVersion: 'policyVersion',
+  policyHash: 'policyHash',
+  policyContent: 'policyContent',
+  acceptedAt: 'acceptedAt',
+  signatureName: 'signatureName',
+  signatureProvider: 'signatureProvider',
+  signatureReference: 'signatureReference',
+  signatureUrl: 'signatureUrl',
+  signatureStatus: 'signatureStatus',
+  signedAt: 'signedAt',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent'
+} as const
+
+export type ConsentRecordScalarFieldEnum = (typeof ConsentRecordScalarFieldEnum)[keyof typeof ConsentRecordScalarFieldEnum]
+
+
+export const OfferPaymentScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  costSheetId: 'costSheetId',
+  paymentPurpose: 'paymentPurpose',
+  amountPaise: 'amountPaise',
+  method: 'method',
+  status: 'status',
+  gatewayOrderId: 'gatewayOrderId',
+  gatewayPaymentId: 'gatewayPaymentId',
+  gatewayEventId: 'gatewayEventId',
+  idempotencyKey: 'idempotencyKey',
+  instrumentNumber: 'instrumentNumber',
+  instrumentBank: 'instrumentBank',
+  instrumentDate: 'instrumentDate',
+  proofStorageKey: 'proofStorageKey',
+  acknowledgedAt: 'acknowledgedAt',
+  realisedAt: 'realisedAt',
+  enteredById: 'enteredById',
+  verifiedById: 'verifiedById',
+  failureReason: 'failureReason',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OfferPaymentScalarFieldEnum = (typeof OfferPaymentScalarFieldEnum)[keyof typeof OfferPaymentScalarFieldEnum]
+
+
+export const AllotmentNotificationJobScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  channel: 'channel',
+  templateKey: 'templateKey',
+  recipient: 'recipient',
+  payload: 'payload',
+  scheduledAt: 'scheduledAt',
+  status: 'status',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  sentAt: 'sentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AllotmentNotificationJobScalarFieldEnum = (typeof AllotmentNotificationJobScalarFieldEnum)[keyof typeof AllotmentNotificationJobScalarFieldEnum]
+
+
+export const AllotmentLookupAttemptScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  ipHash: 'ipHash',
+  createdAt: 'createdAt'
+} as const
+
+export type AllotmentLookupAttemptScalarFieldEnum = (typeof AllotmentLookupAttemptScalarFieldEnum)[keyof typeof AllotmentLookupAttemptScalarFieldEnum]
+
+
+export const CustomerOtpChallengeScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  customerLinkId: 'customerLinkId',
+  phoneHash: 'phoneHash',
+  codeHash: 'codeHash',
+  ipHash: 'ipHash',
+  expiresAt: 'expiresAt',
+  attempts: 'attempts',
+  maxAttempts: 'maxAttempts',
+  verifiedAt: 'verifiedAt',
+  consumedAt: 'consumedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerOtpChallengeScalarFieldEnum = (typeof CustomerOtpChallengeScalarFieldEnum)[keyof typeof CustomerOtpChallengeScalarFieldEnum]
+
+
+export const KycAttemptScalarFieldEnum = {
+  id: 'id',
+  verificationId: 'verificationId',
+  attemptNumber: 'attemptNumber',
+  providerTransactionId: 'providerTransactionId',
+  status: 'status',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage',
+  createdAt: 'createdAt'
+} as const
+
+export type KycAttemptScalarFieldEnum = (typeof KycAttemptScalarFieldEnum)[keyof typeof KycAttemptScalarFieldEnum]
+
+
+export const UnitTypeScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UnitTypeScalarFieldEnum = (typeof UnitTypeScalarFieldEnum)[keyof typeof UnitTypeScalarFieldEnum]
+
+
+export const EoiAmountScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  unitTypeId: 'unitTypeId',
+  amountPaise: 'amountPaise',
+  version: 'version',
+  status: 'status',
+  currentForUnitTypeId: 'currentForUnitTypeId',
+  effectiveFrom: 'effectiveFrom',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type EoiAmountScalarFieldEnum = (typeof EoiAmountScalarFieldEnum)[keyof typeof EoiAmountScalarFieldEnum]
+
+
+export const EoiAmountChangeRequestScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  unitTypeId: 'unitTypeId',
+  oldAmountPaise: 'oldAmountPaise',
+  newAmountPaise: 'newAmountPaise',
+  requestedById: 'requestedById',
+  status: 'status',
+  decisionNote: 'decisionNote',
+  appliedAt: 'appliedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EoiAmountChangeRequestScalarFieldEnum = (typeof EoiAmountChangeRequestScalarFieldEnum)[keyof typeof EoiAmountChangeRequestScalarFieldEnum]
+
+
+export const EoiAmountChangeApprovalScalarFieldEnum = {
+  id: 'id',
+  requestId: 'requestId',
+  approverRole: 'approverRole',
+  approverId: 'approverId',
+  decision: 'decision',
+  decisionNote: 'decisionNote',
+  decidedAt: 'decidedAt'
+} as const
+
+export type EoiAmountChangeApprovalScalarFieldEnum = (typeof EoiAmountChangeApprovalScalarFieldEnum)[keyof typeof EoiAmountChangeApprovalScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const ProjectOrderByRelevanceFieldEnum = {
@@ -435,6 +1013,7 @@ export const InventoryUnitOrderByRelevanceFieldEnum = {
   towerId: 'towerId',
   code: 'code',
   type: 'type',
+  unitTypeId: 'unitTypeId',
   facing: 'facing'
 } as const
 
@@ -523,6 +1102,8 @@ export const EOIOrderByRelevanceFieldEnum = {
   alternateEmail: 'alternateEmail',
   alternateMobile: 'alternateMobile',
   preferredUnitType: 'preferredUnitType',
+  unitTypeId: 'unitTypeId',
+  eoiAmountId: 'eoiAmountId',
   termsVersion: 'termsVersion'
 } as const
 
@@ -570,6 +1151,9 @@ export const OfferOrderByRelevanceFieldEnum = {
   id: 'id',
   offerNumber: 'offerNumber',
   eoiId: 'eoiId',
+  enquiryId: 'enquiryId',
+  customerId: 'customerId',
+  projectId: 'projectId',
   inventoryUnitId: 'inventoryUnitId',
   terms: 'terms',
   notes: 'notes',
@@ -583,10 +1167,45 @@ export type OfferOrderByRelevanceFieldEnum = (typeof OfferOrderByRelevanceFieldE
 export const InventoryHoldOrderByRelevanceFieldEnum = {
   id: 'id',
   inventoryUnitId: 'inventoryUnitId',
-  eoiId: 'eoiId'
+  eoiId: 'eoiId',
+  offerId: 'offerId',
+  approvalRequestId: 'approvalRequestId',
+  requestedById: 'requestedById',
+  approvedById: 'approvedById'
 } as const
 
 export type InventoryHoldOrderByRelevanceFieldEnum = (typeof InventoryHoldOrderByRelevanceFieldEnum)[keyof typeof InventoryHoldOrderByRelevanceFieldEnum]
+
+
+export const AllotmentScheduleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  venue: 'venue',
+  timeSlot: 'timeSlot',
+  createdById: 'createdById'
+} as const
+
+export type AllotmentScheduleOrderByRelevanceFieldEnum = (typeof AllotmentScheduleOrderByRelevanceFieldEnum)[keyof typeof AllotmentScheduleOrderByRelevanceFieldEnum]
+
+
+export const AllotmentParticipantOrderByRelevanceFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  eoiId: 'eoiId',
+  offerId: 'offerId',
+  customerId: 'customerId'
+} as const
+
+export type AllotmentParticipantOrderByRelevanceFieldEnum = (typeof AllotmentParticipantOrderByRelevanceFieldEnum)[keyof typeof AllotmentParticipantOrderByRelevanceFieldEnum]
+
+
+export const AllotmentInvitationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  participantId: 'participantId',
+  lastError: 'lastError'
+} as const
+
+export type AllotmentInvitationOrderByRelevanceFieldEnum = (typeof AllotmentInvitationOrderByRelevanceFieldEnum)[keyof typeof AllotmentInvitationOrderByRelevanceFieldEnum]
 
 
 export const WalkInFormOrderByRelevanceFieldEnum = {
@@ -626,4 +1245,335 @@ export const WalkInFormLocationOrderByRelevanceFieldEnum = {
 } as const
 
 export type WalkInFormLocationOrderByRelevanceFieldEnum = (typeof WalkInFormLocationOrderByRelevanceFieldEnum)[keyof typeof WalkInFormLocationOrderByRelevanceFieldEnum]
+
+
+export const KycCaseOrderByRelevanceFieldEnum = {
+  id: 'id',
+  eoiId: 'eoiId'
+} as const
+
+export type KycCaseOrderByRelevanceFieldEnum = (typeof KycCaseOrderByRelevanceFieldEnum)[keyof typeof KycCaseOrderByRelevanceFieldEnum]
+
+
+export const KycVerificationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  kycCaseId: 'kycCaseId',
+  provider: 'provider',
+  providerTransactionId: 'providerTransactionId',
+  failureReason: 'failureReason'
+} as const
+
+export type KycVerificationOrderByRelevanceFieldEnum = (typeof KycVerificationOrderByRelevanceFieldEnum)[keyof typeof KycVerificationOrderByRelevanceFieldEnum]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const ProjectSettingsOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  termsVersion: 'termsVersion',
+  termsContent: 'termsContent',
+  updatedById: 'updatedById'
+} as const
+
+export type ProjectSettingsOrderByRelevanceFieldEnum = (typeof ProjectSettingsOrderByRelevanceFieldEnum)[keyof typeof ProjectSettingsOrderByRelevanceFieldEnum]
+
+
+export const ProjectStaffAccessOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  staffId: 'staffId'
+} as const
+
+export type ProjectStaffAccessOrderByRelevanceFieldEnum = (typeof ProjectStaffAccessOrderByRelevanceFieldEnum)[keyof typeof ProjectStaffAccessOrderByRelevanceFieldEnum]
+
+
+export const AuditLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  actorId: 'actorId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent'
+} as const
+
+export type AuditLogOrderByRelevanceFieldEnum = (typeof AuditLogOrderByRelevanceFieldEnum)[keyof typeof AuditLogOrderByRelevanceFieldEnum]
+
+
+export const ProjectChargeOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  code: 'code',
+  label: 'label',
+  description: 'description'
+} as const
+
+export type ProjectChargeOrderByRelevanceFieldEnum = (typeof ProjectChargeOrderByRelevanceFieldEnum)[keyof typeof ProjectChargeOrderByRelevanceFieldEnum]
+
+
+export const DiscountOptionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type DiscountOptionOrderByRelevanceFieldEnum = (typeof DiscountOptionOrderByRelevanceFieldEnum)[keyof typeof DiscountOptionOrderByRelevanceFieldEnum]
+
+
+export const ProjectPaymentPlanOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type ProjectPaymentPlanOrderByRelevanceFieldEnum = (typeof ProjectPaymentPlanOrderByRelevanceFieldEnum)[keyof typeof ProjectPaymentPlanOrderByRelevanceFieldEnum]
+
+
+export const PromoCodeOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  code: 'code',
+  description: 'description'
+} as const
+
+export type PromoCodeOrderByRelevanceFieldEnum = (typeof PromoCodeOrderByRelevanceFieldEnum)[keyof typeof PromoCodeOrderByRelevanceFieldEnum]
+
+
+export const CostSheetOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  approvalRequestId: 'approvalRequestId',
+  promoCodeId: 'promoCodeId',
+  currency: 'currency',
+  approvedById: 'approvedById',
+  createdById: 'createdById'
+} as const
+
+export type CostSheetOrderByRelevanceFieldEnum = (typeof CostSheetOrderByRelevanceFieldEnum)[keyof typeof CostSheetOrderByRelevanceFieldEnum]
+
+
+export const CostSheetLineOrderByRelevanceFieldEnum = {
+  id: 'id',
+  costSheetId: 'costSheetId',
+  code: 'code',
+  label: 'label',
+  description: 'description'
+} as const
+
+export type CostSheetLineOrderByRelevanceFieldEnum = (typeof CostSheetLineOrderByRelevanceFieldEnum)[keyof typeof CostSheetLineOrderByRelevanceFieldEnum]
+
+
+export const CustomerLinkOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  costSheetId: 'costSheetId',
+  tokenHash: 'tokenHash',
+  createdById: 'createdById'
+} as const
+
+export type CustomerLinkOrderByRelevanceFieldEnum = (typeof CustomerLinkOrderByRelevanceFieldEnum)[keyof typeof CustomerLinkOrderByRelevanceFieldEnum]
+
+
+export const BookingApplicantOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  customerId: 'customerId',
+  fullName: 'fullName',
+  mobileNumber: 'mobileNumber',
+  email: 'email',
+  relationship: 'relationship',
+  fatherOrSpouseName: 'fatherOrSpouseName',
+  profession: 'profession',
+  designation: 'designation',
+  companyName: 'companyName',
+  industry: 'industry',
+  alternativeNumber: 'alternativeNumber',
+  alternativeEmail: 'alternativeEmail',
+  address: 'address',
+  permanentAddress: 'permanentAddress',
+  correspondenceAddress: 'correspondenceAddress',
+  internationalCorrespondenceAddress: 'internationalCorrespondenceAddress',
+  pinCode: 'pinCode',
+  city: 'city',
+  state: 'state',
+  maritalStatus: 'maritalStatus',
+  ethnicity: 'ethnicity',
+  nationality: 'nationality',
+  poaHolderName: 'poaHolderName',
+  passportNumberEncrypted: 'passportNumberEncrypted',
+  ociNumberEncrypted: 'ociNumberEncrypted',
+  panLast4: 'panLast4',
+  aadhaarLast4: 'aadhaarLast4'
+} as const
+
+export type BookingApplicantOrderByRelevanceFieldEnum = (typeof BookingApplicantOrderByRelevanceFieldEnum)[keyof typeof BookingApplicantOrderByRelevanceFieldEnum]
+
+
+export const BookingApplicantKycOrderByRelevanceFieldEnum = {
+  id: 'id',
+  applicantId: 'applicantId',
+  provider: 'provider',
+  providerReference: 'providerReference',
+  failureReason: 'failureReason'
+} as const
+
+export type BookingApplicantKycOrderByRelevanceFieldEnum = (typeof BookingApplicantKycOrderByRelevanceFieldEnum)[keyof typeof BookingApplicantKycOrderByRelevanceFieldEnum]
+
+
+export const KycDocumentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  applicantId: 'applicantId',
+  storageKey: 'storageKey',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  checksumSha256: 'checksumSha256',
+  scanStatus: 'scanStatus'
+} as const
+
+export type KycDocumentOrderByRelevanceFieldEnum = (typeof KycDocumentOrderByRelevanceFieldEnum)[keyof typeof KycDocumentOrderByRelevanceFieldEnum]
+
+
+export const ConsentRecordOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  applicantId: 'applicantId',
+  customerLinkId: 'customerLinkId',
+  costSheetId: 'costSheetId',
+  policyVersion: 'policyVersion',
+  policyHash: 'policyHash',
+  policyContent: 'policyContent',
+  signatureName: 'signatureName',
+  signatureProvider: 'signatureProvider',
+  signatureReference: 'signatureReference',
+  signatureUrl: 'signatureUrl',
+  signatureStatus: 'signatureStatus',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent'
+} as const
+
+export type ConsentRecordOrderByRelevanceFieldEnum = (typeof ConsentRecordOrderByRelevanceFieldEnum)[keyof typeof ConsentRecordOrderByRelevanceFieldEnum]
+
+
+export const OfferPaymentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  costSheetId: 'costSheetId',
+  gatewayOrderId: 'gatewayOrderId',
+  gatewayPaymentId: 'gatewayPaymentId',
+  gatewayEventId: 'gatewayEventId',
+  idempotencyKey: 'idempotencyKey',
+  instrumentNumber: 'instrumentNumber',
+  instrumentBank: 'instrumentBank',
+  proofStorageKey: 'proofStorageKey',
+  enteredById: 'enteredById',
+  verifiedById: 'verifiedById',
+  failureReason: 'failureReason'
+} as const
+
+export type OfferPaymentOrderByRelevanceFieldEnum = (typeof OfferPaymentOrderByRelevanceFieldEnum)[keyof typeof OfferPaymentOrderByRelevanceFieldEnum]
+
+
+export const AllotmentNotificationJobOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  channel: 'channel',
+  templateKey: 'templateKey',
+  recipient: 'recipient',
+  lastError: 'lastError'
+} as const
+
+export type AllotmentNotificationJobOrderByRelevanceFieldEnum = (typeof AllotmentNotificationJobOrderByRelevanceFieldEnum)[keyof typeof AllotmentNotificationJobOrderByRelevanceFieldEnum]
+
+
+export const AllotmentLookupAttemptOrderByRelevanceFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  ipHash: 'ipHash'
+} as const
+
+export type AllotmentLookupAttemptOrderByRelevanceFieldEnum = (typeof AllotmentLookupAttemptOrderByRelevanceFieldEnum)[keyof typeof AllotmentLookupAttemptOrderByRelevanceFieldEnum]
+
+
+export const CustomerOtpChallengeOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  customerLinkId: 'customerLinkId',
+  phoneHash: 'phoneHash',
+  codeHash: 'codeHash',
+  ipHash: 'ipHash'
+} as const
+
+export type CustomerOtpChallengeOrderByRelevanceFieldEnum = (typeof CustomerOtpChallengeOrderByRelevanceFieldEnum)[keyof typeof CustomerOtpChallengeOrderByRelevanceFieldEnum]
+
+
+export const KycAttemptOrderByRelevanceFieldEnum = {
+  id: 'id',
+  verificationId: 'verificationId',
+  providerTransactionId: 'providerTransactionId',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage'
+} as const
+
+export type KycAttemptOrderByRelevanceFieldEnum = (typeof KycAttemptOrderByRelevanceFieldEnum)[keyof typeof KycAttemptOrderByRelevanceFieldEnum]
+
+
+export const UnitTypeOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name'
+} as const
+
+export type UnitTypeOrderByRelevanceFieldEnum = (typeof UnitTypeOrderByRelevanceFieldEnum)[keyof typeof UnitTypeOrderByRelevanceFieldEnum]
+
+
+export const EoiAmountOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  unitTypeId: 'unitTypeId',
+  currentForUnitTypeId: 'currentForUnitTypeId',
+  createdById: 'createdById',
+  approvedById: 'approvedById'
+} as const
+
+export type EoiAmountOrderByRelevanceFieldEnum = (typeof EoiAmountOrderByRelevanceFieldEnum)[keyof typeof EoiAmountOrderByRelevanceFieldEnum]
+
+
+export const EoiAmountChangeRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  unitTypeId: 'unitTypeId',
+  requestedById: 'requestedById',
+  decisionNote: 'decisionNote'
+} as const
+
+export type EoiAmountChangeRequestOrderByRelevanceFieldEnum = (typeof EoiAmountChangeRequestOrderByRelevanceFieldEnum)[keyof typeof EoiAmountChangeRequestOrderByRelevanceFieldEnum]
+
+
+export const EoiAmountChangeApprovalOrderByRelevanceFieldEnum = {
+  id: 'id',
+  requestId: 'requestId',
+  approverId: 'approverId',
+  decisionNote: 'decisionNote'
+} as const
+
+export type EoiAmountChangeApprovalOrderByRelevanceFieldEnum = (typeof EoiAmountChangeApprovalOrderByRelevanceFieldEnum)[keyof typeof EoiAmountChangeApprovalOrderByRelevanceFieldEnum]
 
