@@ -12,7 +12,7 @@ import { prisma } from "../../../lib/prisma";
 export async function realizePayment(formData: FormData) {
   const staff = await getCurrentStaff();
 
-  if (!staff || !can(staff.role, "payment:realise")) {
+  if (!staff || !can(staff.roles, "payment:realise")) {
     throw new Error("You do not have permission to realize payments.");
   }
 
@@ -133,6 +133,7 @@ export async function realizePayment(formData: FormData) {
           customerName: payment.eoi.customer.fullName,
           projectName: payment.eoi.project.name,
           eoiNumber: payment.eoi.eoiNumber,
+          receiptNumber: `RCPT-${payment.id.slice(-8).toUpperCase()}`,
           amountPaid: new Intl.NumberFormat("en-IN", {
             style: "currency",
             currency: "INR",
@@ -162,7 +163,7 @@ export async function realizePayment(formData: FormData) {
 
 export async function deferFailedEoiPaymentForAllotment(formData: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || staff.role !== "FINANCE" || !can(staff.role, "payment:realise")) {
+  if (!staff || !staff.roles.includes("FINANCE") || !can(staff.roles, "payment:realise")) {
     throw new Error("Only Finance can defer a failed EOI payment.");
   }
 
@@ -215,7 +216,7 @@ export async function deferFailedEoiPaymentForAllotment(formData: FormData) {
 export async function resendPaymentReceipt(formData: FormData) {
   const staff = await getCurrentStaff();
 
-  if (!staff || !can(staff.role, "payment:realise")) {
+  if (!staff || !can(staff.roles, "payment:realise")) {
     throw new Error("You do not have permission to resend payment receipts.");
   }
 
@@ -260,6 +261,7 @@ export async function resendPaymentReceipt(formData: FormData) {
       customerName: payment.eoi.customer.fullName,
       projectName: payment.eoi.project.name,
       eoiNumber: payment.eoi.eoiNumber,
+      receiptNumber: `RCPT-${payment.id.slice(-8).toUpperCase()}`,
       amountPaid: new Intl.NumberFormat("en-IN", {
         style: "currency",
         currency: "INR",

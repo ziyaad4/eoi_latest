@@ -15,9 +15,9 @@ export default async function FinanceAllotmentPaymentsPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (staff.role !== "FINANCE" && staff.role !== "ADMIN") redirect("/dashboard");
+  if (!staff.roles.includes("FINANCE") && !staff.roles.includes("ADMIN")) redirect("/dashboard");
 
-  const projectIds = staff.role === "ADMIN" ? null : (await prisma.projectStaffAccess.findMany({
+  const projectIds = staff.roles.includes("ADMIN") ? null : (await prisma.projectStaffAccess.findMany({
     where: { staffId: staff.id }, select: { projectId: true },
   })).map((item) => item.projectId);
 

@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { EOIStatus, PaymentStatus } from "../../../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../../../lib/current-staff";
-import { can } from "../../../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../../lib/prisma";
 import StatusChip from "../../../../../../components/StatusChip";
 import { generatePaymentLink, recordOfflinePayment } from "../../../payments/actions";
@@ -14,20 +14,36 @@ export default async function EoiPaymentChoicePage({ params }: { params: Promise
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "payment:record")) notFound();
-
   const { id } = await params;
   const eoi = await prisma.eOI.findUnique({
     where: { id },
     select: {
-      id: true, eoiNumber: true, createdById: true, status: true, amount: true,
+      id: true, projectId: true, eoiNumber: true, createdById: true, status: true, amount: true,
       customer: { select: { fullName: true, mobileNumber: true } },
       project: { select: { name: true, code: true } },
       payment: { select: { status: true, paymentLink: true, instrumentType: true } },
     },
   });
   if (!eoi) notFound();
-  if (!can(staff.role, "eoi:read:team") && eoi.createdById !== staff.id) notFound();
+  const [canReadTeam, canReadOwn, canRecordPayment] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:team",
+      projectId: eoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:own",
+      projectId: eoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "payment:record",
+      projectId: eoi.projectId,
+    }),
+  ]);
+  if (!canReadTeam && !(canReadOwn && eoi.createdById === staff.id)) notFound();
+  if (!canRecordPayment) notFound();
 
   const payableStatuses = new Set<EOIStatus>([EOIStatus.DRAFT, EOIStatus.SUBMITTED, EOIStatus.PAYMENT_PENDING]);
   const payable = payableStatuses.has(eoi.status);

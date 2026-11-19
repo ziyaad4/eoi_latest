@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
+import { getAccessibleProjectIds, getProjectAccessMap } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 import { confirmManualKycReview, publishAllotmentOrder, saveAllotmentOrderDraft } from "./actions";
 
@@ -54,11 +55,21 @@ export default async function SiteHeadEoiSelectionPage({ searchParams }: { searc
   const includeDeferred = params.includeDeferred === "1";
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (staff.role !== "SITE_HEAD" || !can(staff.role, "allotment:read")) redirect("/dashboard");
+  if (!staff.roles.includes("SITE_HEAD")) redirect("/dashboard");
 
-  const projectIds = (await prisma.projectStaffAccess.findMany({
-    where: { staffId: staff.id }, select: { projectId: true },
-  })).map((x) => x.projectId);
+  const accessibleIds = await getAccessibleProjectIds(staff);
+  const candidateProjectIds = accessibleIds ?? (await prisma.project.findMany({
+    where: { status: "ACTIVE" },
+    select: { id: true },
+  })).map((project) => project.id);
+
+  const [readMap, accessMap] = await Promise.all([
+    getEffectivePermissionMap(staff.id, "allotment:read", candidateProjectIds),
+    getProjectAccessMap(staff, candidateProjectIds),
+  ]);
+  const projectIds = candidateProjectIds.filter(
+    (projectId) => readMap.get(projectId) === true && accessMap.get(projectId) === true,
+  );
 
   if (!projectIds.length) {
     return <main style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 24px 64px" }}>
@@ -199,7 +210,7 @@ export default async function SiteHeadEoiSelectionPage({ searchParams }: { searc
               <label style={{ display: "grid", gap: 5, fontSize: 13 }}>Reason for manual override (required only when Manual order is selected)
                 <textarea name="reason" rows={2} maxLength={1000} placeholder="Explain why FIFO order is being changed." style={{ padding: 10, border: "1px solid var(--border)", borderRadius: 8, background: "var(--surface)", color: "var(--foreground)" }} />
               </label>
-              <button type="submit" style={{ justifySelf: "start", border: 0, borderRadius: 8, padding: "10px 16px", background: "var(--foreground)", color: "var(--background)", fontWeight: 700 }}>Save order draft</button>
+              <button type="submit" style={{ justifySelf: "start", border: 0, borderRadius: 8, padding: "11px 18px", background: "#0f5b5c", color: "#ffffff", fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 6px rgba(15, 91, 92, 0.2)" }}>Save order draft</button>
             </form>
             {draft && <form action={publishAllotmentOrder}><input type="hidden" name="projectId" value={project.id} /><button type="submit" style={{ border: "1px solid var(--success, #176b3a)", borderRadius: 8, padding: "10px 16px", background: "transparent", color: "var(--success, #176b3a)", fontWeight: 700 }}>Publish and freeze this order</button></form>}
           </>}
@@ -228,7 +239,7 @@ export default async function SiteHeadEoiSelectionPage({ searchParams }: { searc
           {!manualKycConfirmed && eoi.status === "ALLOTMENT_PENDING" && eoi.kycCase?.status === "COMPLETED" && <form action={confirmManualKycReview} style={{ display: "grid", gap: 8 }}>
             <input type="hidden" name="eoiId" value={eoi.id} />
             <label style={{ display: "grid", gap: 4, fontSize: 13 }}>Confirmation note (required)<textarea name="note" required minLength={5} maxLength={1000} rows={2} placeholder="Record the manual document check performed with the Sales Manager." style={{ border: "1px solid var(--border)", borderRadius: 8, padding: 10, background: "var(--surface)", color: "var(--foreground)" }} /></label>
-            <button type="submit" style={{ justifySelf: "start", border: 0, borderRadius: 8, padding: "9px 14px", background: "var(--foreground)", color: "var(--background)", fontWeight: 600 }}>Confirm manual KYC</button>
+            <button type="submit" style={{ justifySelf: "start", border: 0, borderRadius: 8, padding: "9px 14px", background: "#0f5b5c", color: "#ffffff", fontWeight: 600, cursor: "pointer" }}>Confirm manual KYC</button>
           </form>}
         </div>}
         {!eligibility.eligible && <ul style={{ margin: 0, paddingLeft: 20, color: "var(--muted)", fontSize: 13 }}>{eligibility.reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>}

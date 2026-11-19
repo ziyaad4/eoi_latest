@@ -8,12 +8,12 @@ export default function WorkspaceShell({
   staff,
 }: {
   children: ReactNode;
-  staff: { fullName: string; role: StaffRole };
+  staff: { fullName: string; role: StaffRole; roles: StaffRole[] };
 }) {
   return (
     <div className="workspace-shell">
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <WorkspaceSidebar role={staff.role} fullName={staff.fullName} />
+      <WorkspaceSidebar roles={staff.roles} fullName={staff.fullName} />
       <div className="workspace-main">
         <StaffHeader fullName={staff.fullName} role={staff.role} />
         <div className="workspace-content" id="main-content" tabIndex={-1}>{children}</div>

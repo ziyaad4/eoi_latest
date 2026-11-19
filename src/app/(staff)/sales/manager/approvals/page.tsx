@@ -16,7 +16,7 @@ export default async function ManagerApprovalsPage({ searchParams }: {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "approval:decide")) notFound();
+  if (!can(staff.roles, "approval:decide")) notFound();
   const [params, requests] = await Promise.all([
     searchParams,
     prisma.approvalRequest.findMany({ where: { status: ApprovalRequestStatus.PENDING, type: { in: [ApprovalRequestType.DISCOUNT, ApprovalRequestType.EOI_CANCELLATION, ApprovalRequestType.REFUND, ApprovalRequestType.OTHER] } }, orderBy: { createdAt: "asc" }, select: {

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "@/src/lib/prisma";
 import StatusChip from "@/src/components/StatusChip";
 import { generateCustomerEoiLink } from "./actions";
@@ -18,12 +18,10 @@ export default async function EoiDetailPage({ params, searchParams }: {
   const query = await searchParams;
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "eoi:read:own") && !can(staff.role, "eoi:read:team")) notFound();
-
   const eoi = await prisma.eOI.findUnique({
     where: { id },
     select: {
-      id: true, eoiNumber: true, status: true, amount: true, createdAt: true,
+      id: true, projectId: true, eoiNumber: true, status: true, amount: true, createdAt: true,
       customer: { select: { fullName: true, mobileNumber: true, email: true } },
       project: { select: { name: true, code: true } },
       createdById: true, customerFormToken: true,
@@ -33,12 +31,28 @@ export default async function EoiDetailPage({ params, searchParams }: {
     },
   });
   if (!eoi) notFound();
-  if (!can(staff.role, "eoi:read:team") && eoi.createdById !== staff.id) notFound();
+  const [canReadTeam, canReadOwn, canCreateOffer] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:team",
+      projectId: eoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:own",
+      projectId: eoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:create",
+      projectId: eoi.projectId,
+    }),
+  ]);
+  if (!canReadTeam && !(canReadOwn && eoi.createdById === staff.id)) notFound();
 
   const paymentRealised = ["PAYMENT_REALIZED", "KYC_PENDING", "ALLOTMENT_PENDING", "ALLOTTED"].includes(eoi.status);
   const kycCompleted = ["ALLOTMENT_PENDING", "ALLOTTED"].includes(eoi.status);
   const canSelectFlats = eoi.status === "ALLOTMENT_PENDING";
-  const canCreateOffer = can(staff.role, "eoi:create");
   const selectedUnits = eoi.lines.flatMap(line => line.inventoryUnit ? [line.inventoryUnit] : []);
   const allotted = eoi.status === "ALLOTTED";
   const cancelled = eoi.status === "CANCELLED";

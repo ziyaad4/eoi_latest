@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentStaff } from "../../../../../lib/current-staff";
-import { can } from "../../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../lib/prisma";
 import CreateEoiButton from "./CreateEoiButton";
 import CreateDirectOfferButton from "./CreateDirectOfferButton";
@@ -23,17 +23,13 @@ export default async function EnquiryDetailPage({
     redirect("/");
   }
 
-  if (!can(staff.role, "enquiry:read:own") &&
-      !can(staff.role, "enquiry:read:team")) {
-    notFound();
-  }
-
   const { enquiryId } = await params;
 
   const enquiry = await prisma.enquiry.findUnique({
     where: { id: enquiryId },
     select: {
       id: true,
+      assignedStaffId: true,
       enquiryNumber: true,
       source: true,
       status: true,
@@ -76,35 +72,41 @@ export default async function EnquiryDetailPage({
     notFound();
   }
 
-  const canReadOwn =
-    can(staff.role, "enquiry:read:own") &&
-    enquiry.assignedStaff &&
-    // The assigned staff relation needs an ID for ownership checks.
-    true;
+  const [canReadOwn, canReadTeam, canCreateEoi, canManageAllotment, hasProjectAccessForEnquiry] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "enquiry:read:own",
+      projectId: enquiry.project.id,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "enquiry:read:team",
+      projectId: enquiry.project.id,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:create",
+      projectId: enquiry.project.id,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "allotment:manage",
+      projectId: enquiry.project.id,
+    }),
+    hasProjectAccess(staff, enquiry.project.id),
+  ]);
 
-  const isOwner = await prisma.enquiry.findFirst({
-    where: {
-      id: enquiry.id,
-      assignedStaffId: staff.id,
-    },
-    select: { id: true },
-  });
-
-  if (
-    !can(staff.role, "enquiry:read:team") &&
-    (!canReadOwn || !isOwner)
-  ) {
-    notFound();
-  }
+  const isOwner = enquiry.assignedStaffId === staff.id;
+  if (!canReadTeam && !(canReadOwn && isOwner)) notFound();
 
   const now = new Date();
   const settings = enquiry.project.allotmentSettings;
   const directMode = !settings || settings.phase === "DIRECT" ||
     Boolean(settings.directSwitchAt && settings.directSwitchAt <= now) ||
     Boolean(settings.allotmentEndAt && settings.allotmentEndAt < now);
-  const canCreateDirectOffer = can(staff.role, "allotment:manage") &&
+  const canCreateDirectOffer = canManageAllotment && hasProjectAccessForEnquiry &&
     directMode && enquiry.customer.mobileVerified && Boolean(enquiry.lastOtpTaggedAt) &&
-    enquiry.status !== "CLOSED" && await hasProjectAccess(staff, enquiry.project.id);
+    enquiry.status !== "CLOSED";
 
   return (
     <main className="mx-auto max-w-4xl p-6">
@@ -201,7 +203,7 @@ export default async function EnquiryDetailPage({
                     : "Continue Walk-in Form"}
               </Link>
             )}
-            <CreateEoiButton enquiryId={enquiry.id} />
+            {canCreateEoi && <CreateEoiButton enquiryId={enquiry.id} />}
             {canCreateDirectOffer && <CreateDirectOfferButton enquiryId={enquiry.id} />}
           </div>
         </div>

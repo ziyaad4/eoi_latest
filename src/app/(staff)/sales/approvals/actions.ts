@@ -5,15 +5,15 @@ import { redirect } from "next/navigation";
 
 import { ApprovalRequestType } from "../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../lib/current-staff";
-import { can } from "../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 
 const amountPattern = /^\d{1,10}(?:\.\d{1,2})?$/;
 
 export async function submitApprovalRequest(formData: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || !can(staff.role, "approval:request")) {
-    throw new Error("You do not have permission to request approval.");
+  if (!staff) {
+    throw new Error("You must be signed in to request approval.");
   }
 
   const type = formData.get("type");
@@ -44,24 +44,65 @@ export async function submitApprovalRequest(formData: FormData) {
     redirect("/sales/approvals?error=invalid-request");
   }
 
+  let projectId: string | undefined;
+
   if (cleanEnquiryId) {
     const enquiry = await prisma.enquiry.findUnique({
       where: { id: cleanEnquiryId },
-      select: { assignedStaffId: true },
+      select: { assignedStaffId: true, projectId: true },
     });
-    if (!enquiry || (!can(staff.role, "enquiry:read:team") && enquiry.assignedStaffId !== staff.id)) {
+    if (!enquiry) redirect("/sales/approvals?error=invalid-context");
+
+    const [canReadTeam, canReadOwn] = await Promise.all([
+      hasEffectivePermission({
+        staffId: staff.id,
+        permission: "enquiry:read:team",
+        projectId: enquiry.projectId,
+      }),
+      hasEffectivePermission({
+        staffId: staff.id,
+        permission: "enquiry:read:own",
+        projectId: enquiry.projectId,
+      }),
+    ]);
+    if (!canReadTeam && !(canReadOwn && enquiry.assignedStaffId === staff.id)) {
       redirect("/sales/approvals?error=invalid-context");
     }
+    projectId = enquiry.projectId;
   }
 
   if (cleanEoiId) {
     const eoi = await prisma.eOI.findUnique({
       where: { id: cleanEoiId },
-      select: { createdById: true },
+      select: { createdById: true, projectId: true },
     });
-    if (!eoi || (!can(staff.role, "eoi:read:team") && eoi.createdById !== staff.id)) {
+    if (!eoi) redirect("/sales/approvals?error=invalid-context");
+
+    const [canReadTeam, canReadOwn] = await Promise.all([
+      hasEffectivePermission({
+        staffId: staff.id,
+        permission: "eoi:read:team",
+        projectId: eoi.projectId,
+      }),
+      hasEffectivePermission({
+        staffId: staff.id,
+        permission: "eoi:read:own",
+        projectId: eoi.projectId,
+      }),
+    ]);
+    if (!canReadTeam && !(canReadOwn && eoi.createdById === staff.id)) {
       redirect("/sales/approvals?error=invalid-context");
     }
+    projectId = eoi.projectId;
+  }
+
+  const canRequestApproval = await hasEffectivePermission({
+    staffId: staff.id,
+    permission: "approval:request",
+    projectId,
+  });
+  if (!canRequestApproval) {
+    throw new Error("You do not have permission to request approval.");
   }
 
   await prisma.approvalRequest.create({

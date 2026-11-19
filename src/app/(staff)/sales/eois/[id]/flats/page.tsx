@@ -3,7 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
+import { hasProjectAccess } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 
 import FlatSelectionClient from "./FlatSelectionClient";
@@ -23,14 +24,6 @@ export default async function FlatSelectionPage({
   const staff = await getCurrentStaff();
 
   if (!staff) redirect("/");
-
-  const canReadOwn = can(staff.role, "eoi:read:own");
-  const canReadTeam = can(staff.role, "eoi:read:team");
-  const canSelect = can(staff.role, "inventory:hold");
-
-  if ((!canReadOwn && !canReadTeam) || !canSelect) {
-    notFound();
-  }
 
   const eoi = await prisma.eOI.findUnique({
     where: { id },
@@ -56,6 +49,30 @@ export default async function FlatSelectionPage({
   });
 
   if (!eoi) notFound();
+
+  const [canReadTeam, canReadOwn, canSelect, hasAccess] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:team",
+      projectId: eoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:own",
+      projectId: eoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "inventory:hold",
+      projectId: eoi.projectId,
+    }),
+    hasProjectAccess(staff, eoi.projectId),
+  ]);
+  if (!canSelect || !hasAccess ||
+      (!canReadTeam && !(canReadOwn && eoi.createdById === staff.id))) {
+    notFound();
+  }
+
   if (eoi.status !== "ALLOTMENT_PENDING") notFound();
 
   // Do not expose inactive projects through this workflow.

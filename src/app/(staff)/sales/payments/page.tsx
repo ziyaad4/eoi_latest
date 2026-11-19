@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { PaymentStatus } from "../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../lib/current-staff";
-import { can } from "../../../../lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 import StatusChip from "../../../../components/StatusChip";
 import { generatePaymentLink, recordOfflinePayment } from "./actions";
@@ -18,24 +18,37 @@ export default async function SalesPaymentsPage({ searchParams }: {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "payment:record") && !can(staff.role, "payment:realise")) notFound();
-
-  const [params, eois] = await Promise.all([
+  const [params, allEois] = await Promise.all([
     searchParams,
     prisma.eOI.findMany({
-      where: {
-        status: { notIn: ["CANCELLED", "ALLOTTED"] },
-        ...(!can(staff.role, "eoi:read:team") && !can(staff.role, "payment:realise") ? { createdById: staff.id } : {}),
-      },
+      where: { status: { notIn: ["CANCELLED", "ALLOTTED"] } },
       orderBy: { createdAt: "desc" },
       select: {
-        id: true, eoiNumber: true, amount: true, status: true, createdAt: true,
+        id: true, projectId: true, createdById: true,
+        eoiNumber: true, amount: true, status: true, createdAt: true,
         customer: { select: { fullName: true, mobileNumber: true } },
         project: { select: { name: true, code: true } },
         payment: { select: { amountPaid: true, status: true, paymentLink: true, instrumentType: true, instrumentNumber: true, instrumentBank: true, instrumentDate: true } },
       },
     }),
   ]);
+
+  const projectIds = [...new Set(allEois.map((eoi) => eoi.projectId))];
+  const [teamReadMap, ownReadMap, realiseMap, recordMap] = await Promise.all([
+    getEffectivePermissionMap(staff.id, "eoi:read:team", projectIds),
+    getEffectivePermissionMap(staff.id, "eoi:read:own", projectIds),
+    getEffectivePermissionMap(staff.id, "payment:realise", projectIds),
+    getEffectivePermissionMap(staff.id, "payment:record", projectIds),
+  ]);
+
+  const eois = allEois.flatMap((eoi) => {
+    const canReadTeam = teamReadMap.get(eoi.projectId) ?? false;
+    const canReadOwn = ownReadMap.get(eoi.projectId) ?? false;
+    const canRealise = realiseMap.get(eoi.projectId) ?? false;
+    const canRecord = recordMap.get(eoi.projectId) ?? false;
+    const canView = canReadTeam || canRealise || (canReadOwn && eoi.createdById === staff.id);
+    return canView ? [{ ...eoi, canRecord }] : [];
+  });
 
   const errors: Record<string, string> = {
     "invalid-details": "Enter valid cheque or demand draft details.",
@@ -73,7 +86,7 @@ export default async function SalesPaymentsPage({ searchParams }: {
       <div className="payments-list-heading"><div><h2>EOI payment queue</h2><p>Most recently created EOIs appear first.</p></div><span>{eois.length} records</span></div>
       <section className="payments-queue" aria-label="EOI payments">
         {eois.map((eoi) => {
-          const canRecord = can(staff.role, "payment:record");
+          const canRecord = eoi.canRecord;
           const isPayable = payableStatuses.has(eoi.status);
           const hasInstrument = Boolean(eoi.payment?.instrumentType);
           const isPaid = eoi.payment?.status === PaymentStatus.PAID;

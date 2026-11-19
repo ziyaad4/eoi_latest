@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { ProjectStatus } from "../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { can } from "../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
+import { hasProjectAccess } from "@/src/lib/allotment/policy";
 import { prisma } from "../../../../lib/prisma";
 
 function isUniqueConstraintError(error: unknown) {
@@ -18,7 +20,7 @@ function isUniqueConstraintError(error: unknown) {
 export async function createProject(formData: FormData) {
   const currentStaff = await getCurrentStaff();
 
-  if (!currentStaff || !can(currentStaff.role, "inventory:manage")) {
+  if (!currentStaff || !can(currentStaff.roles, "inventory:manage")) {
     throw new Error("You do not have permission to manage properties.");
   }
 
@@ -64,7 +66,7 @@ export async function createProject(formData: FormData) {
 export async function createTower(formData: FormData) {
   const currentStaff = await getCurrentStaff();
 
-  if (!currentStaff || !can(currentStaff.role, "inventory:manage")) {
+  if (!currentStaff || !can(currentStaff.roles, "inventory:manage")) {
     throw new Error("You do not have permission to manage towers.");
   }
 
@@ -121,8 +123,8 @@ export async function createTower(formData: FormData) {
 export async function createInventoryUnit(formData: FormData) {
   const currentStaff = await getCurrentStaff();
 
-  if (!currentStaff || !can(currentStaff.role, "inventory:manage")) {
-    throw new Error("You do not have permission to manage inventory.");
+  if (!currentStaff) {
+    throw new Error("You must be signed in to manage inventory.");
   }
 
   const projectId = String(formData.get("projectId") ?? "").trim();
@@ -172,6 +174,18 @@ export async function createInventoryUnit(formData: FormData) {
     redirect("/admin/projects?error=property-not-found");
   }
 
+  const [canManageInventory, hasAccess] = await Promise.all([
+    hasEffectivePermission({
+      staffId: currentStaff.id,
+      permission: "inventory:manage",
+      projectId,
+    }),
+    hasProjectAccess(currentStaff, projectId, true),
+  ]);
+  if (!canManageInventory || !hasAccess) {
+    throw new Error("You do not have inventory management access to this project.");
+  }
+
   if (towerId) {
     const tower = await prisma.tower.findFirst({
       where: { id: towerId, projectId },
@@ -210,8 +224,8 @@ export async function createInventoryUnit(formData: FormData) {
 export async function updateInventoryUnit(formData: FormData) {
   const currentStaff = await getCurrentStaff();
 
-  if (!currentStaff || !can(currentStaff.role, "inventory:manage")) {
-    throw new Error("You do not have permission to manage inventory.");
+  if (!currentStaff) {
+    throw new Error("You must be signed in to manage inventory.");
   }
 
   const id = String(formData.get("id") ?? "").trim();
@@ -253,7 +267,7 @@ export async function updateInventoryUnit(formData: FormData) {
 
   const existingUnit = await prisma.inventoryUnit.findUnique({
     where: { id },
-    select: { id: true },
+    select: { id: true, projectId: true },
   });
 
   if (!existingUnit) {
@@ -267,6 +281,24 @@ export async function updateInventoryUnit(formData: FormData) {
 
   if (!project) {
     redirect("/admin/projects?error=property-not-found");
+  }
+
+  const [canManageSource, hasSourceAccess, canManageTarget, hasTargetAccess] = await Promise.all([
+    hasEffectivePermission({
+      staffId: currentStaff.id,
+      permission: "inventory:manage",
+      projectId: existingUnit.projectId,
+    }),
+    hasProjectAccess(currentStaff, existingUnit.projectId, true),
+    hasEffectivePermission({
+      staffId: currentStaff.id,
+      permission: "inventory:manage",
+      projectId,
+    }),
+    hasProjectAccess(currentStaff, projectId, true),
+  ]);
+  if (!canManageSource || !hasSourceAccess || !canManageTarget || !hasTargetAccess) {
+    throw new Error("You do not have inventory management access to both projects.");
   }
 
   if (towerId) {

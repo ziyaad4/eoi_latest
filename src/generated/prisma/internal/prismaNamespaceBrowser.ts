@@ -76,6 +76,9 @@ export const ModelName = {
   KycVerification: 'KycVerification',
   ProjectSettings: 'ProjectSettings',
   ProjectStaffAccess: 'ProjectStaffAccess',
+  StaffPermissionOverride: 'StaffPermissionOverride',
+  StaffRoleAssignment: 'StaffRoleAssignment',
+  StaffGlobalProjectAccess: 'StaffGlobalProjectAccess',
   AuditLog: 'AuditLog',
   ProjectCharge: 'ProjectCharge',
   DiscountOption: 'DiscountOption',
@@ -552,6 +555,50 @@ export const ProjectStaffAccessScalarFieldEnum = {
 } as const
 
 export type ProjectStaffAccessScalarFieldEnum = (typeof ProjectStaffAccessScalarFieldEnum)[keyof typeof ProjectStaffAccessScalarFieldEnum]
+
+
+export const StaffPermissionOverrideScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  permission: 'permission',
+  effect: 'effect',
+  projectId: 'projectId',
+  scopeKey: 'scopeKey',
+  reason: 'reason',
+  expiresAt: 'expiresAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffPermissionOverrideScalarFieldEnum = (typeof StaffPermissionOverrideScalarFieldEnum)[keyof typeof StaffPermissionOverrideScalarFieldEnum]
+
+
+export const StaffRoleAssignmentScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  role: 'role',
+  reason: 'reason',
+  assignedById: 'assignedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffRoleAssignmentScalarFieldEnum = (typeof StaffRoleAssignmentScalarFieldEnum)[keyof typeof StaffRoleAssignmentScalarFieldEnum]
+
+
+export const StaffGlobalProjectAccessScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  reason: 'reason',
+  createdById: 'createdById',
+  revokedById: 'revokedById',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffGlobalProjectAccessScalarFieldEnum = (typeof StaffGlobalProjectAccessScalarFieldEnum)[keyof typeof StaffGlobalProjectAccessScalarFieldEnum]
 
 
 export const AuditLogScalarFieldEnum = {
@@ -1301,6 +1348,40 @@ export const ProjectStaffAccessOrderByRelevanceFieldEnum = {
 } as const
 
 export type ProjectStaffAccessOrderByRelevanceFieldEnum = (typeof ProjectStaffAccessOrderByRelevanceFieldEnum)[keyof typeof ProjectStaffAccessOrderByRelevanceFieldEnum]
+
+
+export const StaffPermissionOverrideOrderByRelevanceFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  permission: 'permission',
+  projectId: 'projectId',
+  scopeKey: 'scopeKey',
+  reason: 'reason',
+  createdById: 'createdById'
+} as const
+
+export type StaffPermissionOverrideOrderByRelevanceFieldEnum = (typeof StaffPermissionOverrideOrderByRelevanceFieldEnum)[keyof typeof StaffPermissionOverrideOrderByRelevanceFieldEnum]
+
+
+export const StaffRoleAssignmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  reason: 'reason',
+  assignedById: 'assignedById'
+} as const
+
+export type StaffRoleAssignmentOrderByRelevanceFieldEnum = (typeof StaffRoleAssignmentOrderByRelevanceFieldEnum)[keyof typeof StaffRoleAssignmentOrderByRelevanceFieldEnum]
+
+
+export const StaffGlobalProjectAccessOrderByRelevanceFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  reason: 'reason',
+  createdById: 'createdById',
+  revokedById: 'revokedById'
+} as const
+
+export type StaffGlobalProjectAccessOrderByRelevanceFieldEnum = (typeof StaffGlobalProjectAccessOrderByRelevanceFieldEnum)[keyof typeof StaffGlobalProjectAccessOrderByRelevanceFieldEnum]
 
 
 export const AuditLogOrderByRelevanceFieldEnum = {

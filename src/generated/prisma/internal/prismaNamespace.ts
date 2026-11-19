@@ -422,6 +422,9 @@ export const ModelName = {
   KycVerification: 'KycVerification',
   ProjectSettings: 'ProjectSettings',
   ProjectStaffAccess: 'ProjectStaffAccess',
+  StaffPermissionOverride: 'StaffPermissionOverride',
+  StaffRoleAssignment: 'StaffRoleAssignment',
+  StaffGlobalProjectAccess: 'StaffGlobalProjectAccess',
   AuditLog: 'AuditLog',
   ProjectCharge: 'ProjectCharge',
   DiscountOption: 'DiscountOption',
@@ -458,7 +461,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "project" | "tower" | "inventoryUnit" | "staffUser" | "session" | "account" | "verification" | "customer" | "enquiry" | "eOI" | "eOILine" | "payment" | "approvalRequest" | "offer" | "inventoryHold" | "allotmentSchedule" | "allotmentParticipant" | "allotmentInvitation" | "walkInForm" | "interestedLocation" | "walkInFormLocation" | "kycCase" | "kycVerification" | "projectSettings" | "projectStaffAccess" | "auditLog" | "projectCharge" | "discountOption" | "projectPaymentPlan" | "promoCode" | "costSheet" | "costSheetLine" | "customerLink" | "bookingApplicant" | "bookingApplicantKyc" | "kycDocument" | "consentRecord" | "offerPayment" | "allotmentNotificationJob" | "allotmentLookupAttempt" | "customerOtpChallenge" | "kycAttempt" | "unitType" | "eoiAmount" | "eoiAmountChangeRequest" | "eoiAmountChangeApproval"
+    modelProps: "project" | "tower" | "inventoryUnit" | "staffUser" | "session" | "account" | "verification" | "customer" | "enquiry" | "eOI" | "eOILine" | "payment" | "approvalRequest" | "offer" | "inventoryHold" | "allotmentSchedule" | "allotmentParticipant" | "allotmentInvitation" | "walkInForm" | "interestedLocation" | "walkInFormLocation" | "kycCase" | "kycVerification" | "projectSettings" | "projectStaffAccess" | "staffPermissionOverride" | "staffRoleAssignment" | "staffGlobalProjectAccess" | "auditLog" | "projectCharge" | "discountOption" | "projectPaymentPlan" | "promoCode" | "costSheet" | "costSheetLine" | "customerLink" | "bookingApplicant" | "bookingApplicantKyc" | "kycDocument" | "consentRecord" | "offerPayment" | "allotmentNotificationJob" | "allotmentLookupAttempt" | "customerOtpChallenge" | "kycAttempt" | "unitType" | "eoiAmount" | "eoiAmountChangeRequest" | "eoiAmountChangeApproval"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2109,6 +2112,204 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ProjectStaffAccessCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ProjectStaffAccessCountAggregateOutputType> | number
+        }
+      }
+    }
+    StaffPermissionOverride: {
+      payload: Prisma.$StaffPermissionOverridePayload<ExtArgs>
+      fields: Prisma.StaffPermissionOverrideFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StaffPermissionOverrideFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffPermissionOverridePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StaffPermissionOverrideFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffPermissionOverridePayload>
+        }
+        findFirst: {
+          args: Prisma.StaffPermissionOverrideFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffPermissionOverridePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StaffPermissionOverrideFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffPermissionOverridePayload>
+        }
+        findMany: {
+          args: Prisma.StaffPermissionOverrideFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffPermissionOverridePayload>[]
+        }
+        create: {
+          args: Prisma.StaffPermissionOverrideCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffPermissionOverridePayload>
+        }
+        createMany: {
+          args: Prisma.StaffPermissionOverrideCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.StaffPermissionOverrideDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffPermissionOverridePayload>
+        }
+        update: {
+          args: Prisma.StaffPermissionOverrideUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffPermissionOverridePayload>
+        }
+        deleteMany: {
+          args: Prisma.StaffPermissionOverrideDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StaffPermissionOverrideUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.StaffPermissionOverrideUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffPermissionOverridePayload>
+        }
+        aggregate: {
+          args: Prisma.StaffPermissionOverrideAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStaffPermissionOverride>
+        }
+        groupBy: {
+          args: Prisma.StaffPermissionOverrideGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffPermissionOverrideGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StaffPermissionOverrideCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffPermissionOverrideCountAggregateOutputType> | number
+        }
+      }
+    }
+    StaffRoleAssignment: {
+      payload: Prisma.$StaffRoleAssignmentPayload<ExtArgs>
+      fields: Prisma.StaffRoleAssignmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StaffRoleAssignmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRoleAssignmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StaffRoleAssignmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRoleAssignmentPayload>
+        }
+        findFirst: {
+          args: Prisma.StaffRoleAssignmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRoleAssignmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StaffRoleAssignmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRoleAssignmentPayload>
+        }
+        findMany: {
+          args: Prisma.StaffRoleAssignmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRoleAssignmentPayload>[]
+        }
+        create: {
+          args: Prisma.StaffRoleAssignmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRoleAssignmentPayload>
+        }
+        createMany: {
+          args: Prisma.StaffRoleAssignmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.StaffRoleAssignmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRoleAssignmentPayload>
+        }
+        update: {
+          args: Prisma.StaffRoleAssignmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRoleAssignmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.StaffRoleAssignmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StaffRoleAssignmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.StaffRoleAssignmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRoleAssignmentPayload>
+        }
+        aggregate: {
+          args: Prisma.StaffRoleAssignmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStaffRoleAssignment>
+        }
+        groupBy: {
+          args: Prisma.StaffRoleAssignmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffRoleAssignmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StaffRoleAssignmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffRoleAssignmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    StaffGlobalProjectAccess: {
+      payload: Prisma.$StaffGlobalProjectAccessPayload<ExtArgs>
+      fields: Prisma.StaffGlobalProjectAccessFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StaffGlobalProjectAccessFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffGlobalProjectAccessPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StaffGlobalProjectAccessFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffGlobalProjectAccessPayload>
+        }
+        findFirst: {
+          args: Prisma.StaffGlobalProjectAccessFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffGlobalProjectAccessPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StaffGlobalProjectAccessFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffGlobalProjectAccessPayload>
+        }
+        findMany: {
+          args: Prisma.StaffGlobalProjectAccessFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffGlobalProjectAccessPayload>[]
+        }
+        create: {
+          args: Prisma.StaffGlobalProjectAccessCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffGlobalProjectAccessPayload>
+        }
+        createMany: {
+          args: Prisma.StaffGlobalProjectAccessCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.StaffGlobalProjectAccessDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffGlobalProjectAccessPayload>
+        }
+        update: {
+          args: Prisma.StaffGlobalProjectAccessUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffGlobalProjectAccessPayload>
+        }
+        deleteMany: {
+          args: Prisma.StaffGlobalProjectAccessDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StaffGlobalProjectAccessUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.StaffGlobalProjectAccessUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffGlobalProjectAccessPayload>
+        }
+        aggregate: {
+          args: Prisma.StaffGlobalProjectAccessAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStaffGlobalProjectAccess>
+        }
+        groupBy: {
+          args: Prisma.StaffGlobalProjectAccessGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffGlobalProjectAccessGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StaffGlobalProjectAccessCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffGlobalProjectAccessCountAggregateOutputType> | number
         }
       }
     }
@@ -3976,6 +4177,50 @@ export const ProjectStaffAccessScalarFieldEnum = {
 export type ProjectStaffAccessScalarFieldEnum = (typeof ProjectStaffAccessScalarFieldEnum)[keyof typeof ProjectStaffAccessScalarFieldEnum]
 
 
+export const StaffPermissionOverrideScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  permission: 'permission',
+  effect: 'effect',
+  projectId: 'projectId',
+  scopeKey: 'scopeKey',
+  reason: 'reason',
+  expiresAt: 'expiresAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffPermissionOverrideScalarFieldEnum = (typeof StaffPermissionOverrideScalarFieldEnum)[keyof typeof StaffPermissionOverrideScalarFieldEnum]
+
+
+export const StaffRoleAssignmentScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  role: 'role',
+  reason: 'reason',
+  assignedById: 'assignedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffRoleAssignmentScalarFieldEnum = (typeof StaffRoleAssignmentScalarFieldEnum)[keyof typeof StaffRoleAssignmentScalarFieldEnum]
+
+
+export const StaffGlobalProjectAccessScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  reason: 'reason',
+  createdById: 'createdById',
+  revokedById: 'revokedById',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffGlobalProjectAccessScalarFieldEnum = (typeof StaffGlobalProjectAccessScalarFieldEnum)[keyof typeof StaffGlobalProjectAccessScalarFieldEnum]
+
+
 export const AuditLogScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
@@ -4725,6 +4970,40 @@ export const ProjectStaffAccessOrderByRelevanceFieldEnum = {
 export type ProjectStaffAccessOrderByRelevanceFieldEnum = (typeof ProjectStaffAccessOrderByRelevanceFieldEnum)[keyof typeof ProjectStaffAccessOrderByRelevanceFieldEnum]
 
 
+export const StaffPermissionOverrideOrderByRelevanceFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  permission: 'permission',
+  projectId: 'projectId',
+  scopeKey: 'scopeKey',
+  reason: 'reason',
+  createdById: 'createdById'
+} as const
+
+export type StaffPermissionOverrideOrderByRelevanceFieldEnum = (typeof StaffPermissionOverrideOrderByRelevanceFieldEnum)[keyof typeof StaffPermissionOverrideOrderByRelevanceFieldEnum]
+
+
+export const StaffRoleAssignmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  reason: 'reason',
+  assignedById: 'assignedById'
+} as const
+
+export type StaffRoleAssignmentOrderByRelevanceFieldEnum = (typeof StaffRoleAssignmentOrderByRelevanceFieldEnum)[keyof typeof StaffRoleAssignmentOrderByRelevanceFieldEnum]
+
+
+export const StaffGlobalProjectAccessOrderByRelevanceFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  reason: 'reason',
+  createdById: 'createdById',
+  revokedById: 'revokedById'
+} as const
+
+export type StaffGlobalProjectAccessOrderByRelevanceFieldEnum = (typeof StaffGlobalProjectAccessOrderByRelevanceFieldEnum)[keyof typeof StaffGlobalProjectAccessOrderByRelevanceFieldEnum]
+
+
 export const AuditLogOrderByRelevanceFieldEnum = {
   id: 'id',
   projectId: 'projectId',
@@ -5245,6 +5524,13 @@ export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
 
 
 /**
+ * Reference to a field of type 'PermissionOverrideEffect'
+ */
+export type EnumPermissionOverrideEffectFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PermissionOverrideEffect'>
+    
+
+
+/**
  * Reference to a field of type 'CostSheetStatus'
  */
 export type EnumCostSheetStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CostSheetStatus'>
@@ -5517,6 +5803,9 @@ export type GlobalOmitConfig = {
   kycVerification?: Prisma.KycVerificationOmit
   projectSettings?: Prisma.ProjectSettingsOmit
   projectStaffAccess?: Prisma.ProjectStaffAccessOmit
+  staffPermissionOverride?: Prisma.StaffPermissionOverrideOmit
+  staffRoleAssignment?: Prisma.StaffRoleAssignmentOmit
+  staffGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessOmit
   auditLog?: Prisma.AuditLogOmit
   projectCharge?: Prisma.ProjectChargeOmit
   discountOption?: Prisma.DiscountOptionOmit

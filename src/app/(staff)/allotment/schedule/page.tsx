@@ -1,10 +1,11 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
-import { hasProjectAccess } from "@/src/lib/allotment/policy";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
+import { getAccessibleProjectIds, getProjectAccessMap } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 import { createAllotmentScheduleAction, createEoiAllotmentScheduleAction } from "./actions";
+import { openEoiAllotmentDesk } from "../actions";
 
 export const instant = false;
 
@@ -12,12 +13,35 @@ export default async function AllotmentSchedulePage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "allotment:read") && !can(staff.role, "allotment:manage")) redirect("/dashboard");
-  const mappings = staff.role === "ADMIN" ? null : await prisma.projectStaffAccess.findMany({ where: { staffId: staff.id }, select: { projectId: true, canManage: true } });
-  const projects = await prisma.project.findMany({
-    where: { status: "ACTIVE", ...(mappings ? { id: { in: mappings.map((item) => item.projectId) } } : {}) },
-    select: { id: true, name: true, code: true }, orderBy: { name: "asc" },
+  const accessibleProjectIds = await getAccessibleProjectIds(staff);
+  const activeProjects = await prisma.project.findMany({
+    where: {
+      status: "ACTIVE",
+      ...(accessibleProjectIds !== null ? { id: { in: accessibleProjectIds } } : {}),
+    },
+    select: { id: true, name: true, code: true },
+    orderBy: { name: "asc" },
   });
+  const projectIds = activeProjects.map((project) => project.id);
+  const [readMap, managePermissionMap, accessMap, manageAccessMap] = await Promise.all([
+    getEffectivePermissionMap(staff.id, "allotment:read", projectIds),
+    getEffectivePermissionMap(staff.id, "allotment:manage", projectIds),
+    getProjectAccessMap(staff, projectIds),
+    getProjectAccessMap(staff, projectIds, true),
+  ]);
+
+  const visibleProjectAccess = activeProjects.flatMap((project) => {
+    const hasAccess = accessMap.get(project.id) === true;
+    const canRead = readMap.get(project.id) === true;
+    const canManagePermission = managePermissionMap.get(project.id) === true;
+    const canManage = hasAccess &&
+      manageAccessMap.get(project.id) === true &&
+      canManagePermission;
+    return hasAccess && (canRead || canManagePermission)
+      ? [{ project, visible: true, canManage }]
+      : [];
+  });
+  const projects = visibleProjectAccess.map((entry) => entry.project);
   const offers = projects.length ? await prisma.offer.findMany({
     where: { projectId: { in: projects.map((project) => project.id) }, workflowStage: "CLOSED_WON" },
     select: { id: true, offerNumber: true, projectId: true, customer: { select: { fullName: true, mobileNumber: true } }, inventoryUnit: { select: { code: true } } },
@@ -46,7 +70,17 @@ export default async function AllotmentSchedulePage() {
   const scheduledEoiIds = new Set(scheduledEoiParticipants.map((item) => item.eoiId).filter((value): value is string => Boolean(value)));
   const schedules = projects.length ? await prisma.allotmentSchedule.findMany({
     where: { projectId: { in: projects.map((project) => project.id) }, status: { in: ["SCHEDULED", "DRAFT"] } },
-    select: { id: true, projectId: true, allotmentDate: true, venue: true, timeSlot: true, format: true, status: true, _count: { select: { participants: true } } },
+    select: {
+      id: true, projectId: true, allotmentDate: true, venue: true, timeSlot: true, format: true, status: true,
+      _count: { select: { participants: true } },
+      participants: {
+        select: {
+          id: true, eoiId: true, offerId: true,
+          eoi: { select: { id: true, eoiNumber: true, status: true, customer: { select: { fullName: true, mobileNumber: true } } } },
+          offer: { select: { id: true, offerNumber: true, workflowStage: true } },
+        },
+      },
+    },
     orderBy: { allotmentDate: "asc" }, take: 100,
   }) : [];
   return (
@@ -54,7 +88,7 @@ export default async function AllotmentSchedulePage() {
       <header style={{ marginBottom: 26 }}><p style={{ color: "var(--color-accent)", fontSize: 11, fontWeight: 700, letterSpacing: ".12em" }}>PROPERTY OPERATIONS / ALLOTMENT</p><h1 style={{ fontSize: 30, margin: "6px 0" }}>Allotment scheduling</h1><p style={{ color: "var(--color-text-muted)" }}>Create physical or video-call sessions and assign Closed Won customers. Invitation milestones are queued for 7 days, 3 days and 24 hours before the session.</p></header>
       {projects.length === 0 ? <p>No projects with allotment management access are assigned to your account.</p> : projects.map((project) => {
         const projectOffers = offers.filter((offer) => offer.projectId === project.id);
-        const canManageProject = staff.role === "ADMIN" || mappings?.some((item) => item.projectId === project.id && item.canManage) === true;
+        const canManageProject = visibleProjectAccess.find((entry) => entry.project.id === project.id)?.canManage === true;
         const publishedEoi = publishedEoiByProject.get(project.id);
         const projectPublishedEois = publishedEois.filter((eoi) => eoi.projectId === project.id && !scheduledEoiIds.has(eoi.id));
         return <section key={project.id} style={{ border: "1px solid var(--color-border)", borderRadius: 16, padding: 20, marginBottom: 22, background: "var(--color-surface)" }}>
@@ -97,7 +131,22 @@ export default async function AllotmentSchedulePage() {
             </fieldset>
             <button type="submit" disabled={projectOffers.length === 0} style={{ justifySelf: "start", border: 0, borderRadius: 10, padding: "12px 18px", background: "var(--color-primary)", color: "white", fontWeight: 700, cursor: "pointer" }}>Create allotment session</button>
           </form>}
-          {schedules.filter((schedule) => schedule.projectId === project.id).length > 0 && <div style={{ marginTop: 24 }}><h3 style={{ fontSize: 14 }}>Upcoming sessions</h3>{schedules.filter((schedule) => schedule.projectId === project.id).map((schedule) => <div key={schedule.id} style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 10, padding: "12px 0", borderTop: "1px solid var(--color-border)", fontSize: 12 }}><span><strong>{schedule.allotmentDate.toLocaleString("en-IN")}</strong><br /><small style={{ color: "var(--color-text-muted)" }}>{schedule.venue} · {schedule.timeSlot} · {schedule.format.replaceAll("_", " ")}</small></span><span>{schedule._count.participants} customers · {schedule.status}</span></div>)}</div>}
+          {schedules.filter((schedule) => schedule.projectId === project.id).length > 0 && <div style={{ marginTop: 24 }}>
+            <h3 style={{ fontSize: 14 }}>Upcoming sessions</h3>
+            {schedules.filter((schedule) => schedule.projectId === project.id).map((schedule) => <div key={schedule.id} style={{ padding: "12px 0", borderTop: "1px solid var(--color-border)", fontSize: 12 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 10 }}>
+                <span><strong>{schedule.allotmentDate.toLocaleString("en-IN")}</strong><br /><small style={{ color: "var(--color-text-muted)" }}>{schedule.venue} · {schedule.timeSlot} · {schedule.format.replaceAll("_", " ")}</small></span>
+                <span>{schedule._count.participants} customers · {schedule.status}</span>
+              </div>
+              {schedule.participants.some((participant) => participant.eoi) && <div style={{ display: "grid", gap: 8, marginTop: 12 }}>
+                {schedule.participants.filter((participant) => participant.eoi).map((participant) => <div key={participant.id} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10, padding: 10, borderRadius: 9, background: "var(--color-surface-muted)" }}>
+                  <span><strong>{participant.eoi!.customer.fullName}</strong><br /><small style={{ color: "var(--color-text-muted)" }}>{participant.eoi!.eoiNumber} · {participant.eoi!.customer.mobileNumber} · {participant.offer?.offerNumber ?? "Offer not created"}</small></span>
+                  {canManageProject && participant.eoi!.status === "ALLOTMENT_PENDING" && <form action={openEoiAllotmentDesk}><input type="hidden" name="eoiId" value={participant.eoi!.id} /><button type="submit" style={{ border: 0, borderRadius: 8, padding: "8px 12px", background: "var(--color-primary)", color: "white", fontWeight: 700 }}>{participant.offer ? "Open allotment desk" : "Create allotment desk"}</button></form>}
+                  {participant.offer && <a href={`/allotment/${participant.offer.id}`} style={{ color: "var(--color-accent)", fontWeight: 700 }}>View offer</a>}
+                </div>)}
+              </div>}
+            </div>)}
+          </div>}
         </section>;
       })}
     </main>

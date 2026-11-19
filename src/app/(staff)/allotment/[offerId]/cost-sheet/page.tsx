@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { hasProjectAccess } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 import CreateBookingLinkButton from "./CreateBookingLinkButton";
@@ -25,8 +25,6 @@ export default async function CostSheetPage({
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "cost-sheet:manage")) notFound();
-
   const { offerId } = await params;
   const [query, offer] = await Promise.all([
     searchParams,
@@ -65,7 +63,15 @@ export default async function CostSheetPage({
   ]);
 
   if (!offer || !offer.inventoryUnit) notFound();
-  if (!(await hasProjectAccess(staff, offer.projectId, true))) notFound();
+  const [canManageCostSheet, hasManagementAccess] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "cost-sheet:manage",
+      projectId: offer.projectId,
+    }),
+    hasProjectAccess(staff, offer.projectId, true),
+  ]);
+  if (!canManageCostSheet || !hasManagementAccess) notFound();
 
   const [charges, discounts, plans] = await Promise.all([
     prisma.projectCharge.findMany({ where: { projectId: offer.projectId, isActive: true }, orderBy: { sortOrder: "asc" } }),

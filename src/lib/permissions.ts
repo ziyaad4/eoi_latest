@@ -101,6 +101,14 @@ const rolePermissions: Record<StaffRole, Permission[]> = {
   ADMIN: [...permissions],
 };
 
-export function can(role: StaffRole, permission: Permission) {
-  return rolePermissions[role].includes(permission);
+export function can(role: StaffRole | readonly StaffRole[], permission: Permission) {
+  const roles: readonly StaffRole[] = Array.isArray(role) ? role as readonly StaffRole[] : [role as StaffRole];
+  return roles.some((item) => rolePermissions[item].includes(permission));
+}
+
+export function hasStaffRole(
+  staff: { role: StaffRole; roles?: readonly StaffRole[] },
+  role: StaffRole,
+) {
+  return staff.role === role || (staff.roles?.includes(role) ?? false);
 }

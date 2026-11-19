@@ -1,7 +1,8 @@
 
 import { NextResponse } from "next/server";
 import { getCurrentStaff } from "../../../../../../../lib/current-staff";
-import { can } from "../../../../../../../lib/permissions";
+import { hasEffectivePermission } from "../../../../../../../lib/authorization/effective-permissions";
+import { hasProjectAccess } from "../../../../../../../lib/allotment/policy";
 import { createInventoryHold } from "../../../../../../../lib/inventory-holds";
 
 type RouteContext = {
@@ -24,14 +25,22 @@ export async function POST(
     );
   }
 
-  if (!can(staff.role, "inventory:manage")) {
+  const { projectId, unitId } = await params;
+  const [allowedPermission, allowedProject] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "inventory:manage",
+      projectId,
+    }),
+    hasProjectAccess(staff, projectId, true),
+  ]);
+
+  if (!allowedPermission || !allowedProject) {
     return NextResponse.json(
       { error: "You do not have permission to place inventory holds." },
       { status: 403 },
     );
   }
-
-  const { projectId, unitId } = await params;
 
   let body: { eoiId?: unknown; holdMinutes?: unknown };
 

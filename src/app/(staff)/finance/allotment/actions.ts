@@ -10,7 +10,7 @@ import { sendOfferPaymentReceiptEmail } from "@/src/lib/offer-payment-receipt-em
 export async function realiseOfferPaymentAction(paymentId: string) {
   const staff = await getCurrentStaff();
   if (!staff) throw new Error("UNAUTHENTICATED");
-  if (staff.role !== "FINANCE" && staff.role !== "ADMIN") throw new Error("FORBIDDEN");
+  if (!staff.roles.includes("FINANCE") && !staff.roles.includes("ADMIN")) throw new Error("FORBIDDEN");
 
   const payment = await prisma.offerPayment.findUnique({
     where: { id: paymentId },
@@ -66,7 +66,7 @@ export async function realiseOfferPaymentAction(paymentId: string) {
 
 export async function reconcileRealisedOfferAction(offerId: string) {
   const staff = await getCurrentStaff();
-  if (!staff || (staff.role !== "FINANCE" && staff.role !== "ADMIN")) throw new Error("FORBIDDEN");
+  if (!staff || (!staff.roles.includes("FINANCE") && !staff.roles.includes("ADMIN"))) throw new Error("FORBIDDEN");
   const offer = await prisma.offer.findUnique({ where: { id: offerId }, select: { id: true, projectId: true, workflowStage: true } });
   if (!offer) throw new Error("OFFER_NOT_FOUND");
   await requireProjectPermission(staff, offer.projectId, "payment:realise");
@@ -81,7 +81,7 @@ export async function reconcileRealisedOfferAction(offerId: string) {
 export async function markOfferPaymentBouncedAction(paymentId: string, formData: FormData) {
   const staff = await getCurrentStaff();
   if (!staff) throw new Error("UNAUTHENTICATED");
-  if (staff.role !== "FINANCE" && staff.role !== "ADMIN") throw new Error("FORBIDDEN");
+  if (!staff.roles.includes("FINANCE") && !staff.roles.includes("ADMIN")) throw new Error("FORBIDDEN");
   const noteValue = formData.get("reason");
   const reason = typeof noteValue === "string" ? noteValue.trim().slice(0, 500) : "";
 

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { prisma } from "@/src/lib/prisma";
 
@@ -36,7 +37,7 @@ function optionalDate(raw: string) {
   return value;
 }
 
-export async function saveAllotmentSettings(projectId: string, form: FormData) {
+async function saveAllotmentSettingsInternal(projectId: string, form: FormData) {
   const staff = await requireAdmin();
   const phase = text(form, "phase", 10);
   if (phase !== "EOI" && phase !== "DIRECT") throw new Error("INVALID_PHASE");
@@ -134,6 +135,16 @@ export async function saveAllotmentSettings(projectId: string, form: FormData) {
     });
   });
   revalidatePath("/admin/allotment");
+}
+
+export async function saveAllotmentSettings(projectId: string, form: FormData) {
+  try {
+    await saveAllotmentSettingsInternal(projectId, form);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "UNKNOWN_ERROR";
+    redirect(`/admin/allotment?projectId=${encodeURIComponent(projectId)}&settingsError=${encodeURIComponent(message)}`);
+  }
+  redirect(`/admin/allotment?projectId=${encodeURIComponent(projectId)}&settingsSaved=1`);
 }
 
 export async function saveProjectStaffAccess(projectId: string, form: FormData) {

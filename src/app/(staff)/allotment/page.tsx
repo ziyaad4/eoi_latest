@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
+import { getProjectAccessMap } from "@/src/lib/allotment/policy";
+import { prisma } from "@/src/lib/prisma";
 import { lookupAllotmentOffer } from "./actions";
 import styles from "./AllotmentEntry.module.css";
 
@@ -15,7 +17,20 @@ export default async function AllotmentEntryPage({
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "allotment:manage")) redirect("/dashboard");
+  const candidateProjects = await prisma.project.findMany({
+    where: { status: "ACTIVE" },
+    select: { id: true },
+  });
+  const projectIds = candidateProjects.map((project) => project.id);
+  const [managePermissionMap, accessMap] = await Promise.all([
+    getEffectivePermissionMap(staff.id, "allotment:manage", projectIds),
+    getProjectAccessMap(staff, projectIds),
+  ]);
+  const hasAllotmentAccess = projectIds.some(
+    (projectId) => managePermissionMap.get(projectId) === true &&
+      accessMap.get(projectId) === true,
+  );
+  if (!hasAllotmentAccess) redirect("/dashboard");
 
   const params = await searchParams;
 
@@ -25,7 +40,7 @@ export default async function AllotmentEntryPage({
         <span className={styles.eyebrow}>PROPERTY OPERATIONS / SALES MANAGER</span>
         <h1>Allotment Desk</h1>
         <p>Find an existing offer to begin the unit selection and booking process.</p>
-        <p><a href="/allotment/schedule">Manage physical and video-call allotment sessions →</a></p>
+        <p style={{ marginTop: 18 }}><a href="/allotment/schedule" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "11px 16px", borderRadius: 10, background: "#0f5b5c", color: "#ffffff", fontWeight: 700, textDecoration: "none" }}> <span aria-hidden="true">◷</span> Schedule EOI / allotment appointments <span aria-hidden="true">→</span></a></p>
       </div>
 
       <section className={styles.card} aria-labelledby="allotment-entry-title">

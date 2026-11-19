@@ -17,7 +17,7 @@ export default async function AdminPage() {
     redirect("/");
   }
 
-  if (!can(currentStaff.role, "staff:manage")) {
+  if (!can(currentStaff.roles, "staff:manage")) {
     notFound();
   }
 

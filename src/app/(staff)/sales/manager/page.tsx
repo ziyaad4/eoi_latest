@@ -4,7 +4,7 @@ import { connection } from "next/server";
 
 import { ApprovalRequestStatus, EOIStatus, EnquiryStatus, StaffRole } from "../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../lib/current-staff";
-import { can } from "../../../../lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 
 export const instant = false;
@@ -13,15 +13,44 @@ export default async function SalesManagerDashboardPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (staff.role !== StaffRole.SALES_MANAGER || !can(staff.role, "enquiry:read:team")) notFound();
+  if (!staff.roles.includes(StaffRole.SALES_MANAGER)) notFound();
 
-  const [totalEnquiries, openEnquiries, totalEois, paymentPendingEois, pendingApprovals] = await Promise.all([
-    prisma.enquiry.count(),
-    prisma.enquiry.count({ where: { status: { not: EnquiryStatus.CLOSED } } }),
-    prisma.eOI.count({ where: { status: { not: EOIStatus.CANCELLED } } }),
-    prisma.eOI.count({ where: { status: EOIStatus.PAYMENT_PENDING } }),
-    prisma.approvalRequest.count({ where: { status: ApprovalRequestStatus.PENDING } }),
+  const [allEnquiries, allEois, pendingApprovals] = await Promise.all([
+    prisma.enquiry.findMany({
+      select: { projectId: true, status: true },
+    }),
+    prisma.eOI.findMany({
+      where: { status: { not: EOIStatus.CANCELLED } },
+      select: { projectId: true, status: true },
+    }),
+    prisma.approvalRequest.count({
+      where: { status: ApprovalRequestStatus.PENDING },
+    }),
   ]);
+
+  const projectIds = [...new Set([
+    ...allEnquiries.map((enquiry) => enquiry.projectId),
+    ...allEois.map((eoi) => eoi.projectId),
+  ])];
+  const [enquiryReadMap, eoiReadMap] = await Promise.all([
+    getEffectivePermissionMap(staff.id, "enquiry:read:team", projectIds),
+    getEffectivePermissionMap(staff.id, "eoi:read:team", projectIds),
+  ]);
+
+  const visibleEnquiries = allEnquiries.filter(
+    (enquiry) => enquiryReadMap.get(enquiry.projectId) === true,
+  );
+  const visibleEois = allEois.filter(
+    (eoi) => eoiReadMap.get(eoi.projectId) === true,
+  );
+  const totalEnquiries = visibleEnquiries.length;
+  const openEnquiries = visibleEnquiries.filter(
+    (item) => item.status !== EnquiryStatus.CLOSED,
+  ).length;
+  const totalEois = visibleEois.length;
+  const paymentPendingEois = visibleEois.filter(
+    (item) => item.status === EOIStatus.PAYMENT_PENDING,
+  ).length;
 
   const cards = [
     { label: "Open enquiries", value: openEnquiries, detail: `${totalEnquiries} total enquiries`, href: "/sales/manager/enquiries" },

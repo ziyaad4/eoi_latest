@@ -35,7 +35,7 @@ export default async function PropertyManagementPage({
 
   if (!currentStaff) redirect("/");
 
-  if (!can(currentStaff.role, "inventory:manage")) {
+  if (!can(currentStaff.roles, "inventory:manage")) {
     notFound();
   }
 

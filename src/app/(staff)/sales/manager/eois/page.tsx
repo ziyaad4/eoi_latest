@@ -4,7 +4,7 @@ import { connection } from "next/server";
 
 import { EOIStatus, StaffRole } from "../../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../../lib/current-staff";
-import { can } from "../../../../../lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../lib/prisma";
 
 export const instant = false;
@@ -13,13 +13,14 @@ export default async function TeamEoisPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (staff.role !== StaffRole.SALES_MANAGER || !can(staff.role, "eoi:read:team")) notFound();
+  if (!staff.roles.includes(StaffRole.SALES_MANAGER)) notFound();
 
-  const eois = await prisma.eOI.findMany({
+  const allEois = await prisma.eOI.findMany({
     where: { status: { not: EOIStatus.CANCELLED } },
     orderBy: { createdAt: "desc" },
     select: {
       id: true,
+      projectId: true,
       eoiNumber: true,
       amount: true,
       status: true,
@@ -31,6 +32,14 @@ export default async function TeamEoisPage() {
       enquiryId: true,
     },
   });
+
+  const projectIds = [...new Set(allEois.map((eoi) => eoi.projectId))];
+  const teamReadMap = await getEffectivePermissionMap(
+    staff.id,
+    "eoi:read:team",
+    projectIds,
+  );
+  const eois = allEois.filter((eoi) => teamReadMap.get(eoi.projectId) === true);
 
   return (
     <main className="sales-dashboard manager-dashboard">

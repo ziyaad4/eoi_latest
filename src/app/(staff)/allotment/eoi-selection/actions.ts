@@ -4,6 +4,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { can } from "@/src/lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
+import { hasProjectAccess } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 
 const ORDER_DRAFT = "SITE_HEAD_ALLOTMENT_ORDER_DRAFT_SAVED";
@@ -11,14 +13,19 @@ const ORDER_PUBLISHED = "SITE_HEAD_ALLOTMENT_ORDER_PUBLISHED";
 
 async function requireSiteHeadProject(projectId: string) {
   const staff = await getCurrentStaff();
-  if (!staff || staff.role !== "SITE_HEAD" || !can(staff.role, "allotment:read")) {
+  if (!staff || !staff.roles.includes("SITE_HEAD")) {
     throw new Error("FORBIDDEN");
   }
-  const access = await prisma.projectStaffAccess.findUnique({
-    where: { projectId_staffId: { projectId, staffId: staff.id } },
-    select: { id: true },
-  });
-  if (!access) throw new Error("PROJECT_ACCESS_REQUIRED");
+  const [hasReadPermission, hasAccess] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "allotment:read",
+      projectId,
+    }),
+    hasProjectAccess(staff, projectId),
+  ]);
+  if (!hasReadPermission) throw new Error("FORBIDDEN");
+  if (!hasAccess) throw new Error("PROJECT_ACCESS_REQUIRED");
   return staff;
 }
 
@@ -174,7 +181,7 @@ export async function publishAllotmentOrder(form: FormData) {
 
 export async function confirmManualKycReview(form: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || !["SITE_HEAD", "RSH", "ADMIN"].includes(staff.role) || !can(staff.role, "kyc:manual:review")) {
+  if (!staff || !staff.roles.some((role) => ["SITE_HEAD", "RSH", "ADMIN"].includes(role)) || !can(staff.roles, "kyc:manual:review")) {
     throw new Error("FORBIDDEN");
   }
 
@@ -192,12 +199,8 @@ export async function confirmManualKycReview(form: FormData) {
   });
   if (!eoi) throw new Error("EOI_NOT_FOUND");
 
-  if (staff.role !== "ADMIN") {
-    const access = await prisma.projectStaffAccess.findUnique({
-      where: { projectId_staffId: { projectId: eoi.projectId, staffId: staff.id } },
-      select: { id: true },
-    });
-    if (!access) throw new Error("PROJECT_ACCESS_REQUIRED");
+  if (staff.role !== "ADMIN" && !(await hasProjectAccess(staff, eoi.projectId))) {
+    throw new Error("PROJECT_ACCESS_REQUIRED");
   }
 
   const manualVerifications = eoi.kycCase?.verifications.filter((item) => item.provider.toLowerCase().includes("manual")) ?? [];

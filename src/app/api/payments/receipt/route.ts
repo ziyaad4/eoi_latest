@@ -16,6 +16,7 @@ export async function POST() {
         paymentLink: { endsWith: "/pay/" + session.token },
       },
       select: {
+        id: true,
         amountPaid: true,
         status: true,
         gatewayPaymentId: true,
@@ -49,6 +50,7 @@ export async function POST() {
       customerName: payment.eoi.customer.fullName,
       projectName: payment.eoi.project.name,
       eoiNumber: payment.eoi.eoiNumber,
+      receiptNumber: `RCPT-${payment.id.slice(-8).toUpperCase()}`,
       amountPaid: new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(payment.amountPaid)),
       paymentMethod: "Razorpay",
       paymentReference: payment.gatewayPaymentId,

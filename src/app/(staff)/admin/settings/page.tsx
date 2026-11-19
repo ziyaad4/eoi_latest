@@ -27,7 +27,7 @@ export default async function AdminSettingsPage({
     redirect("/");
   }
 
-  if (!can(staff.role, "settings:manage")) {
+  if (!can(staff.roles, "settings:manage")) {
     notFound();
   }
 

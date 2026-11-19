@@ -67,7 +67,7 @@ export async function createAllotmentScheduleAction(formData: FormData) {
 export async function createEoiAllotmentScheduleAction(formData: FormData) {
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (staff.role !== "SALES_MANAGER" && staff.role !== "ADMIN") throw new Error("FORBIDDEN");
+  if (!staff.roles.includes("SALES_MANAGER") && !staff.roles.includes("ADMIN")) throw new Error("FORBIDDEN");
   const projectId = String(formData.get("projectId") ?? "").trim();
   const venue = String(formData.get("venue") ?? "").trim();
   const timeSlot = String(formData.get("timeSlot") ?? "").trim();

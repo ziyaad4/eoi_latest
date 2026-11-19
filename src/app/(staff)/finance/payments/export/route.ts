@@ -14,7 +14,7 @@ export async function GET() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  if (!can(staff.role, "payment:realise")) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!can(staff.roles, "payment:realise")) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const payments = await prisma.payment.findMany({
     orderBy: { createdAt: "desc" },

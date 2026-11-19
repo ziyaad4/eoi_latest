@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { getCurrentStaff } from "../../../../lib/current-staff";
-import { can } from "../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 
 import {
@@ -31,7 +31,10 @@ export default async function LocationsPage({
     redirect("/");
   }
 
-  if (!can(staff.role, "locations:manage")) {
+  if (!(await hasEffectivePermission({
+    staffId: staff.id,
+    permission: "locations:manage",
+  }))) {
     notFound();
   }
 

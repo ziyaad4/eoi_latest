@@ -1,7 +1,8 @@
 "use server";
 
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
+import { hasProjectAccess } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 import { revalidatePath } from "next/cache";
 
@@ -15,23 +16,49 @@ export async function saveFlatSelection(
     return { success: false, message: "Please log in first." };
   }
 
-  if (
-    !can(staff.role, "inventory:hold") ||
-    !(
-      can(staff.role, "eoi:read:own") ||
-      can(staff.role, "eoi:read:team")
-    )
-  ) {
-    return {
-      success: false,
-      message: "You do not have permission to select flats.",
-    };
-  }
-
   if (!Array.isArray(unitIds) || unitIds.length > 20) {
     return {
       success: false,
       message: "Invalid selection. Select up to 20 flats.",
+    };
+  }
+
+  if (typeof eoiId !== "string" || !eoiId || eoiId.length > 191) {
+    return { success: false, message: "Invalid EOI." };
+  }
+
+  const targetEoi = await prisma.eOI.findUnique({
+    where: { id: eoiId },
+    select: { projectId: true, createdById: true },
+  });
+  if (!targetEoi) {
+    return { success: false, message: "EOI not found." };
+  }
+
+  const [canHold, canReadOwn, canReadTeam, hasAccess] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "inventory:hold",
+      projectId: targetEoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:own",
+      projectId: targetEoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:team",
+      projectId: targetEoi.projectId,
+    }),
+    hasProjectAccess(staff, targetEoi.projectId),
+  ]);
+
+  if (!canHold || !hasAccess ||
+      (!canReadTeam && !(canReadOwn && targetEoi.createdById === staff.id))) {
+    return {
+      success: false,
+      message: "You do not have permission to select flats for this EOI.",
     };
   }
 

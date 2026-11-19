@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { randomUUID } from "node:crypto";
 import { EOIStatus } from "../../../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../../../lib/current-staff";
-import { can } from "../../../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../../lib/prisma";
 import { getActiveEoiPrice } from "../../../../../../lib/eoi-pricing";
 import { validateEoiOptionalFields } from "../../../../../../lib/eoi-form-validation";
@@ -23,7 +23,7 @@ function paiseToRupeesDecimal(paise: bigint): string {
 export async function submitSalesEoi(enquiryId: string, formData: FormData) {
   const staff = await getCurrentStaff();
 
-  if (!staff || !can(staff.role, "eoi:create")) {
+  if (!staff) {
     redirect("/");
   }
 
@@ -38,6 +38,34 @@ export async function submitSalesEoi(enquiryId: string, formData: FormData) {
   }
 
   const { alternateEmail, alternateMobile, unitTypeId } = fields;
+
+  const targetEnquiry = await prisma.enquiry.findUnique({
+    where: { id: enquiryId },
+    select: { projectId: true, assignedStaffId: true },
+  });
+  if (!targetEnquiry) redirect(`/sales/enquiries/${enquiryId}/eoi?error=not-eligible`);
+
+  const [canCreateEoi, canReadTeam, canReadOwn] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:create",
+      projectId: targetEnquiry.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "enquiry:read:team",
+      projectId: targetEnquiry.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "enquiry:read:own",
+      projectId: targetEnquiry.projectId,
+    }),
+  ]);
+  if (!canCreateEoi ||
+      (!canReadTeam && !(canReadOwn && targetEnquiry.assignedStaffId === staff.id))) {
+    redirect(`/sales/enquiries/${enquiryId}/eoi?error=not-eligible`);
+  }
 
   const result = await prisma.$transaction(async (tx) => {
     await tx.$queryRawUnsafe(
@@ -78,8 +106,8 @@ export async function submitSalesEoi(enquiryId: string, formData: FormData) {
     }
 
     if (
-      !can(staff.role, "enquiry:read:team") &&
-      enquiry.assignedStaffId !== staff.id
+      enquiry.project.id !== targetEnquiry.projectId ||
+      enquiry.assignedStaffId !== targetEnquiry.assignedStaffId
     ) {
       return { error: "NOT_ELIGIBLE" as const };
     }

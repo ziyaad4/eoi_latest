@@ -13,6 +13,7 @@ import {
 } from "../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { can } from "../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 
 const payableStatuses = new Set<EOIStatus>([
@@ -21,22 +22,35 @@ const payableStatuses = new Set<EOIStatus>([
   EOIStatus.PAYMENT_PENDING,
 ]);
 
-function staffCanAccessEoi(
-  staff: { id: string; role: StaffRole },
-  eoi: { createdById: string },
+async function staffCanAccessEoi(
+  staff: { id: string; role: StaffRole; roles: StaffRole[] },
+  eoi: { createdById: string; projectId: string },
 ) {
+  const [canReadTeam, canReadOwn] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:team",
+      projectId: eoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:own",
+      projectId: eoi.projectId,
+    }),
+  ]);
+
   return (
-    can(staff.role, "eoi:read:team") ||
-    can(staff.role, "payment:realise") ||
-    eoi.createdById === staff.id
+    canReadTeam ||
+    can(staff.roles, "payment:realise") ||
+    (canReadOwn && eoi.createdById === staff.id)
   );
 }
 
 export async function generatePaymentLink(formData: FormData) {
   const staff = await getCurrentStaff();
 
-  if (!staff || !can(staff.role, "payment:record")) {
-    throw new Error("You do not have permission to generate payment links.");
+  if (!staff) {
+    throw new Error("You must be signed in to generate payment links.");
   }
 
   const eoiId = formData.get("eoiId");
@@ -49,6 +63,7 @@ export async function generatePaymentLink(formData: FormData) {
     where: { id: eoiId.trim() },
     select: {
       id: true,
+      projectId: true,
       createdById: true,
       status: true,
       amount: true,
@@ -63,7 +78,23 @@ export async function generatePaymentLink(formData: FormData) {
     },
   });
 
-  if (!eoi || !staffCanAccessEoi(staff, eoi)) {
+  if (!eoi) {
+    redirect("/sales/payments?error=eoi-not-found");
+  }
+
+  const [canRecordPayment, canAccessEoi] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "payment:record",
+      projectId: eoi.projectId,
+    }),
+    staffCanAccessEoi(staff, eoi),
+  ]);
+
+  if (!canRecordPayment) {
+    throw new Error("You do not have permission to record or generate payments.");
+  }
+  if (!canAccessEoi) {
     redirect("/sales/payments?error=eoi-not-found");
   }
 
@@ -199,8 +230,8 @@ export async function generatePaymentLink(formData: FormData) {
 export async function recordOfflinePayment(formData: FormData) {
   const staff = await getCurrentStaff();
 
-  if (!staff || !can(staff.role, "payment:record")) {
-    throw new Error("You do not have permission to record payments.");
+  if (!staff) {
+    throw new Error("You must be signed in to record payments.");
   }
 
   const eoiId = formData.get("eoiId");
@@ -233,6 +264,7 @@ export async function recordOfflinePayment(formData: FormData) {
     where: { id: eoiId },
     select: {
       id: true,
+      projectId: true,
       createdById: true,
       status: true,
       amount: true,
@@ -243,7 +275,23 @@ export async function recordOfflinePayment(formData: FormData) {
     },
   });
 
-  if (!eoi || !staffCanAccessEoi(staff, eoi)) {
+  if (!eoi) {
+    redirect("/sales/payments?error=eoi-not-found");
+  }
+
+  const [canRecordPayment, canAccessEoi] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "payment:record",
+      projectId: eoi.projectId,
+    }),
+    staffCanAccessEoi(staff, eoi),
+  ]);
+
+  if (!canRecordPayment) {
+    throw new Error("You do not have permission to record or generate payments.");
+  }
+  if (!canAccessEoi) {
     redirect("/sales/payments?error=eoi-not-found");
   }
 

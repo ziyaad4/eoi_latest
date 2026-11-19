@@ -12,7 +12,7 @@ const amountPattern = /^\d{1,10}(?:\.\d{1,2})?$/;
 export async function updateProjectEoiAmount(formData: FormData) {
   const staff = await getCurrentStaff();
 
-  if (!staff || !can(staff.role, "settings:manage")) {
+  if (!staff || !can(staff.roles, "settings:manage")) {
     throw new Error("You do not have permission to manage settings.");
   }
 
@@ -54,7 +54,7 @@ export async function updateProjectEoiAmount(formData: FormData) {
 
 export async function updateAllotmentReminderCadence(formData: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || !can(staff.role, "settings:manage")) throw new Error("You do not have permission to manage settings.");
+  if (!staff || !can(staff.roles, "settings:manage")) throw new Error("You do not have permission to manage settings.");
   const projectId = String(formData.get("projectId") ?? "").trim();
   const days7 = Number(formData.get("days7"));
   const days3 = Number(formData.get("days3"));
@@ -81,7 +81,7 @@ export async function updateAllotmentReminderCadence(formData: FormData) {
 export async function updateUnitTypeEoiAmount(formData: FormData) {
   const staff = await getCurrentStaff();
 
-  if (!staff || !can(staff.role, "settings:manage")) {
+  if (!staff || !can(staff.roles, "settings:manage")) {
     throw new Error("You do not have permission to manage EOI pricing.");
   }
 

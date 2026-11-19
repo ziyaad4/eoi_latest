@@ -10,9 +10,15 @@ export async function POST(request: Request) {
   const now = new Date();
   await prisma.allotmentInvitation.updateMany({ where: { status: "SENDING", updatedAt: { lt: new Date(now.getTime() - 15 * 60_000) } }, data: { status: "FAILED", lastError: "Delivery worker lease expired; safe to retry." } });
   const retryAfter = new Date(now.getTime() - 5 * 60_000);
+  // Optional single-record targeting supports safe, authenticated delivery tests.
+  const invitationId = new URL(request.url).searchParams.get("invitationId");
   const due = await prisma.allotmentInvitation.findMany({
     where: {
-      OR: [{ status: "READY" }, { status: "FAILED", updatedAt: { lt: retryAfter } }],
+      ...(invitationId ? { id: invitationId } : {}),
+      OR: [
+        { status: { in: ["PENDING", "READY"] } },
+        { status: "FAILED", updatedAt: { lt: retryAfter } },
+      ],
       scheduledAt: { lte: now },
       participant: { schedule: { status: "SCHEDULED", allotmentDate: { gt: now } } },
     },
@@ -20,7 +26,7 @@ export async function POST(request: Request) {
   });
   let sent = 0; let failed = 0;
   for (const item of due) {
-    const claim = await prisma.allotmentInvitation.updateMany({ where: { id: item.id, status: { in: ["READY", "FAILED"] } }, data: { status: "SENDING", lastError: null } });
+    const claim = await prisma.allotmentInvitation.updateMany({ where: { id: item.id, status: { in: ["PENDING", "READY", "FAILED"] } }, data: { status: "SENDING", lastError: null } });
     if (claim.count !== 1) continue;
     try {
       const invitation = await prisma.allotmentInvitation.findUnique({ where: { id: item.id }, select: { participant: { select: {

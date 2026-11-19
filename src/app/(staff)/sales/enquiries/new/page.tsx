@@ -7,7 +7,7 @@ export default async function NewEnquiryPage() {
 
   if (!staff) redirect("/login");
 
-  if (can(staff.role, "customer:tag")) {
+  if (can(staff.roles, "customer:tag")) {
     redirect("/gre/tagging");
   }
 

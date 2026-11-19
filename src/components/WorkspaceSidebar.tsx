@@ -26,10 +26,15 @@ const navigation: Record<StaffRole, Group[]> = {
       { label: "Inventory", href: "/admin/inventory", icon: "grid" },
       { label: "Business settings", href: "/admin/settings", icon: "settings" },
       { label: "Allotment configuration", href: "/admin/allotment", icon: "settings" },
+      { label: "Allotment scheduling", href: "/allotment/schedule", icon: "clock" },
+      { label: "Allotment-day operations", href: "/allotment/operations", icon: "check" },
       { label: "KYC manual review", href: "/admin/allotment/kyc", icon: "check" },
       { label: "Customer tagging", href: "/gre/tagging", icon: "plus" },
     ]},
-    { label: "People", items: [{ label: "Staff & access", href: "/admin/staff", icon: "users" }] },
+    { label: "People", items: [
+      { label: "Staff & access", href: "/admin/staff", icon: "users" },
+      { label: "Access control", href: "/admin/access", icon: "settings" },
+    ] },
   ],
     GRE: [
     {
@@ -62,6 +67,8 @@ const navigation: Record<StaffRole, Group[]> = {
       { label: "Team enquiries", href: "/sales/manager/enquiries", icon: "document" },
       { label: "Team EOIs", href: "/sales/manager/eois", icon: "grid" },
       { label: "Allotment Desk", href: "/allotment", icon: "building" },
+      { label: "Allotment scheduling", href: "/allotment/schedule", icon: "clock" },
+      { label: "Allotment-day operations", href: "/allotment/operations", icon: "check" },
       { label: "Approvals queue", href: "/sales/manager/approvals", icon: "check" },
     ]},
     { label: "Sales pipeline", items: [
@@ -72,7 +79,7 @@ const navigation: Record<StaffRole, Group[]> = {
   ],
   SITE_HEAD: [
     { label: "Workspace", items: [{ label: "Overview", href: "/allotment/overview", icon: "home" }] },
-    { label: "Allotment", items: [{ label: "EOI allotment selection", href: "/allotment/eoi-selection", icon: "building" }] },
+    { label: "Allotment", items: [{ label: "EOI allotment selection", href: "/allotment/eoi-selection", icon: "building" }, { label: "Allotment-day operations", href: "/allotment/operations", icon: "check" }] },
     { label: "Approvals", items: [{ label: "Allotment approvals", href: "/approvals", icon: "check" }, { label: "KYC manual review", href: "/admin/allotment/kyc", icon: "check" }] },
   ],
   FINANCE: [
@@ -88,9 +95,29 @@ const navigation: Record<StaffRole, Group[]> = {
   ],
 };
 
-export default function WorkspaceSidebar({ role, fullName }: { role: StaffRole; fullName: string }) {
+export default function WorkspaceSidebar({ roles, fullName }: { roles: StaffRole[]; fullName: string }) {
   const pathname = usePathname();
-  const groups = navigation[role];
+  const mergedGroups = new Map<string, Item[]>();
+  for (const assignedRole of roles) {
+    for (const group of navigation[assignedRole]) {
+      const current = mergedGroups.get(group.label) ?? [];
+      for (const item of group.items) {
+  // Show only the primary role's Overview.
+  if (
+    item.label === "Overview" &&
+    current.some((existing) => existing.label === "Overview")
+  ) {
+    continue;
+  }
+
+  if (!current.some((existing) => existing.href === item.href)) {
+    current.push(item);
+  }
+}
+      mergedGroups.set(group.label, current);
+    }
+  }
+  const groups: Group[] = [...mergedGroups.entries()].map(([label, items]) => ({ label, items }));
 
   return (
     <aside className="workspace-sidebar">
@@ -125,7 +152,7 @@ export default function WorkspaceSidebar({ role, fullName }: { role: StaffRole; 
         <div className="workspace-user-avatar" aria-hidden="true">{fullName.trim().slice(0, 1).toUpperCase()}</div>
         <div className="workspace-user-copy">
           <strong>{fullName}</strong>
-          <span>{roleLabels[role]}</span>
+          <span>{roles.map((assignedRole) => roleLabels[assignedRole]).join(" · ")}</span>
         </div>
       </div>
     </aside>

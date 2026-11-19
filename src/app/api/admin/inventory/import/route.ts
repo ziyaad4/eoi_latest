@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { parse } from "csv-parse/sync";
 import { UnitStatus } from "@/src/generated/prisma/client";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
+import { getProjectAccessMap } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 
 const REQUIRED_HEADERS = [
@@ -28,10 +29,10 @@ function isValidPrice(value: string): boolean {
 export async function POST(request: Request) {
   const currentStaff = await getCurrentStaff();
 
-  if (!currentStaff || !can(currentStaff.role, "inventory:manage")) {
+  if (!currentStaff) {
     return NextResponse.json(
-      { error: "You do not have permission to import inventory." },
-      { status: 403 }
+      { error: "Unauthorized." },
+      { status: 401 }
     );
   }
 
@@ -125,6 +126,21 @@ export async function POST(request: Request) {
   });
 
   const projectMap = new Map(projects.map((project) => [project.code, project.id]));
+
+  const projectIds = projects.map((project) => project.id);
+  const [permissionMap, projectAccessMap] = await Promise.all([
+    getEffectivePermissionMap(currentStaff.id, "inventory:manage", projectIds),
+    getProjectAccessMap(currentStaff, projectIds, true),
+  ]);
+
+  if (projectIds.some((projectId) =>
+    permissionMap.get(projectId) !== true || projectAccessMap.get(projectId) !== true
+  )) {
+    return NextResponse.json(
+      { error: "You do not have inventory management access to every project in this CSV." },
+      { status: 403 }
+    );
+  }
 
   const towerCodes = [
     ...new Set(records.map((row) => row.towerCode?.trim().toUpperCase()).filter(Boolean)),

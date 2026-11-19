@@ -16,7 +16,7 @@ export async function GET(request: Request) {
     );
   }
 
-  if (!can(staff.role, "customer:tag")) {
+  if (!can(staff.roles, "customer:tag")) {
     return NextResponse.json(
       { error: "Forbidden." },
       { status: 403 },

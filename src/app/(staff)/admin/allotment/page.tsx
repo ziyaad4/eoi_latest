@@ -28,7 +28,7 @@ function rupees(paise: bigint | null) {
 export default async function AdminAllotmentSettingsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ projectId?: string }>;
+  searchParams: Promise<{ projectId?: string; settingsError?: string; settingsSaved?: string }>;
 }) {
   await connection();
   const staff = await getCurrentStaff();
@@ -89,6 +89,8 @@ export default async function AdminAllotmentSettingsPage({
         </form>
       </header>
 
+      {params.settingsError && <div role="alert" style={{ marginBottom: 16, padding: 12, border: "1px solid #c66", borderRadius: 8, color: "#9b2525", background: "#fff5f5" }}>Settings were not saved: {params.settingsError.replaceAll("_", " ")}</div>}
+      {params.settingsSaved === "1" && <div role="status" style={{ marginBottom: 16, padding: 12, border: "1px solid #39845a", borderRadius: 8, color: "#176b3a", background: "#f1fbf4" }}>Project settings saved successfully.</div>}
       <section className={styles.section}>
         <div className={styles.sectionHeading}><h2>Allotment phase and thresholds</h2><p>All amounts are calculated and stored in integer paise.</p></div>
         <form action={settingsAction} className={styles.formGrid}>

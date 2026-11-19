@@ -14,7 +14,7 @@ export default async function GREDashboard() {
     redirect("/login");
   }
 
-  if (staff.role !== "GRE") {
+  if (!staff.roles.includes("GRE")) {
     notFound();
   }
 

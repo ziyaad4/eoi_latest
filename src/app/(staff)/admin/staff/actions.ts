@@ -19,7 +19,7 @@ function isUniqueConstraintError(error: unknown) {
 export async function createStaff(formData: FormData) {
   const currentStaff = await getCurrentStaff();
 
-  if (!currentStaff || !can(currentStaff.role, "staff:manage")) {
+  if (!currentStaff || !can(currentStaff.roles, "staff:manage")) {
     throw new Error("You do not have permission to add staff.");
   }
 
@@ -87,7 +87,7 @@ export async function createStaff(formData: FormData) {
 async function requireStaffManagement() {
   const currentStaff = await getCurrentStaff();
 
-  if (!currentStaff || !can(currentStaff.role, "staff:manage")) {
+  if (!currentStaff || !can(currentStaff.roles, "staff:manage")) {
     throw new Error("You do not have permission to manage staff.");
   }
 

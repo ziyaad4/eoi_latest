@@ -1,7 +1,8 @@
 
 import { NextResponse } from "next/server";
 import { getCurrentStaff } from "../../../../../lib/current-staff";
-import { can } from "../../../../../lib/permissions";
+import { hasEffectivePermission } from "../../../../../lib/authorization/effective-permissions";
+import { hasProjectAccess } from "../../../../../lib/allotment/policy";
 import { getInventoryAvailability } from "../../../../../lib/inventory-availability";
 
 type RouteContext = {
@@ -21,14 +22,22 @@ export async function GET(
     );
   }
 
-  if (!can(staff.role, "inventory:manage")) {
+  const { projectId } = await params;
+  const [allowedPermission, allowedProject] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "inventory:manage",
+      projectId,
+    }),
+    hasProjectAccess(staff, projectId, true),
+  ]);
+
+  if (!allowedPermission || !allowedProject) {
     return NextResponse.json(
       { error: "You do not have permission to view this inventory." },
       { status: 403 },
     );
   }
-
-  const { projectId } = await params;
 
   try {
     const inventory = await getInventoryAvailability(projectId);

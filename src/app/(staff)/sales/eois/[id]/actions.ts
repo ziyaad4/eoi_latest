@@ -3,13 +3,13 @@
 import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { getCurrentStaff } from "../../../../../lib/current-staff";
-import { can } from "../../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../lib/prisma";
 
 export async function generateCustomerEoiLink(formData: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || (!can(staff.role, "eoi:read:own") && !can(staff.role, "eoi:read:team"))) {
-    throw new Error("You do not have permission to generate customer EOI links.");
+  if (!staff) {
+    throw new Error("You must be signed in to generate customer EOI links.");
   }
   const eoiId = formData.get("eoiId");
   if (typeof eoiId !== "string" || !eoiId.trim()) redirect("/sales/eois?error=invalid-eoi");
@@ -18,13 +18,30 @@ export async function generateCustomerEoiLink(formData: FormData) {
     where: { id: eoiId.trim() },
     select: {
       id: true,
+      projectId: true,
       createdById: true,
       customerFormToken: true,
       status: true,
       payment: { select: { status: true } },
     },
   });
-  if (!eoi || (!can(staff.role, "eoi:read:team") && eoi.createdById !== staff.id)) {
+  if (!eoi) {
+    redirect("/sales/eois?error=eoi-not-found");
+  }
+
+  const [canReadTeam, canReadOwn] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:team",
+      projectId: eoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:own",
+      projectId: eoi.projectId,
+    }),
+  ]);
+  if (!canReadTeam && !(canReadOwn && eoi.createdById === staff.id)) {
     redirect("/sales/eois?error=eoi-not-found");
   }
   if (eoi.status === "CANCELLED") redirect(`/sales/eois/${eoi.id}?error=eoi-cancelled`);

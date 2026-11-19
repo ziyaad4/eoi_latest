@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
+import { getAccessibleProjectIds, getProjectAccessMap } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 
 export const instant = false;
@@ -10,13 +11,21 @@ export default async function SiteHeadOverviewPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (staff.role !== "SITE_HEAD" || !can(staff.role, "allotment:read")) redirect("/dashboard");
+  if (!staff.roles.includes("SITE_HEAD")) redirect("/dashboard");
 
-  const access = await prisma.projectStaffAccess.findMany({
-    where: { staffId: staff.id },
-    select: { projectId: true },
-  });
-  const projectIds = access.map((item) => item.projectId);
+  const accessibleIds = await getAccessibleProjectIds(staff);
+  const candidateProjectIds = accessibleIds ?? (await prisma.project.findMany({
+    where: { status: "ACTIVE" },
+    select: { id: true },
+  })).map((project) => project.id);
+
+  const [readMap, accessMap] = await Promise.all([
+    getEffectivePermissionMap(staff.id, "allotment:read", candidateProjectIds),
+    getProjectAccessMap(staff, candidateProjectIds),
+  ]);
+  const projectIds = candidateProjectIds.filter(
+    (projectId) => readMap.get(projectId) === true && accessMap.get(projectId) === true,
+  );
 
   const [projects, totalEois, pendingAllotment] = projectIds.length
     ? await Promise.all([

@@ -293,6 +293,14 @@ export const KycVerificationStatus = {
 export type KycVerificationStatus = (typeof KycVerificationStatus)[keyof typeof KycVerificationStatus]
 
 
+export const PermissionOverrideEffect = {
+  GRANT: 'GRANT',
+  DENY: 'DENY'
+} as const
+
+export type PermissionOverrideEffect = (typeof PermissionOverrideEffect)[keyof typeof PermissionOverrideEffect]
+
+
 export const AllotmentPhase = {
   EOI: 'EOI',
   DIRECT: 'DIRECT'

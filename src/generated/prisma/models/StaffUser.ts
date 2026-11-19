@@ -244,6 +244,8 @@ export type StaffUserWhereInput = {
   attendingEnquiries?: Prisma.EnquiryListRelationFilter
   taggedEnquiries?: Prisma.EnquiryListRelationFilter
   projectAccess?: Prisma.ProjectStaffAccessListRelationFilter
+  permissionOverrides?: Prisma.StaffPermissionOverrideListRelationFilter
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideListRelationFilter
   updatedProjectSettings?: Prisma.ProjectSettingsListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   createdCostSheets?: Prisma.CostSheetListRelationFilter
@@ -256,6 +258,11 @@ export type StaffUserWhereInput = {
   approvedEoiAmounts?: Prisma.EoiAmountListRelationFilter
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestListRelationFilter
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalListRelationFilter
+  globalProjectAccess?: Prisma.XOR<Prisma.StaffGlobalProjectAccessNullableScalarRelationFilter, Prisma.StaffGlobalProjectAccessWhereInput> | null
+  additionalRoles?: Prisma.StaffRoleAssignmentListRelationFilter
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentListRelationFilter
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessListRelationFilter
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessListRelationFilter
 }
 
 export type StaffUserOrderByWithRelationInput = {
@@ -284,6 +291,8 @@ export type StaffUserOrderByWithRelationInput = {
   attendingEnquiries?: Prisma.EnquiryOrderByRelationAggregateInput
   taggedEnquiries?: Prisma.EnquiryOrderByRelationAggregateInput
   projectAccess?: Prisma.ProjectStaffAccessOrderByRelationAggregateInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideOrderByRelationAggregateInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideOrderByRelationAggregateInput
   updatedProjectSettings?: Prisma.ProjectSettingsOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   createdCostSheets?: Prisma.CostSheetOrderByRelationAggregateInput
@@ -296,6 +305,11 @@ export type StaffUserOrderByWithRelationInput = {
   approvedEoiAmounts?: Prisma.EoiAmountOrderByRelationAggregateInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestOrderByRelationAggregateInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalOrderByRelationAggregateInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessOrderByWithRelationInput
+  additionalRoles?: Prisma.StaffRoleAssignmentOrderByRelationAggregateInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentOrderByRelationAggregateInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessOrderByRelationAggregateInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessOrderByRelationAggregateInput
   _relevance?: Prisma.StaffUserOrderByRelevanceInput
 }
 
@@ -328,6 +342,8 @@ export type StaffUserWhereUniqueInput = Prisma.AtLeast<{
   attendingEnquiries?: Prisma.EnquiryListRelationFilter
   taggedEnquiries?: Prisma.EnquiryListRelationFilter
   projectAccess?: Prisma.ProjectStaffAccessListRelationFilter
+  permissionOverrides?: Prisma.StaffPermissionOverrideListRelationFilter
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideListRelationFilter
   updatedProjectSettings?: Prisma.ProjectSettingsListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   createdCostSheets?: Prisma.CostSheetListRelationFilter
@@ -340,6 +356,11 @@ export type StaffUserWhereUniqueInput = Prisma.AtLeast<{
   approvedEoiAmounts?: Prisma.EoiAmountListRelationFilter
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestListRelationFilter
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalListRelationFilter
+  globalProjectAccess?: Prisma.XOR<Prisma.StaffGlobalProjectAccessNullableScalarRelationFilter, Prisma.StaffGlobalProjectAccessWhereInput> | null
+  additionalRoles?: Prisma.StaffRoleAssignmentListRelationFilter
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentListRelationFilter
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessListRelationFilter
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessListRelationFilter
 }, "id" | "authEmail" | "phoneNumber">
 
 export type StaffUserOrderByWithAggregationInput = {
@@ -402,6 +423,8 @@ export type StaffUserCreateInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -414,6 +437,11 @@ export type StaffUserCreateInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateInput = {
@@ -442,6 +470,8 @@ export type StaffUserUncheckedCreateInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -454,6 +484,11 @@ export type StaffUserUncheckedCreateInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUpdateInput = {
@@ -482,6 +517,8 @@ export type StaffUserUpdateInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -494,6 +531,11 @@ export type StaffUserUpdateInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateInput = {
@@ -522,6 +564,8 @@ export type StaffUserUncheckedUpdateInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -534,6 +578,11 @@ export type StaffUserUncheckedUpdateInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateManyInput = {
@@ -870,6 +919,106 @@ export type StaffUserUpdateOneRequiredWithoutProjectAccessNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutProjectAccessInput, Prisma.StaffUserUpdateWithoutProjectAccessInput>, Prisma.StaffUserUncheckedUpdateWithoutProjectAccessInput>
 }
 
+export type StaffUserCreateNestedOneWithoutPermissionOverridesInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutPermissionOverridesInput, Prisma.StaffUserUncheckedCreateWithoutPermissionOverridesInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutPermissionOverridesInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+}
+
+export type StaffUserCreateNestedOneWithoutCreatedPermissionOverridesInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutCreatedPermissionOverridesInput, Prisma.StaffUserUncheckedCreateWithoutCreatedPermissionOverridesInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutCreatedPermissionOverridesInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+}
+
+export type StaffUserUpdateOneRequiredWithoutPermissionOverridesNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutPermissionOverridesInput, Prisma.StaffUserUncheckedCreateWithoutPermissionOverridesInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutPermissionOverridesInput
+  upsert?: Prisma.StaffUserUpsertWithoutPermissionOverridesInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutPermissionOverridesInput, Prisma.StaffUserUpdateWithoutPermissionOverridesInput>, Prisma.StaffUserUncheckedUpdateWithoutPermissionOverridesInput>
+}
+
+export type StaffUserUpdateOneRequiredWithoutCreatedPermissionOverridesNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutCreatedPermissionOverridesInput, Prisma.StaffUserUncheckedCreateWithoutCreatedPermissionOverridesInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutCreatedPermissionOverridesInput
+  upsert?: Prisma.StaffUserUpsertWithoutCreatedPermissionOverridesInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutCreatedPermissionOverridesInput, Prisma.StaffUserUpdateWithoutCreatedPermissionOverridesInput>, Prisma.StaffUserUncheckedUpdateWithoutCreatedPermissionOverridesInput>
+}
+
+export type StaffUserCreateNestedOneWithoutAdditionalRolesInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutAdditionalRolesInput, Prisma.StaffUserUncheckedCreateWithoutAdditionalRolesInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutAdditionalRolesInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+}
+
+export type StaffUserCreateNestedOneWithoutGrantedRoleAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutGrantedRoleAssignmentsInput, Prisma.StaffUserUncheckedCreateWithoutGrantedRoleAssignmentsInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutGrantedRoleAssignmentsInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+}
+
+export type StaffUserUpdateOneRequiredWithoutAdditionalRolesNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutAdditionalRolesInput, Prisma.StaffUserUncheckedCreateWithoutAdditionalRolesInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutAdditionalRolesInput
+  upsert?: Prisma.StaffUserUpsertWithoutAdditionalRolesInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutAdditionalRolesInput, Prisma.StaffUserUpdateWithoutAdditionalRolesInput>, Prisma.StaffUserUncheckedUpdateWithoutAdditionalRolesInput>
+}
+
+export type StaffUserUpdateOneRequiredWithoutGrantedRoleAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutGrantedRoleAssignmentsInput, Prisma.StaffUserUncheckedCreateWithoutGrantedRoleAssignmentsInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutGrantedRoleAssignmentsInput
+  upsert?: Prisma.StaffUserUpsertWithoutGrantedRoleAssignmentsInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutGrantedRoleAssignmentsInput, Prisma.StaffUserUpdateWithoutGrantedRoleAssignmentsInput>, Prisma.StaffUserUncheckedUpdateWithoutGrantedRoleAssignmentsInput>
+}
+
+export type StaffUserCreateNestedOneWithoutGlobalProjectAccessInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutGlobalProjectAccessInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutGlobalProjectAccessInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+}
+
+export type StaffUserCreateNestedOneWithoutCreatedGlobalProjectAccessInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutCreatedGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutCreatedGlobalProjectAccessInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutCreatedGlobalProjectAccessInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+}
+
+export type StaffUserCreateNestedOneWithoutRevokedGlobalProjectAccessInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutRevokedGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutRevokedGlobalProjectAccessInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutRevokedGlobalProjectAccessInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+}
+
+export type StaffUserUpdateOneRequiredWithoutGlobalProjectAccessNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutGlobalProjectAccessInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutGlobalProjectAccessInput
+  upsert?: Prisma.StaffUserUpsertWithoutGlobalProjectAccessInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutGlobalProjectAccessInput, Prisma.StaffUserUpdateWithoutGlobalProjectAccessInput>, Prisma.StaffUserUncheckedUpdateWithoutGlobalProjectAccessInput>
+}
+
+export type StaffUserUpdateOneRequiredWithoutCreatedGlobalProjectAccessNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutCreatedGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutCreatedGlobalProjectAccessInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutCreatedGlobalProjectAccessInput
+  upsert?: Prisma.StaffUserUpsertWithoutCreatedGlobalProjectAccessInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutCreatedGlobalProjectAccessInput, Prisma.StaffUserUpdateWithoutCreatedGlobalProjectAccessInput>, Prisma.StaffUserUncheckedUpdateWithoutCreatedGlobalProjectAccessInput>
+}
+
+export type StaffUserUpdateOneWithoutRevokedGlobalProjectAccessNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutRevokedGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutRevokedGlobalProjectAccessInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutRevokedGlobalProjectAccessInput
+  upsert?: Prisma.StaffUserUpsertWithoutRevokedGlobalProjectAccessInput
+  disconnect?: Prisma.StaffUserWhereInput | boolean
+  delete?: Prisma.StaffUserWhereInput | boolean
+  connect?: Prisma.StaffUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutRevokedGlobalProjectAccessInput, Prisma.StaffUserUpdateWithoutRevokedGlobalProjectAccessInput>, Prisma.StaffUserUncheckedUpdateWithoutRevokedGlobalProjectAccessInput>
+}
+
 export type StaffUserCreateNestedOneWithoutAuditLogsInput = {
   create?: Prisma.XOR<Prisma.StaffUserCreateWithoutAuditLogsInput, Prisma.StaffUserUncheckedCreateWithoutAuditLogsInput>
   connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutAuditLogsInput
@@ -1061,6 +1210,8 @@ export type StaffUserCreateWithoutSessionsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -1073,6 +1224,11 @@ export type StaffUserCreateWithoutSessionsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutSessionsInput = {
@@ -1100,6 +1256,8 @@ export type StaffUserUncheckedCreateWithoutSessionsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1112,6 +1270,11 @@ export type StaffUserUncheckedCreateWithoutSessionsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutSessionsInput = {
@@ -1155,6 +1318,8 @@ export type StaffUserUpdateWithoutSessionsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -1167,6 +1332,11 @@ export type StaffUserUpdateWithoutSessionsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutSessionsInput = {
@@ -1194,6 +1364,8 @@ export type StaffUserUncheckedUpdateWithoutSessionsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1206,6 +1378,11 @@ export type StaffUserUncheckedUpdateWithoutSessionsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutAccountsInput = {
@@ -1233,6 +1410,8 @@ export type StaffUserCreateWithoutAccountsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -1245,6 +1424,11 @@ export type StaffUserCreateWithoutAccountsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAccountsInput = {
@@ -1272,6 +1456,8 @@ export type StaffUserUncheckedCreateWithoutAccountsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1284,6 +1470,11 @@ export type StaffUserUncheckedCreateWithoutAccountsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAccountsInput = {
@@ -1327,6 +1518,8 @@ export type StaffUserUpdateWithoutAccountsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -1339,6 +1532,11 @@ export type StaffUserUpdateWithoutAccountsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAccountsInput = {
@@ -1366,6 +1564,8 @@ export type StaffUserUncheckedUpdateWithoutAccountsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1378,6 +1578,11 @@ export type StaffUserUncheckedUpdateWithoutAccountsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutAssignedEnquiriesInput = {
@@ -1405,6 +1610,8 @@ export type StaffUserCreateWithoutAssignedEnquiriesInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -1417,6 +1624,11 @@ export type StaffUserCreateWithoutAssignedEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAssignedEnquiriesInput = {
@@ -1444,6 +1656,8 @@ export type StaffUserUncheckedCreateWithoutAssignedEnquiriesInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1456,6 +1670,11 @@ export type StaffUserUncheckedCreateWithoutAssignedEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAssignedEnquiriesInput = {
@@ -1488,6 +1707,8 @@ export type StaffUserCreateWithoutAttendingEnquiriesInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -1500,6 +1721,11 @@ export type StaffUserCreateWithoutAttendingEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAttendingEnquiriesInput = {
@@ -1527,6 +1753,8 @@ export type StaffUserUncheckedCreateWithoutAttendingEnquiriesInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1539,6 +1767,11 @@ export type StaffUserUncheckedCreateWithoutAttendingEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAttendingEnquiriesInput = {
@@ -1571,6 +1804,8 @@ export type StaffUserCreateWithoutTaggedEnquiriesInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -1583,6 +1818,11 @@ export type StaffUserCreateWithoutTaggedEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutTaggedEnquiriesInput = {
@@ -1610,6 +1850,8 @@ export type StaffUserUncheckedCreateWithoutTaggedEnquiriesInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1622,6 +1864,11 @@ export type StaffUserUncheckedCreateWithoutTaggedEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutTaggedEnquiriesInput = {
@@ -1665,6 +1912,8 @@ export type StaffUserUpdateWithoutAssignedEnquiriesInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -1677,6 +1926,11 @@ export type StaffUserUpdateWithoutAssignedEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAssignedEnquiriesInput = {
@@ -1704,6 +1958,8 @@ export type StaffUserUncheckedUpdateWithoutAssignedEnquiriesInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1716,6 +1972,11 @@ export type StaffUserUncheckedUpdateWithoutAssignedEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUpsertWithoutAttendingEnquiriesInput = {
@@ -1754,6 +2015,8 @@ export type StaffUserUpdateWithoutAttendingEnquiriesInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -1766,6 +2029,11 @@ export type StaffUserUpdateWithoutAttendingEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAttendingEnquiriesInput = {
@@ -1793,6 +2061,8 @@ export type StaffUserUncheckedUpdateWithoutAttendingEnquiriesInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1805,6 +2075,11 @@ export type StaffUserUncheckedUpdateWithoutAttendingEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUpsertWithoutTaggedEnquiriesInput = {
@@ -1843,6 +2118,8 @@ export type StaffUserUpdateWithoutTaggedEnquiriesInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -1855,6 +2132,11 @@ export type StaffUserUpdateWithoutTaggedEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutTaggedEnquiriesInput = {
@@ -1882,6 +2164,8 @@ export type StaffUserUncheckedUpdateWithoutTaggedEnquiriesInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1894,6 +2178,11 @@ export type StaffUserUncheckedUpdateWithoutTaggedEnquiriesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedEOIsInput = {
@@ -1921,6 +2210,8 @@ export type StaffUserCreateWithoutCreatedEOIsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -1933,6 +2224,11 @@ export type StaffUserCreateWithoutCreatedEOIsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedEOIsInput = {
@@ -1960,6 +2256,8 @@ export type StaffUserUncheckedCreateWithoutCreatedEOIsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1972,6 +2270,11 @@ export type StaffUserUncheckedCreateWithoutCreatedEOIsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedEOIsInput = {
@@ -2015,6 +2318,8 @@ export type StaffUserUpdateWithoutCreatedEOIsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -2027,6 +2332,11 @@ export type StaffUserUpdateWithoutCreatedEOIsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedEOIsInput = {
@@ -2054,6 +2364,8 @@ export type StaffUserUncheckedUpdateWithoutCreatedEOIsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2066,6 +2378,11 @@ export type StaffUserUncheckedUpdateWithoutCreatedEOIsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutApprovalRequestsInput = {
@@ -2093,6 +2410,8 @@ export type StaffUserCreateWithoutApprovalRequestsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -2105,6 +2424,11 @@ export type StaffUserCreateWithoutApprovalRequestsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovalRequestsInput = {
@@ -2132,6 +2456,8 @@ export type StaffUserUncheckedCreateWithoutApprovalRequestsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2144,6 +2470,11 @@ export type StaffUserUncheckedCreateWithoutApprovalRequestsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovalRequestsInput = {
@@ -2176,6 +2507,8 @@ export type StaffUserCreateWithoutApprovalDecisionsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -2188,6 +2521,11 @@ export type StaffUserCreateWithoutApprovalDecisionsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovalDecisionsInput = {
@@ -2215,6 +2553,8 @@ export type StaffUserUncheckedCreateWithoutApprovalDecisionsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2227,6 +2567,11 @@ export type StaffUserUncheckedCreateWithoutApprovalDecisionsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovalDecisionsInput = {
@@ -2270,6 +2615,8 @@ export type StaffUserUpdateWithoutApprovalRequestsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -2282,6 +2629,11 @@ export type StaffUserUpdateWithoutApprovalRequestsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovalRequestsInput = {
@@ -2309,6 +2661,8 @@ export type StaffUserUncheckedUpdateWithoutApprovalRequestsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2321,6 +2675,11 @@ export type StaffUserUncheckedUpdateWithoutApprovalRequestsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovalDecisionsInput = {
@@ -2359,6 +2718,8 @@ export type StaffUserUpdateWithoutApprovalDecisionsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -2371,6 +2732,11 @@ export type StaffUserUpdateWithoutApprovalDecisionsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovalDecisionsInput = {
@@ -2398,6 +2764,8 @@ export type StaffUserUncheckedUpdateWithoutApprovalDecisionsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2410,6 +2778,11 @@ export type StaffUserUncheckedUpdateWithoutApprovalDecisionsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedOffersInput = {
@@ -2437,6 +2810,8 @@ export type StaffUserCreateWithoutCreatedOffersInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -2449,6 +2824,11 @@ export type StaffUserCreateWithoutCreatedOffersInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedOffersInput = {
@@ -2476,6 +2856,8 @@ export type StaffUserUncheckedCreateWithoutCreatedOffersInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2488,6 +2870,11 @@ export type StaffUserUncheckedCreateWithoutCreatedOffersInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedOffersInput = {
@@ -2520,6 +2907,8 @@ export type StaffUserCreateWithoutApprovedOffersInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -2532,6 +2921,11 @@ export type StaffUserCreateWithoutApprovedOffersInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovedOffersInput = {
@@ -2559,6 +2953,8 @@ export type StaffUserUncheckedCreateWithoutApprovedOffersInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2571,6 +2967,11 @@ export type StaffUserUncheckedCreateWithoutApprovedOffersInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovedOffersInput = {
@@ -2614,6 +3015,8 @@ export type StaffUserUpdateWithoutCreatedOffersInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -2626,6 +3029,11 @@ export type StaffUserUpdateWithoutCreatedOffersInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedOffersInput = {
@@ -2653,6 +3061,8 @@ export type StaffUserUncheckedUpdateWithoutCreatedOffersInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2665,6 +3075,11 @@ export type StaffUserUncheckedUpdateWithoutCreatedOffersInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovedOffersInput = {
@@ -2703,6 +3118,8 @@ export type StaffUserUpdateWithoutApprovedOffersInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -2715,6 +3132,11 @@ export type StaffUserUpdateWithoutApprovedOffersInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovedOffersInput = {
@@ -2742,6 +3164,8 @@ export type StaffUserUncheckedUpdateWithoutApprovedOffersInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2754,6 +3178,11 @@ export type StaffUserUncheckedUpdateWithoutApprovedOffersInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutRequestedInventoryHoldsInput = {
@@ -2781,6 +3210,8 @@ export type StaffUserCreateWithoutRequestedInventoryHoldsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -2793,6 +3224,11 @@ export type StaffUserCreateWithoutRequestedInventoryHoldsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutRequestedInventoryHoldsInput = {
@@ -2820,6 +3256,8 @@ export type StaffUserUncheckedCreateWithoutRequestedInventoryHoldsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2832,6 +3270,11 @@ export type StaffUserUncheckedCreateWithoutRequestedInventoryHoldsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutRequestedInventoryHoldsInput = {
@@ -2864,6 +3307,8 @@ export type StaffUserCreateWithoutApprovedInventoryHoldsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -2876,6 +3321,11 @@ export type StaffUserCreateWithoutApprovedInventoryHoldsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovedInventoryHoldsInput = {
@@ -2903,6 +3353,8 @@ export type StaffUserUncheckedCreateWithoutApprovedInventoryHoldsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2915,6 +3367,11 @@ export type StaffUserUncheckedCreateWithoutApprovedInventoryHoldsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovedInventoryHoldsInput = {
@@ -2958,6 +3415,8 @@ export type StaffUserUpdateWithoutRequestedInventoryHoldsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -2970,6 +3429,11 @@ export type StaffUserUpdateWithoutRequestedInventoryHoldsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutRequestedInventoryHoldsInput = {
@@ -2997,6 +3461,8 @@ export type StaffUserUncheckedUpdateWithoutRequestedInventoryHoldsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3009,6 +3475,11 @@ export type StaffUserUncheckedUpdateWithoutRequestedInventoryHoldsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovedInventoryHoldsInput = {
@@ -3047,6 +3518,8 @@ export type StaffUserUpdateWithoutApprovedInventoryHoldsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -3059,6 +3532,11 @@ export type StaffUserUpdateWithoutApprovedInventoryHoldsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovedInventoryHoldsInput = {
@@ -3086,6 +3564,8 @@ export type StaffUserUncheckedUpdateWithoutApprovedInventoryHoldsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3098,6 +3578,11 @@ export type StaffUserUncheckedUpdateWithoutApprovedInventoryHoldsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedAllotmentSchedulesInput = {
@@ -3125,6 +3610,8 @@ export type StaffUserCreateWithoutCreatedAllotmentSchedulesInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -3137,6 +3624,11 @@ export type StaffUserCreateWithoutCreatedAllotmentSchedulesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedAllotmentSchedulesInput = {
@@ -3164,6 +3656,8 @@ export type StaffUserUncheckedCreateWithoutCreatedAllotmentSchedulesInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3176,6 +3670,11 @@ export type StaffUserUncheckedCreateWithoutCreatedAllotmentSchedulesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedAllotmentSchedulesInput = {
@@ -3219,6 +3718,8 @@ export type StaffUserUpdateWithoutCreatedAllotmentSchedulesInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -3231,6 +3732,11 @@ export type StaffUserUpdateWithoutCreatedAllotmentSchedulesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedAllotmentSchedulesInput = {
@@ -3258,6 +3764,8 @@ export type StaffUserUncheckedUpdateWithoutCreatedAllotmentSchedulesInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3270,6 +3778,11 @@ export type StaffUserUncheckedUpdateWithoutCreatedAllotmentSchedulesInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutUpdatedProjectSettingsInput = {
@@ -3298,6 +3811,8 @@ export type StaffUserCreateWithoutUpdatedProjectSettingsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
   approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
@@ -3309,6 +3824,11 @@ export type StaffUserCreateWithoutUpdatedProjectSettingsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutUpdatedProjectSettingsInput = {
@@ -3337,6 +3857,8 @@ export type StaffUserUncheckedCreateWithoutUpdatedProjectSettingsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
   approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
@@ -3348,6 +3870,11 @@ export type StaffUserUncheckedCreateWithoutUpdatedProjectSettingsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutUpdatedProjectSettingsInput = {
@@ -3392,6 +3919,8 @@ export type StaffUserUpdateWithoutUpdatedProjectSettingsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
   approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
@@ -3403,6 +3932,11 @@ export type StaffUserUpdateWithoutUpdatedProjectSettingsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutUpdatedProjectSettingsInput = {
@@ -3431,6 +3965,8 @@ export type StaffUserUncheckedUpdateWithoutUpdatedProjectSettingsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
@@ -3442,6 +3978,11 @@ export type StaffUserUncheckedUpdateWithoutUpdatedProjectSettingsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutProjectAccessInput = {
@@ -3469,6 +4010,8 @@ export type StaffUserCreateWithoutProjectAccessInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -3481,6 +4024,11 @@ export type StaffUserCreateWithoutProjectAccessInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutProjectAccessInput = {
@@ -3508,6 +4056,8 @@ export type StaffUserUncheckedCreateWithoutProjectAccessInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3520,6 +4070,11 @@ export type StaffUserUncheckedCreateWithoutProjectAccessInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutProjectAccessInput = {
@@ -3563,6 +4118,8 @@ export type StaffUserUpdateWithoutProjectAccessInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -3575,6 +4132,11 @@ export type StaffUserUpdateWithoutProjectAccessInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutProjectAccessInput = {
@@ -3602,6 +4164,8 @@ export type StaffUserUncheckedUpdateWithoutProjectAccessInput = {
   createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3614,6 +4178,1411 @@ export type StaffUserUncheckedUpdateWithoutProjectAccessInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserCreateWithoutPermissionOverridesInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserUncheckedCreateWithoutPermissionOverridesInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserCreateOrConnectWithoutPermissionOverridesInput = {
+  where: Prisma.StaffUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutPermissionOverridesInput, Prisma.StaffUserUncheckedCreateWithoutPermissionOverridesInput>
+}
+
+export type StaffUserCreateWithoutCreatedPermissionOverridesInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserUncheckedCreateWithoutCreatedPermissionOverridesInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserCreateOrConnectWithoutCreatedPermissionOverridesInput = {
+  where: Prisma.StaffUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutCreatedPermissionOverridesInput, Prisma.StaffUserUncheckedCreateWithoutCreatedPermissionOverridesInput>
+}
+
+export type StaffUserUpsertWithoutPermissionOverridesInput = {
+  update: Prisma.XOR<Prisma.StaffUserUpdateWithoutPermissionOverridesInput, Prisma.StaffUserUncheckedUpdateWithoutPermissionOverridesInput>
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutPermissionOverridesInput, Prisma.StaffUserUncheckedCreateWithoutPermissionOverridesInput>
+  where?: Prisma.StaffUserWhereInput
+}
+
+export type StaffUserUpdateToOneWithWhereWithoutPermissionOverridesInput = {
+  where?: Prisma.StaffUserWhereInput
+  data: Prisma.XOR<Prisma.StaffUserUpdateWithoutPermissionOverridesInput, Prisma.StaffUserUncheckedUpdateWithoutPermissionOverridesInput>
+}
+
+export type StaffUserUpdateWithoutPermissionOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUncheckedUpdateWithoutPermissionOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUpsertWithoutCreatedPermissionOverridesInput = {
+  update: Prisma.XOR<Prisma.StaffUserUpdateWithoutCreatedPermissionOverridesInput, Prisma.StaffUserUncheckedUpdateWithoutCreatedPermissionOverridesInput>
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutCreatedPermissionOverridesInput, Prisma.StaffUserUncheckedCreateWithoutCreatedPermissionOverridesInput>
+  where?: Prisma.StaffUserWhereInput
+}
+
+export type StaffUserUpdateToOneWithWhereWithoutCreatedPermissionOverridesInput = {
+  where?: Prisma.StaffUserWhereInput
+  data: Prisma.XOR<Prisma.StaffUserUpdateWithoutCreatedPermissionOverridesInput, Prisma.StaffUserUncheckedUpdateWithoutCreatedPermissionOverridesInput>
+}
+
+export type StaffUserUpdateWithoutCreatedPermissionOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUncheckedUpdateWithoutCreatedPermissionOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserCreateWithoutAdditionalRolesInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserUncheckedCreateWithoutAdditionalRolesInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserCreateOrConnectWithoutAdditionalRolesInput = {
+  where: Prisma.StaffUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutAdditionalRolesInput, Prisma.StaffUserUncheckedCreateWithoutAdditionalRolesInput>
+}
+
+export type StaffUserCreateWithoutGrantedRoleAssignmentsInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserUncheckedCreateWithoutGrantedRoleAssignmentsInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserCreateOrConnectWithoutGrantedRoleAssignmentsInput = {
+  where: Prisma.StaffUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutGrantedRoleAssignmentsInput, Prisma.StaffUserUncheckedCreateWithoutGrantedRoleAssignmentsInput>
+}
+
+export type StaffUserUpsertWithoutAdditionalRolesInput = {
+  update: Prisma.XOR<Prisma.StaffUserUpdateWithoutAdditionalRolesInput, Prisma.StaffUserUncheckedUpdateWithoutAdditionalRolesInput>
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutAdditionalRolesInput, Prisma.StaffUserUncheckedCreateWithoutAdditionalRolesInput>
+  where?: Prisma.StaffUserWhereInput
+}
+
+export type StaffUserUpdateToOneWithWhereWithoutAdditionalRolesInput = {
+  where?: Prisma.StaffUserWhereInput
+  data: Prisma.XOR<Prisma.StaffUserUpdateWithoutAdditionalRolesInput, Prisma.StaffUserUncheckedUpdateWithoutAdditionalRolesInput>
+}
+
+export type StaffUserUpdateWithoutAdditionalRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUncheckedUpdateWithoutAdditionalRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUpsertWithoutGrantedRoleAssignmentsInput = {
+  update: Prisma.XOR<Prisma.StaffUserUpdateWithoutGrantedRoleAssignmentsInput, Prisma.StaffUserUncheckedUpdateWithoutGrantedRoleAssignmentsInput>
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutGrantedRoleAssignmentsInput, Prisma.StaffUserUncheckedCreateWithoutGrantedRoleAssignmentsInput>
+  where?: Prisma.StaffUserWhereInput
+}
+
+export type StaffUserUpdateToOneWithWhereWithoutGrantedRoleAssignmentsInput = {
+  where?: Prisma.StaffUserWhereInput
+  data: Prisma.XOR<Prisma.StaffUserUpdateWithoutGrantedRoleAssignmentsInput, Prisma.StaffUserUncheckedUpdateWithoutGrantedRoleAssignmentsInput>
+}
+
+export type StaffUserUpdateWithoutGrantedRoleAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUncheckedUpdateWithoutGrantedRoleAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserCreateWithoutGlobalProjectAccessInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserUncheckedCreateWithoutGlobalProjectAccessInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserCreateOrConnectWithoutGlobalProjectAccessInput = {
+  where: Prisma.StaffUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutGlobalProjectAccessInput>
+}
+
+export type StaffUserCreateWithoutCreatedGlobalProjectAccessInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserUncheckedCreateWithoutCreatedGlobalProjectAccessInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserCreateOrConnectWithoutCreatedGlobalProjectAccessInput = {
+  where: Prisma.StaffUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutCreatedGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutCreatedGlobalProjectAccessInput>
+}
+
+export type StaffUserCreateWithoutRevokedGlobalProjectAccessInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+}
+
+export type StaffUserUncheckedCreateWithoutRevokedGlobalProjectAccessInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type StaffUserCreateOrConnectWithoutRevokedGlobalProjectAccessInput = {
+  where: Prisma.StaffUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutRevokedGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutRevokedGlobalProjectAccessInput>
+}
+
+export type StaffUserUpsertWithoutGlobalProjectAccessInput = {
+  update: Prisma.XOR<Prisma.StaffUserUpdateWithoutGlobalProjectAccessInput, Prisma.StaffUserUncheckedUpdateWithoutGlobalProjectAccessInput>
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutGlobalProjectAccessInput>
+  where?: Prisma.StaffUserWhereInput
+}
+
+export type StaffUserUpdateToOneWithWhereWithoutGlobalProjectAccessInput = {
+  where?: Prisma.StaffUserWhereInput
+  data: Prisma.XOR<Prisma.StaffUserUpdateWithoutGlobalProjectAccessInput, Prisma.StaffUserUncheckedUpdateWithoutGlobalProjectAccessInput>
+}
+
+export type StaffUserUpdateWithoutGlobalProjectAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUncheckedUpdateWithoutGlobalProjectAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUpsertWithoutCreatedGlobalProjectAccessInput = {
+  update: Prisma.XOR<Prisma.StaffUserUpdateWithoutCreatedGlobalProjectAccessInput, Prisma.StaffUserUncheckedUpdateWithoutCreatedGlobalProjectAccessInput>
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutCreatedGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutCreatedGlobalProjectAccessInput>
+  where?: Prisma.StaffUserWhereInput
+}
+
+export type StaffUserUpdateToOneWithWhereWithoutCreatedGlobalProjectAccessInput = {
+  where?: Prisma.StaffUserWhereInput
+  data: Prisma.XOR<Prisma.StaffUserUpdateWithoutCreatedGlobalProjectAccessInput, Prisma.StaffUserUncheckedUpdateWithoutCreatedGlobalProjectAccessInput>
+}
+
+export type StaffUserUpdateWithoutCreatedGlobalProjectAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUncheckedUpdateWithoutCreatedGlobalProjectAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUpsertWithoutRevokedGlobalProjectAccessInput = {
+  update: Prisma.XOR<Prisma.StaffUserUpdateWithoutRevokedGlobalProjectAccessInput, Prisma.StaffUserUncheckedUpdateWithoutRevokedGlobalProjectAccessInput>
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutRevokedGlobalProjectAccessInput, Prisma.StaffUserUncheckedCreateWithoutRevokedGlobalProjectAccessInput>
+  where?: Prisma.StaffUserWhereInput
+}
+
+export type StaffUserUpdateToOneWithWhereWithoutRevokedGlobalProjectAccessInput = {
+  where?: Prisma.StaffUserWhereInput
+  data: Prisma.XOR<Prisma.StaffUserUpdateWithoutRevokedGlobalProjectAccessInput, Prisma.StaffUserUncheckedUpdateWithoutRevokedGlobalProjectAccessInput>
+}
+
+export type StaffUserUpdateWithoutRevokedGlobalProjectAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+}
+
+export type StaffUserUncheckedUpdateWithoutRevokedGlobalProjectAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type StaffUserCreateWithoutAuditLogsInput = {
@@ -3642,6 +5611,8 @@ export type StaffUserCreateWithoutAuditLogsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
   approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
@@ -3653,6 +5624,11 @@ export type StaffUserCreateWithoutAuditLogsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAuditLogsInput = {
@@ -3681,6 +5657,8 @@ export type StaffUserUncheckedCreateWithoutAuditLogsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
   approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
@@ -3692,6 +5670,11 @@ export type StaffUserUncheckedCreateWithoutAuditLogsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAuditLogsInput = {
@@ -3736,6 +5719,8 @@ export type StaffUserUpdateWithoutAuditLogsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
   approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
@@ -3747,6 +5732,11 @@ export type StaffUserUpdateWithoutAuditLogsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAuditLogsInput = {
@@ -3775,6 +5765,8 @@ export type StaffUserUncheckedUpdateWithoutAuditLogsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
@@ -3786,6 +5778,11 @@ export type StaffUserUncheckedUpdateWithoutAuditLogsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedCostSheetsInput = {
@@ -3814,6 +5811,8 @@ export type StaffUserCreateWithoutCreatedCostSheetsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
@@ -3825,6 +5824,11 @@ export type StaffUserCreateWithoutCreatedCostSheetsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedCostSheetsInput = {
@@ -3853,6 +5857,8 @@ export type StaffUserUncheckedCreateWithoutCreatedCostSheetsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
@@ -3864,6 +5870,11 @@ export type StaffUserUncheckedCreateWithoutCreatedCostSheetsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedCostSheetsInput = {
@@ -3897,6 +5908,8 @@ export type StaffUserCreateWithoutApprovedCostSheetsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -3908,6 +5921,11 @@ export type StaffUserCreateWithoutApprovedCostSheetsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovedCostSheetsInput = {
@@ -3936,6 +5954,8 @@ export type StaffUserUncheckedCreateWithoutApprovedCostSheetsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3947,6 +5967,11 @@ export type StaffUserUncheckedCreateWithoutApprovedCostSheetsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovedCostSheetsInput = {
@@ -3991,6 +6016,8 @@ export type StaffUserUpdateWithoutCreatedCostSheetsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
@@ -4002,6 +6029,11 @@ export type StaffUserUpdateWithoutCreatedCostSheetsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedCostSheetsInput = {
@@ -4030,6 +6062,8 @@ export type StaffUserUncheckedUpdateWithoutCreatedCostSheetsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
@@ -4041,6 +6075,11 @@ export type StaffUserUncheckedUpdateWithoutCreatedCostSheetsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovedCostSheetsInput = {
@@ -4080,6 +6119,8 @@ export type StaffUserUpdateWithoutApprovedCostSheetsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -4091,6 +6132,11 @@ export type StaffUserUpdateWithoutApprovedCostSheetsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovedCostSheetsInput = {
@@ -4119,6 +6165,8 @@ export type StaffUserUncheckedUpdateWithoutApprovedCostSheetsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4130,6 +6178,11 @@ export type StaffUserUncheckedUpdateWithoutApprovedCostSheetsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedCustomerLinksInput = {
@@ -4158,6 +6211,8 @@ export type StaffUserCreateWithoutCreatedCustomerLinksInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -4169,6 +6224,11 @@ export type StaffUserCreateWithoutCreatedCustomerLinksInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedCustomerLinksInput = {
@@ -4197,6 +6257,8 @@ export type StaffUserUncheckedCreateWithoutCreatedCustomerLinksInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4208,6 +6270,11 @@ export type StaffUserUncheckedCreateWithoutCreatedCustomerLinksInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedCustomerLinksInput = {
@@ -4252,6 +6319,8 @@ export type StaffUserUpdateWithoutCreatedCustomerLinksInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -4263,6 +6332,11 @@ export type StaffUserUpdateWithoutCreatedCustomerLinksInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedCustomerLinksInput = {
@@ -4291,6 +6365,8 @@ export type StaffUserUncheckedUpdateWithoutCreatedCustomerLinksInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4302,6 +6378,11 @@ export type StaffUserUncheckedUpdateWithoutCreatedCustomerLinksInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutEnteredOfferPaymentsInput = {
@@ -4330,6 +6411,8 @@ export type StaffUserCreateWithoutEnteredOfferPaymentsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -4341,6 +6424,11 @@ export type StaffUserCreateWithoutEnteredOfferPaymentsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutEnteredOfferPaymentsInput = {
@@ -4369,6 +6457,8 @@ export type StaffUserUncheckedCreateWithoutEnteredOfferPaymentsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4380,6 +6470,11 @@ export type StaffUserUncheckedCreateWithoutEnteredOfferPaymentsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutEnteredOfferPaymentsInput = {
@@ -4413,6 +6508,8 @@ export type StaffUserCreateWithoutVerifiedOfferPaymentsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -4424,6 +6521,11 @@ export type StaffUserCreateWithoutVerifiedOfferPaymentsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutVerifiedOfferPaymentsInput = {
@@ -4452,6 +6554,8 @@ export type StaffUserUncheckedCreateWithoutVerifiedOfferPaymentsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4463,6 +6567,11 @@ export type StaffUserUncheckedCreateWithoutVerifiedOfferPaymentsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutVerifiedOfferPaymentsInput = {
@@ -4507,6 +6616,8 @@ export type StaffUserUpdateWithoutEnteredOfferPaymentsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -4518,6 +6629,11 @@ export type StaffUserUpdateWithoutEnteredOfferPaymentsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutEnteredOfferPaymentsInput = {
@@ -4546,6 +6662,8 @@ export type StaffUserUncheckedUpdateWithoutEnteredOfferPaymentsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4557,6 +6675,11 @@ export type StaffUserUncheckedUpdateWithoutEnteredOfferPaymentsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUpsertWithoutVerifiedOfferPaymentsInput = {
@@ -4596,6 +6719,8 @@ export type StaffUserUpdateWithoutVerifiedOfferPaymentsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -4607,6 +6732,11 @@ export type StaffUserUpdateWithoutVerifiedOfferPaymentsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutVerifiedOfferPaymentsInput = {
@@ -4635,6 +6765,8 @@ export type StaffUserUncheckedUpdateWithoutVerifiedOfferPaymentsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4646,6 +6778,11 @@ export type StaffUserUncheckedUpdateWithoutVerifiedOfferPaymentsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutAllotmentLookupAttemptsInput = {
@@ -4674,6 +6811,8 @@ export type StaffUserCreateWithoutAllotmentLookupAttemptsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -4685,6 +6824,11 @@ export type StaffUserCreateWithoutAllotmentLookupAttemptsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAllotmentLookupAttemptsInput = {
@@ -4713,6 +6857,8 @@ export type StaffUserUncheckedCreateWithoutAllotmentLookupAttemptsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4724,6 +6870,11 @@ export type StaffUserUncheckedCreateWithoutAllotmentLookupAttemptsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAllotmentLookupAttemptsInput = {
@@ -4768,6 +6919,8 @@ export type StaffUserUpdateWithoutAllotmentLookupAttemptsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -4779,6 +6932,11 @@ export type StaffUserUpdateWithoutAllotmentLookupAttemptsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAllotmentLookupAttemptsInput = {
@@ -4807,6 +6965,8 @@ export type StaffUserUncheckedUpdateWithoutAllotmentLookupAttemptsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4818,6 +6978,11 @@ export type StaffUserUncheckedUpdateWithoutAllotmentLookupAttemptsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedEoiAmountsInput = {
@@ -4846,6 +7011,8 @@ export type StaffUserCreateWithoutCreatedEoiAmountsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -4857,6 +7024,11 @@ export type StaffUserCreateWithoutCreatedEoiAmountsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedEoiAmountsInput = {
@@ -4885,6 +7057,8 @@ export type StaffUserUncheckedCreateWithoutCreatedEoiAmountsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4896,6 +7070,11 @@ export type StaffUserUncheckedCreateWithoutCreatedEoiAmountsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedEoiAmountsInput = {
@@ -4929,6 +7108,8 @@ export type StaffUserCreateWithoutApprovedEoiAmountsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -4940,6 +7121,11 @@ export type StaffUserCreateWithoutApprovedEoiAmountsInput = {
   createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovedEoiAmountsInput = {
@@ -4968,6 +7154,8 @@ export type StaffUserUncheckedCreateWithoutApprovedEoiAmountsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4979,6 +7167,11 @@ export type StaffUserUncheckedCreateWithoutApprovedEoiAmountsInput = {
   createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovedEoiAmountsInput = {
@@ -5023,6 +7216,8 @@ export type StaffUserUpdateWithoutCreatedEoiAmountsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -5034,6 +7229,11 @@ export type StaffUserUpdateWithoutCreatedEoiAmountsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedEoiAmountsInput = {
@@ -5062,6 +7262,8 @@ export type StaffUserUncheckedUpdateWithoutCreatedEoiAmountsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5073,6 +7275,11 @@ export type StaffUserUncheckedUpdateWithoutCreatedEoiAmountsInput = {
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovedEoiAmountsInput = {
@@ -5112,6 +7319,8 @@ export type StaffUserUpdateWithoutApprovedEoiAmountsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -5123,6 +7332,11 @@ export type StaffUserUpdateWithoutApprovedEoiAmountsInput = {
   createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovedEoiAmountsInput = {
@@ -5151,6 +7365,8 @@ export type StaffUserUncheckedUpdateWithoutApprovedEoiAmountsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5162,6 +7378,11 @@ export type StaffUserUncheckedUpdateWithoutApprovedEoiAmountsInput = {
   createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutRequestedEoiAmountChangesInput = {
@@ -5190,6 +7411,8 @@ export type StaffUserCreateWithoutRequestedEoiAmountChangesInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -5201,6 +7424,11 @@ export type StaffUserCreateWithoutRequestedEoiAmountChangesInput = {
   createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutRequestedEoiAmountChangesInput = {
@@ -5229,6 +7457,8 @@ export type StaffUserUncheckedCreateWithoutRequestedEoiAmountChangesInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5240,6 +7470,11 @@ export type StaffUserUncheckedCreateWithoutRequestedEoiAmountChangesInput = {
   createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutRequestedEoiAmountChangesInput = {
@@ -5284,6 +7519,8 @@ export type StaffUserUpdateWithoutRequestedEoiAmountChangesInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -5295,6 +7532,11 @@ export type StaffUserUpdateWithoutRequestedEoiAmountChangesInput = {
   createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutRequestedEoiAmountChangesInput = {
@@ -5323,6 +7565,8 @@ export type StaffUserUncheckedUpdateWithoutRequestedEoiAmountChangesInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5334,6 +7578,11 @@ export type StaffUserUncheckedUpdateWithoutRequestedEoiAmountChangesInput = {
   createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserCreateWithoutEoiAmountApprovalsInput = {
@@ -5362,6 +7611,8 @@ export type StaffUserCreateWithoutEoiAmountApprovalsInput = {
   attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
@@ -5373,6 +7624,11 @@ export type StaffUserCreateWithoutEoiAmountApprovalsInput = {
   createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
   approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutEoiAmountApprovalsInput = {
@@ -5401,6 +7657,8 @@ export type StaffUserUncheckedCreateWithoutEoiAmountApprovalsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
   taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5412,6 +7670,11 @@ export type StaffUserUncheckedCreateWithoutEoiAmountApprovalsInput = {
   createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutEoiAmountApprovalsInput = {
@@ -5456,6 +7719,8 @@ export type StaffUserUpdateWithoutEoiAmountApprovalsInput = {
   attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
@@ -5467,6 +7732,11 @@ export type StaffUserUpdateWithoutEoiAmountApprovalsInput = {
   createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
   approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutEoiAmountApprovalsInput = {
@@ -5495,6 +7765,8 @@ export type StaffUserUncheckedUpdateWithoutEoiAmountApprovalsInput = {
   attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
   taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
   projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5506,6 +7778,11 @@ export type StaffUserUncheckedUpdateWithoutEoiAmountApprovalsInput = {
   createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
   requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 
@@ -5528,6 +7805,8 @@ export type StaffUserCountOutputType = {
   attendingEnquiries: number
   taggedEnquiries: number
   projectAccess: number
+  permissionOverrides: number
+  createdPermissionOverrides: number
   updatedProjectSettings: number
   auditLogs: number
   createdCostSheets: number
@@ -5540,6 +7819,10 @@ export type StaffUserCountOutputType = {
   approvedEoiAmounts: number
   requestedEoiAmountChanges: number
   eoiAmountApprovals: number
+  additionalRoles: number
+  grantedRoleAssignments: number
+  createdGlobalProjectAccess: number
+  revokedGlobalProjectAccess: number
 }
 
 export type StaffUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5557,6 +7840,8 @@ export type StaffUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   attendingEnquiries?: boolean | StaffUserCountOutputTypeCountAttendingEnquiriesArgs
   taggedEnquiries?: boolean | StaffUserCountOutputTypeCountTaggedEnquiriesArgs
   projectAccess?: boolean | StaffUserCountOutputTypeCountProjectAccessArgs
+  permissionOverrides?: boolean | StaffUserCountOutputTypeCountPermissionOverridesArgs
+  createdPermissionOverrides?: boolean | StaffUserCountOutputTypeCountCreatedPermissionOverridesArgs
   updatedProjectSettings?: boolean | StaffUserCountOutputTypeCountUpdatedProjectSettingsArgs
   auditLogs?: boolean | StaffUserCountOutputTypeCountAuditLogsArgs
   createdCostSheets?: boolean | StaffUserCountOutputTypeCountCreatedCostSheetsArgs
@@ -5569,6 +7854,10 @@ export type StaffUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   approvedEoiAmounts?: boolean | StaffUserCountOutputTypeCountApprovedEoiAmountsArgs
   requestedEoiAmountChanges?: boolean | StaffUserCountOutputTypeCountRequestedEoiAmountChangesArgs
   eoiAmountApprovals?: boolean | StaffUserCountOutputTypeCountEoiAmountApprovalsArgs
+  additionalRoles?: boolean | StaffUserCountOutputTypeCountAdditionalRolesArgs
+  grantedRoleAssignments?: boolean | StaffUserCountOutputTypeCountGrantedRoleAssignmentsArgs
+  createdGlobalProjectAccess?: boolean | StaffUserCountOutputTypeCountCreatedGlobalProjectAccessArgs
+  revokedGlobalProjectAccess?: boolean | StaffUserCountOutputTypeCountRevokedGlobalProjectAccessArgs
 }
 
 /**
@@ -5682,6 +7971,20 @@ export type StaffUserCountOutputTypeCountProjectAccessArgs<ExtArgs extends runti
 /**
  * StaffUserCountOutputType without action
  */
+export type StaffUserCountOutputTypeCountPermissionOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffPermissionOverrideWhereInput
+}
+
+/**
+ * StaffUserCountOutputType without action
+ */
+export type StaffUserCountOutputTypeCountCreatedPermissionOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffPermissionOverrideWhereInput
+}
+
+/**
+ * StaffUserCountOutputType without action
+ */
 export type StaffUserCountOutputTypeCountUpdatedProjectSettingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ProjectSettingsWhereInput
 }
@@ -5763,6 +8066,34 @@ export type StaffUserCountOutputTypeCountEoiAmountApprovalsArgs<ExtArgs extends 
   where?: Prisma.EoiAmountChangeApprovalWhereInput
 }
 
+/**
+ * StaffUserCountOutputType without action
+ */
+export type StaffUserCountOutputTypeCountAdditionalRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffRoleAssignmentWhereInput
+}
+
+/**
+ * StaffUserCountOutputType without action
+ */
+export type StaffUserCountOutputTypeCountGrantedRoleAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffRoleAssignmentWhereInput
+}
+
+/**
+ * StaffUserCountOutputType without action
+ */
+export type StaffUserCountOutputTypeCountCreatedGlobalProjectAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffGlobalProjectAccessWhereInput
+}
+
+/**
+ * StaffUserCountOutputType without action
+ */
+export type StaffUserCountOutputTypeCountRevokedGlobalProjectAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffGlobalProjectAccessWhereInput
+}
+
 
 export type StaffUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -5790,6 +8121,8 @@ export type StaffUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   attendingEnquiries?: boolean | Prisma.StaffUser$attendingEnquiriesArgs<ExtArgs>
   taggedEnquiries?: boolean | Prisma.StaffUser$taggedEnquiriesArgs<ExtArgs>
   projectAccess?: boolean | Prisma.StaffUser$projectAccessArgs<ExtArgs>
+  permissionOverrides?: boolean | Prisma.StaffUser$permissionOverridesArgs<ExtArgs>
+  createdPermissionOverrides?: boolean | Prisma.StaffUser$createdPermissionOverridesArgs<ExtArgs>
   updatedProjectSettings?: boolean | Prisma.StaffUser$updatedProjectSettingsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.StaffUser$auditLogsArgs<ExtArgs>
   createdCostSheets?: boolean | Prisma.StaffUser$createdCostSheetsArgs<ExtArgs>
@@ -5802,6 +8135,11 @@ export type StaffUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   approvedEoiAmounts?: boolean | Prisma.StaffUser$approvedEoiAmountsArgs<ExtArgs>
   requestedEoiAmountChanges?: boolean | Prisma.StaffUser$requestedEoiAmountChangesArgs<ExtArgs>
   eoiAmountApprovals?: boolean | Prisma.StaffUser$eoiAmountApprovalsArgs<ExtArgs>
+  globalProjectAccess?: boolean | Prisma.StaffUser$globalProjectAccessArgs<ExtArgs>
+  additionalRoles?: boolean | Prisma.StaffUser$additionalRolesArgs<ExtArgs>
+  grantedRoleAssignments?: boolean | Prisma.StaffUser$grantedRoleAssignmentsArgs<ExtArgs>
+  createdGlobalProjectAccess?: boolean | Prisma.StaffUser$createdGlobalProjectAccessArgs<ExtArgs>
+  revokedGlobalProjectAccess?: boolean | Prisma.StaffUser$revokedGlobalProjectAccessArgs<ExtArgs>
   _count?: boolean | Prisma.StaffUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["staffUser"]>
 
@@ -5837,6 +8175,8 @@ export type StaffUserInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   attendingEnquiries?: boolean | Prisma.StaffUser$attendingEnquiriesArgs<ExtArgs>
   taggedEnquiries?: boolean | Prisma.StaffUser$taggedEnquiriesArgs<ExtArgs>
   projectAccess?: boolean | Prisma.StaffUser$projectAccessArgs<ExtArgs>
+  permissionOverrides?: boolean | Prisma.StaffUser$permissionOverridesArgs<ExtArgs>
+  createdPermissionOverrides?: boolean | Prisma.StaffUser$createdPermissionOverridesArgs<ExtArgs>
   updatedProjectSettings?: boolean | Prisma.StaffUser$updatedProjectSettingsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.StaffUser$auditLogsArgs<ExtArgs>
   createdCostSheets?: boolean | Prisma.StaffUser$createdCostSheetsArgs<ExtArgs>
@@ -5849,6 +8189,11 @@ export type StaffUserInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   approvedEoiAmounts?: boolean | Prisma.StaffUser$approvedEoiAmountsArgs<ExtArgs>
   requestedEoiAmountChanges?: boolean | Prisma.StaffUser$requestedEoiAmountChangesArgs<ExtArgs>
   eoiAmountApprovals?: boolean | Prisma.StaffUser$eoiAmountApprovalsArgs<ExtArgs>
+  globalProjectAccess?: boolean | Prisma.StaffUser$globalProjectAccessArgs<ExtArgs>
+  additionalRoles?: boolean | Prisma.StaffUser$additionalRolesArgs<ExtArgs>
+  grantedRoleAssignments?: boolean | Prisma.StaffUser$grantedRoleAssignmentsArgs<ExtArgs>
+  createdGlobalProjectAccess?: boolean | Prisma.StaffUser$createdGlobalProjectAccessArgs<ExtArgs>
+  revokedGlobalProjectAccess?: boolean | Prisma.StaffUser$revokedGlobalProjectAccessArgs<ExtArgs>
   _count?: boolean | Prisma.StaffUserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -5869,6 +8214,8 @@ export type $StaffUserPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     attendingEnquiries: Prisma.$EnquiryPayload<ExtArgs>[]
     taggedEnquiries: Prisma.$EnquiryPayload<ExtArgs>[]
     projectAccess: Prisma.$ProjectStaffAccessPayload<ExtArgs>[]
+    permissionOverrides: Prisma.$StaffPermissionOverridePayload<ExtArgs>[]
+    createdPermissionOverrides: Prisma.$StaffPermissionOverridePayload<ExtArgs>[]
     updatedProjectSettings: Prisma.$ProjectSettingsPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     createdCostSheets: Prisma.$CostSheetPayload<ExtArgs>[]
@@ -5881,6 +8228,11 @@ export type $StaffUserPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     approvedEoiAmounts: Prisma.$EoiAmountPayload<ExtArgs>[]
     requestedEoiAmountChanges: Prisma.$EoiAmountChangeRequestPayload<ExtArgs>[]
     eoiAmountApprovals: Prisma.$EoiAmountChangeApprovalPayload<ExtArgs>[]
+    globalProjectAccess: Prisma.$StaffGlobalProjectAccessPayload<ExtArgs> | null
+    additionalRoles: Prisma.$StaffRoleAssignmentPayload<ExtArgs>[]
+    grantedRoleAssignments: Prisma.$StaffRoleAssignmentPayload<ExtArgs>[]
+    createdGlobalProjectAccess: Prisma.$StaffGlobalProjectAccessPayload<ExtArgs>[]
+    revokedGlobalProjectAccess: Prisma.$StaffGlobalProjectAccessPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -6248,6 +8600,8 @@ export interface Prisma__StaffUserClient<T, Null = never, ExtArgs extends runtim
   attendingEnquiries<T extends Prisma.StaffUser$attendingEnquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$attendingEnquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   taggedEnquiries<T extends Prisma.StaffUser$taggedEnquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$taggedEnquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectAccess<T extends Prisma.StaffUser$projectAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$projectAccessArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectStaffAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  permissionOverrides<T extends Prisma.StaffUser$permissionOverridesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$permissionOverridesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffPermissionOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdPermissionOverrides<T extends Prisma.StaffUser$createdPermissionOverridesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$createdPermissionOverridesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffPermissionOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   updatedProjectSettings<T extends Prisma.StaffUser$updatedProjectSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$updatedProjectSettingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.StaffUser$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdCostSheets<T extends Prisma.StaffUser$createdCostSheetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$createdCostSheetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostSheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6260,6 +8614,11 @@ export interface Prisma__StaffUserClient<T, Null = never, ExtArgs extends runtim
   approvedEoiAmounts<T extends Prisma.StaffUser$approvedEoiAmountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$approvedEoiAmountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EoiAmountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requestedEoiAmountChanges<T extends Prisma.StaffUser$requestedEoiAmountChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$requestedEoiAmountChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EoiAmountChangeRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eoiAmountApprovals<T extends Prisma.StaffUser$eoiAmountApprovalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$eoiAmountApprovalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EoiAmountChangeApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  globalProjectAccess<T extends Prisma.StaffUser$globalProjectAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$globalProjectAccessArgs<ExtArgs>>): Prisma.Prisma__StaffGlobalProjectAccessClient<runtime.Types.Result.GetResult<Prisma.$StaffGlobalProjectAccessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  additionalRoles<T extends Prisma.StaffUser$additionalRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$additionalRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffRoleAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  grantedRoleAssignments<T extends Prisma.StaffUser$grantedRoleAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$grantedRoleAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffRoleAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdGlobalProjectAccess<T extends Prisma.StaffUser$createdGlobalProjectAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$createdGlobalProjectAccessArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffGlobalProjectAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  revokedGlobalProjectAccess<T extends Prisma.StaffUser$revokedGlobalProjectAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$revokedGlobalProjectAccessArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffGlobalProjectAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6984,6 +9343,54 @@ export type StaffUser$projectAccessArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * StaffUser.permissionOverrides
+ */
+export type StaffUser$permissionOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffPermissionOverride
+   */
+  select?: Prisma.StaffPermissionOverrideSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffPermissionOverride
+   */
+  omit?: Prisma.StaffPermissionOverrideOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffPermissionOverrideInclude<ExtArgs> | null
+  where?: Prisma.StaffPermissionOverrideWhereInput
+  orderBy?: Prisma.StaffPermissionOverrideOrderByWithRelationInput | Prisma.StaffPermissionOverrideOrderByWithRelationInput[]
+  cursor?: Prisma.StaffPermissionOverrideWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffPermissionOverrideScalarFieldEnum | Prisma.StaffPermissionOverrideScalarFieldEnum[]
+}
+
+/**
+ * StaffUser.createdPermissionOverrides
+ */
+export type StaffUser$createdPermissionOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffPermissionOverride
+   */
+  select?: Prisma.StaffPermissionOverrideSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffPermissionOverride
+   */
+  omit?: Prisma.StaffPermissionOverrideOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffPermissionOverrideInclude<ExtArgs> | null
+  where?: Prisma.StaffPermissionOverrideWhereInput
+  orderBy?: Prisma.StaffPermissionOverrideOrderByWithRelationInput | Prisma.StaffPermissionOverrideOrderByWithRelationInput[]
+  cursor?: Prisma.StaffPermissionOverrideWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffPermissionOverrideScalarFieldEnum | Prisma.StaffPermissionOverrideScalarFieldEnum[]
+}
+
+/**
  * StaffUser.updatedProjectSettings
  */
 export type StaffUser$updatedProjectSettingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7269,6 +9676,121 @@ export type StaffUser$eoiAmountApprovalsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.EoiAmountChangeApprovalScalarFieldEnum | Prisma.EoiAmountChangeApprovalScalarFieldEnum[]
+}
+
+/**
+ * StaffUser.globalProjectAccess
+ */
+export type StaffUser$globalProjectAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffGlobalProjectAccess
+   */
+  select?: Prisma.StaffGlobalProjectAccessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffGlobalProjectAccess
+   */
+  omit?: Prisma.StaffGlobalProjectAccessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffGlobalProjectAccessInclude<ExtArgs> | null
+  where?: Prisma.StaffGlobalProjectAccessWhereInput
+}
+
+/**
+ * StaffUser.additionalRoles
+ */
+export type StaffUser$additionalRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffRoleAssignment
+   */
+  select?: Prisma.StaffRoleAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffRoleAssignment
+   */
+  omit?: Prisma.StaffRoleAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffRoleAssignmentInclude<ExtArgs> | null
+  where?: Prisma.StaffRoleAssignmentWhereInput
+  orderBy?: Prisma.StaffRoleAssignmentOrderByWithRelationInput | Prisma.StaffRoleAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.StaffRoleAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffRoleAssignmentScalarFieldEnum | Prisma.StaffRoleAssignmentScalarFieldEnum[]
+}
+
+/**
+ * StaffUser.grantedRoleAssignments
+ */
+export type StaffUser$grantedRoleAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffRoleAssignment
+   */
+  select?: Prisma.StaffRoleAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffRoleAssignment
+   */
+  omit?: Prisma.StaffRoleAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffRoleAssignmentInclude<ExtArgs> | null
+  where?: Prisma.StaffRoleAssignmentWhereInput
+  orderBy?: Prisma.StaffRoleAssignmentOrderByWithRelationInput | Prisma.StaffRoleAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.StaffRoleAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffRoleAssignmentScalarFieldEnum | Prisma.StaffRoleAssignmentScalarFieldEnum[]
+}
+
+/**
+ * StaffUser.createdGlobalProjectAccess
+ */
+export type StaffUser$createdGlobalProjectAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffGlobalProjectAccess
+   */
+  select?: Prisma.StaffGlobalProjectAccessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffGlobalProjectAccess
+   */
+  omit?: Prisma.StaffGlobalProjectAccessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffGlobalProjectAccessInclude<ExtArgs> | null
+  where?: Prisma.StaffGlobalProjectAccessWhereInput
+  orderBy?: Prisma.StaffGlobalProjectAccessOrderByWithRelationInput | Prisma.StaffGlobalProjectAccessOrderByWithRelationInput[]
+  cursor?: Prisma.StaffGlobalProjectAccessWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffGlobalProjectAccessScalarFieldEnum | Prisma.StaffGlobalProjectAccessScalarFieldEnum[]
+}
+
+/**
+ * StaffUser.revokedGlobalProjectAccess
+ */
+export type StaffUser$revokedGlobalProjectAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffGlobalProjectAccess
+   */
+  select?: Prisma.StaffGlobalProjectAccessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffGlobalProjectAccess
+   */
+  omit?: Prisma.StaffGlobalProjectAccessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffGlobalProjectAccessInclude<ExtArgs> | null
+  where?: Prisma.StaffGlobalProjectAccessWhereInput
+  orderBy?: Prisma.StaffGlobalProjectAccessOrderByWithRelationInput | Prisma.StaffGlobalProjectAccessOrderByWithRelationInput[]
+  cursor?: Prisma.StaffGlobalProjectAccessWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffGlobalProjectAccessScalarFieldEnum | Prisma.StaffGlobalProjectAccessScalarFieldEnum[]
 }
 
 /**

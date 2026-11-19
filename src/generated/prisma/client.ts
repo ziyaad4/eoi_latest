@@ -167,6 +167,21 @@ export type ProjectSettings = Prisma.ProjectSettingsModel
  */
 export type ProjectStaffAccess = Prisma.ProjectStaffAccessModel
 /**
+ * Model StaffPermissionOverride
+ * 
+ */
+export type StaffPermissionOverride = Prisma.StaffPermissionOverrideModel
+/**
+ * Model StaffRoleAssignment
+ * 
+ */
+export type StaffRoleAssignment = Prisma.StaffRoleAssignmentModel
+/**
+ * Model StaffGlobalProjectAccess
+ * 
+ */
+export type StaffGlobalProjectAccess = Prisma.StaffGlobalProjectAccessModel
+/**
  * Model AuditLog
  * 
  */

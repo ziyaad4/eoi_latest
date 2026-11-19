@@ -21,6 +21,10 @@ export async function getCurrentStaff() {
       id: true,
       fullName: true,
       role: true,
+      additionalRoles: { select: { role: true } },
     },
-  });
+  }).then((staff) => staff ? {
+    ...staff,
+    roles: [...new Set([staff.role, ...staff.additionalRoles.map((assignment) => assignment.role)])],
+  } : null);
 }

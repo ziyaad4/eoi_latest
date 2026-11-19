@@ -10,7 +10,7 @@ import { prisma } from "../../../../../lib/prisma";
 
 export async function decideApprovalRequest(formData: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || !can(staff.role, "approval:decide")) {
+  if (!staff || !can(staff.roles, "approval:decide")) {
     throw new Error("You do not have permission to decide approval requests.");
   }
 

@@ -41,7 +41,7 @@ export default async function StaffManagementPage({
     redirect("/");
   }
 
-  if (!can(currentStaff.role, "staff:manage")) {
+  if (!can(currentStaff.roles, "staff:manage")) {
     notFound();
   }
 

@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { hasProjectAccess } from "@/src/lib/allotment/policy";
 import { expireProjectHolds } from "@/src/lib/allotment/inventory";
 import { prisma } from "@/src/lib/prisma";
@@ -17,8 +17,6 @@ export default async function AllotmentDashboardPage({
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "allotment:manage")) notFound();
-
   const { offerId } = await params;
   const offer = await prisma.offer.findUnique({
     where: { id: offerId },
@@ -55,7 +53,15 @@ export default async function AllotmentDashboardPage({
   });
 
   if (!offer || offer.project.status !== "ACTIVE") notFound();
-  if (!(await hasProjectAccess(staff, offer.projectId))) notFound();
+  const [canManageAllotment, hasAccess] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "allotment:manage",
+      projectId: offer.projectId,
+    }),
+    hasProjectAccess(staff, offer.projectId),
+  ]);
+  if (!canManageAllotment || !hasAccess) notFound();
 
   await expireProjectHolds(offer.projectId);
   const now = new Date();

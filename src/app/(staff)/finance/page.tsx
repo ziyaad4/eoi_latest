@@ -16,7 +16,7 @@ export default async function FinanceDashboardPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "payment:realise")) notFound();
+  if (!can(staff.roles, "payment:realise")) notFound();
 
   const realizedStatuses: EOIStatus[] = [EOIStatus.PAYMENT_REALIZED, EOIStatus.KYC_PENDING, EOIStatus.ALLOTMENT_PENDING, EOIStatus.ALLOTTED];
 

@@ -18,9 +18,9 @@ export default async function AllotmentApprovalsPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "approval:decide")) redirect("/dashboard");
+  if (!can(staff.roles, "approval:decide")) redirect("/dashboard");
 
-  const projectIds = staff.role === "ADMIN"
+  const projectIds = staff.roles.includes("ADMIN")
     ? null
     : (await prisma.projectStaffAccess.findMany({
         where: { staffId: staff.id },

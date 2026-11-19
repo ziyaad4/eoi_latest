@@ -4,13 +4,16 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { getCurrentStaff } from "../../../../lib/current-staff";
-import { can } from "../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 
 async function requireLocationPermission() {
   const staff = await getCurrentStaff();
 
-  if (!staff || !can(staff.role, "locations:manage")) {
+  if (!staff || !(await hasEffectivePermission({
+    staffId: staff.id,
+    permission: "locations:manage",
+  }))) {
     throw new Error("You do not have permission to manage locations.");
   }
 }

@@ -11,7 +11,7 @@ export default async function GRETaggingPage() {
 
   if (!staff) redirect("/login");
 
-  if (!can(staff.role, "customer:tag")) {
+  if (!can(staff.roles, "customer:tag")) {
     redirect("/dashboard");
   }
 

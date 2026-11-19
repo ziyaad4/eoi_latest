@@ -5,15 +5,15 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ApprovalRequestType, OfferStatus } from "@/src/generated/prisma/client";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "@/src/lib/prisma";
 
 const moneyPattern = /^\d{1,10}(?:\.\d{1,2})?$/;
 
 export async function createOffer(formData: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || !can(staff.role, "eoi:read:own") && !can(staff.role, "eoi:read:team")) {
-    throw new Error("You do not have permission to create offers.");
+  if (!staff) {
+    throw new Error("You must be signed in to create offers.");
   }
 
   const eoiId = formData.get("eoiId");
@@ -40,7 +40,23 @@ export async function createOffer(formData: FormData) {
     where: { id: eoiId },
     select: { id: true, eoiNumber: true, customerId: true, projectId: true, enquiryId: true, createdById: true, status: true, lines: { where: { status: "SELECTED" }, select: { inventoryUnitId: true, inventoryUnit: { select: { id: true, code: true, price: true } } } } },
   });
-  if (!eoi || eoi.status === "CANCELLED" || (!can(staff.role, "eoi:read:team") && eoi.createdById !== staff.id)) {
+  if (!eoi || eoi.status === "CANCELLED") {
+    redirect("/sales/eois?error=eoi-not-found");
+  }
+
+  const [canReadTeam, canReadOwn] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:team",
+      projectId: eoi.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:read:own",
+      projectId: eoi.projectId,
+    }),
+  ]);
+  if (!canReadTeam && !(canReadOwn && eoi.createdById === staff.id)) {
     redirect("/sales/eois?error=eoi-not-found");
   }
 

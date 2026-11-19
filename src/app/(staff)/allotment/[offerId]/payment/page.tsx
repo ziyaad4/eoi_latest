@@ -18,7 +18,7 @@ export default async function OfferPaymentEntryPage({ params }: { params: Promis
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
   const { offerId } = await params;
-  if (staff.role !== "SALES_MANAGER" && staff.role !== "ADMIN") redirect("/dashboard");
+  if (!staff.roles.includes("SALES_MANAGER") && !staff.roles.includes("ADMIN")) redirect("/dashboard");
   const offer = await prisma.offer.findUnique({
     where: { id: offerId },
     select: {

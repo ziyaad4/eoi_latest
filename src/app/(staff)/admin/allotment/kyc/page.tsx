@@ -12,8 +12,8 @@ export default async function AllotmentKycReviewPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!["SITE_HEAD", "RSH", "ADMIN"].includes(staff.role)) redirect("/dashboard");
-  const projectIds = staff.role === "ADMIN" ? null : (await prisma.projectStaffAccess.findMany({
+  if (!staff.roles.some((role) => ["SITE_HEAD", "RSH", "ADMIN"].includes(role))) redirect("/dashboard");
+  const projectIds = staff.roles.includes("ADMIN") ? null : (await prisma.projectStaffAccess.findMany({
     where: { staffId: staff.id }, select: { projectId: true },
   })).map((item) => item.projectId);
   if (projectIds && projectIds.length === 0) return <main className={styles.page}><h1>KYC manual review</h1><p>No project access is assigned to your account.</p></main>;

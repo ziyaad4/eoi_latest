@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { ApprovalRequestType } from "../../../../generated/prisma/client";
 import { approvalTypeLabels } from "../../../../lib/approval-rules";
 import { getCurrentStaff } from "../../../../lib/current-staff";
-import { can } from "../../../../lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 import StatusChip from "../../../../components/StatusChip";
 import { submitApprovalRequest } from "./actions";
@@ -16,18 +16,77 @@ export default async function SalesApprovalsPage({ searchParams }: {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "approval:request")) redirect("/dashboard");
-  const canReadTeam = can(staff.role, "enquiry:read:team");
-  const canReadEoiTeam = can(staff.role, "eoi:read:team");
-  const [params, enquiries, eois, requests] = await Promise.all([
+  const [params, allEnquiries, allEois, requests] = await Promise.all([
     searchParams,
-    prisma.enquiry.findMany({ where: canReadTeam ? undefined : { assignedStaffId: staff.id }, orderBy: { createdAt: "desc" }, select: { id: true, enquiryNumber: true, customer: { select: { fullName: true } } } }),
-    prisma.eOI.findMany({ where: canReadEoiTeam ? undefined : { createdById: staff.id }, orderBy: { createdAt: "desc" }, select: { id: true, eoiNumber: true, customer: { select: { fullName: true } } } }),
-    prisma.approvalRequest.findMany({ where: { requestedById: staff.id }, orderBy: { createdAt: "desc" }, take: 50, select: {
-      id: true, type: true, status: true, title: true, details: true, requestedAmount: true, decisionNote: true, createdAt: true, decidedAt: true,
-      decidedBy: { select: { fullName: true } }, enquiry: { select: { enquiryNumber: true } }, eoi: { select: { eoiNumber: true } },
-    } }),
+    prisma.enquiry.findMany({
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        projectId: true,
+        assignedStaffId: true,
+        enquiryNumber: true,
+        customer: { select: { fullName: true } },
+      },
+    }),
+    prisma.eOI.findMany({
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        projectId: true,
+        createdById: true,
+        eoiNumber: true,
+        customer: { select: { fullName: true } },
+      },
+    }),
+    prisma.approvalRequest.findMany({
+      where: { requestedById: staff.id },
+      orderBy: { createdAt: "desc" },
+      take: 50,
+      select: {
+        id: true, type: true, status: true, title: true, details: true,
+        requestedAmount: true, decisionNote: true, createdAt: true, decidedAt: true,
+        decidedBy: { select: { fullName: true } },
+        enquiry: { select: { enquiryNumber: true } },
+        eoi: { select: { eoiNumber: true } },
+      },
+    }),
   ]);
+
+  const enquiryProjectIds = [...new Set(allEnquiries.map((enquiry) => enquiry.projectId))];
+  const eoiProjectIds = [...new Set(allEois.map((eoi) => eoi.projectId))];
+  const [
+    enquiryTeamMap,
+    enquiryOwnMap,
+    enquiryRequestMap,
+    eoiTeamMap,
+    eoiOwnMap,
+    eoiRequestMap,
+  ] = await Promise.all([
+    getEffectivePermissionMap(staff.id, "enquiry:read:team", enquiryProjectIds),
+    getEffectivePermissionMap(staff.id, "enquiry:read:own", enquiryProjectIds),
+    getEffectivePermissionMap(staff.id, "approval:request", enquiryProjectIds),
+    getEffectivePermissionMap(staff.id, "eoi:read:team", eoiProjectIds),
+    getEffectivePermissionMap(staff.id, "eoi:read:own", eoiProjectIds),
+    getEffectivePermissionMap(staff.id, "approval:request", eoiProjectIds),
+  ]);
+
+  const enquiries = allEnquiries.flatMap((enquiry) => {
+    const canReadTeam = enquiryTeamMap.get(enquiry.projectId) ?? false;
+    const canReadOwn = enquiryOwnMap.get(enquiry.projectId) ?? false;
+    const canRequest = enquiryRequestMap.get(enquiry.projectId) ?? false;
+    return canRequest && (canReadTeam || (canReadOwn && enquiry.assignedStaffId === staff.id))
+      ? [{ id: enquiry.id, enquiryNumber: enquiry.enquiryNumber, customer: enquiry.customer }]
+      : [];
+  });
+
+  const eois = allEois.flatMap((eoi) => {
+    const canReadTeam = eoiTeamMap.get(eoi.projectId) ?? false;
+    const canReadOwn = eoiOwnMap.get(eoi.projectId) ?? false;
+    const canRequest = eoiRequestMap.get(eoi.projectId) ?? false;
+    return canRequest && (canReadTeam || (canReadOwn && eoi.createdById === staff.id))
+      ? [{ id: eoi.id, eoiNumber: eoi.eoiNumber, customer: eoi.customer }]
+      : [];
+  });
   const errors: Record<string,string> = {
     "invalid-request": "Check the category, title, details and optional amount.",
     "invalid-context": "The selected enquiry or EOI is unavailable to your account.",

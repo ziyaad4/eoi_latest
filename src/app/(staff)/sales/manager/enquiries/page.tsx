@@ -4,7 +4,7 @@ import { connection } from "next/server";
 
 import { StaffRole } from "../../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../../lib/current-staff";
-import { can } from "../../../../../lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../lib/prisma";
 
 export const instant = false;
@@ -17,23 +17,24 @@ export default async function TeamEnquiriesPage({
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (staff.role !== StaffRole.SALES_MANAGER || !can(staff.role, "enquiry:read:team")) notFound();
+  if (!staff.roles.includes(StaffRole.SALES_MANAGER)) notFound();
 
   const { staffId } = await searchParams;
   const teamMember = staffId
     ? await prisma.staffUser.findFirst({
-        where: { id: staffId, role: StaffRole.SALES_EXECUTIVE, isActive: true },
+        where: { id: staffId, isActive: true, OR: [{ role: StaffRole.SALES_EXECUTIVE }, { additionalRoles: { some: { role: StaffRole.SALES_EXECUTIVE } } }] },
         select: { id: true, fullName: true },
       })
     : null;
 
   if (staffId && !teamMember) redirect("/sales/manager/team");
 
-  const enquiries = await prisma.enquiry.findMany({
+  const allEnquiries = await prisma.enquiry.findMany({
     where: teamMember ? { assignedStaffId: teamMember.id } : undefined,
     orderBy: { createdAt: "desc" },
     select: {
       id: true,
+      projectId: true,
       enquiryNumber: true,
       status: true,
       source: true,
@@ -44,6 +45,16 @@ export default async function TeamEnquiriesPage({
       _count: { select: { eois: true } },
     },
   });
+
+  const projectIds = [...new Set(allEnquiries.map((enquiry) => enquiry.projectId))];
+  const teamReadMap = await getEffectivePermissionMap(
+    staff.id,
+    "enquiry:read:team",
+    projectIds,
+  );
+  const enquiries = allEnquiries.filter(
+    (enquiry) => teamReadMap.get(enquiry.projectId) === true,
+  );
 
   return (
     <main className="sales-dashboard manager-dashboard">

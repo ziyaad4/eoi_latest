@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { getCurrentStaff } from "../../../../lib/current-staff";
-import { can } from "../../../../lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 
 export const instant = false;
@@ -14,15 +14,12 @@ export default async function MyEnquiriesPage() {
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
 
-  if (!can(staff.role, "enquiry:read:own")) {
-    redirect("/dashboard");
-  }
-
-  const enquiries = await prisma.enquiry.findMany({
+  const allEnquiries = await prisma.enquiry.findMany({
     where: { assignedStaffId: staff.id },
     orderBy: { createdAt: "desc" },
     select: {
       id: true,
+      projectId: true,
       enquiryNumber: true,
       status: true,
       source: true,
@@ -39,6 +36,16 @@ export default async function MyEnquiriesPage() {
       _count: { select: { eois: true } },
     },
   });
+
+  const projectIds = [...new Set(allEnquiries.map((enquiry) => enquiry.projectId))];
+  const ownReadMap = await getEffectivePermissionMap(
+    staff.id,
+    "enquiry:read:own",
+    projectIds,
+  );
+  const enquiries = allEnquiries.filter(
+    (enquiry) => ownReadMap.get(enquiry.projectId) === true,
+  );
 
   return (
     <main className="sales-dashboard manager-dashboard">

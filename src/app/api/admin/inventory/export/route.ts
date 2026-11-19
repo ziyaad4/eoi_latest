@@ -1,7 +1,8 @@
 
 import { NextResponse } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
+import { getProjectAccessMap } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 
 function escapeCsv(value: unknown): string {
@@ -12,14 +13,35 @@ function escapeCsv(value: unknown): string {
 export async function GET() {
   const currentStaff = await getCurrentStaff();
 
-  if (!currentStaff || !can(currentStaff.role, "inventory:manage")) {
+  if (!currentStaff) {
     return NextResponse.json(
-      { error: "You do not have permission to export inventory." },
+      { error: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
+  const projects = await prisma.project.findMany({
+    select: { id: true },
+  });
+  const projectIds = projects.map((project) => project.id);
+  const [permissionMap, projectAccessMap] = await Promise.all([
+    getEffectivePermissionMap(currentStaff.id, "inventory:manage", projectIds),
+    getProjectAccessMap(currentStaff, projectIds, true),
+  ]);
+  const allowedProjectIds = projectIds.filter(
+    (projectId) => permissionMap.get(projectId) === true &&
+      projectAccessMap.get(projectId) === true,
+  );
+
+  if (allowedProjectIds.length === 0) {
+    return NextResponse.json(
+      { error: "You do not have inventory management access to any project." },
       { status: 403 }
     );
   }
 
   const units = await prisma.inventoryUnit.findMany({
+    where: { projectId: { in: allowedProjectIds } },
     include: {
       project: {
         select: { code: true },

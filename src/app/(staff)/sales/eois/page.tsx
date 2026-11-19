@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { redirect, notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { getCurrentStaff } from "../../../../lib/current-staff";
-import { can } from "../../../../lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 import StatusChip from "../../../../components/StatusChip";
 export const instant = false;
@@ -10,13 +10,28 @@ export default async function MyEoisPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "eoi:read:own")) notFound();
-  const eois = await prisma.eOI.findMany({
-    where: { createdById: staff.id }, orderBy: { createdAt: "desc" },
-    select: { id: true, eoiNumber: true, status: true, amount: true, createdAt: true,
+  const allEois = await prisma.eOI.findMany({
+    where: { createdById: staff.id },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      projectId: true,
+      eoiNumber: true,
+      status: true,
+      amount: true,
+      createdAt: true,
       customer: { select: { fullName: true, mobileNumber: true } },
-      project: { select: { name: true, code: true } }, payment: { select: { status: true } } },
+      project: { select: { name: true, code: true } },
+      payment: { select: { status: true } },
+    },
   });
+  const projectIds = [...new Set(allEois.map((eoi) => eoi.projectId))];
+  const ownReadMap = await getEffectivePermissionMap(
+    staff.id,
+    "eoi:read:own",
+    projectIds,
+  );
+  const eois = allEois.filter((eoi) => ownReadMap.get(eoi.projectId) === true);
   return <main className="sales-dashboard my-eois-page">
     <Link href="/sales" className="finance-back-link">← Sales workspace</Link>
     <header className="payments-page-heading"><div><p className="sales-eyebrow">SALES WORKSPACE</p><h1>My EOIs</h1><p className="sales-subtitle">Track the EOIs you have created, including customer, payment and next-step information.</p></div><Link href="/sales/enquiries/new" className="btn">＋ New enquiry</Link></header>

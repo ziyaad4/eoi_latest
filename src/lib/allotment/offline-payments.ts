@@ -3,7 +3,7 @@ import type { StaffRole } from "@/src/generated/prisma/client";
 import { prisma } from "@/src/lib/prisma";
 import { requireProjectPermission } from "@/src/lib/allotment/policy";
 
-type Actor = { id: string; role: StaffRole };
+type Actor = { id: string; role: StaffRole; roles: StaffRole[] };
 
 function toPaise(value: string) {
   const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(value.trim());
@@ -27,7 +27,7 @@ export async function recordOfflineOfferPayment(input: {
   branch?: string;
   remarks?: string;
 }) {
-  if (input.staff.role !== "SALES_MANAGER" && input.staff.role !== "ADMIN") throw new Error("FORBIDDEN");
+  if (!input.staff.roles.includes("SALES_MANAGER") && !input.staff.roles.includes("ADMIN")) throw new Error("FORBIDDEN");
   const offer = await prisma.offer.findUnique({
     where: { id: input.offerId },
     select: {

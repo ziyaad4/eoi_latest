@@ -248,6 +248,7 @@ export type ProjectWhereInput = {
   discountOptions?: Prisma.DiscountOptionListRelationFilter
   paymentPlans?: Prisma.ProjectPaymentPlanListRelationFilter
   promoCodes?: Prisma.PromoCodeListRelationFilter
+  permissionOverrides?: Prisma.StaffPermissionOverrideListRelationFilter
 }
 
 export type ProjectOrderByWithRelationInput = {
@@ -274,6 +275,7 @@ export type ProjectOrderByWithRelationInput = {
   discountOptions?: Prisma.DiscountOptionOrderByRelationAggregateInput
   paymentPlans?: Prisma.ProjectPaymentPlanOrderByRelationAggregateInput
   promoCodes?: Prisma.PromoCodeOrderByRelationAggregateInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideOrderByRelationAggregateInput
   _relevance?: Prisma.ProjectOrderByRelevanceInput
 }
 
@@ -304,6 +306,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   discountOptions?: Prisma.DiscountOptionListRelationFilter
   paymentPlans?: Prisma.ProjectPaymentPlanListRelationFilter
   promoCodes?: Prisma.PromoCodeListRelationFilter
+  permissionOverrides?: Prisma.StaffPermissionOverrideListRelationFilter
 }, "id" | "code">
 
 export type ProjectOrderByWithAggregationInput = {
@@ -358,6 +361,7 @@ export type ProjectCreateInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateInput = {
@@ -384,6 +388,7 @@ export type ProjectUncheckedCreateInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUpdateInput = {
@@ -410,6 +415,7 @@ export type ProjectUpdateInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateInput = {
@@ -436,6 +442,7 @@ export type ProjectUncheckedUpdateInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyInput = {
@@ -654,6 +661,22 @@ export type ProjectUpdateOneRequiredWithoutStaffAccessNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutStaffAccessInput, Prisma.ProjectUpdateWithoutStaffAccessInput>, Prisma.ProjectUncheckedUpdateWithoutStaffAccessInput>
 }
 
+export type ProjectCreateNestedOneWithoutPermissionOverridesInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPermissionOverridesInput, Prisma.ProjectUncheckedCreateWithoutPermissionOverridesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPermissionOverridesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneWithoutPermissionOverridesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPermissionOverridesInput, Prisma.ProjectUncheckedCreateWithoutPermissionOverridesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPermissionOverridesInput
+  upsert?: Prisma.ProjectUpsertWithoutPermissionOverridesInput
+  disconnect?: Prisma.ProjectWhereInput | boolean
+  delete?: Prisma.ProjectWhereInput | boolean
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutPermissionOverridesInput, Prisma.ProjectUpdateWithoutPermissionOverridesInput>, Prisma.ProjectUncheckedUpdateWithoutPermissionOverridesInput>
+}
+
 export type ProjectCreateNestedOneWithoutAuditLogsInput = {
   create?: Prisma.XOR<Prisma.ProjectCreateWithoutAuditLogsInput, Prisma.ProjectUncheckedCreateWithoutAuditLogsInput>
   connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAuditLogsInput
@@ -791,6 +814,7 @@ export type ProjectCreateWithoutTowersInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutTowersInput = {
@@ -816,6 +840,7 @@ export type ProjectUncheckedCreateWithoutTowersInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutTowersInput = {
@@ -857,6 +882,7 @@ export type ProjectUpdateWithoutTowersInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutTowersInput = {
@@ -882,6 +908,7 @@ export type ProjectUncheckedUpdateWithoutTowersInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutUnitsInput = {
@@ -907,6 +934,7 @@ export type ProjectCreateWithoutUnitsInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutUnitsInput = {
@@ -932,6 +960,7 @@ export type ProjectUncheckedCreateWithoutUnitsInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutUnitsInput = {
@@ -973,6 +1002,7 @@ export type ProjectUpdateWithoutUnitsInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutUnitsInput = {
@@ -998,6 +1028,7 @@ export type ProjectUncheckedUpdateWithoutUnitsInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutEnquiriesInput = {
@@ -1023,6 +1054,7 @@ export type ProjectCreateWithoutEnquiriesInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutEnquiriesInput = {
@@ -1048,6 +1080,7 @@ export type ProjectUncheckedCreateWithoutEnquiriesInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutEnquiriesInput = {
@@ -1089,6 +1122,7 @@ export type ProjectUpdateWithoutEnquiriesInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutEnquiriesInput = {
@@ -1114,6 +1148,7 @@ export type ProjectUncheckedUpdateWithoutEnquiriesInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutEoisInput = {
@@ -1139,6 +1174,7 @@ export type ProjectCreateWithoutEoisInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutEoisInput = {
@@ -1164,6 +1200,7 @@ export type ProjectUncheckedCreateWithoutEoisInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutEoisInput = {
@@ -1205,6 +1242,7 @@ export type ProjectUpdateWithoutEoisInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutEoisInput = {
@@ -1230,6 +1268,7 @@ export type ProjectUncheckedUpdateWithoutEoisInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutOffersInput = {
@@ -1255,6 +1294,7 @@ export type ProjectCreateWithoutOffersInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutOffersInput = {
@@ -1280,6 +1320,7 @@ export type ProjectUncheckedCreateWithoutOffersInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutOffersInput = {
@@ -1321,6 +1362,7 @@ export type ProjectUpdateWithoutOffersInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutOffersInput = {
@@ -1346,6 +1388,7 @@ export type ProjectUncheckedUpdateWithoutOffersInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutAllotmentSchedulesInput = {
@@ -1371,6 +1414,7 @@ export type ProjectCreateWithoutAllotmentSchedulesInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutAllotmentSchedulesInput = {
@@ -1396,6 +1440,7 @@ export type ProjectUncheckedCreateWithoutAllotmentSchedulesInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutAllotmentSchedulesInput = {
@@ -1437,6 +1482,7 @@ export type ProjectUpdateWithoutAllotmentSchedulesInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutAllotmentSchedulesInput = {
@@ -1462,6 +1508,7 @@ export type ProjectUncheckedUpdateWithoutAllotmentSchedulesInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutAllotmentSettingsInput = {
@@ -1487,6 +1534,7 @@ export type ProjectCreateWithoutAllotmentSettingsInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutAllotmentSettingsInput = {
@@ -1512,6 +1560,7 @@ export type ProjectUncheckedCreateWithoutAllotmentSettingsInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutAllotmentSettingsInput = {
@@ -1553,6 +1602,7 @@ export type ProjectUpdateWithoutAllotmentSettingsInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutAllotmentSettingsInput = {
@@ -1578,6 +1628,7 @@ export type ProjectUncheckedUpdateWithoutAllotmentSettingsInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutStaffAccessInput = {
@@ -1603,6 +1654,7 @@ export type ProjectCreateWithoutStaffAccessInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutStaffAccessInput = {
@@ -1628,6 +1680,7 @@ export type ProjectUncheckedCreateWithoutStaffAccessInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutStaffAccessInput = {
@@ -1669,6 +1722,7 @@ export type ProjectUpdateWithoutStaffAccessInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutStaffAccessInput = {
@@ -1689,6 +1743,127 @@ export type ProjectUncheckedUpdateWithoutStaffAccessInput = {
   offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
   allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
   allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutPermissionOverridesInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOICreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutPermissionOverridesInput = {
+  id?: string
+  code: string
+  name: string
+  status?: $Enums.ProjectStatus
+  eoiAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  towers?: Prisma.TowerUncheckedCreateNestedManyWithoutProjectInput
+  units?: Prisma.InventoryUnitUncheckedCreateNestedManyWithoutProjectInput
+  unitTypes?: Prisma.UnitTypeUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutProjectInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutProjectInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutProjectInput
+  eois?: Prisma.EOIUncheckedCreateNestedManyWithoutProjectInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutProjectInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedCreateNestedOneWithoutProjectInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutProjectInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutProjectInput
+  projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
+  discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutPermissionOverridesInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPermissionOverridesInput, Prisma.ProjectUncheckedCreateWithoutPermissionOverridesInput>
+}
+
+export type ProjectUpsertWithoutPermissionOverridesInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutPermissionOverridesInput, Prisma.ProjectUncheckedUpdateWithoutPermissionOverridesInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPermissionOverridesInput, Prisma.ProjectUncheckedCreateWithoutPermissionOverridesInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutPermissionOverridesInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutPermissionOverridesInput, Prisma.ProjectUncheckedUpdateWithoutPermissionOverridesInput>
+}
+
+export type ProjectUpdateWithoutPermissionOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutProjectNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutProjectNestedInput
+  projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
+  discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
+  paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutPermissionOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  eoiAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  towers?: Prisma.TowerUncheckedUpdateManyWithoutProjectNestedInput
+  units?: Prisma.InventoryUnitUncheckedUpdateManyWithoutProjectNestedInput
+  unitTypes?: Prisma.UnitTypeUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutProjectNestedInput
+  eoiAmountChangeRequests?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutProjectNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutProjectNestedInput
+  eois?: Prisma.EOIUncheckedUpdateManyWithoutProjectNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutProjectNestedInput
+  allotmentSettings?: Prisma.ProjectSettingsUncheckedUpdateOneWithoutProjectNestedInput
+  staffAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutProjectNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutProjectNestedInput
   projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
@@ -1719,6 +1894,7 @@ export type ProjectCreateWithoutAuditLogsInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutAuditLogsInput = {
@@ -1744,6 +1920,7 @@ export type ProjectUncheckedCreateWithoutAuditLogsInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutAuditLogsInput = {
@@ -1785,6 +1962,7 @@ export type ProjectUpdateWithoutAuditLogsInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutAuditLogsInput = {
@@ -1810,6 +1988,7 @@ export type ProjectUncheckedUpdateWithoutAuditLogsInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutProjectChargesInput = {
@@ -1835,6 +2014,7 @@ export type ProjectCreateWithoutProjectChargesInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutProjectChargesInput = {
@@ -1860,6 +2040,7 @@ export type ProjectUncheckedCreateWithoutProjectChargesInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutProjectChargesInput = {
@@ -1901,6 +2082,7 @@ export type ProjectUpdateWithoutProjectChargesInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutProjectChargesInput = {
@@ -1926,6 +2108,7 @@ export type ProjectUncheckedUpdateWithoutProjectChargesInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutDiscountOptionsInput = {
@@ -1951,6 +2134,7 @@ export type ProjectCreateWithoutDiscountOptionsInput = {
   projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutDiscountOptionsInput = {
@@ -1976,6 +2160,7 @@ export type ProjectUncheckedCreateWithoutDiscountOptionsInput = {
   projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutDiscountOptionsInput = {
@@ -2017,6 +2202,7 @@ export type ProjectUpdateWithoutDiscountOptionsInput = {
   projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutDiscountOptionsInput = {
@@ -2042,6 +2228,7 @@ export type ProjectUncheckedUpdateWithoutDiscountOptionsInput = {
   projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutPaymentPlansInput = {
@@ -2067,6 +2254,7 @@ export type ProjectCreateWithoutPaymentPlansInput = {
   projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutPaymentPlansInput = {
@@ -2092,6 +2280,7 @@ export type ProjectUncheckedCreateWithoutPaymentPlansInput = {
   projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutPaymentPlansInput = {
@@ -2133,6 +2322,7 @@ export type ProjectUpdateWithoutPaymentPlansInput = {
   projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutPaymentPlansInput = {
@@ -2158,6 +2348,7 @@ export type ProjectUncheckedUpdateWithoutPaymentPlansInput = {
   projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutPromoCodesInput = {
@@ -2183,6 +2374,7 @@ export type ProjectCreateWithoutPromoCodesInput = {
   projectCharges?: Prisma.ProjectChargeCreateNestedManyWithoutProjectInput
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutPromoCodesInput = {
@@ -2208,6 +2400,7 @@ export type ProjectUncheckedCreateWithoutPromoCodesInput = {
   projectCharges?: Prisma.ProjectChargeUncheckedCreateNestedManyWithoutProjectInput
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutPromoCodesInput = {
@@ -2249,6 +2442,7 @@ export type ProjectUpdateWithoutPromoCodesInput = {
   projectCharges?: Prisma.ProjectChargeUpdateManyWithoutProjectNestedInput
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutPromoCodesInput = {
@@ -2274,6 +2468,7 @@ export type ProjectUncheckedUpdateWithoutPromoCodesInput = {
   projectCharges?: Prisma.ProjectChargeUncheckedUpdateManyWithoutProjectNestedInput
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutUnitTypesInput = {
@@ -2299,6 +2494,7 @@ export type ProjectCreateWithoutUnitTypesInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutUnitTypesInput = {
@@ -2324,6 +2520,7 @@ export type ProjectUncheckedCreateWithoutUnitTypesInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutUnitTypesInput = {
@@ -2365,6 +2562,7 @@ export type ProjectUpdateWithoutUnitTypesInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutUnitTypesInput = {
@@ -2390,6 +2588,7 @@ export type ProjectUncheckedUpdateWithoutUnitTypesInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutEoiAmountsInput = {
@@ -2415,6 +2614,7 @@ export type ProjectCreateWithoutEoiAmountsInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutEoiAmountsInput = {
@@ -2440,6 +2640,7 @@ export type ProjectUncheckedCreateWithoutEoiAmountsInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutEoiAmountsInput = {
@@ -2481,6 +2682,7 @@ export type ProjectUpdateWithoutEoiAmountsInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutEoiAmountsInput = {
@@ -2506,6 +2708,7 @@ export type ProjectUncheckedUpdateWithoutEoiAmountsInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutEoiAmountChangeRequestsInput = {
@@ -2531,6 +2734,7 @@ export type ProjectCreateWithoutEoiAmountChangeRequestsInput = {
   discountOptions?: Prisma.DiscountOptionCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutEoiAmountChangeRequestsInput = {
@@ -2556,6 +2760,7 @@ export type ProjectUncheckedCreateWithoutEoiAmountChangeRequestsInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedCreateNestedManyWithoutProjectInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedCreateNestedManyWithoutProjectInput
   promoCodes?: Prisma.PromoCodeUncheckedCreateNestedManyWithoutProjectInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutEoiAmountChangeRequestsInput = {
@@ -2597,6 +2802,7 @@ export type ProjectUpdateWithoutEoiAmountChangeRequestsInput = {
   discountOptions?: Prisma.DiscountOptionUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutEoiAmountChangeRequestsInput = {
@@ -2622,6 +2828,7 @@ export type ProjectUncheckedUpdateWithoutEoiAmountChangeRequestsInput = {
   discountOptions?: Prisma.DiscountOptionUncheckedUpdateManyWithoutProjectNestedInput
   paymentPlans?: Prisma.ProjectPaymentPlanUncheckedUpdateManyWithoutProjectNestedInput
   promoCodes?: Prisma.PromoCodeUncheckedUpdateManyWithoutProjectNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 
@@ -2645,6 +2852,7 @@ export type ProjectCountOutputType = {
   discountOptions: number
   paymentPlans: number
   promoCodes: number
+  permissionOverrides: number
 }
 
 export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2663,6 +2871,7 @@ export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   discountOptions?: boolean | ProjectCountOutputTypeCountDiscountOptionsArgs
   paymentPlans?: boolean | ProjectCountOutputTypeCountPaymentPlansArgs
   promoCodes?: boolean | ProjectCountOutputTypeCountPromoCodesArgs
+  permissionOverrides?: boolean | ProjectCountOutputTypeCountPermissionOverridesArgs
 }
 
 /**
@@ -2780,6 +2989,13 @@ export type ProjectCountOutputTypeCountPromoCodesArgs<ExtArgs extends runtime.Ty
   where?: Prisma.PromoCodeWhereInput
 }
 
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountPermissionOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffPermissionOverrideWhereInput
+}
+
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2805,6 +3021,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   discountOptions?: boolean | Prisma.Project$discountOptionsArgs<ExtArgs>
   paymentPlans?: boolean | Prisma.Project$paymentPlansArgs<ExtArgs>
   promoCodes?: boolean | Prisma.Project$promoCodesArgs<ExtArgs>
+  permissionOverrides?: boolean | Prisma.Project$permissionOverridesArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
@@ -2838,6 +3055,7 @@ export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   discountOptions?: boolean | Prisma.Project$discountOptionsArgs<ExtArgs>
   paymentPlans?: boolean | Prisma.Project$paymentPlansArgs<ExtArgs>
   promoCodes?: boolean | Prisma.Project$promoCodesArgs<ExtArgs>
+  permissionOverrides?: boolean | Prisma.Project$permissionOverridesArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -2860,6 +3078,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     discountOptions: Prisma.$DiscountOptionPayload<ExtArgs>[]
     paymentPlans: Prisma.$ProjectPaymentPlanPayload<ExtArgs>[]
     promoCodes: Prisma.$PromoCodePayload<ExtArgs>[]
+    permissionOverrides: Prisma.$StaffPermissionOverridePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3225,6 +3444,7 @@ export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.
   discountOptions<T extends Prisma.Project$discountOptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$discountOptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscountOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   paymentPlans<T extends Prisma.Project$paymentPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$paymentPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPaymentPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   promoCodes<T extends Prisma.Project$promoCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$promoCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PromoCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  permissionOverrides<T extends Prisma.Project$permissionOverridesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$permissionOverridesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffPermissionOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3985,6 +4205,30 @@ export type Project$promoCodesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.PromoCodeScalarFieldEnum | Prisma.PromoCodeScalarFieldEnum[]
+}
+
+/**
+ * Project.permissionOverrides
+ */
+export type Project$permissionOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffPermissionOverride
+   */
+  select?: Prisma.StaffPermissionOverrideSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffPermissionOverride
+   */
+  omit?: Prisma.StaffPermissionOverrideOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffPermissionOverrideInclude<ExtArgs> | null
+  where?: Prisma.StaffPermissionOverrideWhereInput
+  orderBy?: Prisma.StaffPermissionOverrideOrderByWithRelationInput | Prisma.StaffPermissionOverrideOrderByWithRelationInput[]
+  cursor?: Prisma.StaffPermissionOverrideWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffPermissionOverrideScalarFieldEnum | Prisma.StaffPermissionOverrideScalarFieldEnum[]
 }
 
 /**

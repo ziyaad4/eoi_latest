@@ -2,13 +2,50 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/src/lib/prisma";
 import { getCurrentStaff } from "@/src/lib/current-staff";
-import { can } from "@/src/lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 
 export const instant = false;
 
 type RouteParams = {
   params: Promise<{ enquiryId: string }>;
 };
+
+type WalkInEnquiryAccess = {
+  projectId: string;
+  assignedStaffId: string | null;
+  taggedById: string | null;
+};
+
+async function canAccessWalkInEnquiry(
+  staff: NonNullable<Awaited<ReturnType<typeof getCurrentStaff>>>,
+  enquiry: WalkInEnquiryAccess,
+  requireCreate: boolean,
+) {
+  const [canReadTeam, canReadOwn, canCreate] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "enquiry:read:team",
+      projectId: enquiry.projectId,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "enquiry:read:own",
+      projectId: enquiry.projectId,
+    }),
+    requireCreate
+      ? hasEffectivePermission({
+          staffId: staff.id,
+          permission: "enquiry:create",
+          projectId: enquiry.projectId,
+        })
+      : Promise.resolve(true),
+  ]);
+
+  const isOwner = enquiry.assignedStaffId === staff.id;
+  const isTagger = staff.roles.includes("GRE") && enquiry.taggedById === staff.id;
+
+  return canCreate && (canReadTeam || (canReadOwn && isOwner) || isTagger);
+}
 
 async function getValidatedSelectedLocationIds(
   enquiryId: string,
@@ -65,8 +102,7 @@ export async function GET(
   try {
     const staff = await getCurrentStaff();
 
-    if (!staff || !can(staff.role, "enquiry:read:own") &&
-        !can(staff.role, "enquiry:read:team")) {
+    if (!staff) {
       return NextResponse.json(
         { message: "Unauthorized" },
         { status: 401 }
@@ -79,6 +115,7 @@ export async function GET(
       where: { id: enquiryId },
       select: {
   id: true,
+  projectId: true,
   assignedStaffId: true,
   taggedById: true,
   customer: {
@@ -114,14 +151,7 @@ export async function GET(
       );
     }
 
-const isOwner = enquiry.assignedStaffId === staff.id;
-
-const isTagger =
-  staff.role === "GRE" && enquiry.taggedById === staff.id;
-
-const hasTeamAccess = can(staff.role, "enquiry:read:team");
-
-if (!hasTeamAccess && !isOwner && !isTagger) {
+if (!(await canAccessWalkInEnquiry(staff, enquiry, false))) {
   return NextResponse.json(
     { message: "Forbidden" },
     { status: 403 }
@@ -167,7 +197,7 @@ export async function PATCH(
   try {
     const staff = await getCurrentStaff();
 
-    if (!staff || !can(staff.role, "enquiry:create")) {
+    if (!staff) {
       return NextResponse.json(
         { message: "Unauthorized" },
         { status: 401 }
@@ -181,6 +211,7 @@ export async function PATCH(
       where: { id: enquiryId },
       select: {
         id: true,
+        projectId: true,
         assignedStaffId: true,
         taggedById: true,
         customer: {
@@ -195,14 +226,7 @@ export async function PATCH(
         { status: 404 }
       );
     }
-const isOwner = enquiry.assignedStaffId === staff.id;
-
-const isTagger =
-  staff.role === "GRE" && enquiry.taggedById === staff.id;
-
-const hasTeamAccess = can(staff.role, "enquiry:read:team");
-
-if (!hasTeamAccess && !isOwner && !isTagger) {
+if (!(await canAccessWalkInEnquiry(staff, enquiry, true))) {
   return NextResponse.json(
     { message: "Forbidden" },
     { status: 403 }
@@ -370,7 +394,7 @@ export async function POST(
   try {
     const staff = await getCurrentStaff();
 
-    if (!staff || !can(staff.role, "enquiry:create")) {
+    if (!staff) {
       return NextResponse.json(
         { message: "Unauthorized" },
         { status: 401 }
@@ -384,6 +408,7 @@ export async function POST(
       where: { id: enquiryId },
       select: {
         id: true,
+        projectId: true,
         assignedStaffId: true,
         taggedById: true,
         customer: {
@@ -402,14 +427,7 @@ export async function POST(
       );
     }
 
-   const isOwner = enquiry.assignedStaffId === staff.id;
-
-const isTagger =
-  staff.role === "GRE" && enquiry.taggedById === staff.id;
-
-const hasTeamAccess = can(staff.role, "enquiry:read:team");
-
-if (!hasTeamAccess && !isOwner && !isTagger) {
+   if (!(await canAccessWalkInEnquiry(staff, enquiry, true))) {
   return NextResponse.json(
     { message: "Forbidden" },
     { status: 403 }

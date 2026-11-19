@@ -22,7 +22,7 @@ export default async function FinancePaymentsPage({
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "payment:realise")) notFound();
+  if (!can(staff.roles, "payment:realise")) notFound();
 
   const [params, payments] = await Promise.all([
     searchParams,

@@ -1,7 +1,7 @@
 
 import { notFound, redirect } from "next/navigation";
 import { getCurrentStaff } from "../../../../../../lib/current-staff";
-import { can } from "../../../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../../lib/prisma";
 import WalkInForm from "./WalkInForm";
 
@@ -18,19 +18,13 @@ export default async function WalkInPage({ params }: PageProps) {
     redirect("/");
   }
 
-  if (
-    !can(staff.role, "enquiry:read:own") &&
-    !can(staff.role, "enquiry:read:team")
-  ) {
-    notFound();
-  }
-
   const { enquiryId } = await params;
 
   const enquiry = await prisma.enquiry.findUnique({
     where: { id: enquiryId },
     select: {
       id: true,
+      projectId: true,
       enquiryNumber: true,
       assignedStaffId: true,
       taggedById: true,
@@ -56,14 +50,29 @@ export default async function WalkInPage({ params }: PageProps) {
     notFound();
   }
 
+const [canReadTeam, canReadOwn, canCreateEnquiry] = await Promise.all([
+  hasEffectivePermission({
+    staffId: staff.id,
+    permission: "enquiry:read:team",
+    projectId: enquiry.projectId,
+  }),
+  hasEffectivePermission({
+    staffId: staff.id,
+    permission: "enquiry:read:own",
+    projectId: enquiry.projectId,
+  }),
+  hasEffectivePermission({
+    staffId: staff.id,
+    permission: "enquiry:create",
+    projectId: enquiry.projectId,
+  }),
+]);
+
 const isOwner = enquiry.assignedStaffId === staff.id;
+const isTagger = staff.roles.includes("GRE") && enquiry.taggedById === staff.id;
 
-const isTagger =
-  staff.role === "GRE" && enquiry.taggedById === staff.id;
-
-const hasTeamAccess = can(staff.role, "enquiry:read:team");
-
-if (!hasTeamAccess && !isOwner && !isTagger) {
+if (!canCreateEnquiry ||
+    (!canReadTeam && !(canReadOwn && isOwner) && !isTagger)) {
   notFound();
 }
   if (!enquiry.customer.residenceType) {
@@ -75,7 +84,7 @@ if (!hasTeamAccess && !isOwner && !isTagger) {
   <main className="min-h-screen bg-gray-50 px-4 py-8">
     <WalkInForm
       enquiryId={enquiry.id}
-      isGre={staff.role === "GRE"}
+      isGre={staff.roles.includes("GRE")}
 
       customer={{
         fullName: enquiry.customer.fullName,

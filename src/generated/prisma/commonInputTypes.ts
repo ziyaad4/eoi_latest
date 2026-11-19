@@ -776,6 +776,23 @@ export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonNullableFilter<$PrismaModel>
 }
 
+export type EnumPermissionOverrideEffectFilter<$PrismaModel = never> = {
+  equals?: $Enums.PermissionOverrideEffect | Prisma.EnumPermissionOverrideEffectFieldRefInput<$PrismaModel>
+  in?: $Enums.PermissionOverrideEffect[]
+  notIn?: $Enums.PermissionOverrideEffect[]
+  not?: Prisma.NestedEnumPermissionOverrideEffectFilter<$PrismaModel> | $Enums.PermissionOverrideEffect
+}
+
+export type EnumPermissionOverrideEffectWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PermissionOverrideEffect | Prisma.EnumPermissionOverrideEffectFieldRefInput<$PrismaModel>
+  in?: $Enums.PermissionOverrideEffect[]
+  notIn?: $Enums.PermissionOverrideEffect[]
+  not?: Prisma.NestedEnumPermissionOverrideEffectWithAggregatesFilter<$PrismaModel> | $Enums.PermissionOverrideEffect
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPermissionOverrideEffectFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPermissionOverrideEffectFilter<$PrismaModel>
+}
+
 export type JsonFilter<$PrismaModel = never> =
 | Prisma.PatchUndefined<
     Prisma.Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -1825,6 +1842,23 @@ export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue
   gte?: runtime.InputJsonValue
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumPermissionOverrideEffectFilter<$PrismaModel = never> = {
+  equals?: $Enums.PermissionOverrideEffect | Prisma.EnumPermissionOverrideEffectFieldRefInput<$PrismaModel>
+  in?: $Enums.PermissionOverrideEffect[]
+  notIn?: $Enums.PermissionOverrideEffect[]
+  not?: Prisma.NestedEnumPermissionOverrideEffectFilter<$PrismaModel> | $Enums.PermissionOverrideEffect
+}
+
+export type NestedEnumPermissionOverrideEffectWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PermissionOverrideEffect | Prisma.EnumPermissionOverrideEffectFieldRefInput<$PrismaModel>
+  in?: $Enums.PermissionOverrideEffect[]
+  notIn?: $Enums.PermissionOverrideEffect[]
+  not?: Prisma.NestedEnumPermissionOverrideEffectWithAggregatesFilter<$PrismaModel> | $Enums.PermissionOverrideEffect
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPermissionOverrideEffectFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPermissionOverrideEffectFilter<$PrismaModel>
 }
 
 export type NestedJsonFilter<$PrismaModel = never> =

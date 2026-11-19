@@ -4,7 +4,7 @@ import { connection } from "next/server";
 
 import { StaffRole } from "../../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../../lib/current-staff";
-import { can } from "../../../../../lib/permissions";
+import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../lib/prisma";
 
 export const instant = false;
@@ -13,18 +13,48 @@ export default async function SalesManagerTeamPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (staff.role !== StaffRole.SALES_MANAGER || !can(staff.role, "enquiry:read:team")) notFound();
+  if (!staff.roles.includes(StaffRole.SALES_MANAGER)) notFound();
 
-  const teamMembers = await prisma.staffUser.findMany({
-    where: { role: StaffRole.SALES_EXECUTIVE, isActive: true },
+  const teamMembersRaw = await prisma.staffUser.findMany({
+    where: { isActive: true, OR: [{ role: StaffRole.SALES_EXECUTIVE }, { additionalRoles: { some: { role: StaffRole.SALES_EXECUTIVE } } }] },
     orderBy: { fullName: "asc" },
-    select: {
-      id: true,
-      fullName: true,
-      phoneNumber: true,
-      _count: { select: { assignedEnquiries: true, createdEOIs: true } },
-    },
+    select: { id: true, fullName: true, phoneNumber: true },
   });
+
+  const memberIds = teamMembersRaw.map((member) => member.id);
+  const [allEnquiries, allEois] = await Promise.all([
+    prisma.enquiry.findMany({
+      where: { assignedStaffId: { in: memberIds } },
+      select: { assignedStaffId: true, projectId: true },
+    }),
+    prisma.eOI.findMany({
+      where: { createdById: { in: memberIds } },
+      select: { createdById: true, projectId: true },
+    }),
+  ]);
+
+  const projectIds = [...new Set([
+    ...allEnquiries.map((enquiry) => enquiry.projectId),
+    ...allEois.map((eoi) => eoi.projectId),
+  ])];
+  const [enquiryReadMap, eoiReadMap] = await Promise.all([
+    getEffectivePermissionMap(staff.id, "enquiry:read:team", projectIds),
+    getEffectivePermissionMap(staff.id, "eoi:read:team", projectIds),
+  ]);
+
+  const teamMembers = teamMembersRaw.map((member) => ({
+    ...member,
+    _count: {
+      assignedEnquiries: allEnquiries.filter(
+        (enquiry) => enquiryReadMap.get(enquiry.projectId) === true &&
+          enquiry.assignedStaffId === member.id,
+      ).length,
+      createdEOIs: allEois.filter(
+        (eoi) => eoiReadMap.get(eoi.projectId) === true &&
+          eoi.createdById === member.id,
+      ).length,
+    },
+  }));
 
   return (
     <main className="sales-dashboard manager-dashboard">

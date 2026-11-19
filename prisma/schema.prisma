@@ -207,17 +207,22 @@ enum KycVerificationStatus {
   REVIEW_REQUIRED
 }
 
+enum PermissionOverrideEffect {
+  GRANT
+  DENY
+}
+
 model Project {
-  id                      String                   @id @default(cuid())
-  code                    String                   @unique
+  id                      String                    @id @default(cuid())
+  code                    String                    @unique
   name                    String
-  status                  ProjectStatus            @default(ACTIVE)
+  status                  ProjectStatus             @default(ACTIVE)
   towers                  Tower[]
   units                   InventoryUnit[]
   unitTypes               UnitType[]
   eoiAmounts              EoiAmount[]
   eoiAmountChangeRequests EoiAmountChangeRequest[]
-  eoiAmount               Decimal                  @default(0) @db.Decimal(12, 2)
+  eoiAmount               Decimal                   @default(0) @db.Decimal(12, 2)
   enquiries               Enquiry[]
   eois                    EOI[]
   offers                  Offer[]
@@ -229,8 +234,9 @@ model Project {
   discountOptions         DiscountOption[]
   paymentPlans            ProjectPaymentPlan[]
   promoCodes              PromoCode[]
-  createdAt               DateTime                 @default(now())
-  updatedAt               DateTime                 @updatedAt
+  createdAt               DateTime                  @default(now())
+  permissionOverrides     StaffPermissionOverride[]
+  updatedAt               DateTime                  @updatedAt
 }
 
 model Tower {
@@ -275,43 +281,50 @@ model InventoryUnit {
 }
 
 model StaffUser {
-  id                        String                    @id @default(cuid())
-  fullName                  String                    @db.Text
-  authEmail                 String                    @unique
-  emailVerified             Boolean                   @default(false)
-  image                     String?                   @db.Text
-  phoneNumber               String?                   @unique
-  phoneNumberVerified       Boolean                   @default(false)
-  role                      StaffRole                 @default(SALES_EXECUTIVE)
-  isActive                  Boolean                   @default(true)
-  sessions                  Session[]
-  accounts                  Account[]
-  assignedEnquiries         Enquiry[]                 @relation("AssignedEnquiries")
-  createdEOIs               EOI[]                     @relation("CreatedEOIs")
-  createdOffers             Offer[]                   @relation("OffersCreated")
-  approvedOffers            Offer[]                   @relation("OffersApproved")
-  approvalRequests          ApprovalRequest[]         @relation("ApprovalRequestsSubmitted")
-  approvalDecisions         ApprovalRequest[]         @relation("ApprovalRequestsDecided")
-  requestedInventoryHolds   InventoryHold[]           @relation("InventoryHoldsRequested")
-  approvedInventoryHolds    InventoryHold[]           @relation("InventoryHoldsApproved")
-  createdAllotmentSchedules AllotmentSchedule[]       @relation("AllotmentSchedulesCreated")
-  createdAt                 DateTime                  @default(now())
-  updatedAt                 DateTime                  @updatedAt
-  attendingEnquiries        Enquiry[]                 @relation("AttendingSM")
-  taggedEnquiries           Enquiry[]                 @relation("TaggedEnquiries")
-  projectAccess             ProjectStaffAccess[]
-  updatedProjectSettings    ProjectSettings[]         @relation("ProjectSettingsUpdatedBy")
-  auditLogs                 AuditLog[]                @relation("AuditLogActor")
-  createdCostSheets         CostSheet[]               @relation("CostSheetsCreated")
-  approvedCostSheets        CostSheet[]               @relation("CostSheetsApproved")
-  createdCustomerLinks      CustomerLink[]            @relation("CustomerLinksCreated")
-  enteredOfferPayments      OfferPayment[]            @relation("OfferPaymentsEntered")
-  verifiedOfferPayments     OfferPayment[]            @relation("OfferPaymentsVerified")
-  allotmentLookupAttempts   AllotmentLookupAttempt[]
-  createdEoiAmounts         EoiAmount[]               @relation("EoiAmountCreatedBy")
-  approvedEoiAmounts        EoiAmount[]               @relation("EoiAmountApprovedBy")
-  requestedEoiAmountChanges EoiAmountChangeRequest[]  @relation("EoiAmountChangeRequestedBy")
-  eoiAmountApprovals        EoiAmountChangeApproval[] @relation("EoiAmountChangeApprover")
+  id                         String                     @id @default(cuid())
+  fullName                   String                     @db.Text
+  authEmail                  String                     @unique
+  emailVerified              Boolean                    @default(false)
+  image                      String?                    @db.Text
+  phoneNumber                String?                    @unique
+  phoneNumberVerified        Boolean                    @default(false)
+  role                       StaffRole                  @default(SALES_EXECUTIVE)
+  isActive                   Boolean                    @default(true)
+  sessions                   Session[]
+  accounts                   Account[]
+  assignedEnquiries          Enquiry[]                  @relation("AssignedEnquiries")
+  createdEOIs                EOI[]                      @relation("CreatedEOIs")
+  createdOffers              Offer[]                    @relation("OffersCreated")
+  approvedOffers             Offer[]                    @relation("OffersApproved")
+  approvalRequests           ApprovalRequest[]          @relation("ApprovalRequestsSubmitted")
+  approvalDecisions          ApprovalRequest[]          @relation("ApprovalRequestsDecided")
+  requestedInventoryHolds    InventoryHold[]            @relation("InventoryHoldsRequested")
+  approvedInventoryHolds     InventoryHold[]            @relation("InventoryHoldsApproved")
+  createdAllotmentSchedules  AllotmentSchedule[]        @relation("AllotmentSchedulesCreated")
+  createdAt                  DateTime                   @default(now())
+  updatedAt                  DateTime                   @updatedAt
+  attendingEnquiries         Enquiry[]                  @relation("AttendingSM")
+  taggedEnquiries            Enquiry[]                  @relation("TaggedEnquiries")
+  projectAccess              ProjectStaffAccess[]
+  permissionOverrides        StaffPermissionOverride[]  @relation("StaffPermissionOverrides")
+  createdPermissionOverrides StaffPermissionOverride[]  @relation("PermissionOverridesCreated")
+  updatedProjectSettings     ProjectSettings[]          @relation("ProjectSettingsUpdatedBy")
+  auditLogs                  AuditLog[]                 @relation("AuditLogActor")
+  createdCostSheets          CostSheet[]                @relation("CostSheetsCreated")
+  approvedCostSheets         CostSheet[]                @relation("CostSheetsApproved")
+  createdCustomerLinks       CustomerLink[]             @relation("CustomerLinksCreated")
+  enteredOfferPayments       OfferPayment[]             @relation("OfferPaymentsEntered")
+  verifiedOfferPayments      OfferPayment[]             @relation("OfferPaymentsVerified")
+  allotmentLookupAttempts    AllotmentLookupAttempt[]
+  createdEoiAmounts          EoiAmount[]                @relation("EoiAmountCreatedBy")
+  approvedEoiAmounts         EoiAmount[]                @relation("EoiAmountApprovedBy")
+  requestedEoiAmountChanges  EoiAmountChangeRequest[]   @relation("EoiAmountChangeRequestedBy")
+  eoiAmountApprovals         EoiAmountChangeApproval[]  @relation("EoiAmountChangeApprover")
+  globalProjectAccess        StaffGlobalProjectAccess?  @relation("StaffGlobalProjectAccess")
+  additionalRoles            StaffRoleAssignment[]      @relation("StaffAdditionalRoles")
+  grantedRoleAssignments     StaffRoleAssignment[]      @relation("StaffRolesGranted")
+  createdGlobalProjectAccess StaffGlobalProjectAccess[] @relation("GlobalProjectAccessCreated")
+  revokedGlobalProjectAccess StaffGlobalProjectAccess[] @relation("GlobalProjectAccessRevoked")
 
   @@map("StaffUser")
 }
@@ -891,6 +904,62 @@ model ProjectStaffAccess {
 
   @@unique([projectId, staffId])
   @@index([staffId, canManage])
+}
+
+model StaffPermissionOverride {
+  id          String                   @id @default(cuid())
+  staffId     String
+  permission  String                   @db.VarChar(100)
+  effect      PermissionOverrideEffect
+  projectId   String?
+  scopeKey    String                   @db.VarChar(191)
+  reason      String                   @db.VarChar(500)
+  expiresAt   DateTime?
+  createdById String
+  createdAt   DateTime                 @default(now())
+  updatedAt   DateTime                 @updatedAt
+
+  staff     StaffUser @relation("StaffPermissionOverrides", fields: [staffId], references: [id], onDelete: Cascade)
+  project   Project?  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdBy StaffUser @relation("PermissionOverridesCreated", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@unique([staffId, permission, scopeKey])
+  @@index([staffId, expiresAt])
+  @@index([projectId, permission])
+}
+
+model StaffRoleAssignment {
+  id           String    @id @default(cuid())
+  staffId      String
+  role         StaffRole
+  reason       String    @db.VarChar(500)
+  assignedById String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  staff      StaffUser @relation("StaffAdditionalRoles", fields: [staffId], references: [id], onDelete: Cascade)
+  assignedBy StaffUser @relation("StaffRolesGranted", fields: [assignedById], references: [id], onDelete: Restrict)
+
+  @@unique([staffId, role])
+  @@index([role])
+  @@index([assignedById])
+}
+
+model StaffGlobalProjectAccess {
+  id          String    @id @default(cuid())
+  staffId     String    @unique
+  reason      String    @db.VarChar(500)
+  createdById String
+  revokedById String?
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  staff     StaffUser  @relation("StaffGlobalProjectAccess", fields: [staffId], references: [id], onDelete: Cascade)
+  createdBy StaffUser  @relation("GlobalProjectAccessCreated", fields: [createdById], references: [id], onDelete: Restrict)
+  revokedBy StaffUser? @relation("GlobalProjectAccessRevoked", fields: [revokedById], references: [id], onDelete: Restrict)
+
+  @@index([revokedAt])
 }
 
 model AuditLog {

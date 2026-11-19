@@ -154,6 +154,7 @@ export async function POST(request: Request) {
           customerName: payment.eoi.customer.fullName,
           projectName: payment.eoi.project.name,
           eoiNumber: payment.eoi.eoiNumber,
+          receiptNumber: `RCPT-${payment.id.slice(-8).toUpperCase()}`,
           amountPaid: new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(payment.amountDue)),
           paymentMethod: "Razorpay",
           paymentReference: paymentId,

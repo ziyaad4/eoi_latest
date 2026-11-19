@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { EOIStatus } from "../../../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../../../lib/current-staff";
-import { can } from "../../../../../../lib/permissions";
+import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../../lib/prisma";
 import SalesEoiForm from "./SalesEoiForm";
 
@@ -16,8 +16,6 @@ export default async function SalesEoiPage({ params, searchParams }: {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!can(staff.role, "eoi:create")) notFound();
-
   const { enquiryId } = await params;
   const query = await searchParams;
   const enquiry = await prisma.enquiry.findUnique({
@@ -63,7 +61,27 @@ export default async function SalesEoiPage({ params, searchParams }: {
   });
 
   if (!enquiry) notFound();
-  if (!can(staff.role, "enquiry:read:team") && enquiry.assignedStaffId !== staff.id) notFound();
+  const [canCreateEoi, canReadTeam, canReadOwn] = await Promise.all([
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "eoi:create",
+      projectId: enquiry.project.id,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "enquiry:read:team",
+      projectId: enquiry.project.id,
+    }),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "enquiry:read:own",
+      projectId: enquiry.project.id,
+    }),
+  ]);
+  if (!canCreateEoi ||
+      (!canReadTeam && !(canReadOwn && enquiry.assignedStaffId === staff.id))) {
+    notFound();
+  }
 
 
   const configuredUnitTypes = enquiry.project.unitTypes

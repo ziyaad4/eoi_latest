@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
-function escapeHtml(value: string) { return value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char); }
+import path from "node:path";
+import { renderAllotmentInvitationEmail } from "@/src/lib/email-templates/allotment-invitation";
 export async function sendAllotmentInvitationEmail(input: { to: string; customerName: string; projectName: string; allotmentDate: Date; venue: string; timeSlot: string; format: "PHYSICAL" | "VIDEO_CALL"; eoiNumber: string; managerName: string; managerContact: string }) {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM } = process.env;
   if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASSWORD || !SMTP_FROM) throw new Error("EMAIL_NOT_CONFIGURED");
@@ -22,6 +23,27 @@ Please carry your EOI number for verification. Kindly keep the EOI confidential 
 We look forward to welcoming you.
 Regards,
 Arvind SmartSpaces`;
-  await transporter.sendMail({ from: SMTP_FROM, to: input.to, subject: `Allotment invitation — ${input.projectName}`, text,
-    html: `<div style="font-family:Arial,sans-serif;max-width:620px;margin:auto;padding:28px;color:#222"><p>Dear ${escapeHtml(input.customerName)},</p><p>You are cordially invited to attend the allotment for <strong>${escapeHtml(input.projectName)}</strong>.</p><p><strong>Allotment Date:</strong> ${escapeHtml(date)}<br/><strong>Venue:</strong> ${escapeHtml(input.venue)}<br/><strong>Time:</strong> ${escapeHtml(input.timeSlot)}<br/><strong>Format:</strong> ${formatLabel}<br/><strong>EOI Number:</strong> ${escapeHtml(input.eoiNumber)}<br/><strong>Sales Manager:</strong> ${escapeHtml(input.managerName)}<br/><strong>SM Contact Details:</strong> ${escapeHtml(input.managerContact)}</p><p>Please carry your EOI number for verification. Kindly keep the EOI confidential and do not share it with anyone.</p><p>We look forward to welcoming you.</p><p>Regards,<br/>Arvind SmartSpaces</p></div>` });
+  const html = renderAllotmentInvitationEmail({
+    customerName: input.customerName,
+    projectName: input.projectName,
+    allotmentDate: date,
+    venue: input.venue,
+    timeSlot: input.timeSlot,
+    format: formatLabel,
+    eoiNumber: input.eoiNumber,
+    managerName: input.managerName,
+    managerContact: input.managerContact,
+  });
+  await transporter.sendMail({
+    from: SMTP_FROM,
+    to: input.to,
+    subject: `Allotment invitation — ${input.projectName}`,
+    text,
+    html,
+    attachments: [{
+      filename: "arvind-logo.png",
+      path: path.join(process.cwd(), "public", "email-assets", "arvind-logo.png"),
+      cid: "arvind-smartspaces-logo",
+    }],
+  });
 }
