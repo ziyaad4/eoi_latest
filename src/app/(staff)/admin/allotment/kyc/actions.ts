@@ -101,3 +101,29 @@ export async function verifyApplicantKycFromDocumentAction(documentId: string, f
   await markOfferKycCompleteIfReady(document.applicant.offer.id);
   revalidatePath("/admin/allotment/kyc");
 }
+
+export async function approveEoiKycNameReviewAction(kycCaseId: string, formData: FormData) {
+  const staff = await getCurrentStaff();
+  if (!staff || !["SITE_HEAD", "RSH", "ADMIN"].includes(staff.role)) throw new Error("FORBIDDEN");
+  const note = String(formData.get("note") ?? "").trim().slice(0, 500);
+  if (!note) throw new Error("REVIEW_NOTE_REQUIRED");
+  const kycCase = await prisma.kycCase.findUnique({ where: { id: kycCaseId }, select: {
+    id: true, status: true, eoi: { select: { id: true, projectId: true, status: true, eoiNumber: true, customer: { select: { fullName: true } } } },
+    verifications: { select: { type: true, status: true, verifiedName: true } },
+  } });
+  if (!kycCase || kycCase.status !== "REVIEW_REQUIRED" || kycCase.eoi.status !== "KYC_PENDING") throw new Error("KYC_CASE_NOT_REVIEWABLE");
+  await requireProjectPermission(staff, kycCase.eoi.projectId, "kyc:manual:review");
+  if (!kycCase.verifications.every(v => v.status === "VERIFIED")) throw new Error("DOCUMENT_VERIFICATIONS_INCOMPLETE");
+  const now = new Date();
+  await prisma.$transaction(async tx => {
+    const updated = await tx.kycCase.updateMany({ where: { id: kycCase.id, status: "REVIEW_REQUIRED" }, data: { status: "COMPLETED", completedAt: now } });
+    if (updated.count !== 1) throw new Error("KYC_CASE_ALREADY_REVIEWED");
+    await tx.eOI.update({ where: { id: kycCase.eoi.id }, data: { status: "ALLOTMENT_PENDING" } });
+    await tx.auditLog.create({ data: {
+      projectId: kycCase.eoi.projectId, actorId: staff.id, action: "EOI_KYC_NAME_RECONCILIATION_MANUALLY_APPROVED",
+      entityType: "KycCase", entityId: kycCase.id,
+      after: { eoiNumber: kycCase.eoi.eoiNumber, eoiName: kycCase.eoi.customer.fullName, reviewerNote: note, approvedAt: now },
+    } });
+  });
+  revalidatePath("/admin/allotment/kyc");
+}

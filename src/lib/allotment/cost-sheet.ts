@@ -1,5 +1,6 @@
 import type { StaffRole } from "@/src/generated/prisma/client";
 import { prisma } from "@/src/lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
 import { requireProjectPermission } from "@/src/lib/allotment/policy";
 import { calculateCostSheet, classifyBookingAmount, isPromoValid } from "@/src/lib/allotment/rules";
 
@@ -299,6 +300,9 @@ export async function createOfferCostSheet(input: {
         },
       },
     });
+
+    await enqueueSalesforceSync(tx, "OFFER", offer.id);
+    await enqueueSalesforceSync(tx, "COST_SHEET", costSheet.id);
 
     return {
       costSheetId: costSheet.id,

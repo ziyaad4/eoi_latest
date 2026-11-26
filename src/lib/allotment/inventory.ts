@@ -1,6 +1,7 @@
 import type { StaffRole } from "@/src/generated/prisma/client";
 import { prisma } from "@/src/lib/prisma";
 import { requireProjectPermission } from "@/src/lib/allotment/policy";
+import { enqueueSalesforceProjectSync, enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
 
 type Actor = { id: string; role: StaffRole };
 
@@ -178,6 +179,12 @@ export async function claimDiscussionHold(input: {
       },
     });
 
+    if (offer.inventoryUnitId && offer.inventoryUnitId !== unit.id) {
+      await enqueueSalesforceSync(tx, "UNIT", offer.inventoryUnitId);
+    }
+    await enqueueSalesforceSync(tx, "UNIT", unit.id);
+    await enqueueSalesforceSync(tx, "OFFER", offer.id);
+    await enqueueSalesforceProjectSync(tx, offer.projectId);
     return hold;
   }, { isolationLevel: "Serializable" });
 }
@@ -223,6 +230,10 @@ export async function expireProjectHolds(projectId: string) {
         },
       });
     }
+    for (const hold of expired) {
+      await enqueueSalesforceSync(tx, "UNIT", hold.inventoryUnitId);
+    }
+    await enqueueSalesforceProjectSync(tx, projectId);
     return expired.length;
   }, { isolationLevel: "Serializable" });
 }

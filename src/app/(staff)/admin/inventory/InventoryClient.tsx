@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -34,13 +33,21 @@ type Props = {
   projects: Project[];
 };
 
-const badgeColors: Record<string, { bg: string; text: string }> = {
-  AVAILABLE: { bg: "var(--success-bg)", text: "var(--success-text)" },
-  DISCUSSION_HOLD: { bg: "var(--warning-bg)", text: "var(--warning-text)" },
-  MANAGEMENT_HOLD: { bg: "var(--status-management)", text: "var(--ink)" },
-  SALES_MANAGER_HOLD: { bg: "var(--status-sm-hold)", text: "var(--ink)" },
-  SOLD: { bg: "var(--danger-bg)", text: "var(--danger-text)" },
-};
+function availabilityBadgeClass(availability: InventoryUnit["availability"]) {
+  switch (availability) {
+    case "AVAILABLE":
+      return "badge badge-success";
+    case "SOLD":
+      return "badge badge-danger";
+    case "DISCUSSION_HOLD":
+    case "MANAGEMENT_HOLD":
+      return "badge badge-warning";
+    case "SALES_MANAGER_HOLD":
+      return "badge badge-info";
+    default:
+      return "badge";
+  }
+}
 
 export default function InventoryClient({ projects }: Props) {
   const [projectId, setProjectId] = useState(projects[0]?.id ?? "");
@@ -119,263 +126,180 @@ export default function InventoryClient({ projects }: Props) {
     },
   );
 
-  const selectStyle = {
-    padding: "10px 12px",
-    border: "1px solid var(--border-strong)",
-    borderRadius: 8,
-    background: "var(--surface)",
-    color: "var(--ink)",
-    minHeight: 42,
-  } as const;
-
   if (projects.length === 0) {
     return (
-      <section
-        style={{
-          padding: 28,
-          border: "1px solid var(--border)",
-          borderRadius: 12,
-        }}
-      >
-        <h2>No active projects</h2>
+      <div className="empty-state">
+        <strong>No active projects</strong>
         <p>Create or activate a project before viewing its inventory.</p>
-      </section>
+      </div>
     );
   }
 
   return (
-    <section>
-      <div
-        style={{
-          display: "flex",
-          gap: 12,
-          alignItems: "center",
-          flexWrap: "wrap",
-          marginBottom: 24,
-        }}
-      >
-        <label style={{ display: "grid", gap: 6, flex: "1 1 260px" }}>
-          <span style={{ fontSize: 13, fontWeight: 600 }}>Project</span>
-          <select
-            value={projectId}
-            onChange={(event) => setProjectId(event.target.value)}
-            style={selectStyle}
-          >
-            {projects.map((project) => (
-              <option key={project.id} value={project.id}>
-                {project.code} — {project.name}
-              </option>
-            ))}
-          </select>
-        </label>
+    <section className="data-section">
+      <div className="admin-form-card" style={{ marginBottom: 20 }}>
+        <div className="admin-inventory-toolbar">
+          <div className="field" style={{ flex: "1 1 280px" }}>
+            <label className="field-label" htmlFor="inventory-project-select">
+              Select project
+            </label>
+            <select
+              id="inventory-project-select"
+              value={projectId}
+              onChange={(event) => setProjectId(event.target.value)}
+            >
+              {projects.map((project) => (
+                <option key={project.id} value={project.id}>
+                  {project.code} — {project.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <button
-          type="button"
-          onClick={() => void loadInventory()}
-          disabled={loading}
-          style={{
-            ...selectStyle,
-            cursor: loading ? "wait" : "pointer",
-            marginTop: 22,
-          }}
-        >
-          {loading ? "Refreshing..." : "Refresh inventory"}
-        </button>
+          <div className="field" style={{ flex: "1 1 280px" }}>
+            <label className="field-label" htmlFor="inventory-search-input">
+              Search units
+            </label>
+            <input
+              id="inventory-search-input"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search flat, tower, floor or type…"
+            />
+          </div>
+
+          <div className="admin-inventory-refresh">
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => void loadInventory()}
+              disabled={loading}
+              aria-busy={loading || undefined}
+            >
+              {loading ? "Refreshing…" : "Refresh inventory"}
+            </button>
+            <span className="field-hint">
+              {lastUpdated
+                ? `Updated ${lastUpdated.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" })}`
+                : "Not yet loaded"}
+            </span>
+          </div>
+        </div>
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-          gap: 14,
-          marginBottom: 24,
-        }}
-      >
+      <div className="admin-inventory-kpis">
         {(
           [
-            ["ALL", "Total units", inventory.length],
-            ["AVAILABLE", "Available", counts.AVAILABLE],
-            ["DISCUSSION_HOLD", "Discussion hold", counts.DISCUSSION_HOLD],
-            ["MANAGEMENT_HOLD", "Management hold", counts.MANAGEMENT_HOLD],
-            ["SALES_MANAGER_HOLD", "Sales Manager hold", counts.SALES_MANAGER_HOLD],
-            ["SOLD", "Sold", counts.SOLD],
+            ["ALL", "Total units", inventory.length, ""],
+            ["AVAILABLE", "Available", counts.AVAILABLE, "stat-card-success"],
+            ["DISCUSSION_HOLD", "Discussion hold", counts.DISCUSSION_HOLD, "stat-card-warning"],
+            ["MANAGEMENT_HOLD", "Management hold", counts.MANAGEMENT_HOLD, "stat-card-warning"],
+            ["SALES_MANAGER_HOLD", "SM hold", counts.SALES_MANAGER_HOLD, ""],
+            ["SOLD", "Sold", counts.SOLD, "stat-card-danger"],
           ] as const
-        ).map(([key, label, count]) => (
+        ).map(([key, label, count, tone]) => (
           <button
             key={key}
             type="button"
             onClick={() => setFilter(key)}
-            style={{
-              textAlign: "left",
-              padding: 18,
-              border: filter === key
-                ? "2px solid var(--primary)"
-                : "1px solid var(--border)",
-              borderRadius: 12,
-              background: "var(--surface)",
-              cursor: "pointer",
-              color: "var(--ink)",
-            }}
+            className={`stat-card admin-kpi-filter ${tone} ${filter === key ? "is-selected" : ""}`}
           >
-            <div style={{ fontSize: 13, color: "var(--muted)" }}>{label}</div>
-            <div style={{ fontSize: 28, fontWeight: 700, marginTop: 6 }}>
-              {count}
-            </div>
+            <p>{label}</p>
+            <strong>{count}</strong>
           </button>
         ))}
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          gap: 12,
-          flexWrap: "wrap",
-          marginBottom: 16,
-        }}
-      >
-        <input
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search flat, tower, floor or type..."
-          aria-label="Search inventory"
-          style={{ ...selectStyle, flex: "1 1 280px" }}
-        />
-
-        <span style={{ color: "var(--muted)", fontSize: 13, alignSelf: "center" }}>
-          {lastUpdated
-            ? `Updated ${lastUpdated.toLocaleTimeString()}`
-            : "Not yet loaded"}
-        </span>
-      </div>
-
       {error && (
-        <div
-          role="alert"
-          style={{
-            padding: 14,
-            marginBottom: 16,
-            background: "var(--danger-bg)",
-            color: "var(--danger-text)",
-            borderRadius: 8,
-          }}
-        >
+        <p className="alert alert-danger" role="alert">
           {error}
-        </div>
+        </p>
       )}
 
-      <div
-        className="table-scroll inventory-table-scroll"
-        style={{
-          display: "block",
-          width: "100%",
-          maxWidth: "100%",
-          minWidth: 0,
-          overflow: "visible",
-          border: "1px solid var(--border)",
-          borderRadius: 12,
-        }}
-      >
-        <table
-          className="inventory-table"
-          style={{
-            width: "100%",
-            minWidth: 0,
-            borderCollapse: "collapse",
-            tableLayout: "auto",
-            textAlign: "left",
-          }}
-        >
-          <thead style={{ background: "var(--surface-muted)" }}>
+      <div className="table-scroll inventory-table-scroll">
+        <table className="inventory-table">
+          <thead>
             <tr>
-              {[
-                "Flat",
-                "Tower",
-                "Floor",
-                "Type",
-                "Area (sq ft)",
-                "Availability",
-                "Hold expiry",
-                "Management hold",
-              ].map((heading) => (
-                <th
-                  key={heading}
-                  style={{
-                    padding: "14px 16px",
-                    fontSize: 12,
-                    color: "var(--muted)",
-                  }}
-                >
-                  {heading}
-                </th>
-              ))}
+              <th>Flat</th>
+              <th>Tower</th>
+              <th>Floor</th>
+              <th>Type</th>
+              <th>Area (sq ft)</th>
+              <th>Availability</th>
+              <th>Hold expiry</th>
+              <th>Management hold</th>
             </tr>
           </thead>
 
           <tbody>
-            {filteredInventory.map((unit) => {
-              const colors = badgeColors[unit.availability];
-
-              return (
-                <tr key={unit.id} style={{ borderTop: "1px solid var(--border)" }}>
-                  <td data-label="Flat" style={{ padding: 16, fontWeight: 600 }}>
-                    {unit.code}
-                  </td>
-                  <td data-label="Tower" style={{ padding: 16 }}>
-                    {unit.tower?.name ?? unit.tower?.code ?? "—"}
-                  </td>
-                  <td data-label="Floor" style={{ padding: 16 }}>{unit.floor ?? "—"}</td>
-                  <td data-label="Type" style={{ padding: 16 }}>{unit.type}</td>
-                  <td data-label="Area (sq ft)" style={{ padding: 16 }}>{unit.areaSqFt ?? "—"}</td>
-                  <td data-label="Availability" style={{ padding: 16 }}>
-                    <span
-                      style={{
-                        background: colors.bg,
-                        color: colors.text,
-                        padding: "5px 9px",
-                        borderRadius: 20,
-                        fontSize: 12,
-                        fontWeight: 600,
-                        whiteSpace: "nowrap",
-                      }}
+            {filteredInventory.map((unit) => (
+              <tr key={unit.id}>
+                <td data-label="Flat">
+                  <strong>{unit.code}</strong>
+                </td>
+                <td data-label="Tower">
+                  {unit.tower?.name ?? unit.tower?.code ?? "—"}
+                </td>
+                <td data-label="Floor">{unit.floor ?? "—"}</td>
+                <td data-label="Type">{unit.type}</td>
+                <td data-label="Area (sq ft)">{unit.areaSqFt ?? "—"}</td>
+                <td data-label="Availability">
+                  <span className={availabilityBadgeClass(unit.availability)}>
+                    {unit.availability.replaceAll("_", " ")}
+                  </span>
+                </td>
+                <td data-label="Hold expiry">
+                  {unit.hold
+                    ? unit.hold.expiresAt
+                      ? new Date(unit.hold.expiresAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
+                      : "Manual release"
+                    : "—"}
+                </td>
+                <td data-label="Management hold">
+                  {unit.status === "AVAILABLE" ? (
+                    <form
+                      action={createManagementHoldAction.bind(null, projectId, unit.id)}
+                      className="staff-role-form"
                     >
-                      {unit.availability.replaceAll("_", " ")}
-                    </span>
-                  </td>
-                  <td data-label="Hold expiry" style={{ padding: 16 }}>
-                    {unit.hold
-                      ? unit.hold.expiresAt
-                        ? new Date(unit.hold.expiresAt).toLocaleString()
-                        : "Manual release"
-                      : "—"}
-                  </td>
-                  <td data-label="Management hold" style={{ padding: 12 }}>
-                    {unit.status === "AVAILABLE" ? (
-                      <form action={createManagementHoldAction.bind(null, projectId, unit.id)} style={{ display: "grid", gap: 6, minWidth: 160 }}>
-                        <input name="reason" required maxLength={1000} placeholder="Reason for hold" aria-label={`Reason for management hold on ${unit.code}`} style={{ ...selectStyle, minHeight: 34, padding: "6px 8px" }} />
-                        <button type="submit" style={{ ...selectStyle, minHeight: 34, padding: "6px 8px", cursor: "pointer" }}>Place management hold</button>
-                      </form>
-                    ) : unit.status === "MANAGEMENT_HOLD" && unit.hold ? (
-                      <form action={releaseManagementHoldAction.bind(null, projectId, unit.hold.id)} style={{ display: "grid", gap: 6, minWidth: 160 }}>
-                        <input name="reason" required maxLength={1000} placeholder="Release reason" aria-label={`Reason for releasing management hold on ${unit.code}`} style={{ ...selectStyle, minHeight: 34, padding: "6px 8px" }} />
-                        <button type="submit" style={{ ...selectStyle, minHeight: 34, padding: "6px 8px", cursor: "pointer" }}>Release management hold</button>
-                      </form>
-                    ) : "—"}
-                  </td>
-                </tr>
-              );
-            })}
+                      <input
+                        name="reason"
+                        required
+                        maxLength={1000}
+                        placeholder="Reason for hold"
+                        aria-label={`Reason for management hold on ${unit.code}`}
+                        className="admin-table-input"
+                      />
+                      <button type="submit" className="btn btn-sm">
+                        Hold
+                      </button>
+                    </form>
+                  ) : unit.status === "MANAGEMENT_HOLD" && unit.hold ? (
+                    <form
+                      action={releaseManagementHoldAction.bind(null, projectId, unit.hold.id)}
+                      className="staff-role-form"
+                    >
+                      <input
+                        name="reason"
+                        required
+                        maxLength={1000}
+                        placeholder="Release reason"
+                        aria-label={`Reason for releasing management hold on ${unit.code}`}
+                        className="admin-table-input"
+                      />
+                      <button type="submit" className="btn btn-secondary btn-sm">
+                        Release
+                      </button>
+                    </form>
+                  ) : (
+                    "—"
+                  )}
+                </td>
+              </tr>
+            ))}
 
             {!loading && filteredInventory.length === 0 && (
               <tr>
-                <td
-                  colSpan={8}
-                  style={{
-                    textAlign: "center",
-                    padding: 36,
-                    color: "var(--muted)",
-                  }}
-                >
+                <td colSpan={8} style={{ textAlign: "center", padding: 36 }}>
                   {error
                     ? "Inventory could not be loaded."
                     : "No inventory units match your filters."}

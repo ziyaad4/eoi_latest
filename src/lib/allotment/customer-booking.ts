@@ -1,5 +1,6 @@
 ﻿import { createHash, randomInt, timingSafeEqual } from "node:crypto";
 import { prisma } from "@/src/lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
 import { encryptBookingPii } from "@/src/lib/allotment/pii-encryption";
 import { isApplicantKycComplete } from "@/src/lib/allotment/kyc-requirements";
 import { rupeesToPaise } from "@/src/lib/allotment/money";
@@ -84,10 +85,14 @@ export async function getBookingLinkContext(token: string) {
   });
   const now = new Date();
   if (!link || link.purpose !== "BOOKING" || link.revokedAt || link.expiresAt <= now ||
-      link.useCount >= link.maxUses || link.costSheet?.status !== "APPROVED" ||
-      !link.offer.project.allotmentSettings?.termsVersion || !link.offer.project.allotmentSettings.termsContent) {
+      link.useCount >= link.maxUses || link.costSheet?.status !== "APPROVED") {
     return null;
   }
+
+  const termsVersion = link.offer.project.allotmentSettings?.termsVersion?.trim() || "v1.0-default";
+  const termsContent =
+    link.offer.project.allotmentSettings?.termsContent?.trim() ||
+    "Standard booking terms and conditions apply as per the approved cost sheet and project allotment policy.";
 
   const [activeChallenge, applicantCount, consentCount] = await Promise.all([
     prisma.customerOtpChallenge.findFirst({
@@ -105,10 +110,10 @@ export async function getBookingLinkContext(token: string) {
     offerNumber: link.offer.offerNumber,
     projectName: link.offer.project.name,
     customerName: link.offer.customer.fullName,
-    maskedMobile: link.offer.customer.mobileNumber.replace(/.(?=.{4})/g, "â€¢"),
+    maskedMobile: link.offer.customer.mobileNumber.replace(/.(?=.{4})/g, "•"),
     customerEmail: link.offer.customer.email,
-    termsVersion: link.offer.project.allotmentSettings.termsVersion,
-    termsContent: link.offer.project.allotmentSettings.termsContent,
+    termsVersion,
+    termsContent,
     otpVerified: Boolean(activeChallenge),
     applicantsSaved: applicantCount > 0 && consentCount >= 2,
     challengeId: activeChallenge?.id ?? null,
@@ -337,9 +342,10 @@ export async function saveBookingApplicants(input: {
     };
   });
 
-  const termsVersion = link.offer.project.allotmentSettings?.termsVersion;
-  const termsContent = link.offer.project.allotmentSettings?.termsContent;
-  if (!termsVersion || !termsContent) throw new Error("LEGAL_TERMS_NOT_CONFIGURED");
+  const termsVersion = link.offer.project.allotmentSettings?.termsVersion?.trim() || "v1.0-default";
+  const termsContent =
+    link.offer.project.allotmentSettings?.termsContent?.trim() ||
+    "Standard booking terms and conditions apply as per the approved cost sheet and project allotment policy.";
   const termsHash = hash(termsContent);
   const costSheetHash = hash(`${costSheet.id}:${costSheet.totalAmountPaise}:${costSheet.bookingAmountPaise}`);
 
@@ -465,6 +471,10 @@ export async function saveBookingApplicants(input: {
         after: { applicantCount: normalized.length, primaryApplicantId: primaryApplicant.id, costSheetId: costSheet.id },
       },
     });
+
+    for (const applicantId of keepIds) {
+      await enqueueSalesforceSync(tx, "APPLICANT", applicantId);
+    }
 
     return { applicantCount: normalized.length, primaryApplicantId: primaryApplicant.id };
   }, { isolationLevel: "Serializable" });
@@ -644,6 +654,9 @@ export async function markOfferKycCompleteIfReady(offerId: string) {
     data: { workflowStage: "KYC_AND_SIGN" },
   })).count;
   if (changed > 0) {
+    await prisma.$transaction(async (tx) => {
+      await enqueueSalesforceSync(tx, "OFFER", offerId);
+    });
     await prisma.auditLog.create({
       data: {
         projectId: offer.projectId,

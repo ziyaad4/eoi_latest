@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type ImportResult = {
   message?: string;
@@ -16,6 +15,7 @@ type ImportResult = {
 };
 
 export default function InventoryCsvActions() {
+  const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ImportResult | null>(null);
@@ -50,49 +50,63 @@ export default function InventoryCsvActions() {
   }
 
   return (
-    <div className="inventory-csv-actions">
-      <a
-        href="/api/admin/inventory/export"
-        className="inventory-csv-export"
-      >
-        Export CSV
-      </a>
+    <div className="admin-csv-bar">
+      <div className="admin-csv-controls">
+        <a
+          href="/api/admin/inventory/export"
+          className="btn btn-secondary btn-sm"
+        >
+          Export CSV
+        </a>
 
-      <form className="inventory-csv-form" onSubmit={handleImport}>
-        <label htmlFor="inventory-csv">Import flats CSV</label>
+        <form className="admin-csv-form" onSubmit={handleImport}>
+          <input
+            ref={inputRef}
+            id="inventory-csv"
+            type="file"
+            accept=".csv,text/csv"
+            className="visually-hidden"
+            onChange={(event) => {
+              setFile(event.target.files?.[0] ?? null);
+              setResult(null);
+            }}
+          />
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => inputRef.current?.click()}
+          >
+            {file ? file.name : "Choose flats CSV"}
+          </button>
 
-        <input
-          id="inventory-csv"
-          type="file"
-          accept=".csv,text/csv"
-          onChange={(event) => {
-            setFile(event.target.files?.[0] ?? null);
-            setResult(null);
-          }}
-          required
-        />
-
-        <button type="submit" disabled={!file || loading}>
-          {loading ? "Importing..." : "Import CSV"}
-        </button>
-      </form>
+          <button
+            type="submit"
+            className="btn btn-sm"
+            disabled={!file || loading}
+            aria-busy={loading || undefined}
+          >
+            {loading ? "Importing…" : "Import CSV"}
+          </button>
+        </form>
+      </div>
 
       {result?.error && (
-        <p role="alert">{result.error}</p>
+        <p className="alert alert-danger" role="alert">
+          {result.error}
+        </p>
       )}
 
       {result?.message && (
-        <div role="status">
-          <p>{result.message}</p>
-          <p>Total rows: {result.totalRows}</p>
-          <p>Imported: {result.imported}</p>
-          <p>Skipped: {result.skipped}</p>
+        <div className="alert alert-success" role="status" style={{ display: "grid", gap: 6 }}>
+          <strong>{result.message}</strong>
+          <span>
+            Total rows: {result.totalRows} · Imported: {result.imported} · Skipped: {result.skipped}
+          </span>
 
           {result.skippedRows && result.skippedRows.length > 0 && (
             <details>
-              <summary>View skipped rows</summary>
-
-              <ul>
+              <summary style={{ cursor: "pointer", fontWeight: 600 }}>View skipped rows</summary>
+              <ul style={{ marginTop: 6, paddingLeft: 18 }}>
                 {result.skippedRows.map((item, index) => (
                   <li key={`${item.row}-${index}`}>
                     Row {item.row}: {item.reason}

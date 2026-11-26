@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 type Project = { id: string; code: string; name: string };
+type StaffOption = { id: string; fullName: string };
 type CustomerLookup = {
   customerExists: boolean;
   customer?: {
@@ -11,16 +12,24 @@ type CustomerLookup = {
     email: string | null;
     mobileVerified: boolean;
   };
-  sameProjectEnquiry: { enquiryNumber: string; status: string; createdAt: string } | null;
+  sameProjectEnquiry: {
+    id: string;
+    enquiryNumber: string;
+    status: string;
+    createdAt: string;
+    walkInCompleted: boolean;
+  } | null;
   hasOtherProjectEnquiry: boolean;
 };
 
 export default function EnquiryForm({
   projects,
   salesExecutives,
+  salesManagers = [],
 }: {
   projects: Project[];
-  salesExecutives: SalesExecutive[];
+  salesExecutives: StaffOption[];
+  salesManagers?: StaffOption[];
 }) {
   const [fullName, setFullName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");

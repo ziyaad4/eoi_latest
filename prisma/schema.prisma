@@ -325,8 +325,33 @@ model StaffUser {
   grantedRoleAssignments     StaffRoleAssignment[]      @relation("StaffRolesGranted")
   createdGlobalProjectAccess StaffGlobalProjectAccess[] @relation("GlobalProjectAccessCreated")
   revokedGlobalProjectAccess StaffGlobalProjectAccess[] @relation("GlobalProjectAccessRevoked")
+  salesforceIntegrations SalesforceIntegration[]
 
   @@map("StaffUser")
+}
+
+model SalesforceIntegration {
+  id                     String                      @id @default(cuid())
+  connectionKey String @unique @default("primary") @db.VarChar(32)
+  organizationId           String                      @unique @db.VarChar(18)
+  instanceUrl              String                      @db.Text
+  encryptedAccessToken     String                      @db.LongText
+  encryptedRefreshToken   String                      @db.LongText
+  scopes                   String                      @db.Text
+  status                   SalesforceConnectionStatus  @default(CONNECTED)
+  connectedById            String
+  lastConnectedAt          DateTime                  @default(now())
+    lastRefreshedAt DateTime?
+  refreshLockOwner String? @db.VarChar(64)
+  refreshLockExpiresAt DateTime?
+  lastError String? @db.Text
+
+  connectedBy StaffUser @relation(fields: [connectedById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([connectedById])
 }
 
 model Session {
@@ -746,6 +771,9 @@ model KycCase {
   status      KycStatus @default(PENDING)
   startedAt   DateTime?
   completedAt DateTime?
+  eoiNameAtVerification String? @db.VarChar(191)
+  nameReconciliationStatus String? @db.VarChar(24)
+  nameReconciledAt DateTime?
 
   eoi           EOI               @relation(fields: [eoiId], references: [id], onDelete: Restrict)
   verifications KycVerification[]
@@ -764,7 +792,9 @@ model KycVerification {
   provider              String                @db.VarChar(50)
   providerTransactionId String?               @db.VarChar(191)
   verifiedAt            DateTime?
-  failureReason         String?               @db.VarChar(500)
+  verifiedName          String?  @db.VarChar(191)
+  verifiedDateOfBirth   DateTime?
+  failureReason         String?  @db.VarChar(500)
 
   kycCase  KycCase      @relation(fields: [kycCaseId], references: [id], onDelete: Cascade)
   attempts KycAttempt[]
@@ -858,6 +888,12 @@ enum NotificationJobStatus {
   SENT
   FAILED
   CANCELLED
+}
+
+enum SalesforceConnectionStatus {
+  CONNECTED
+  DISCONNECTED
+  ERROR
 }
 
 model ProjectSettings {
@@ -1429,4 +1465,21 @@ model EoiAmountChangeApproval {
 
   @@unique([requestId, approverRole])
   @@index([approverId, decidedAt])
+}
+
+model SalesforceSyncJob {
+  id          String    @id @default(cuid())
+  entityType  String    @db.VarChar(32)
+  entityId    String    @db.VarChar(191)
+  status      String    @default("PENDING") @db.VarChar(20)
+  attempts    Int       @default(0)
+  availableAt DateTime  @default(now())
+  lockedAt    DateTime?
+  completedAt DateTime?
+  lastError   String?   @db.VarChar(500)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status, availableAt, createdAt])
+  @@index([entityType, entityId])
 }

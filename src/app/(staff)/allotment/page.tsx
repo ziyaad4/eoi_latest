@@ -40,7 +40,7 @@ export default async function AllotmentEntryPage({
         <span className={styles.eyebrow}>PROPERTY OPERATIONS / SALES MANAGER</span>
         <h1>Allotment Desk</h1>
         <p>Find an existing offer to begin the unit selection and booking process.</p>
-        <p style={{ marginTop: 18 }}><a href="/allotment/schedule" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "11px 16px", borderRadius: 10, background: "#0f5b5c", color: "#ffffff", fontWeight: 700, textDecoration: "none" }}> <span aria-hidden="true">◷</span> Schedule EOI / allotment appointments <span aria-hidden="true">→</span></a></p>
+        <p style={{ marginTop: 18 }}><a href="/allotment/schedule" className="btn"> <span aria-hidden="true">◷</span> Schedule EOI / allotment appointments <span aria-hidden="true">→</span></a></p>
       </div>
 
       <section className={styles.card} aria-labelledby="allotment-entry-title">

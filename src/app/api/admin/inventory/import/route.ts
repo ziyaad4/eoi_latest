@@ -6,6 +6,7 @@ import { getCurrentStaff } from "@/src/lib/current-staff";
 import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { getProjectAccessMap } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
+import { enqueueSalesforceProjectSync } from "@/src/lib/integrations/salesforce/sync-queue";
 
 const REQUIRED_HEADERS = [
   "projectCode",
@@ -298,9 +299,15 @@ const rowsToInsert = newRows.map((row) => {
     status: row.status,
   };
 });
-await prisma.inventoryUnit.createMany({
-  data: rowsToInsert,
-  skipDuplicates: true,
+await prisma.$transaction(async (tx) => {
+  await tx.inventoryUnit.createMany({
+    data: rowsToInsert,
+    skipDuplicates: true,
+  });
+  const affectedProjectIds = [...new Set(rowsToInsert.map((row) => row.projectId))];
+  for (const projectId of affectedProjectIds) {
+    await enqueueSalesforceProjectSync(tx, projectId);
+  }
 });
 
 return NextResponse.json({

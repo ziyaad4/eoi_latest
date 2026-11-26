@@ -15,7 +15,7 @@ export default async function GRETaggingPage() {
     redirect("/dashboard");
   }
 
-  const [projects, salesExecutives] = await Promise.all([
+  const [projects, salesExecutives, salesManagers] = await Promise.all([
     prisma.project.findMany({
       where: { status: "ACTIVE" },
       select: { id: true, code: true, name: true },
@@ -25,6 +25,18 @@ export default async function GRETaggingPage() {
     prisma.staffUser.findMany({
       where: {
         role: "SALES_EXECUTIVE",
+        isActive: true,
+      },
+      select: {
+        id: true,
+        fullName: true,
+      },
+      orderBy: { fullName: "asc" },
+    }),
+
+    prisma.staffUser.findMany({
+      where: {
+        role: "SALES_MANAGER",
         isActive: true,
       },
       select: {
@@ -62,6 +74,7 @@ export default async function GRETaggingPage() {
         <EnquiryForm
           projects={projects}
           salesExecutives={salesExecutives}
+          salesManagers={salesManagers}
         />
       )}
     </main>

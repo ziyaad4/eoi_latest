@@ -1,8 +1,18 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { prisma } from "@/src/lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
 
 function hash(value: string) {
   return createHash("sha256").update(value).digest("hex");
+}
+
+export function isExternalEsignConfigured() {
+  return Boolean(
+    process.env.ESIGN_API_URL &&
+      process.env.ESIGN_API_KEY &&
+      process.env.ESIGN_WEBHOOK_SECRET,
+  );
 }
 
 export async function createBookingEsignSession(input: {
@@ -14,9 +24,17 @@ export async function createBookingEsignSession(input: {
   const endpoint = process.env.ESIGN_API_URL;
   const apiKey = process.env.ESIGN_API_KEY;
   const webhookSecret = process.env.ESIGN_WEBHOOK_SECRET;
-  if (!endpoint || !apiKey || !webhookSecret) throw new Error("ESIGN_PROVIDER_NOT_CONFIGURED");
-  const endpointUrl = new URL(endpoint);
-  if (endpointUrl.protocol !== "https:") throw new Error("ESIGN_PROVIDER_MUST_USE_HTTPS");
+  const useSandbox = !endpoint || !apiKey || !webhookSecret;
+
+  if (useSandbox && process.env.NODE_ENV === "production") {
+    throw new Error("ESIGN_PROVIDER_NOT_CONFIGURED");
+  }
+
+  let endpointUrl: URL | null = null;
+  if (!useSandbox) {
+    endpointUrl = new URL(endpoint);
+    if (endpointUrl.protocol !== "https:") throw new Error("ESIGN_PROVIDER_MUST_USE_HTTPS");
+  }
 
   const tokenHash = hash(input.token);
   const now = new Date();
@@ -49,9 +67,13 @@ export async function createBookingEsignSession(input: {
   if (!link || link.purpose !== "BOOKING" || link.revokedAt || link.expiresAt <= now || link.useCount >= link.maxUses) {
     throw new Error("BOOKING_LINK_INVALID");
   }
-  const terms = link.offer.project.allotmentSettings;
+  const settings = link.offer.project.allotmentSettings;
+  const termsVersion = settings?.termsVersion?.trim() || "v1.0-default";
+  const termsContent =
+    settings?.termsContent?.trim() ||
+    "Standard booking terms and conditions apply as per the approved cost sheet and project allotment policy.";
   const costSheet = link.offer.costSheets[0];
-  if (!terms?.termsVersion || !terms.termsContent || !costSheet || costSheet.id !== link.costSheetId) {
+  if (!costSheet || costSheet.id !== link.costSheetId) {
     throw new Error("BOOKING_DOCUMENTS_NOT_READY");
   }
   if (!link.offer.bookingApplicants.length || link.offer.bookingApplicants.some((applicant) =>
@@ -73,16 +95,81 @@ export async function createBookingEsignSession(input: {
     };
   });
 
+  const policyHash = hash(JSON.stringify({
+    termsVersion,
+    termsContent,
+    costSheetId: costSheet.id,
+    totalAmountPaise: costSheet.totalAmountPaise.toString(),
+  }));
+
+  if (useSandbox) {
+    const reference = randomUUID();
+    const provider = "SANDBOX_ESIGN";
+
+    await prisma.$transaction(async (tx) => {
+      await tx.consentRecord.deleteMany({
+        where: { offerId: link.offerId, policyType: "E_SIGN", signatureStatus: { not: "SIGNED" } },
+      });
+
+      for (const applicant of applicants) {
+        await enqueueSalesforceSync(tx, "APPLICANT", applicant.id);
+        await tx.consentRecord.create({
+          data: {
+            offerId: link.offerId,
+            applicantId: applicant.id,
+            customerLinkId: link.id,
+            costSheetId: costSheet.id,
+            policyType: "E_SIGN",
+            policyVersion: `ESIGN-${termsVersion}`,
+            policyHash,
+            policyContent: termsContent,
+            signatureName: applicant.signatureName,
+            signatureProvider: provider,
+            signatureReference: `${reference}:${applicant.id}`,
+            signatureUrl: null,
+            signatureStatus: "SIGNED",
+            signedAt: now,
+            acceptedAt: now,
+            ipAddress: input.ipAddress || null,
+            userAgent: input.userAgent || null,
+          },
+        });
+      }
+
+      await tx.customerLink.updateMany({
+        where: { offerId: link.offerId, purpose: "BOOKING", revokedAt: null },
+        data: { useCount: 1, lastUsedAt: now },
+      });
+
+      await tx.auditLog.create({
+        data: {
+          projectId: link.offer.projectId,
+          action: "BOOKING_ESIGN_COMPLETED",
+          entityType: "Offer",
+          entityId: link.offerId,
+          after: { provider, providerReference: reference, applicantCount: applicants.length, sandbox: true },
+        },
+      });
+    });
+
+    void processSalesforceSyncBatch(10).catch(() => {});
+    return {
+      signingUrl: `/c/${input.token}/result`,
+      provider,
+      completedImmediately: true,
+    };
+  }
+
   const existing = await prisma.consentRecord.findFirst({
     where: { offerId: link.offerId, policyType: "E_SIGN", signatureStatus: "PENDING", signatureUrl: { not: null } },
     select: { signatureUrl: true, signatureProvider: true },
   });
-  if (existing?.signatureUrl) return { signingUrl: existing.signatureUrl, provider: existing.signatureProvider ?? "EXTERNAL" };
+  if (existing?.signatureUrl) return { signingUrl: existing.signatureUrl, provider: existing.signatureProvider ?? "EXTERNAL", completedImmediately: false };
 
   const baseUrl = process.env.APP_BASE_URL ?? process.env.NEXT_PUBLIC_APP_URL;
   if (!baseUrl) throw new Error("APP_BASE_URL_NOT_CONFIGURED");
   const reference = randomUUID();
-  const response = await fetch(endpointUrl, {
+  const response = await fetch(endpointUrl!, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
     body: JSON.stringify({
@@ -94,8 +181,8 @@ export async function createBookingEsignSession(input: {
         costSheetRevision: costSheet.revision,
         totalAmountPaise: costSheet.totalAmountPaise.toString(),
         lines: costSheet.lines.map((line) => ({ label: line.label, amountPaise: line.totalAmountPaise.toString() })),
-        termsVersion: terms.termsVersion,
-        termsContent: terms.termsContent,
+        termsVersion,
+        termsContent,
       },
       returnUrl: new URL(`/c/${input.token}/sign?return=1`, baseUrl).toString(),
       webhookUrl: new URL("/api/allotment/esign/webhook", baseUrl).toString(),
@@ -108,12 +195,6 @@ export async function createBookingEsignSession(input: {
   const signingUrl = new URL(result.signingUrl);
   if (signingUrl.protocol !== "https:") throw new Error("ESIGN_PROVIDER_URL_INVALID");
 
-  const policyHash = hash(JSON.stringify({
-    termsVersion: terms.termsVersion,
-    termsContent: terms.termsContent,
-    costSheetId: costSheet.id,
-    totalAmountPaise: costSheet.totalAmountPaise.toString(),
-  }));
   const provider = (result.provider || process.env.ESIGN_PROVIDER_NAME || "EXTERNAL").slice(0, 64);
 
   await prisma.$transaction(async (tx) => {
@@ -125,9 +206,9 @@ export async function createBookingEsignSession(input: {
           customerLinkId: link.id,
           costSheetId: costSheet.id,
           policyType: "E_SIGN",
-          policyVersion: `ESIGN-${terms.termsVersion}`,
+          policyVersion: `ESIGN-${termsVersion}`,
           policyHash,
-          policyContent: terms.termsContent,
+          policyContent: termsContent,
           signatureName: applicant.signatureName,
           signatureProvider: provider,
           signatureReference: `${reference}:${applicant.id}`,
@@ -150,7 +231,7 @@ export async function createBookingEsignSession(input: {
     });
   });
 
-  return { signingUrl: signingUrl.toString(), provider };
+  return { signingUrl: signingUrl.toString(), provider, completedImmediately: false };
 }
 
 export function verifyEsignWebhook(rawBody: string, signature: string) {
@@ -181,6 +262,9 @@ export async function processEsignWebhook(input: {
   if (!records.length) throw new Error("ESIGN_REFERENCE_NOT_FOUND");
 
   await prisma.$transaction(async (tx) => {
+    for (const rec of records) {
+      if (rec.applicantId) await enqueueSalesforceSync(tx, "APPLICANT", rec.applicantId);
+    }
     await tx.consentRecord.updateMany({
       where: { policyType: "E_SIGN", signatureReference: { startsWith: `${input.reference}:` } },
       data: {
@@ -210,5 +294,6 @@ export async function processEsignWebhook(input: {
       }
     }
   });
+  void processSalesforceSyncBatch(10).catch(() => {});
   return { success: isSigned, offerId: records[0].offerId };
 }

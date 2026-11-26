@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <chart>
+        <backgroundColor1>#FFFFFF</backgroundColor1><backgroundColor2>#FFFFFF</backgroundColor2><backgroundFadeDir>Diagonal</backgroundFadeDir>
+        <chartSummaries><axisBinding>y</axisBinding><column>RowCount</column></chartSummaries>
+        <chartType>VerticalColumn</chartType><enableHoverLabels>false</enableHoverLabels><expandOthers>true</expandOthers>
+        <groupingColumn>Enquiry__c.Source_Type__c</groupingColumn><location>CHART_BOTTOM</location>
+        <showAxisLabels>true</showAxisLabels><showPercentage>false</showPercentage><showTotal>false</showTotal><showValues>true</showValues>
+        <size>Medium</size><summaryAxisRange>Auto</summaryAxisRange><textColor>#000000</textColor><textSize>12</textSize><titleColor>#000000</titleColor><titleSize>18</titleSize>
+    </chart>
+    <columns><field>CUST_NAME</field></columns>
+    <columns><field>Enquiry__c.Enquiry_Number__c</field></columns>
+    <columns><field>Enquiry__c.Status__c</field></columns>
+    <columns><field>Enquiry__c.WalkIn_Completed__c</field></columns>
+    <format>Summary</format>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>Enquiry__c.Source_Type__c</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <name>Enquiries by Source Type</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>CustomEntity$Enquiry__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <timeFrameFilter><dateColumn>CUST_CREATED_DATE</dateColumn><interval>INTERVAL_CUSTOM</interval></timeFrameFilter>
+</Report>

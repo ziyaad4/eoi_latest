@@ -2,6 +2,8 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
 import { prisma } from "@/src/lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
 import { finalizeOfferAfterPayment } from "@/src/lib/allotment/offer-payments";
 
 function jsonError(message: string, status: number) {
@@ -95,7 +97,11 @@ export async function POST(request: Request) {
       }
     }
 
+    await prisma.$transaction(async (tx) => {
+      await enqueueSalesforceSync(tx, "PRE_PAYMENT", payment.id);
+    });
     const completion = await finalizeOfferAfterPayment(payment.offerId);
+    void processSalesforceSyncBatch(15).catch(() => {});
     await prisma.customerLink.update({
       where: { id: link.id },
       data: link.purpose === "BOOKING"

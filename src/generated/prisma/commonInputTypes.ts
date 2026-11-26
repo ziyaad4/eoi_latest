@@ -282,6 +282,13 @@ export type EnumStaffRoleWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStaffRoleFilter<$PrismaModel>
 }
 
+export type EnumSalesforceConnectionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.SalesforceConnectionStatus | Prisma.EnumSalesforceConnectionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SalesforceConnectionStatus[]
+  notIn?: $Enums.SalesforceConnectionStatus[]
+  not?: Prisma.NestedEnumSalesforceConnectionStatusFilter<$PrismaModel> | $Enums.SalesforceConnectionStatus
+}
+
 export type DateTimeNullableFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
   in?: Date[] | string[] | null
@@ -291,6 +298,16 @@ export type DateTimeNullableFilter<$PrismaModel = never> = {
   gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+}
+
+export type EnumSalesforceConnectionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SalesforceConnectionStatus | Prisma.EnumSalesforceConnectionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SalesforceConnectionStatus[]
+  notIn?: $Enums.SalesforceConnectionStatus[]
+  not?: Prisma.NestedEnumSalesforceConnectionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SalesforceConnectionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSalesforceConnectionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSalesforceConnectionStatusFilter<$PrismaModel>
 }
 
 export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -1377,6 +1394,13 @@ export type NestedEnumStaffRoleWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStaffRoleFilter<$PrismaModel>
 }
 
+export type NestedEnumSalesforceConnectionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.SalesforceConnectionStatus | Prisma.EnumSalesforceConnectionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SalesforceConnectionStatus[]
+  notIn?: $Enums.SalesforceConnectionStatus[]
+  not?: Prisma.NestedEnumSalesforceConnectionStatusFilter<$PrismaModel> | $Enums.SalesforceConnectionStatus
+}
+
 export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
   in?: Date[] | string[] | null
@@ -1386,6 +1410,16 @@ export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+}
+
+export type NestedEnumSalesforceConnectionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SalesforceConnectionStatus | Prisma.EnumSalesforceConnectionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SalesforceConnectionStatus[]
+  notIn?: $Enums.SalesforceConnectionStatus[]
+  not?: Prisma.NestedEnumSalesforceConnectionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SalesforceConnectionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSalesforceConnectionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSalesforceConnectionStatusFilter<$PrismaModel>
 }
 
 export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {

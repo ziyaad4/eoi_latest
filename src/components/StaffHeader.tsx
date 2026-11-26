@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { StaffRole } from "../generated/prisma/client";
 import { authClient } from "../lib/auth-client";
 import Icon from "./Icon";
+import StaffPhotoPreview from "./StaffPhotoPreview";
+import ThemeToggleButton from "./ThemeToggleButton";
 
 const roleLabels: Record<StaffRole, string> = {
   ADMIN: "Administrator",
@@ -15,9 +17,24 @@ const roleLabels: Record<StaffRole, string> = {
   RSH: "Regional Sales Head",
 };
 
-export default function StaffHeader({ fullName, role }: { fullName: string; role: StaffRole }) {
+export default function StaffHeader({
+  fullName,
+  role,
+  image,
+}: {
+  fullName: string;
+  role: StaffRole;
+  image?: string | null;
+}) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const initials = fullName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
 
   async function handleLogout() {
     setLoading(true);
@@ -43,9 +60,37 @@ export default function StaffHeader({ fullName, role }: { fullName: string; role
         <strong>EOI Management</strong>
       </div>
       <div className="staff-header-actions">
-        <div className="staff-header-identity">
-          <span className="staff-header-identity-name">{fullName}</span>
-          <span className="staff-header-identity-role">{roleLabels[role]}</span>
+        <ThemeToggleButton />
+        <div
+          className="staff-header-identity"
+          style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}
+        >
+          {image ? (
+            <StaffPhotoPreview src={image} alt={fullName} size={34} />
+          ) : (
+            <span
+              aria-hidden="true"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "34px",
+                height: "34px",
+                borderRadius: "9999px",
+                backgroundColor: "var(--surface-muted)",
+                color: "var(--ink)",
+                fontSize: "0.75rem",
+                fontWeight: 600,
+                flexShrink: 0,
+              }}
+            >
+              {initials || "?"}
+            </span>
+          )}
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span className="staff-header-identity-name">{fullName}</span>
+            <span className="staff-header-identity-role">{roleLabels[role]}</span>
+          </div>
         </div>
         <button type="button" onClick={handleLogout} disabled={loading} className="logout-button">
           <Icon name="logout" size={16} />{loading ? "Signing out…" : "Sign out"}

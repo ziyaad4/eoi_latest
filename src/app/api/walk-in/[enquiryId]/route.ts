@@ -1,6 +1,8 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/src/lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 

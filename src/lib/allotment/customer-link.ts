@@ -43,7 +43,10 @@ export async function createBookingLink(input: {
   if (!costSheet) throw new Error("COST_SHEET_NOT_APPROVED");
 
   const settings = offer.project.allotmentSettings;
-  if (!settings?.termsVersion || !settings.termsContent?.trim()) throw new Error("LEGAL_TERMS_NOT_CONFIGURED");
+  const termsVersion = settings?.termsVersion?.trim() || "v1.0-default";
+  const termsContent =
+    settings?.termsContent?.trim() ||
+    "Standard booking terms and conditions apply as per the approved cost sheet and project allotment policy.";
 
   const rawToken = randomBytes(32).toString("base64url");
   const tokenHash = createHash("sha256").update(rawToken).digest("hex");
@@ -61,7 +64,8 @@ export async function createBookingLink(input: {
   });
   if (!activeHold?.expiresAt) throw new Error("HOLD_EXTENSION_REQUIRED");
   const holdMinutesRemaining = Math.floor((activeHold.expiresAt.getTime() - now.getTime()) / 60_000) - 1;
-  const linkValidityMinutes = Math.min(Math.max(5, settings.bookingLinkValidityMinutes), holdMinutesRemaining);
+  const configuredValidity = settings?.bookingLinkValidityMinutes ?? 4320;
+  const linkValidityMinutes = Math.min(Math.max(5, configuredValidity), holdMinutesRemaining);
   if (linkValidityMinutes < 5) throw new Error("HOLD_EXTENSION_REQUIRED");
   const expiresAt = new Date(now.getTime() + linkValidityMinutes * 60_000);
   const baseUrl = process.env.APP_BASE_URL ?? process.env.NEXT_PUBLIC_APP_URL ??

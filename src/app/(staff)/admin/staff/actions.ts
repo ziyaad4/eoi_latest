@@ -1,12 +1,23 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
+import { mkdir, unlink, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 import { StaffRole } from "../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../lib/current-staff";
+import { enqueueSalesforceSync } from "../../../../lib/integrations/salesforce/sync-queue";
 import { can } from "../../../../lib/permissions";
 import { prisma } from "../../../../lib/prisma";
+
+const ALLOWED_IMAGE_TYPES: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
+const MAX_STAFF_PHOTO_BYTES = 10 * 1024 * 1024; // 10 MB
 
 function isUniqueConstraintError(error: unknown) {
   return (
@@ -14,6 +25,25 @@ function isUniqueConstraintError(error: unknown) {
     error !== null &&
     (error as { code?: unknown }).code === "P2002"
   );
+}
+
+async function saveStaffPhoto(file: File): Promise<string> {
+  const ext = ALLOWED_IMAGE_TYPES[file.type];
+  if (!ext) {
+    throw new Error("INVALID_PHOTO_TYPE");
+  }
+  if (file.size <= 0 || file.size > MAX_STAFF_PHOTO_BYTES) {
+    throw new Error("INVALID_PHOTO_SIZE");
+  }
+
+  const uploadDir = path.join(process.cwd(), "public", "uploads", "staff");
+  await mkdir(uploadDir, { recursive: true });
+
+  const fileName = `${Date.now()}-${randomUUID().slice(0, 8)}.${ext}`;
+  const buffer = Buffer.from(await file.arrayBuffer());
+  await writeFile(path.join(uploadDir, fileName), buffer);
+
+  return `/uploads/staff/${fileName}`;
 }
 
 export async function createStaff(formData: FormData) {
@@ -33,6 +63,7 @@ export async function createStaff(formData: FormData) {
       : submittedPhone;
   const phoneNumber = `+91${localPhone}`;
   const role = String(formData.get("role") || "");
+  const photoEntry = formData.get("photo");
 
   if (!fullName || !authEmail || !submittedPhone) {
     redirect("/admin/staff?error=missing-fields");
@@ -64,14 +95,35 @@ export async function createStaff(formData: FormData) {
     redirect("/admin/staff?error=mobile-exists");
   }
 
+  let imagePath: string | null = null;
+  if (photoEntry instanceof File && photoEntry.size > 0) {
+    try {
+      imagePath = await saveStaffPhoto(photoEntry);
+    } catch (error) {
+      const code = error instanceof Error ? error.message : "";
+      if (code === "INVALID_PHOTO_TYPE") {
+        redirect("/admin/staff?error=invalid-photo-type");
+      }
+      if (code === "INVALID_PHOTO_SIZE") {
+        redirect("/admin/staff?error=invalid-photo-size");
+      }
+      throw error;
+    }
+  }
+
   try {
-    await prisma.staffUser.create({
-      data: {
-        fullName,
-        authEmail,
-        phoneNumber,
-        role: role as StaffRole,
-      },
+    await prisma.$transaction(async (tx) => {
+      const created = await tx.staffUser.create({
+        data: {
+          fullName,
+          authEmail,
+          phoneNumber,
+          role: role as StaffRole,
+          image: imagePath,
+        },
+        select: { id: true },
+      });
+      await enqueueSalesforceSync(tx, "STAFF_USER", created.id);
     });
   } catch (error) {
     if (isUniqueConstraintError(error)) {
@@ -81,6 +133,7 @@ export async function createStaff(formData: FormData) {
     throw error;
   }
 
+  revalidatePath("/admin/staff");
   redirect("/admin/staff?success=staff-created");
 }
 
@@ -137,6 +190,7 @@ export async function updateStaffRole(formData: FormData) {
       where: { id: target.id },
       data: { role: roleValue as StaffRole },
     });
+    await enqueueSalesforceSync(tx, "STAFF_USER", target.id);
 
     return "updated" as const;
   });
@@ -182,6 +236,7 @@ export async function deactivateStaff(formData: FormData) {
       data: { isActive: false },
     });
     await tx.session.deleteMany({ where: { userId: target.id } });
+    await enqueueSalesforceSync(tx, "STAFF_USER", target.id);
 
     return "removed" as const;
   });
@@ -211,11 +266,69 @@ export async function reactivateStaff(formData: FormData) {
     redirect("/admin/staff?error=staff-not-found");
   }
 
-  await prisma.staffUser.update({
-    where: { id: target.id },
-    data: { isActive: true },
+  await prisma.$transaction(async (tx) => {
+    await tx.staffUser.update({
+      where: { id: target.id },
+      data: { isActive: true },
+    });
+    await enqueueSalesforceSync(tx, "STAFF_USER", target.id);
   });
 
   revalidatePath("/admin/staff");
   redirect("/admin/staff?success=staff-restored");
 }
+
+export async function updateStaffPhoto(formData: FormData) {
+  await requireStaffManagement();
+
+  const staffId = formData.get("staffId");
+  const photoEntry = formData.get("photo");
+
+  if (typeof staffId !== "string" || !staffId.trim()) {
+    redirect("/admin/staff?error=staff-not-found");
+  }
+
+  if (!(photoEntry instanceof File) || photoEntry.size <= 0) {
+    redirect("/admin/staff?error=missing-photo");
+  }
+
+  const target = await prisma.staffUser.findUnique({
+    where: { id: staffId },
+    select: { id: true, image: true },
+  });
+
+  if (!target) {
+    redirect("/admin/staff?error=staff-not-found");
+  }
+
+  let newImagePath: string;
+  try {
+    newImagePath = await saveStaffPhoto(photoEntry);
+  } catch (error) {
+    const code = error instanceof Error ? error.message : "";
+    if (code === "INVALID_PHOTO_TYPE") {
+      redirect("/admin/staff?error=invalid-photo-type");
+    }
+    if (code === "INVALID_PHOTO_SIZE") {
+      redirect("/admin/staff?error=invalid-photo-size");
+    }
+    throw error;
+  }
+
+  await prisma.$transaction(async (tx) => {
+    await tx.staffUser.update({
+      where: { id: target.id },
+      data: { image: newImagePath },
+    });
+    await enqueueSalesforceSync(tx, "STAFF_USER", target.id);
+  });
+
+  if (target.image?.startsWith("/uploads/staff/")) {
+    const oldFilePath = path.join(process.cwd(), "public", target.image.replace(/^\//, ""));
+    await unlink(oldFilePath).catch(() => undefined);
+  }
+
+  revalidatePath("/admin/staff");
+  redirect("/admin/staff?success=photo-updated");
+}
+

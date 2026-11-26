@@ -7,13 +7,14 @@ import styles from "./Sign.module.css";
 
 type Applicant = { id: string; fullName: string; isPrimary: boolean; panVerified: boolean; aadhaarVerified: boolean; esignSigned: boolean };
 
-export default function EsignClient({ token, offerNumber, projectName, applicants, returned, providerConfigured }: {
+export default function EsignClient({ token, offerNumber, projectName, applicants, returned, providerConfigured, sandboxEnabled }: {
   token: string;
   offerNumber: string;
   projectName: string;
   applicants: Applicant[];
   returned: boolean;
   providerConfigured: boolean;
+  sandboxEnabled: boolean;
 }) {
   const [names, setNames] = useState<Record<string, string>>(
     Object.fromEntries(applicants.map((applicant) => [applicant.id, applicant.fullName])),
@@ -23,6 +24,7 @@ export default function EsignClient({ token, offerNumber, projectName, applicant
   const [pending, startTransition] = useTransition();
   const kycComplete = applicants.every((applicant) => applicant.panVerified && applicant.aadhaarVerified);
   const allSigned = applicants.every((applicant) => applicant.esignSigned);
+  const canSign = providerConfigured || sandboxEnabled;
 
   function startSigning() {
     setError("");
@@ -45,7 +47,7 @@ export default function EsignClient({ token, offerNumber, projectName, applicant
       <section className={styles.card}>
         <span className={styles.eyebrow}>BOOKING AGREEMENT</span>
         <h1>Review and sign</h1>
-        <p>Each applicant must complete the e-sign step using the configured signing provider. Enter the full legal name exactly as shown in the booking form.</p>
+        <p>Each applicant must complete the e-sign step. Enter the full legal name exactly as shown in the booking form.</p>
         <div className={styles.signers}>
           {applicants.map((applicant) => (
             <div className={styles.signer} key={applicant.id}>
@@ -56,7 +58,8 @@ export default function EsignClient({ token, offerNumber, projectName, applicant
           ))}
         </div>
         {!kycComplete && <p className={styles.warning}>All applicants must complete PAN and Aadhaar verification before signing.</p>}
-        {!providerConfigured && !allSigned && <p className={styles.warning}>The external e-sign provider is not configured yet. The Sales Manager will need to arrange signing once the provider credentials and callback endpoint are configured.</p>}
+        {!providerConfigured && !sandboxEnabled && !allSigned && <p className={styles.warning}>The external e-sign provider is not configured yet. The Sales Manager will need to arrange signing once the provider credentials and callback endpoint are configured.</p>}
+        {sandboxEnabled && !allSigned && <p className={styles.notice}>Sandbox e-sign mode is active for local testing. Clicking the button below records the signature and completes the agreement.</p>}
         {notice && <p className={styles.notice} role="status">{notice}</p>}
         {error && <p className={styles.error} role="alert">{error}</p>}
         {allSigned ? (
@@ -67,8 +70,8 @@ export default function EsignClient({ token, offerNumber, projectName, applicant
         ) : (
           <div className={styles.actions}>
             <Link className={styles.secondaryButton} href={`/c/${token}/kyc`}>Back to KYC</Link>
-            <button className={styles.primaryButton} type="button" onClick={startSigning} disabled={pending || !kycComplete || !providerConfigured}>
-              {pending ? "Preparing signing…" : applicants.some((applicant) => applicant.esignSigned) ? "Continue signing" : "Start e-sign"}
+            <button className={styles.primaryButton} type="button" onClick={startSigning} disabled={pending || !kycComplete || !canSign}>
+              {pending ? "Signing…" : sandboxEnabled ? "Complete sandbox e-sign" : applicants.some((applicant) => applicant.esignSigned) ? "Continue signing" : "Start e-sign"}
             </button>
           </div>
         )}

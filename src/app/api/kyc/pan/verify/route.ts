@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/src/lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
 import { verifyPan } from "@/src/lib/kyc/sandbox-pan";
 
 export async function POST(request: Request) {
@@ -17,6 +19,7 @@ export async function POST(request: Request) {
       select: {
         id: true,
         status: true,
+        customerId: true,
         customer: { select: { fullName: true } },
         enquiry: { select: { walkInForm: { select: { dateOfBirth: true } } } },
         kycCase: { select: { id: true, status: true, verifications: { select: { id: true, type: true, status: true } } } },
@@ -81,10 +84,13 @@ export async function POST(request: Request) {
     if (result.verified) {
       const aadhaar = eoi.kycCase.verifications.find((item) => item.type === "AADHAAR");
       if (aadhaar?.status === "VERIFIED") {
-        await prisma.$transaction([
-          prisma.kycCase.update({ where: { id: eoi.kycCase.id }, data: { status: "COMPLETED", completedAt: new Date() } }),
-          prisma.eOI.update({ where: { id: eoi.id }, data: { status: "ALLOTMENT_PENDING" } }),
-        ]);
+        const kycCaseId = eoi.kycCase.id; await prisma.$transaction(async (tx) => {
+          await tx.kycCase.update({ where: { id: kycCaseId }, data: { status: "COMPLETED", completedAt: new Date() } });
+          await tx.eOI.update({ where: { id: eoi.id }, data: { status: "ALLOTMENT_PENDING" } });
+          await enqueueSalesforceSync(tx, "CONTACT", eoi.customerId);
+          await enqueueSalesforceSync(tx, "EOI", eoi.id);
+        });
+        void processSalesforceSyncBatch(10).catch(() => {});
       }
     }
 

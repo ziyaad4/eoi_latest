@@ -1,11 +1,13 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import FloatingAlertToast from "@/src/components/FloatingAlertToast";
 
 type WalkInFormProps = {
   enquiryId: string;
+  enquiryNumber: string;
   isGre: boolean;
   customer: {
     fullName: string;
@@ -79,16 +81,22 @@ function calculateAge(dateOfBirth: string): string {
   return age >= 0 ? String(age) : "";
 }
 
+function saveBadgeClass(status: string) {
+  if (status === "Saved") return "badge badge-success";
+  if (status === "Saving..." || status === "Unsaved changes") return "badge badge-warning";
+  if (status === "Save failed" || status === "Load failed") return "badge badge-danger";
+  return "badge badge-info";
+}
+
 export default function WalkInForm({
   enquiryId,
+  enquiryNumber,
   customer,
   project,
-  isGre
-  
+  isGre,
 }: WalkInFormProps) {
   const router = useRouter();
   const isNRI = customer.residenceType === "NRI";
-  
 
   const [form, setForm] = useState<FormData>(initialForm);
   const [availableLocations, setAvailableLocations] = useState<InterestedLocation[]>([]);
@@ -105,7 +113,6 @@ export default function WalkInForm({
 
   const revision = useRef(0);
 
-  // Load saved form
   useEffect(() => {
     let cancelled = false;
 
@@ -144,8 +151,7 @@ export default function WalkInForm({
 
         if (saved) {
           setForm({
-            professionWithCompany:
-              saved.professionWithCompany ?? "",
+            professionWithCompany: saved.professionWithCompany ?? "",
             dateOfBirth: saved.dateOfBirth
               ? new Date(saved.dateOfBirth).toISOString().slice(0, 10)
               : "",
@@ -154,12 +160,9 @@ export default function WalkInForm({
             pinCode: saved.pinCode ?? "",
             city: saved.city ?? "",
             state: saved.state ?? "",
-            nriAlternativeMobile:
-              saved.nriAlternativeMobile ?? "",
+            nriAlternativeMobile: saved.nriAlternativeMobile ?? "",
             investmentAmount:
-              saved.investmentAmount != null
-                ? String(saved.investmentAmount)
-                : "",
+              saved.investmentAmount != null ? String(saved.investmentAmount) : "",
             purposeOfBuying: saved.purposeOfBuying ?? "",
             possessionTimeline: saved.possessionTimeline ?? "",
             realEstateType: saved.realEstateType ?? "",
@@ -179,14 +182,13 @@ export default function WalkInForm({
       }
     }
 
-    loadForm();
+    void loadForm();
 
     return () => {
       cancelled = true;
     };
   }, [enquiryId]);
 
-  // Look up the PIN code after the user enters all six digits.
   useEffect(() => {
     if (!isLoaded || isNRI) return;
 
@@ -197,7 +199,6 @@ export default function WalkInForm({
       return;
     }
 
-    // Keep previously saved or manually corrected City and State values.
     if (form.city.trim() && form.state.trim()) {
       return;
     }
@@ -213,16 +214,13 @@ export default function WalkInForm({
       setPinCodeStatus("Looking up PIN code...");
 
       try {
-        const response = await fetch(
-          `/api/postal-pincode/${pinCode}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/postal-pincode/${pinCode}`, {
+          signal: controller.signal,
+        });
         const result = await response.json();
 
         if (!response.ok) {
-          setPinCodeStatus(
-            result.message || "Unable to find this PIN code."
-          );
+          setPinCodeStatus(result.message || "Unable to find this PIN code.");
           return;
         }
 
@@ -234,7 +232,9 @@ export default function WalkInForm({
         revision.current += 1;
         setHasChanges(true);
         setSaveStatus("Unsaved changes");
-        setPinCodeStatus("City and State filled automatically. You can edit them if needed.");
+        setPinCodeStatus(
+          "City and State filled automatically. You can edit them if needed."
+        );
       } catch (error) {
         if (controller.signal.aborted) return;
 
@@ -249,7 +249,6 @@ export default function WalkInForm({
     };
   }, [form.pinCode, form.city, form.state, isLoaded, isNRI]);
 
-  // Update form fields
   function updateField(field: keyof FormData, value: string) {
     revision.current += 1;
 
@@ -264,20 +263,18 @@ export default function WalkInForm({
   }
 
   function updateSelectedLocations(locationId: string) {
-  revision.current += 1;
+    revision.current += 1;
 
-  setSelectedLocationIds((previous) =>
-    previous.includes(locationId)
-      ? previous.filter((id) => id !== locationId)
-      : [...previous, locationId]
-  );
+    setSelectedLocationIds((previous) =>
+      previous.includes(locationId)
+        ? previous.filter((id) => id !== locationId)
+        : [...previous, locationId]
+    );
 
-  setHasChanges(true);
-  setSaveStatus("Unsaved changes");
-}
+    setHasChanges(true);
+    setSaveStatus("Unsaved changes");
+  }
 
-
-  // Save draft manually
   async function handleSaveDraft() {
     if (!isLoaded || isSubmitting) return;
 
@@ -292,9 +289,9 @@ export default function WalkInForm({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-  ...form,
-  selectedLocationIds,
-}),
+          ...form,
+          selectedLocationIds,
+        }),
       });
 
       const result = await response.json();
@@ -320,7 +317,6 @@ export default function WalkInForm({
     }
   }
 
-  // Auto-save after one second of inactivity
   useEffect(() => {
     if (!isLoaded || !hasChanges || isSubmitting) return;
 
@@ -336,9 +332,9 @@ export default function WalkInForm({
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-  ...form,
-  selectedLocationIds,
-}),
+            ...form,
+            selectedLocationIds,
+          }),
         });
 
         const result = await response.json();
@@ -362,15 +358,8 @@ export default function WalkInForm({
     }, 1000);
 
     return () => clearTimeout(timer);
-}, [
-  form,
-  selectedLocationIds,
-  enquiryId,
-  isLoaded,
-  hasChanges,
-  isSubmitting,
-]);
-  // Submit form
+  }, [form, selectedLocationIds, enquiryId, isLoaded, hasChanges, isSubmitting]);
+
   async function handleSubmit() {
     if (!isLoaded || isSubmitting) return;
 
@@ -400,9 +389,7 @@ export default function WalkInForm({
 
     if (missingFields.length > 0) {
       setNotificationType("error");
-      setNotification(
-        `Please complete: ${missingFields.join(", ")}`
-      );
+      setNotification(`Please complete: ${missingFields.join(", ")}`);
       return;
     }
 
@@ -416,9 +403,9 @@ export default function WalkInForm({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-  ...form,
-  selectedLocationIds,
-}),
+          ...form,
+          selectedLocationIds,
+        }),
       });
 
       const result = await response.json();
@@ -438,15 +425,12 @@ export default function WalkInForm({
       setNotificationType("success");
       setNotification("Walk-in Form submitted successfully!");
 
-      // Redirect to enquiry detail page
       setTimeout(() => {
-  router.push(
-    isGre
-      ? "/gre/tagging"
-      : `/sales/enquiries/${enquiryId}`
-  );
-  router.refresh();
-}, 1200);
+        router.push(
+          isGre ? "/gre/tagging" : `/sales/enquiries/${enquiryId}`
+        );
+        router.refresh();
+      }, 1200);
     } catch (error) {
       console.error("Walk-in submission error:", error);
 
@@ -461,12 +445,6 @@ export default function WalkInForm({
     }
   }
 
-  const inputClass =
-    "w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
-
-  const labelClass =
-    "mb-1.5 block text-sm font-medium text-gray-700";
-
   const filteredLocations = availableLocations.filter((location) => {
     const isVisible = location.isActive || selectedLocationIds.includes(location.id);
     const searchText = locationSearch.trim().toLowerCase();
@@ -480,123 +458,119 @@ export default function WalkInForm({
   });
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      {/* Header */}
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-semibold text-gray-900">
-            Walk-in Customer Form
-          </h1>
+    <div className="walkin-container">
+      <FloatingAlertToast
+        message={notification || null}
+        variant={notificationType}
+      />
 
-          <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
-            {saveStatus}
-          </span>
-        </div>
-
-        <p className="mt-1 text-sm text-gray-500">
-          Enquiry ID: {enquiryId}
-        </p>
+      <div className="walkin-topbar">
+        <Link
+          href={isGre ? "/gre/tagging" : `/sales/enquiries/${enquiryId}`}
+          className="finance-back-link"
+          style={{ marginBottom: 0 }}
+        >
+          ← {isGre ? "Back to customer tagging" : "Back to enquiry"}
+        </Link>
+        <span className="field-hint">
+          {enquiryNumber} · {customer.residenceType}
+        </span>
       </div>
 
-      {/* Notification */}
-      {notification && (
-        <div
-          className={`flex items-center justify-between rounded-lg border p-4 text-sm ${
-            notificationType === "success"
-              ? "border-green-200 bg-green-50 text-green-800"
-              : "border-red-200 bg-red-50 text-red-800"
-          }`}
-          role="alert"
-        >
-          <span>{notification}</span>
-
-          <button
-            type="button"
-            onClick={() => setNotification("")}
-            className="ml-3 font-semibold"
-            aria-label="Close notification"
-          >
-            ✕
-          </button>
+      <header className="walkin-header">
+        <div>
+          <p className="sales-eyebrow">WALK-IN DISCOVERY</p>
+          <h1>Walk-in Customer Form</h1>
+          <p className="sales-subtitle">
+            Capture customer profile, residential details, and property preferences for {project.code} — {project.name}.
+          </p>
         </div>
-      )}
+
+        <div className="walkin-header-meta">
+          <span className={saveBadgeClass(saveStatus)}>{saveStatus}</span>
+          <span className="field-hint" style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem" }}>
+            ID: {enquiryId}
+          </span>
+        </div>
+      </header>
 
       {!isLoaded && (
-        <div className="rounded-lg border border-gray-200 bg-white p-5 text-sm text-gray-600">
-          {saveStatus === "Load failed"
-            ? "Unable to load saved information. Please refresh the page."
-            : "Loading Walk-in Form..."}
+        <div className="walkin-card">
+          <p className="field-hint">
+            {saveStatus === "Load failed"
+              ? "Unable to load saved information. Please refresh the page."
+              : "Loading Walk-in Form…"}
+          </p>
         </div>
       )}
 
-      {/* Customer Information */}
-      <section className="rounded-xl border border-gray-200 bg-white p-6">
-        <h2 className="mb-5 text-lg font-semibold text-gray-900">
-          Customer Information
-        </h2>
-
-        <div className="grid gap-5 md:grid-cols-2">
+      {/* 1. Customer Information */}
+      <section className="walkin-card">
+        <div className="walkin-card-head">
+          <span className="walkin-step-tag">01</span>
           <div>
-            <label className={labelClass}>Project Name</label>
-            <input
-              value={project.name}
-              readOnly
-              className={`${inputClass} bg-gray-50`}
-            />
+            <h2>Customer Information</h2>
+            <p className="field-hint">Verified lead details synced from the enquiry record</p>
+          </div>
+        </div>
+
+        <div className="walkin-field-grid">
+          <div className="field">
+            <label className="field-label" htmlFor="walkin-project-name">
+              Project Name
+            </label>
+            <input id="walkin-project-name" value={project.name} readOnly />
           </div>
 
-          <div>
-            <label className={labelClass}>Customer Name</label>
-            <input
-              value={customer.fullName}
-              readOnly
-              className={`${inputClass} bg-gray-50`}
-            />
+          <div className="field">
+            <label className="field-label" htmlFor="walkin-customer-name">
+              Customer Name
+            </label>
+            <input id="walkin-customer-name" value={customer.fullName} readOnly />
           </div>
 
-          <div>
-            <label className={labelClass}>Mobile Number</label>
-            <input
-              value={customer.mobileNumber}
-              readOnly
-              className={`${inputClass} bg-gray-50`}
-            />
+          <div className="field">
+            <label className="field-label" htmlFor="walkin-mobile">
+              Mobile Number
+            </label>
+            <input id="walkin-mobile" value={customer.mobileNumber} readOnly />
           </div>
 
-          <div>
-            <label className={labelClass}>Email ID</label>
-            <input
-              value={customer.email ?? ""}
-              readOnly
-              className={`${inputClass} bg-gray-50`}
-            />
+          <div className="field">
+            <label className="field-label" htmlFor="walkin-email">
+              Email ID
+            </label>
+            <input id="walkin-email" value={customer.email ?? ""} readOnly />
           </div>
 
-          <div>
-            <label className={labelClass}>Residential Status</label>
-            <input
-              value={customer.residenceType}
-              readOnly
-              className={`${inputClass} bg-gray-50`}
-            />
+          <div className="field">
+            <label className="field-label" htmlFor="walkin-residence-type">
+              Residential Status
+            </label>
+            <input id="walkin-residence-type" value={customer.residenceType} readOnly />
           </div>
         </div>
       </section>
 
-      {/* Local / Outstation Fields */}
+      {/* 2A. Local / Outstation Personal Information */}
       {!isNRI && (
-        <section className="rounded-xl border border-gray-200 bg-white p-6">
-          <h2 className="mb-5 text-lg font-semibold text-gray-900">
-            Personal Information
-          </h2>
-
-          <div className="grid gap-5 md:grid-cols-2">
+        <section className="walkin-card">
+          <div className="walkin-card-head">
+            <span className="walkin-step-tag">02</span>
             <div>
-              <label className={labelClass}>
+              <h2>Personal Information</h2>
+              <p className="field-hint">Occupation, age, and residential address details</p>
+            </div>
+          </div>
+
+          <div className="walkin-field-grid">
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-profession">
                 Profession with Company Name
               </label>
               <input
-                className={inputClass}
+                id="walkin-profession"
+                placeholder="e.g. Senior Engineer at Acme Corp"
                 value={form.professionWithCompany}
                 onChange={(e) =>
                   updateField("professionWithCompany", e.target.value)
@@ -605,48 +579,55 @@ export default function WalkInForm({
               />
             </div>
 
-            <div>
-  <label className={labelClass}>Date of Birth *</label>
-  <input required
-    type="date"
-    className={inputClass}
-    value={form.dateOfBirth}
-    onChange={(e) => {
-      const dob = e.target.value;
-
-      updateField("dateOfBirth", dob);
-      updateField("age", calculateAge(dob));
-    }}
-    disabled={!isLoaded || isSubmitting}
-  />
-</div>
-
-<div>
-  <label className={labelClass}>Age</label>
-  <input
-    type="number"
-    min="1"
-    max="120"
-    className={inputClass}
-    value={form.age}
-    onChange={(e) => updateField("age", e.target.value)}
-    readOnly={Boolean(form.dateOfBirth)}
-    disabled={!isLoaded || isSubmitting}
-    placeholder={
-      form.dateOfBirth
-        ? "Calculated from date of birth"
-        : "Enter age if DOB is unavailable"
-    }
-  />
-</div>
-
-            <div>
-              <label className={labelClass}>Pin Code *</label>
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-dob">
+                Date of Birth *
+              </label>
               <input
+                id="walkin-dob"
+                required
+                type="date"
+                value={form.dateOfBirth}
+                onChange={(e) => {
+                  const dob = e.target.value;
+                  updateField("dateOfBirth", dob);
+                  updateField("age", calculateAge(dob));
+                }}
+                disabled={!isLoaded || isSubmitting}
+              />
+            </div>
+
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-age">
+                Age
+              </label>
+              <input
+                id="walkin-age"
+                type="number"
+                min="1"
+                max="120"
+                value={form.age}
+                onChange={(e) => updateField("age", e.target.value)}
+                readOnly={Boolean(form.dateOfBirth)}
+                disabled={!isLoaded || isSubmitting}
+                placeholder={
+                  form.dateOfBirth
+                    ? "Calculated from date of birth"
+                    : "Enter age if DOB is unavailable"
+                }
+              />
+            </div>
+
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-pincode">
+                Pin Code *
+              </label>
+              <input
+                id="walkin-pincode"
                 type="text"
                 inputMode="numeric"
                 pattern="[0-9]{6}"
-                className={inputClass}
+                placeholder="6-digit PIN code"
                 value={form.pinCode}
                 onChange={(e) =>
                   updateField(
@@ -658,37 +639,44 @@ export default function WalkInForm({
                 disabled={!isLoaded || isSubmitting}
               />
               {pinCodeStatus && (
-                <p className="mt-1.5 text-xs text-gray-500" role="status">
+                <span className="field-hint" role="status">
                   {pinCodeStatus}
-                </p>
+                </span>
               )}
             </div>
 
-            <div>
-              <label className={labelClass}>City / District</label>
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-city">
+                City / District
+              </label>
               <input
-                className={inputClass}
+                id="walkin-city"
                 value={form.city}
                 onChange={(e) => updateField("city", e.target.value)}
                 disabled={!isLoaded || isSubmitting}
               />
             </div>
 
-            <div>
-              <label className={labelClass}>State</label>
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-state">
+                State
+              </label>
               <input
-                className={inputClass}
+                id="walkin-state"
                 value={form.state}
                 onChange={(e) => updateField("state", e.target.value)}
                 disabled={!isLoaded || isSubmitting}
               />
             </div>
 
-            <div className="md:col-span-2">
-              <label className={labelClass}>Address</label>
+            <div className="field walkin-span-2">
+              <label className="field-label" htmlFor="walkin-address">
+                Address
+              </label>
               <textarea
+                id="walkin-address"
                 rows={3}
-                className={inputClass}
+                placeholder="Street address, building, locality"
                 value={form.address}
                 onChange={(e) => updateField("address", e.target.value)}
                 disabled={!isLoaded || isSubmitting}
@@ -698,32 +686,36 @@ export default function WalkInForm({
         </section>
       )}
 
-      {/* NRI Fields */}
+      {/* 2B. NRI Information */}
       {isNRI && (
-        <section className="rounded-xl border border-gray-200 bg-white p-6">
-          <h2 className="mb-5 text-lg font-semibold text-gray-900">
-            NRI Information
-          </h2>
-
-          <div className="grid gap-5 md:grid-cols-2">
+        <section className="walkin-card">
+          <div className="walkin-card-head">
+            <span className="walkin-step-tag">02</span>
             <div>
-              <label className={labelClass}>
+              <h2>NRI Information</h2>
+              <p className="field-hint">Overseas contact and personal details</p>
+            </div>
+          </div>
+
+          <div className="walkin-field-grid">
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-nri-indian-mobile">
                 Indian Mobile Number
               </label>
               <input
+                id="walkin-nri-indian-mobile"
                 value={customer.mobileNumber}
                 readOnly
-                className={`${inputClass} bg-gray-50`}
               />
             </div>
 
-            <div>
-              <label className={labelClass}>
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-nri-alt-mobile">
                 NRI Alternative Mobile Number *
               </label>
               <input
+                id="walkin-nri-alt-mobile"
                 type="tel"
-                className={inputClass}
                 value={form.nriAlternativeMobile}
                 onChange={(e) =>
                   updateField("nriAlternativeMobile", e.target.value)
@@ -732,67 +724,79 @@ export default function WalkInForm({
               />
             </div>
 
-            <div>
-              <label className={labelClass}>International Market</label>
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-nri-market">
+                International Market
+              </label>
               <input
+                id="walkin-nri-market"
                 readOnly
                 value=""
                 placeholder="Will be detected from country code"
-                className={`${inputClass} bg-gray-50`}
               />
             </div>
 
-            <div>
-  <label className={labelClass}>Date of Birth *</label>
-  <input
-    type="date"
-    className={inputClass}
-    value={form.dateOfBirth}
-    onChange={(e) => {
-      const dob = e.target.value;
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-nri-dob">
+                Date of Birth *
+              </label>
+              <input
+                id="walkin-nri-dob"
+                type="date"
+                value={form.dateOfBirth}
+                onChange={(e) => {
+                  const dob = e.target.value;
+                  updateField("dateOfBirth", dob);
+                  updateField("age", calculateAge(dob));
+                }}
+                disabled={!isLoaded || isSubmitting}
+              />
+            </div>
 
-      updateField("dateOfBirth", dob);
-      updateField("age", calculateAge(dob));
-    }}
-    disabled={!isLoaded || isSubmitting}
-  />
-</div>
-
-<div>
-  <label className={labelClass}>Age</label>
-  <input
-    type="number"
-    min="1"
-    max="120"
-    className={inputClass}
-    value={form.age}
-    onChange={(e) => updateField("age", e.target.value)}
-    readOnly={Boolean(form.dateOfBirth)}
-    disabled={!isLoaded || isSubmitting}
-    placeholder={
-      form.dateOfBirth
-        ? "Calculated from date of birth"
-        : "Enter age if DOB is unavailable"
-    }
-  />
-</div>
+            <div className="field">
+              <label className="field-label" htmlFor="walkin-nri-age">
+                Age
+              </label>
+              <input
+                id="walkin-nri-age"
+                type="number"
+                min="1"
+                max="120"
+                value={form.age}
+                onChange={(e) => updateField("age", e.target.value)}
+                readOnly={Boolean(form.dateOfBirth)}
+                disabled={!isLoaded || isSubmitting}
+                placeholder={
+                  form.dateOfBirth
+                    ? "Calculated from date of birth"
+                    : "Enter age if DOB is unavailable"
+                }
+              />
+            </div>
           </div>
         </section>
       )}
 
-      {/* Investment Preferences */}
-      <section className="rounded-xl border border-gray-200 bg-white p-6">
-        <h2 className="mb-5 text-lg font-semibold text-gray-900">
-          Investment Preferences
-        </h2>
-
-        <div className="grid gap-5 md:grid-cols-2">
+      {/* 3. Investment Preferences */}
+      <section className="walkin-card">
+        <div className="walkin-card-head">
+          <span className="walkin-step-tag">03</span>
           <div>
-            <label className={labelClass}>Investment Amount</label>
+            <h2>Investment Preferences</h2>
+            <p className="field-hint">Budget, timeline, configuration, and preferred locations</p>
+          </div>
+        </div>
+
+        <div className="walkin-field-grid">
+          <div className="field">
+            <label className="field-label" htmlFor="walkin-investment">
+              Investment Amount (₹)
+            </label>
             <input
+              id="walkin-investment"
               type="number"
               min="0"
-              className={inputClass}
+              placeholder="e.g. 8500000"
               value={form.investmentAmount}
               onChange={(e) =>
                 updateField("investmentAmount", e.target.value)
@@ -801,10 +805,12 @@ export default function WalkInForm({
             />
           </div>
 
-          <div>
-            <label className={labelClass}>Possession Timeline</label>
+          <div className="field">
+            <label className="field-label" htmlFor="walkin-timeline">
+              Possession Timeline
+            </label>
             <select
-              className={inputClass}
+              id="walkin-timeline"
               value={form.possessionTimeline}
               onChange={(e) =>
                 updateField("possessionTimeline", e.target.value)
@@ -820,10 +826,12 @@ export default function WalkInForm({
             </select>
           </div>
 
-          <div>
-            <label className={labelClass}>Type of Real Estate *</label>
+          <div className="field">
+            <label className="field-label" htmlFor="walkin-property-type">
+              Type of Real Estate *
+            </label>
             <select
-              className={inputClass}
+              id="walkin-property-type"
               value={form.realEstateType}
               onChange={(e) =>
                 updateField("realEstateType", e.target.value)
@@ -839,10 +847,12 @@ export default function WalkInForm({
             </select>
           </div>
 
-          <div>
-            <label className={labelClass}>Typology *</label>
+          <div className="field">
+            <label className="field-label" htmlFor="walkin-typology">
+              Typology *
+            </label>
             <select
-              className={inputClass}
+              id="walkin-typology"
               value={form.typology}
               onChange={(e) => updateField("typology", e.target.value)}
               disabled={!isLoaded || isSubmitting}
@@ -856,11 +866,14 @@ export default function WalkInForm({
             </select>
           </div>
 
-          <div className="md:col-span-2">
-            <label className={labelClass}>Purpose of Buying</label>
+          <div className="field walkin-span-2">
+            <label className="field-label" htmlFor="walkin-purpose">
+              Purpose of Buying
+            </label>
             <textarea
+              id="walkin-purpose"
               rows={3}
-              className={inputClass}
+              placeholder="Self-use, long-term investment, family upgrade…"
               value={form.purposeOfBuying}
               onChange={(e) =>
                 updateField("purposeOfBuying", e.target.value)
@@ -869,44 +882,46 @@ export default function WalkInForm({
             />
           </div>
 
-          <div className="md:col-span-2">
-            <label className={labelClass}>
+          <div className="field walkin-span-2">
+            <label className="field-label" htmlFor="walkin-location-search">
               Other Locations Interested In
             </label>
             <input
+              id="walkin-location-search"
               type="search"
-              className={inputClass}
-              placeholder="Search by location, city or state..."
+              placeholder="Search by location, city or state…"
               value={locationSearch}
               onChange={(e) => setLocationSearch(e.target.value)}
               disabled={!isLoaded || isSubmitting}
             />
 
-            <div className="mt-3 max-h-64 space-y-2 overflow-y-auto rounded-lg border border-gray-200 p-3">
+            <div className="walkin-locations-list">
               {filteredLocations.length > 0 ? (
-                filteredLocations.map((location) => (
-                  <label
-                    key={location.id}
-                    className="flex cursor-pointer items-start gap-3 rounded-md p-2 hover:bg-gray-50"
-                  >
-                    <input
-                      type="checkbox"
-                      className="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                      checked={selectedLocationIds.includes(location.id)}
-                      onChange={() => updateSelectedLocations(location.id)}
-                      disabled={!isLoaded || isSubmitting}
-                    />
-                    <span className="text-sm text-gray-700">
-                      <span className="font-medium">{location.name}</span>
-                      <span className="block text-xs text-gray-500">
-                        {location.city}, {location.state}
-                        {!location.isActive ? " · Inactive (previously selected)" : ""}
+                filteredLocations.map((location) => {
+                  const checked = selectedLocationIds.includes(location.id);
+                  return (
+                    <label
+                      key={location.id}
+                      className={`walkin-location-option${checked ? " is-selected" : ""}`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => updateSelectedLocations(location.id)}
+                        disabled={!isLoaded || isSubmitting}
+                      />
+                      <span>
+                        <strong>{location.name}</strong>
+                        <small>
+                          {location.city}, {location.state}
+                          {!location.isActive ? " · Inactive (previously selected)" : ""}
+                        </small>
                       </span>
-                    </span>
-                  </label>
-                ))
+                    </label>
+                  );
+                })
               ) : (
-                <p className="p-2 text-sm text-gray-500">
+                <p className="field-hint" style={{ padding: "8px 4px" }}>
                   {availableLocations.length === 0
                     ? "No active locations have been added yet."
                     : "No matching locations found."}
@@ -914,32 +929,39 @@ export default function WalkInForm({
               )}
             </div>
 
-            <p className="mt-2 text-xs text-gray-500">
+            <span className="field-hint">
               {selectedLocationIds.length} location(s) selected. You can select multiple locations.
-            </p>
+            </span>
           </div>
         </div>
       </section>
 
-      {/* Action Buttons */}
-      <div className="flex flex-wrap justify-end gap-3">
-        <button
-          type="button"
-          onClick={handleSaveDraft}
-          disabled={!isLoaded || isSubmitting}
-          className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Save Draft
-        </button>
+      {/* Action Footer */}
+      <div className="walkin-actions-bar">
+        <span className="field-hint">
+          Changes auto-save after 1 second of inactivity.
+        </span>
 
-        <button
-          type="button"
-          onClick={handleSubmit}
-          disabled={!isLoaded || isSubmitting}
-          className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {isSubmitting ? "Submitting..." : "Submit Walk-in Form"}
-        </button>
+        <div className="walkin-actions-group">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={handleSaveDraft}
+            disabled={!isLoaded || isSubmitting}
+          >
+            Save Draft
+          </button>
+
+          <button
+            type="button"
+            className="btn"
+            onClick={handleSubmit}
+            disabled={!isLoaded || isSubmitting}
+            aria-busy={isSubmitting || undefined}
+          >
+            {isSubmitting ? "Submitting…" : "Submit Walk-in Form"}
+          </button>
+        </div>
       </div>
     </div>
   );

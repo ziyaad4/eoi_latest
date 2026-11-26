@@ -75,14 +75,14 @@ export default async function MyEnquiriesPage() {
               <div><dt>Created</dt><dd>{enquiry.createdAt.toLocaleDateString("en-IN")}</dd></div>
             </dl>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <Link href={`/sales/enquiries/${enquiry.id}`} className="sales-workflow-link">
+            <div className="manager-list-actions">
+              <Link href={`/sales/enquiries/${enquiry.id}`} className="sales-action-pill">
                 Open enquiry →
               </Link>
               {enquiry.customer.residenceType ? (
                 <Link
                   href={`/sales/enquiries/${enquiry.id}/walk-in`}
-                  className="sales-workflow-link"
+                  className="sales-action-pill sales-action-pill-secondary"
                 >
                   {!enquiry.walkInForm
                     ? "Open Walk-in Form →"
@@ -91,7 +91,7 @@ export default async function MyEnquiriesPage() {
                       : "Continue Walk-in Form →"}
                 </Link>
               ) : (
-                <span className="text-sm text-gray-500">
+                <span className="field-hint">
                   Walk-in Form unavailable — customer residence type is missing
                 </span>
               )}

@@ -10,6 +10,8 @@ import { cookies } from "next/headers";
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { can } from "../../../../lib/permissions";
 import { prisma } from "../../../../lib/prisma";
+import { enqueueSalesforceSync } from "../../../../lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "../../../../lib/integrations/salesforce/sync-processor";
 
 export const instant = false;
 
@@ -505,6 +507,10 @@ if (!activeSalesExecutive) {
       // Don't consume the challenge until the database operation finishes.
       challenges.delete(challenge.id);
       jar.delete(OTP_COOKIE);
+
+      if (!result.blocked) {
+        void processSalesforceSyncBatch(10).catch(() => {});
+      }
 
       if (result.blocked) {
         return NextResponse.json(

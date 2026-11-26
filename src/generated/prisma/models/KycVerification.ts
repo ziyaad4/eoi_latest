@@ -32,6 +32,8 @@ export type KycVerificationMinAggregateOutputType = {
   provider: string | null
   providerTransactionId: string | null
   verifiedAt: Date | null
+  verifiedName: string | null
+  verifiedDateOfBirth: Date | null
   failureReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -45,6 +47,8 @@ export type KycVerificationMaxAggregateOutputType = {
   provider: string | null
   providerTransactionId: string | null
   verifiedAt: Date | null
+  verifiedName: string | null
+  verifiedDateOfBirth: Date | null
   failureReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,6 +62,8 @@ export type KycVerificationCountAggregateOutputType = {
   provider: number
   providerTransactionId: number
   verifiedAt: number
+  verifiedName: number
+  verifiedDateOfBirth: number
   failureReason: number
   createdAt: number
   updatedAt: number
@@ -73,6 +79,8 @@ export type KycVerificationMinAggregateInputType = {
   provider?: true
   providerTransactionId?: true
   verifiedAt?: true
+  verifiedName?: true
+  verifiedDateOfBirth?: true
   failureReason?: true
   createdAt?: true
   updatedAt?: true
@@ -86,6 +94,8 @@ export type KycVerificationMaxAggregateInputType = {
   provider?: true
   providerTransactionId?: true
   verifiedAt?: true
+  verifiedName?: true
+  verifiedDateOfBirth?: true
   failureReason?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +109,8 @@ export type KycVerificationCountAggregateInputType = {
   provider?: true
   providerTransactionId?: true
   verifiedAt?: true
+  verifiedName?: true
+  verifiedDateOfBirth?: true
   failureReason?: true
   createdAt?: true
   updatedAt?: true
@@ -185,6 +197,8 @@ export type KycVerificationGroupByOutputType = {
   provider: string
   providerTransactionId: string | null
   verifiedAt: Date | null
+  verifiedName: string | null
+  verifiedDateOfBirth: Date | null
   failureReason: string | null
   createdAt: Date
   updatedAt: Date
@@ -219,6 +233,8 @@ export type KycVerificationWhereInput = {
   provider?: Prisma.StringFilter<"KycVerification"> | string
   providerTransactionId?: Prisma.StringNullableFilter<"KycVerification"> | string | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"KycVerification"> | Date | string | null
+  verifiedName?: Prisma.StringNullableFilter<"KycVerification"> | string | null
+  verifiedDateOfBirth?: Prisma.DateTimeNullableFilter<"KycVerification"> | Date | string | null
   failureReason?: Prisma.StringNullableFilter<"KycVerification"> | string | null
   createdAt?: Prisma.DateTimeFilter<"KycVerification"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"KycVerification"> | Date | string
@@ -234,6 +250,8 @@ export type KycVerificationOrderByWithRelationInput = {
   provider?: Prisma.SortOrder
   providerTransactionId?: Prisma.SortOrderInput | Prisma.SortOrder
   verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifiedName?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifiedDateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   failureReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -254,6 +272,8 @@ export type KycVerificationWhereUniqueInput = Prisma.AtLeast<{
   provider?: Prisma.StringFilter<"KycVerification"> | string
   providerTransactionId?: Prisma.StringNullableFilter<"KycVerification"> | string | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"KycVerification"> | Date | string | null
+  verifiedName?: Prisma.StringNullableFilter<"KycVerification"> | string | null
+  verifiedDateOfBirth?: Prisma.DateTimeNullableFilter<"KycVerification"> | Date | string | null
   failureReason?: Prisma.StringNullableFilter<"KycVerification"> | string | null
   createdAt?: Prisma.DateTimeFilter<"KycVerification"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"KycVerification"> | Date | string
@@ -269,6 +289,8 @@ export type KycVerificationOrderByWithAggregationInput = {
   provider?: Prisma.SortOrder
   providerTransactionId?: Prisma.SortOrderInput | Prisma.SortOrder
   verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifiedName?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifiedDateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   failureReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -288,6 +310,8 @@ export type KycVerificationScalarWhereWithAggregatesInput = {
   provider?: Prisma.StringWithAggregatesFilter<"KycVerification"> | string
   providerTransactionId?: Prisma.StringNullableWithAggregatesFilter<"KycVerification"> | string | null
   verifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"KycVerification"> | Date | string | null
+  verifiedName?: Prisma.StringNullableWithAggregatesFilter<"KycVerification"> | string | null
+  verifiedDateOfBirth?: Prisma.DateTimeNullableWithAggregatesFilter<"KycVerification"> | Date | string | null
   failureReason?: Prisma.StringNullableWithAggregatesFilter<"KycVerification"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"KycVerification"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"KycVerification"> | Date | string
@@ -300,6 +324,8 @@ export type KycVerificationCreateInput = {
   provider: string
   providerTransactionId?: string | null
   verifiedAt?: Date | string | null
+  verifiedName?: string | null
+  verifiedDateOfBirth?: Date | string | null
   failureReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -315,6 +341,8 @@ export type KycVerificationUncheckedCreateInput = {
   provider: string
   providerTransactionId?: string | null
   verifiedAt?: Date | string | null
+  verifiedName?: string | null
+  verifiedDateOfBirth?: Date | string | null
   failureReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -328,6 +356,8 @@ export type KycVerificationUpdateInput = {
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   providerTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedDateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -343,6 +373,8 @@ export type KycVerificationUncheckedUpdateInput = {
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   providerTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedDateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -357,6 +389,8 @@ export type KycVerificationCreateManyInput = {
   provider: string
   providerTransactionId?: string | null
   verifiedAt?: Date | string | null
+  verifiedName?: string | null
+  verifiedDateOfBirth?: Date | string | null
   failureReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -369,6 +403,8 @@ export type KycVerificationUpdateManyMutationInput = {
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   providerTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedDateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -382,6 +418,8 @@ export type KycVerificationUncheckedUpdateManyInput = {
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   providerTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedDateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -416,6 +454,8 @@ export type KycVerificationCountOrderByAggregateInput = {
   provider?: Prisma.SortOrder
   providerTransactionId?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
+  verifiedName?: Prisma.SortOrder
+  verifiedDateOfBirth?: Prisma.SortOrder
   failureReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -429,6 +469,8 @@ export type KycVerificationMaxOrderByAggregateInput = {
   provider?: Prisma.SortOrder
   providerTransactionId?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
+  verifiedName?: Prisma.SortOrder
+  verifiedDateOfBirth?: Prisma.SortOrder
   failureReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -442,6 +484,8 @@ export type KycVerificationMinOrderByAggregateInput = {
   provider?: Prisma.SortOrder
   providerTransactionId?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
+  verifiedName?: Prisma.SortOrder
+  verifiedDateOfBirth?: Prisma.SortOrder
   failureReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -523,6 +567,8 @@ export type KycVerificationCreateWithoutKycCaseInput = {
   provider: string
   providerTransactionId?: string | null
   verifiedAt?: Date | string | null
+  verifiedName?: string | null
+  verifiedDateOfBirth?: Date | string | null
   failureReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -536,6 +582,8 @@ export type KycVerificationUncheckedCreateWithoutKycCaseInput = {
   provider: string
   providerTransactionId?: string | null
   verifiedAt?: Date | string | null
+  verifiedName?: string | null
+  verifiedDateOfBirth?: Date | string | null
   failureReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -579,6 +627,8 @@ export type KycVerificationScalarWhereInput = {
   provider?: Prisma.StringFilter<"KycVerification"> | string
   providerTransactionId?: Prisma.StringNullableFilter<"KycVerification"> | string | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"KycVerification"> | Date | string | null
+  verifiedName?: Prisma.StringNullableFilter<"KycVerification"> | string | null
+  verifiedDateOfBirth?: Prisma.DateTimeNullableFilter<"KycVerification"> | Date | string | null
   failureReason?: Prisma.StringNullableFilter<"KycVerification"> | string | null
   createdAt?: Prisma.DateTimeFilter<"KycVerification"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"KycVerification"> | Date | string
@@ -591,6 +641,8 @@ export type KycVerificationCreateWithoutAttemptsInput = {
   provider: string
   providerTransactionId?: string | null
   verifiedAt?: Date | string | null
+  verifiedName?: string | null
+  verifiedDateOfBirth?: Date | string | null
   failureReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -605,6 +657,8 @@ export type KycVerificationUncheckedCreateWithoutAttemptsInput = {
   provider: string
   providerTransactionId?: string | null
   verifiedAt?: Date | string | null
+  verifiedName?: string | null
+  verifiedDateOfBirth?: Date | string | null
   failureReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -633,6 +687,8 @@ export type KycVerificationUpdateWithoutAttemptsInput = {
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   providerTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedDateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -647,6 +703,8 @@ export type KycVerificationUncheckedUpdateWithoutAttemptsInput = {
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   providerTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedDateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -659,6 +717,8 @@ export type KycVerificationCreateManyKycCaseInput = {
   provider: string
   providerTransactionId?: string | null
   verifiedAt?: Date | string | null
+  verifiedName?: string | null
+  verifiedDateOfBirth?: Date | string | null
   failureReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -671,6 +731,8 @@ export type KycVerificationUpdateWithoutKycCaseInput = {
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   providerTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedDateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -684,6 +746,8 @@ export type KycVerificationUncheckedUpdateWithoutKycCaseInput = {
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   providerTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedDateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -697,6 +761,8 @@ export type KycVerificationUncheckedUpdateManyWithoutKycCaseInput = {
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   providerTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedDateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -741,6 +807,8 @@ export type KycVerificationSelect<ExtArgs extends runtime.Types.Extensions.Inter
   provider?: boolean
   providerTransactionId?: boolean
   verifiedAt?: boolean
+  verifiedName?: boolean
+  verifiedDateOfBirth?: boolean
   failureReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -759,12 +827,14 @@ export type KycVerificationSelectScalar = {
   provider?: boolean
   providerTransactionId?: boolean
   verifiedAt?: boolean
+  verifiedName?: boolean
+  verifiedDateOfBirth?: boolean
   failureReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type KycVerificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kycCaseId" | "type" | "status" | "provider" | "providerTransactionId" | "verifiedAt" | "failureReason" | "createdAt" | "updatedAt", ExtArgs["result"]["kycVerification"]>
+export type KycVerificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kycCaseId" | "type" | "status" | "provider" | "providerTransactionId" | "verifiedAt" | "verifiedName" | "verifiedDateOfBirth" | "failureReason" | "createdAt" | "updatedAt", ExtArgs["result"]["kycVerification"]>
 export type KycVerificationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   kycCase?: boolean | Prisma.KycCaseDefaultArgs<ExtArgs>
   attempts?: boolean | Prisma.KycVerification$attemptsArgs<ExtArgs>
@@ -785,6 +855,8 @@ export type $KycVerificationPayload<ExtArgs extends runtime.Types.Extensions.Int
     provider: string
     providerTransactionId: string | null
     verifiedAt: Date | null
+    verifiedName: string | null
+    verifiedDateOfBirth: Date | null
     failureReason: string | null
     createdAt: Date
     updatedAt: Date
@@ -1166,6 +1238,8 @@ export interface KycVerificationFieldRefs {
   readonly provider: Prisma.FieldRef<"KycVerification", 'String'>
   readonly providerTransactionId: Prisma.FieldRef<"KycVerification", 'String'>
   readonly verifiedAt: Prisma.FieldRef<"KycVerification", 'DateTime'>
+  readonly verifiedName: Prisma.FieldRef<"KycVerification", 'String'>
+  readonly verifiedDateOfBirth: Prisma.FieldRef<"KycVerification", 'DateTime'>
   readonly failureReason: Prisma.FieldRef<"KycVerification", 'String'>
   readonly createdAt: Prisma.FieldRef<"KycVerification", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"KycVerification", 'DateTime'>

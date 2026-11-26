@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { StaffRole } from "@/src/generated/prisma/client";
 import { prisma } from "@/src/lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
 import { requireProjectPermission } from "@/src/lib/allotment/policy";
 
 type Actor = { id: string; role: StaffRole; roles: StaffRole[] };
@@ -116,6 +117,7 @@ export async function recordOfflineOfferPayment(input: {
         },
       },
     });
+    await enqueueSalesforceSync(tx, "PRE_PAYMENT", payment.id);
     return payment;
   }, { isolationLevel: "Serializable" });
 }

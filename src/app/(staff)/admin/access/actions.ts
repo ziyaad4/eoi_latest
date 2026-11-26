@@ -492,64 +492,78 @@ export async function revokeGlobalProjectAccess(formData: FormData) {
 export async function saveProjectStaffAccess(formData: FormData) {
   const actor = await requireAccessAdmin();
   const staffId = getText(formData, "staffId");
-  const projectId = getText(formData, "projectId");
+  const singleProjectId = getText(formData, "projectId");
+  const multiProjectIds = [
+    ...new Set(
+      formData
+        .getAll("projectIds")
+        .filter((value): value is string => typeof value === "string")
+        .map((value) => value.trim())
+        .filter(Boolean),
+    ),
+  ];
+  const projectIds = multiProjectIds.length > 0 ? multiProjectIds : singleProjectId ? [singleProjectId] : [];
   const canManage = formData.get("canManage") === "on";
   const reason = getText(formData, "reason");
 
-  if (!staffId || !projectId || !validateReason(reason)) {
+  if (!staffId || projectIds.length === 0 || !validateReason(reason)) {
     redirect("/admin/access?error=invalid-project-access");
   }
 
-  const [targetStaff, targetProject] = await Promise.all([
+  const [targetStaff, targetProjects] = await Promise.all([
     prisma.staffUser.findFirst({
       where: { id: staffId, isActive: true },
       select: { id: true, role: true },
     }),
-    prisma.project.findFirst({
-      where: { id: projectId, status: "ACTIVE" },
+    prisma.project.findMany({
+      where: { id: { in: projectIds }, status: "ACTIVE" },
       select: { id: true },
     }),
   ]);
 
   if (!targetStaff) redirect("/admin/access?error=staff-not-found");
   if (targetStaff.role === "ADMIN") redirect("/admin/access?error=admin-target-protected");
-  if (!targetProject) redirect("/admin/access?error=project-not-found");
+  if (targetProjects.length !== projectIds.length) {
+    redirect("/admin/access?error=project-not-found");
+  }
 
   await prisma.$transaction(async (tx) => {
-    const uniqueKey = {
-      projectId_staffId: {
-        projectId,
-        staffId,
-      },
-    };
+    for (const projectId of projectIds) {
+      const uniqueKey = {
+        projectId_staffId: {
+          projectId,
+          staffId,
+        },
+      };
 
-    const existing = await tx.projectStaffAccess.findUnique({
-      where: uniqueKey,
-    });
+      const existing = await tx.projectStaffAccess.findUnique({
+        where: uniqueKey,
+      });
 
-    const saved = await tx.projectStaffAccess.upsert({
-      where: uniqueKey,
-      create: {
-        projectId,
-        staffId,
-        canManage,
-      },
-      update: {
-        canManage,
-      },
-    });
+      const saved = await tx.projectStaffAccess.upsert({
+        where: uniqueKey,
+        create: {
+          projectId,
+          staffId,
+          canManage,
+        },
+        update: {
+          canManage,
+        },
+      });
 
-    await tx.auditLog.create({
-      data: {
-        projectId,
-        actorId: actor.id,
-        action: existing ? "PROJECT_STAFF_ACCESS_UPDATED" : "PROJECT_STAFF_ACCESS_GRANTED",
-        entityType: "ProjectStaffAccess",
-        entityId: saved.id,
-        before: existing ? { staffId, canManage: existing.canManage } : undefined,
-        after: { staffId, canManage: saved.canManage, reason },
-      },
-    });
+      await tx.auditLog.create({
+        data: {
+          projectId,
+          actorId: actor.id,
+          action: existing ? "PROJECT_STAFF_ACCESS_UPDATED" : "PROJECT_STAFF_ACCESS_GRANTED",
+          entityType: "ProjectStaffAccess",
+          entityId: saved.id,
+          before: existing ? { staffId, canManage: existing.canManage } : undefined,
+          after: { staffId, canManage: saved.canManage, reason },
+        },
+      });
+    }
   });
 
   revalidatePath("/admin/access");
@@ -585,6 +599,44 @@ export async function revokeProjectStaffAccess(formData: FormData) {
         after: { revoked: true },
       },
     });
+  });
+
+  revalidatePath("/admin/access");
+  revalidatePath("/allotment");
+  revalidatePath("/allotment/schedule");
+  revalidatePath("/allotment/operations");
+  redirect("/admin/access?success=project-access-revoked");
+}
+
+export async function revokeAllStaffProjectAccess(formData: FormData) {
+  const actor = await requireAccessAdmin();
+  const staffId = getText(formData, "staffId");
+  if (!staffId) redirect("/admin/access?error=project-access-not-found");
+
+  await prisma.$transaction(async (tx) => {
+    const existingList = await tx.projectStaffAccess.findMany({
+      where: { staffId },
+      select: { id: true, projectId: true, canManage: true },
+    });
+    if (existingList.length === 0) return;
+
+    await tx.projectStaffAccess.deleteMany({
+      where: { staffId },
+    });
+
+    for (const existing of existingList) {
+      await tx.auditLog.create({
+        data: {
+          projectId: existing.projectId,
+          actorId: actor.id,
+          action: "PROJECT_STAFF_ACCESS_REVOKED",
+          entityType: "ProjectStaffAccess",
+          entityId: existing.id,
+          before: { staffId, canManage: existing.canManage },
+          after: { revoked: true, bulkRevokeAll: true },
+        },
+      });
+    }
   });
 
   revalidatePath("/admin/access");

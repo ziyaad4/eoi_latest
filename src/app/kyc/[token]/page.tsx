@@ -21,6 +21,7 @@ export default async function CustomerKycPage({ params }: { params: Promise<{ to
       kycCase: {
         select: {
           status: true,
+          nameReconciliationStatus: true,
           verifications: { select: { type: true, status: true } },
         },
       },
@@ -54,5 +55,8 @@ export default async function CustomerKycPage({ params }: { params: Promise<{ to
     panVerified={pan?.status === "VERIFIED"}
     aadhaarVerified={aadhaar?.status === "VERIFIED"}
     hasDateOfBirth={Boolean(eoi.enquiry?.walkInForm?.dateOfBirth)}
+    mockMode={process.env.NODE_ENV === "development" && process.env.KYC_MOCK_MODE === "true"}
+    dateOfBirth={eoi.enquiry?.walkInForm?.dateOfBirth?.toISOString().slice(0, 10) ?? ""}
+    nameReconciliationStatus={eoi.kycCase.nameReconciliationStatus}
   />;
 }

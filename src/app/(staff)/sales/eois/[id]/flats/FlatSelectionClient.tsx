@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { saveFlatSelection } from "./actions";
 import styles from "./FlatSelectionClient.module.css";
 
@@ -55,6 +56,7 @@ export default function FlatSelectionClient({
   flats,
   selectedUnitIds,
 }: Props) {
+  const router = useRouter();
   const [selected, setSelected] = useState<string[]>(selectedUnitIds);
   const [tower, setTower] = useState("all");
   const [floor, setFloor] = useState("all");
@@ -120,6 +122,10 @@ export default function FlatSelectionClient({
     startTransition(async () => {
       const result = await saveFlatSelection(eoiId, selected);
       setMessage(result.message);
+      if (result.success && result.redirectTo) {
+        router.push(result.redirectTo);
+        router.refresh();
+      }
     });
   }
 

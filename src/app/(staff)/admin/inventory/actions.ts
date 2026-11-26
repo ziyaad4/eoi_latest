@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { prisma } from "../../../../lib/prisma";
+import { enqueueSalesforceProjectSync } from "@/src/lib/integrations/salesforce/sync-queue";
 
 function requiredText(form: FormData, key: string, maxLength: number) {
   const value = form.get(key);
@@ -59,6 +60,8 @@ export async function createManagementHoldAction(projectId: string, unitId: stri
       select: { id: true },
     });
 
+    await enqueueSalesforceProjectSync(tx, projectId);
+
     await tx.auditLog.create({
       data: {
         projectId,
@@ -105,6 +108,8 @@ export async function releaseManagementHoldAction(projectId: string, holdId: str
       data: { status: "AVAILABLE", version: { increment: 1 } },
     });
     if (changedUnit.count !== 1) throw new Error("UNIT_STATE_CHANGED");
+
+    await enqueueSalesforceProjectSync(tx, projectId);
 
     await tx.auditLog.create({
       data: {

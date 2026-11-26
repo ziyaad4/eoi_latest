@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -17,17 +16,19 @@ export default function CopyPaymentLink({ url }: { url: string }) {
 
   return (
     <div className="payment-record-details">
-      <p>
+      <div className="payment-link-head">
         <strong>Payment link</strong>
-      </p>
-      <p>
-        <a href={url} target="_blank" rel="noreferrer">
-          {url}
-        </a>
-      </p>
-      <button type="button" onClick={copyLink}>
-        {copied ? "Copied!" : "Copy link"}
-      </button>
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={copyLink}
+        >
+          {copied ? "Copied!" : "Copy link"}
+        </button>
+      </div>
+      <a href={url} target="_blank" rel="noreferrer" className="payment-link-url">
+        {url}
+      </a>
     </div>
   );
 }

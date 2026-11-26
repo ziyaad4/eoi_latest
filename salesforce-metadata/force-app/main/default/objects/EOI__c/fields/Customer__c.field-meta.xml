@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer__c</fullName>
+    <description>Customer Contact associated with this EOI.</description>
+    <label>Customer</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>EOIs</relationshipLabel>
+    <relationshipName>EOIs</relationshipName>
+    <type>Lookup</type>
+</CustomField>

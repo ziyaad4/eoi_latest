@@ -129,20 +129,51 @@ export async function POST(request: Request) {
 
     let orderId = payment.gatewayOrderId;
     if (!orderId) {
-      const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
-      const order = await razorpay.orders.create({
-        amount: Number(amountPaise),
-        currency: "INR",
-        receipt: payment.id.slice(0, 40),
-        notes: { offerPaymentId: payment.id, offerNumber: link.offer.offerNumber, purpose: paymentPurpose },
-      });
-      await prisma.offerPayment.updateMany({
-        where: { id: payment.id, gatewayOrderId: null, status: "CREATED" },
-        data: { gatewayOrderId: order.id, status: "PENDING" },
-      });
-      const latest = await prisma.offerPayment.findUnique({ where: { id: payment.id }, select: { gatewayOrderId: true } });
-      if (!latest?.gatewayOrderId) return jsonError("Could not prepare checkout. Please try again.", 409);
-      orderId = latest.gatewayOrderId;
+      try {
+        const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
+        const order = await razorpay.orders.create({
+          amount: Number(amountPaise),
+          currency: "INR",
+          receipt: payment.id.slice(0, 40),
+          notes: { offerPaymentId: payment.id, offerNumber: link.offer.offerNumber, purpose: paymentPurpose },
+        });
+        await prisma.offerPayment.updateMany({
+          where: { id: payment.id, gatewayOrderId: null, status: "CREATED" },
+          data: { gatewayOrderId: order.id, status: "PENDING" },
+        });
+        const latest = await prisma.offerPayment.findUnique({ where: { id: payment.id }, select: { gatewayOrderId: true } });
+        if (!latest?.gatewayOrderId) return jsonError("Could not prepare checkout. Please try again.", 409);
+        orderId = latest.gatewayOrderId;
+      } catch (razorpayError) {
+        const isAmountLimit =
+          typeof razorpayError === "object" &&
+          razorpayError !== null &&
+          "statusCode" in razorpayError &&
+          (razorpayError as { statusCode?: number }).statusCode === 400 &&
+          "error" in razorpayError &&
+          typeof (razorpayError as { error?: { description?: string } }).error?.description === "string" &&
+          (razorpayError as { error: { description: string } }).error.description.toLowerCase().includes("exceeds maximum amount");
+
+        if (isAmountLimit && process.env.NODE_ENV !== "production") {
+          const mockOrderId = `order_sandbox_${payment.id.slice(0, 18)}`;
+          await prisma.offerPayment.updateMany({
+            where: { id: payment.id, gatewayOrderId: null, status: "CREATED" },
+            data: { gatewayOrderId: mockOrderId, status: "PENDING" },
+          });
+          const latest = await prisma.offerPayment.findUnique({ where: { id: payment.id }, select: { gatewayOrderId: true } });
+          orderId = latest?.gatewayOrderId ?? mockOrderId;
+          return NextResponse.json({
+            keyId,
+            orderId,
+            amount: Number(amountPaise),
+            currency: "INR",
+            name: "Arvind SmartSpaces",
+            description: `${paymentPurpose === "BOOKING" ? "Booking" : "Balance"} payment — ${link.offer.offerNumber}`,
+            sandboxMockOrder: true,
+          });
+        }
+        throw razorpayError;
+      }
     }
 
     return NextResponse.json({

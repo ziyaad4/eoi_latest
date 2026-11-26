@@ -38,6 +38,11 @@ export type InventoryUnit = Prisma.InventoryUnitModel
  */
 export type StaffUser = Prisma.StaffUserModel
 /**
+ * Model SalesforceIntegration
+ * 
+ */
+export type SalesforceIntegration = Prisma.SalesforceIntegrationModel
+/**
  * Model Session
  * 
  */
@@ -262,3 +267,8 @@ export type EoiAmountChangeRequest = Prisma.EoiAmountChangeRequestModel
  * 
  */
 export type EoiAmountChangeApproval = Prisma.EoiAmountChangeApprovalModel
+/**
+ * Model SalesforceSyncJob
+ * 
+ */
+export type SalesforceSyncJob = Prisma.SalesforceSyncJobModel

@@ -20,6 +20,7 @@ export async function getCurrentStaff() {
     select: {
       id: true,
       fullName: true,
+      image: true,
       role: true,
       additionalRoles: { select: { role: true } },
     },

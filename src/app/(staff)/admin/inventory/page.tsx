@@ -1,4 +1,3 @@
-
 import { redirect } from "next/navigation";
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
@@ -6,12 +5,9 @@ import { getProjectAccessMap } from "@/src/lib/allotment/policy";
 import { prisma } from "../../../../lib/prisma";
 import InventoryClient from "./InventoryClient";
 
-  export const instant = false
+export const instant = false;
 
 export default async function AdminInventoryPage() {
-
-
-
   const staff = await getCurrentStaff();
 
   if (!staff) {
@@ -33,25 +29,27 @@ export default async function AdminInventoryPage() {
     getEffectivePermissionMap(staff.id, "inventory:manage", projectIds),
     getProjectAccessMap(staff, projectIds, true),
   ]);
-  const allowedProjects = projects.filter((project) =>
-    inventoryManageMap.get(project.id) === true &&
-    projectManageAccessMap.get(project.id) === true
+  const allowedProjects = projects.filter(
+    (project) =>
+      inventoryManageMap.get(project.id) === true &&
+      projectManageAccessMap.get(project.id) === true,
   );
   if (allowedProjects.length === 0) redirect("/dashboard");
 
   return (
-    <main style={{ padding: "32px", maxWidth: "1400px", margin: "0 auto" }}>
-      <p style={{ color: "var(--brass-strong)", fontWeight: 600, marginBottom: 8 }}>
-        ADMINISTRATION / INVENTORY
-      </p>
-
-      <h1 style={{ fontSize: 30, margin: "0 0 8px" }}>
-        Inventory Management
-      </h1>
-
-      <p style={{ color: "var(--muted)", marginBottom: 28 }}>
-        View flat availability and monitor active reservation holds.
-      </p>
+    <main className="admin-unified-page">
+      <header className="staff-admin-header">
+        <div>
+          <p className="page-eyebrow">ADMINISTRATION</p>
+          <h1>Inventory management</h1>
+          <p className="sales-subtitle">
+            Monitor unit availability, active holds, and place or release management holds.
+          </p>
+        </div>
+        <div className="staff-admin-summary">
+          <span className="badge badge-primary">{allowedProjects.length} Active Projects</span>
+        </div>
+      </header>
 
       <InventoryClient projects={allowedProjects} />
     </main>

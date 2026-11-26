@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
@@ -19,16 +20,36 @@ export default async function GREDashboard() {
   }
 
   return (
-    <main className="workspace-content">
-      <h1>GRE Workspace</h1>
+    <main className="admin-unified-page">
+      <header className="staff-admin-header">
+        <div>
+          <p className="page-eyebrow">GRE WORKSPACE</p>
+          <h1>Welcome, {staff.fullName}</h1>
+          <p className="sales-subtitle">
+            Register walk-in customers, verify mobile OTPs, and route enquiries to Sales Executives.
+          </p>
+        </div>
+        <Link href="/gre/tagging" className="btn">
+          + Tag walk-in customer
+        </Link>
+      </header>
 
-      <p>
-        Welcome, {staff.fullName}. Manage customer tagging and enquiries here.
-      </p>
-
-      <section>
+      <section className="admin-actions">
         <h2>Customer management</h2>
-        <p>Start by tagging a new customer or searching for an existing contact.</p>
+
+        <div className="action-grid">
+          <Link className="action-card" href="/gre/tagging">
+            <span>Customer Tagging</span>
+            <strong>Register &amp; verify walk-in leads</strong>
+            <p>Capture customer details, send OTP verification, and assign a Sales Executive.</p>
+          </Link>
+
+          <Link className="action-card" href="/sales/enquiries">
+            <span>Enquiries</span>
+            <strong>Review active customer enquiries</strong>
+            <p>Look up existing customer contacts and check tagging or walk-in status.</p>
+          </Link>
+        </div>
       </section>
     </main>
   );

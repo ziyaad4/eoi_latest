@@ -8,6 +8,7 @@ import { can } from "../../../../lib/permissions";
 import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { hasProjectAccess } from "@/src/lib/allotment/policy";
 import { prisma } from "../../../../lib/prisma";
+import { enqueueSalesforceProjectSync } from "@/src/lib/integrations/salesforce/sync-queue";
 
 function isUniqueConstraintError(error: unknown) {
   return (
@@ -46,12 +47,16 @@ export async function createProject(formData: FormData) {
   }
 
   try {
-    await prisma.project.create({
-      data: {
-        name,
-        code,
-        status: status as ProjectStatus,
-      },
+    await prisma.$transaction(async (tx) => {
+      const project = await tx.project.create({
+        data: {
+          name,
+          code,
+          status: status as ProjectStatus,
+        },
+        select: { id: true },
+      });
+      await enqueueSalesforceProjectSync(tx, project.id);
     });
   } catch (error) {
     if (isUniqueConstraintError(error)) {
@@ -198,17 +203,20 @@ export async function createInventoryUnit(formData: FormData) {
   }
 
   try {
-    await prisma.inventoryUnit.create({
-      data: {
-        projectId,
-        towerId: towerId || null,
-        code,
-        type,
-        floor,
-        areaSqFt,
-        price: price.toFixed(2),
-        status: statusValue as UnitStatus,
-      },
+    await prisma.$transaction(async (tx) => {
+      await tx.inventoryUnit.create({
+        data: {
+          projectId,
+          towerId: towerId || null,
+          code,
+          type,
+          floor,
+          areaSqFt,
+          price: price.toFixed(2),
+          status: statusValue as UnitStatus,
+        },
+      });
+      await enqueueSalesforceProjectSync(tx, projectId);
     });
   } catch (error) {
     if (isUniqueConstraintError(error)) {
@@ -313,18 +321,24 @@ export async function updateInventoryUnit(formData: FormData) {
   }
 
   try {
-    await prisma.inventoryUnit.update({
-      where: { id },
-      data: {
-        projectId,
-        towerId: towerId || null,
-        code,
-        type,
-        floor,
-        areaSqFt,
-        price: price.toFixed(2),
-        status: statusValue as UnitStatus,
-      },
+    await prisma.$transaction(async (tx) => {
+      await tx.inventoryUnit.update({
+        where: { id },
+        data: {
+          projectId,
+          towerId: towerId || null,
+          code,
+          type,
+          floor,
+          areaSqFt,
+          price: price.toFixed(2),
+          status: statusValue as UnitStatus,
+        },
+      });
+      await enqueueSalesforceProjectSync(tx, existingUnit.projectId);
+      if (projectId !== existingUnit.projectId) {
+        await enqueueSalesforceProjectSync(tx, projectId);
+      }
     });
   } catch (error) {
     if (isUniqueConstraintError(error)) {

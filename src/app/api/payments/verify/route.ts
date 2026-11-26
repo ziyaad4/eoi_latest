@@ -4,6 +4,8 @@ import Razorpay from "razorpay";
 
 import { PaymentStatus } from "../../../../generated/prisma/client";
 import { prisma } from "../../../../lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
 import { getVerificationSession, isVerificationSession } from "../../../../lib/verification";
 import { sendPaymentReceiptEmail } from "../../../../lib/payment-receipt-email";
 
@@ -146,6 +148,11 @@ export async function POST(request: Request) {
       }
       return NextResponse.json({ error: "Payment state changed. Please check your payment status." }, { status: 409 });
     }
+
+    await prisma.$transaction(async (tx) => {
+      await enqueueSalesforceSync(tx, "PRE_PAYMENT", payment.id);
+    });
+    void processSalesforceSyncBatch(10).catch(() => {});
 
     if (payment.eoi.customer.email) {
       try {

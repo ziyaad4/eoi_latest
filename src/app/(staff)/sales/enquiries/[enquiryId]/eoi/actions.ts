@@ -8,6 +8,8 @@ import { EOIStatus } from "../../../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../../../lib/current-staff";
 import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../../lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
 import { getActiveEoiPrice } from "../../../../../../lib/eoi-pricing";
 import { validateEoiOptionalFields } from "../../../../../../lib/eoi-form-validation";
 
@@ -180,6 +182,9 @@ export async function submitSalesEoi(enquiryId: string, formData: FormData) {
       data: { status: "EOI_CREATED" },
     });
 
+    await enqueueSalesforceSync(tx, "ENQUIRY", enquiry.id);
+    await enqueueSalesforceSync(tx, "EOI", eoi.id);
+
     return { eoiId: eoi.id };
   });
 
@@ -194,6 +199,8 @@ export async function submitSalesEoi(enquiryId: string, formData: FormData) {
 
     redirect(`/sales/enquiries/${enquiryId}/eoi?error=not-eligible`);
   }
+
+  void processSalesforceSyncBatch(10).catch(() => {});
 
   revalidatePath("/sales/eois");
   revalidatePath("/sales/payments");

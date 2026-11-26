@@ -415,6 +415,15 @@ export const NotificationJobStatus = {
 export type NotificationJobStatus = (typeof NotificationJobStatus)[keyof typeof NotificationJobStatus]
 
 
+export const SalesforceConnectionStatus = {
+  CONNECTED: 'CONNECTED',
+  DISCONNECTED: 'DISCONNECTED',
+  ERROR: 'ERROR'
+} as const
+
+export type SalesforceConnectionStatus = (typeof SalesforceConnectionStatus)[keyof typeof SalesforceConnectionStatus]
+
+
 export const OfferPaymentPurpose = {
   BOOKING: 'BOOKING',
   BALANCE: 'BALANCE',

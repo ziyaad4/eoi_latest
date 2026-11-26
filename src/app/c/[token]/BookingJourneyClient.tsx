@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import {
   sendCustomerBookingOtpAction,
   verifyCustomerBookingOtpAction,
@@ -79,6 +79,7 @@ export default function BookingJourneyClient({ token, context }: { token: string
   const [error, setError] = useState("");
   const [acceptCostSheet, setAcceptCostSheet] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [pinLookupStatus, setPinLookupStatus] = useState<Record<number, string>>({});
   const [pending, startTransition] = useTransition();
   const [applicants, setApplicants] = useState<Applicant[]>([{
     fullName: context.customerName,
@@ -113,6 +114,46 @@ export default function BookingJourneyClient({ token, context }: { token: string
     isVerifiedContact: true,
   }]);
 
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const controllers: AbortController[] = [];
+
+    applicants.forEach((applicant, index) => {
+      if (applicant.residenceType === "NRI") return;
+      const pin = applicant.pinCode.trim();
+      if (!/^\d{6}$/.test(pin) || (applicant.city.trim() && applicant.state.trim())) return;
+
+      const controller = new AbortController();
+      controllers.push(controller);
+
+      const timer = setTimeout(async () => {
+        setPinLookupStatus((prev) => ({ ...prev, [index]: "Looking up PIN..." }));
+        try {
+          const res = await fetch(`/api/postal-pincode/${pin}`, { signal: controller.signal });
+          const data = await res.json();
+          if (!res.ok) {
+            setPinLookupStatus((prev) => ({ ...prev, [index]: data.message || "PIN not found" }));
+            return;
+          }
+          setApplicants((curr) =>
+            curr.map((item, i) => (i === index ? { ...item, city: data.city, state: data.state } : item)),
+          );
+          setPinLookupStatus((prev) => ({ ...prev, [index]: "" }));
+        } catch {
+          if (!controller.signal.aborted) {
+            setPinLookupStatus((prev) => ({ ...prev, [index]: "Enter city & state manually" }));
+          }
+        }
+      }, 350);
+      timers.push(timer);
+    });
+
+    return () => {
+      timers.forEach(clearTimeout);
+      controllers.forEach((c) => c.abort());
+    };
+  }, [applicants]);
+
   function sendOtp() {
     setError("");
     setNotice("");
@@ -139,7 +180,16 @@ export default function BookingJourneyClient({ token, context }: { token: string
   }
 
   function updateApplicant(index: number, key: keyof Applicant, value: string) {
-    setApplicants((current) => current.map((applicant, i) => i === index ? { ...applicant, [key]: value } : applicant));
+    setApplicants((current) =>
+      current.map((applicant, i) => {
+        if (i !== index) return applicant;
+        if (key === "pinCode") {
+          const digits = value.replace(/\D/g, "").slice(0, 6);
+          return { ...applicant, pinCode: digits, city: "", state: "" };
+        }
+        return { ...applicant, [key]: value };
+      }),
+    );
   }
 
   function addApplicant() {
@@ -197,6 +247,8 @@ export default function BookingJourneyClient({ token, context }: { token: string
       } else setError(result.message);
     });
   }
+
+  const isDefaultDraftTerms = context.termsVersion === "v1.0-default";
 
   return (
     <main className={styles.page}>
@@ -257,97 +309,161 @@ export default function BookingJourneyClient({ token, context }: { token: string
             <h1>Who will own this home?</h1>
             <p>Confirm the primary applicant and add any co-applicants. Up to four applicants can be recorded.</p>
 
+            {context.costSheet && (
+              <section className={styles.costSheetSummaryCard} aria-label="Approved cost sheet summary">
+                <div className={styles.costSheetSummaryHead}>
+                  <div>
+                    <span className={styles.eyebrow}>APPROVED COST SHEET · REV {context.costSheet.revision}</span>
+                    <h2>Payment &amp; booking breakdown</h2>
+                  </div>
+                  <strong className={styles.costSheetTotal}>{money(context.costSheet.totalAmountPaise)}</strong>
+                </div>
+                <div className={styles.costSheetLines}>
+                  {context.costSheet.lines.map((line, i) => (
+                    <div key={`${line.label}-${i}`} className={styles.costSheetLine}>
+                      <span>{line.label}</span>
+                      <strong>
+                        {BigInt(line.amountPaise) < 0n ? "−" : ""}
+                        {money(BigInt(line.amountPaise) < 0n ? (-BigInt(line.amountPaise)).toString() : line.amountPaise)}
+                      </strong>
+                    </div>
+                  ))}
+                </div>
+                <div className={styles.costSheetDueBar}>
+                  <span>Booking amount due now</span>
+                  <strong>{money(context.costSheet.dueNowPaise)}</strong>
+                </div>
+              </section>
+            )}
+
             <div className={styles.applicants}>
               {applicants.map((applicant, index) => (
                 <section className={styles.applicantCard} key={applicant.id ?? index}>
                   <div className={styles.applicantHeading}>
                     <h2>{applicant.isPrimary ? "Primary applicant" : `Applicant ${index + 1}`}</h2>
                     <div className={styles.applicantControls}>
-                      <button type="button" className={styles.moveButton} onClick={() => moveApplicant(index, -1)} disabled={index === 0} aria-label={`Move ${applicant.fullName || `applicant ${index + 1}`} up`}>Move up</button>
-                      <button type="button" className={styles.moveButton} onClick={() => moveApplicant(index, 1)} disabled={index === applicants.length - 1} aria-label={`Move ${applicant.fullName || `applicant ${index + 1}`} down`}>Move down</button>
+                      {applicants.length > 1 && (
+                        <>
+                          <button type="button" className={styles.moveButton} onClick={() => moveApplicant(index, -1)} disabled={index === 0} aria-label={`Move ${applicant.fullName || `applicant ${index + 1}`} up`}>↑ Move up</button>
+                          <button type="button" className={styles.moveButton} onClick={() => moveApplicant(index, 1)} disabled={index === applicants.length - 1} aria-label={`Move ${applicant.fullName || `applicant ${index + 1}`} down`}>↓ Move down</button>
+                        </>
+                      )}
                       {applicant.isPrimary ? <span className={styles.primaryTag}>Primary</span> : <button type="button" className={styles.moveButton} onClick={() => makePrimary(index)}>Make primary</button>}
                       {applicant.isVerifiedContact ? <span className={styles.primaryTag}>OTP-verified EOI contact</span> : <button type="button" className={styles.removeButton} onClick={() => removeApplicant(index)}>Remove</button>}
                     </div>
                   </div>
-                  <label className={styles.field}>Full name
-                    <input value={applicant.fullName} readOnly={applicant.isVerifiedContact} onChange={(event) => updateApplicant(index, "fullName", event.target.value)} />
-                    {applicant.isVerifiedContact && <small><span aria-hidden="true">⌑</span> Locked to the verified customer record</small>}
-                  </label>
+
+                  <div className={styles.twoFields}>
+                    <label className={styles.field}>Full name
+                      <input value={applicant.fullName} readOnly={applicant.isVerifiedContact} onChange={(event) => updateApplicant(index, "fullName", event.target.value)} />
+                      {applicant.isVerifiedContact && <small><span aria-hidden="true">⌑</span> Locked to the verified customer record</small>}
+                    </label>
+                    <label className={styles.field}>Date of birth <b>*</b>
+                      <input type="date" value={applicant.dateOfBirth} onChange={(event) => updateApplicant(index, "dateOfBirth", event.target.value)} required />
+                    </label>
+                  </div>
+
                   {applicant.isVerifiedContact ? (
-                    <>
+                    <div className={styles.twoFields}>
                       <label className={styles.field}>Mobile number
                         <input value={context.maskedMobile} readOnly />
                         <small><span aria-hidden="true">⌑</span> Verified mobile number cannot be changed</small>
                       </label>
                       <label className={styles.field}>Email
-                        <input value={applicant.email} readOnly />
+                        <input value={applicant.email || "Not provided"} readOnly />
                         <small><span aria-hidden="true">⌑</span> Locked to the customer record</small>
                       </label>
-                    </>
+                    </div>
                   ) : (
                     <>
-                      <label className={styles.field}>Relationship to primary applicant
-                        <select value={applicant.relationship} onChange={(event) => updateApplicant(index, "relationship", event.target.value)}>
-                          <option value="">Select relationship</option><option>Spouse</option><option>Parent</option><option>Child</option><option>Sibling</option><option>Other</option>
-                        </select>
+                      <div className={styles.twoFields}>
+                        <label className={styles.field}>Relationship to primary applicant <b>*</b>
+                          <select value={applicant.relationship} onChange={(event) => updateApplicant(index, "relationship", event.target.value)}>
+                            <option value="">Select relationship</option><option>Spouse</option><option>Parent</option><option>Child</option><option>Sibling</option><option>Other</option>
+                          </select>
+                        </label>
+                        <label className={styles.field}>Mobile number <b>*</b>
+                          <input value={applicant.mobileNumber} onChange={(event) => updateApplicant(index, "mobileNumber", event.target.value)} inputMode="tel" placeholder="+91 98765 43210" />
+                        </label>
+                      </div>
+                      <label className={styles.field}>Email
+                        <input type="email" value={applicant.email} onChange={(event) => updateApplicant(index, "email", event.target.value)} placeholder="coapplicant@example.com" />
                       </label>
-                      <label className={styles.field}>Mobile number<input value={applicant.mobileNumber} onChange={(event) => updateApplicant(index, "mobileNumber", event.target.value)} inputMode="tel" /></label>
-                      <label className={styles.field}>Email<input type="email" value={applicant.email} onChange={(event) => updateApplicant(index, "email", event.target.value)} /></label>
                     </>
                   )}
-                  <label className={styles.field}>Date of birth<input type="date" value={applicant.dateOfBirth} onChange={(event) => updateApplicant(index, "dateOfBirth", event.target.value)} required /></label>
-                  <label className={styles.field}>Address<textarea rows={2} value={applicant.address} onChange={(event) => updateApplicant(index, "address", event.target.value)} /></label>
+
+                  <label className={styles.field}>Current residential address
+                    <textarea rows={2} value={applicant.address} onChange={(event) => updateApplicant(index, "address", event.target.value)} placeholder="House / flat no., building, street, locality" />
+                  </label>
                   <div className={styles.threeFields}>
-                    <label className={styles.field}>PIN code<input value={applicant.pinCode} onChange={(event) => updateApplicant(index, "pinCode", event.target.value)} inputMode="numeric" maxLength={10} /></label>
-                    <label className={styles.field}>City<input value={applicant.city} onChange={(event) => updateApplicant(index, "city", event.target.value)} /></label>
-                    <label className={styles.field}>State<input value={applicant.state} onChange={(event) => updateApplicant(index, "state", event.target.value)} /></label>
+                    <label className={styles.field}>PIN code
+                      <input value={applicant.pinCode} onChange={(event) => updateApplicant(index, "pinCode", event.target.value)} inputMode="numeric" maxLength={6} placeholder="6-digit PIN" />
+                      {pinLookupStatus[index] && <small>{pinLookupStatus[index]}</small>}
+                    </label>
+                    <label className={styles.field}>City
+                      <input value={applicant.city} onChange={(event) => updateApplicant(index, "city", event.target.value)} placeholder="City" />
+                    </label>
+                    <label className={styles.field}>State
+                      <input value={applicant.state} onChange={(event) => updateApplicant(index, "state", event.target.value)} placeholder="State" />
+                    </label>
                   </div>
-                  <details className={styles.consentCard}>
-                    <summary>Additional booking form details</summary>
-                    <label className={styles.field}>Residence type
-                      <select value={applicant.residenceType} onChange={(event) => updateApplicant(index, "residenceType", event.target.value)}>
-                        <option value="LOCAL">Indian — Local</option><option value="OUTSTATION">Indian — Outstation</option><option value="NRI">NRI</option>
-                      </select>
-                    </label>
-                    <label className={styles.field}>Father’s / Spouse’s name<input value={applicant.fatherOrSpouseName} onChange={(event) => updateApplicant(index, "fatherOrSpouseName", event.target.value)} maxLength={191} /></label>
-                    <div className={styles.threeFields}>
-                      <label className={styles.field}>Profession<input value={applicant.profession} onChange={(event) => updateApplicant(index, "profession", event.target.value)} maxLength={191} /></label>
-                      <label className={styles.field}>Designation<input value={applicant.designation} onChange={(event) => updateApplicant(index, "designation", event.target.value)} maxLength={191} /></label>
-                      <label className={styles.field}>Industry<input value={applicant.industry} onChange={(event) => updateApplicant(index, "industry", event.target.value)} maxLength={100} /></label>
-                    </div>
-                    <label className={styles.field}>Company / Firm name<input value={applicant.companyName} onChange={(event) => updateApplicant(index, "companyName", event.target.value)} maxLength={191} /></label>
-                    <div className={styles.threeFields}>
-                      <label className={styles.field}>Alternative number<input value={applicant.alternativeNumber} onChange={(event) => updateApplicant(index, "alternativeNumber", event.target.value)} maxLength={20} /></label>
-                      <label className={styles.field}>Alternative email<input type="email" value={applicant.alternativeEmail} onChange={(event) => updateApplicant(index, "alternativeEmail", event.target.value)} maxLength={191} /></label>
-                      <label className={styles.field}>Marital status<select value={applicant.maritalStatus} onChange={(event) => updateApplicant(index, "maritalStatus", event.target.value)}><option value="">Select</option><option>Single</option><option>Married</option><option>Other</option></select></label>
-                    </div>
-                    <label className={styles.field}>Permanent address {applicant.residenceType === "NRI" ? "(as per passport)" : "(as per Aadhaar)"}
-                      <textarea rows={2} value={applicant.permanentAddress} onChange={(event) => updateApplicant(index, "permanentAddress", event.target.value)} />
-                    </label>
-                    <label className={styles.field}>Correspondence address<textarea rows={2} value={applicant.correspondenceAddress} onChange={(event) => updateApplicant(index, "correspondenceAddress", event.target.value)} /></label>
-                    {applicant.residenceType === "NRI" && <>
-                      <label className={styles.field}>International correspondence address<textarea rows={2} value={applicant.internationalCorrespondenceAddress} onChange={(event) => updateApplicant(index, "internationalCorrespondenceAddress", event.target.value)} /></label>
-                      <div className={styles.threeFields}>
-                        <label className={styles.field}>Passport number<input value={applicant.passportNumber} onChange={(event) => updateApplicant(index, "passportNumber", event.target.value)} maxLength={30} autoComplete="off" /></label>
-                        <label className={styles.field}>OCI number (if any)<input value={applicant.ociNumber} onChange={(event) => updateApplicant(index, "ociNumber", event.target.value)} maxLength={30} autoComplete="off" /></label>
-                        <label className={styles.field}>Nationality<input value={applicant.nationality} onChange={(event) => updateApplicant(index, "nationality", event.target.value)} maxLength={100} /></label>
+
+                  <details className={styles.additionalDetails}>
+                    <summary>Additional booking form details (optional)</summary>
+                    <div className={styles.additionalDetailsBody}>
+                      <div className={styles.twoFields}>
+                        <label className={styles.field}>Residence type
+                          <select value={applicant.residenceType} onChange={(event) => updateApplicant(index, "residenceType", event.target.value)}>
+                            <option value="LOCAL">Indian — Local</option><option value="OUTSTATION">Indian — Outstation</option><option value="NRI">NRI</option>
+                          </select>
+                        </label>
+                        <label className={styles.field}>Father’s / Spouse’s name
+                          <input value={applicant.fatherOrSpouseName} onChange={(event) => updateApplicant(index, "fatherOrSpouseName", event.target.value)} maxLength={191} />
+                        </label>
                       </div>
-                    </>}
-                    <div className={styles.threeFields}>
-                      <label className={styles.field}>Anniversary date<input type="date" value={applicant.anniversaryDate} onChange={(event) => updateApplicant(index, "anniversaryDate", event.target.value)} /></label>
-                      <label className={styles.field}>Number of children<input type="number" min="0" max="20" step="1" value={applicant.childrenCount} onChange={(event) => updateApplicant(index, "childrenCount", event.target.value)} /></label>
-                      <label className={styles.field}>Ethnicity<input value={applicant.ethnicity} onChange={(event) => updateApplicant(index, "ethnicity", event.target.value)} maxLength={100} /></label>
+                      <div className={styles.threeFields}>
+                        <label className={styles.field}>Profession<input value={applicant.profession} onChange={(event) => updateApplicant(index, "profession", event.target.value)} maxLength={191} /></label>
+                        <label className={styles.field}>Designation<input value={applicant.designation} onChange={(event) => updateApplicant(index, "designation", event.target.value)} maxLength={191} /></label>
+                        <label className={styles.field}>Industry<input value={applicant.industry} onChange={(event) => updateApplicant(index, "industry", event.target.value)} maxLength={100} /></label>
+                      </div>
+                      <label className={styles.field}>Company / Firm name<input value={applicant.companyName} onChange={(event) => updateApplicant(index, "companyName", event.target.value)} maxLength={191} /></label>
+                      <div className={styles.threeFields}>
+                        <label className={styles.field}>Alternative number<input value={applicant.alternativeNumber} onChange={(event) => updateApplicant(index, "alternativeNumber", event.target.value)} maxLength={20} /></label>
+                        <label className={styles.field}>Alternative email<input type="email" value={applicant.alternativeEmail} onChange={(event) => updateApplicant(index, "alternativeEmail", event.target.value)} maxLength={191} /></label>
+                        <label className={styles.field}>Marital status<select value={applicant.maritalStatus} onChange={(event) => updateApplicant(index, "maritalStatus", event.target.value)}><option value="">Select</option><option>Single</option><option>Married</option><option>Other</option></select></label>
+                      </div>
+                      <label className={styles.field}>Permanent address {applicant.residenceType === "NRI" ? "(as per passport)" : "(as per Aadhaar)"}
+                        <textarea rows={2} value={applicant.permanentAddress} onChange={(event) => updateApplicant(index, "permanentAddress", event.target.value)} />
+                      </label>
+                      <label className={styles.field}>Correspondence address<textarea rows={2} value={applicant.correspondenceAddress} onChange={(event) => updateApplicant(index, "correspondenceAddress", event.target.value)} /></label>
+                      {applicant.residenceType === "NRI" && <>
+                        <label className={styles.field}>International correspondence address<textarea rows={2} value={applicant.internationalCorrespondenceAddress} onChange={(event) => updateApplicant(index, "internationalCorrespondenceAddress", event.target.value)} /></label>
+                        <div className={styles.threeFields}>
+                          <label className={styles.field}>Passport number<input value={applicant.passportNumber} onChange={(event) => updateApplicant(index, "passportNumber", event.target.value)} maxLength={30} autoComplete="off" /></label>
+                          <label className={styles.field}>OCI number (if any)<input value={applicant.ociNumber} onChange={(event) => updateApplicant(index, "ociNumber", event.target.value)} maxLength={30} autoComplete="off" /></label>
+                          <label className={styles.field}>Nationality<input value={applicant.nationality} onChange={(event) => updateApplicant(index, "nationality", event.target.value)} maxLength={100} /></label>
+                        </div>
+                      </>}
+                      <div className={styles.threeFields}>
+                        <label className={styles.field}>Anniversary date<input type="date" value={applicant.anniversaryDate} onChange={(event) => updateApplicant(index, "anniversaryDate", event.target.value)} /></label>
+                        <label className={styles.field}>Number of children<input type="number" min="0" max="20" step="1" value={applicant.childrenCount} onChange={(event) => updateApplicant(index, "childrenCount", event.target.value)} /></label>
+                        <label className={styles.field}>Ethnicity<input value={applicant.ethnicity} onChange={(event) => updateApplicant(index, "ethnicity", event.target.value)} maxLength={100} /></label>
+                      </div>
+                      <label className={styles.field}>Name of POA holder, if any<input value={applicant.poaHolderName} onChange={(event) => updateApplicant(index, "poaHolderName", event.target.value)} maxLength={191} /></label>
                     </div>
-                    <label className={styles.field}>Name of POA holder, if any<input value={applicant.poaHolderName} onChange={(event) => updateApplicant(index, "poaHolderName", event.target.value)} maxLength={191} /></label>
                   </details>
                 </section>
               ))}
             </div>
-            {applicants.length < 4 && <button type="button" className={styles.addApplicant} onClick={addApplicant}>＋ Add co-applicant</button>}
+            {applicants.length < 4 && <button type="button" className={styles.addApplicant} onClick={addApplicant}>＋ Add co-applicant ({applicants.length}/4)</button>}
 
             <section className={styles.consentCard}>
               <h2>Review and consent</h2>
-              <p role="note" className={styles.errorMessage}>DRAFT — NOT LEGALLY APPROVED. These temporary booking terms are for workflow testing and must be replaced with legally approved wording before production use.</p>
+              {isDefaultDraftTerms && (
+                <p role="note" className={styles.draftNote}>
+                  Preview terms active ({context.termsVersion}) — custom project terms can be updated in Project Settings.
+                </p>
+              )}
               <details><summary>Read booking terms · {context.termsVersion}</summary><div className={styles.terms}>{context.termsContent}</div></details>
               <label className={styles.consent}><input type="checkbox" checked={acceptCostSheet} onChange={(event) => setAcceptCostSheet(event.target.checked)} /> I have reviewed and accept the cost sheet and booking amount.</label>
               <label className={styles.consent}><input type="checkbox" checked={acceptTerms} onChange={(event) => setAcceptTerms(event.target.checked)} /> I have read and agree to the booking terms and conditions.</label>

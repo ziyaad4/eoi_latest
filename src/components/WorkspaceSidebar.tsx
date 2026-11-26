@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import type { StaffRole } from "../generated/prisma/client";
 import Icon, { type IconName } from "./Icon";
 
-type Item = { label: string; href: string; icon: IconName };
+type SubItem = { label: string; href: string };
+type Item = { label: string; href: string; icon: IconName; subItems?: SubItem[] };
 type Group = { label: string; items: Item[] };
 
 const roleLabels: Record<StaffRole, string> = {
@@ -22,10 +24,34 @@ const navigation: Record<StaffRole, Group[]> = {
   ADMIN: [
     { label: "Workspace", items: [{ label: "Overview", href: "/admin", icon: "home" }] },
     { label: "Property operations", items: [
-      { label: "Projects & towers", href: "/admin/projects", icon: "building" },
+      {
+        label: "Projects & towers",
+        href: "/admin/projects",
+        icon: "building",
+        subItems: [
+          { label: "Add property", href: "/admin/projects#add-property-section" },
+          { label: "Add tower", href: "/admin/projects#add-tower-section" },
+          { label: "Add unit", href: "/admin/projects#add-unit-section" },
+          { label: "Existing properties", href: "/admin/projects#existing-properties-section" },
+          { label: "Existing towers", href: "/admin/projects#existing-towers-section" },
+          { label: "Edit inventory units", href: "/admin/projects#existing-units-section" },
+        ],
+      },
       { label: "Inventory", href: "/admin/inventory", icon: "grid" },
       { label: "Business settings", href: "/admin/settings", icon: "settings" },
-      { label: "Allotment configuration", href: "/admin/allotment", icon: "settings" },
+      {
+        label: "Allotment configuration",
+        href: "/admin/allotment",
+        icon: "settings",
+        subItems: [
+          { label: "Phase & thresholds", href: "/admin/allotment#allotment-phase-section" },
+          { label: "Customer booking terms", href: "/admin/allotment#booking-terms-section" },
+          { label: "Project staff access", href: "/admin/allotment#project-staff-access-section" },
+          { label: "Cost sheet & charges", href: "/admin/allotment#cost-sheet-section" },
+          { label: "Discounts & payment plans", href: "/admin/allotment#discount-options-section" },
+          { label: "Promo codes", href: "/admin/allotment#promo-codes-section" },
+        ],
+      },
       { label: "Allotment scheduling", href: "/allotment/schedule", icon: "clock" },
       { label: "Allotment-day operations", href: "/allotment/operations", icon: "check" },
       { label: "KYC manual review", href: "/admin/allotment/kyc", icon: "check" },
@@ -36,7 +62,7 @@ const navigation: Record<StaffRole, Group[]> = {
       { label: "Access control", href: "/admin/access", icon: "settings" },
     ] },
   ],
-    GRE: [
+  GRE: [
     {
       label: "Workspace",
       items: [
@@ -97,27 +123,81 @@ const navigation: Record<StaffRole, Group[]> = {
 
 export default function WorkspaceSidebar({ roles, fullName }: { roles: StaffRole[]; fullName: string }) {
   const pathname = usePathname();
+  const [openMenuHref, setOpenMenuHref] = useState<string | null>(
+    pathname === "/admin/projects" || pathname === "/admin/allotment" ? pathname : null,
+  );
+  const [activeHash, setActiveHash] = useState("");
+
+  function scrollToSection(hash: string) {
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    const headerHeight =
+      document.querySelector<HTMLElement>(".staff-header")?.offsetHeight ?? 68;
+    const top =
+      target.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  useEffect(() => {
+    if (pathname === "/admin/projects" || pathname === "/admin/allotment") {
+      setOpenMenuHref(pathname);
+      if (typeof window !== "undefined") {
+        const hash = window.location.hash;
+        setActiveHash(hash);
+        if (hash) {
+          const timer = window.setTimeout(() => scrollToSection(hash), 80);
+          return () => window.clearTimeout(timer);
+        }
+      }
+    } else {
+      setOpenMenuHref(null);
+      setActiveHash("");
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    function onHashChange() {
+      const hash = window.location.hash;
+      setActiveHash(hash);
+      if (hash) scrollToSection(hash);
+    }
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
   const mergedGroups = new Map<string, Item[]>();
   for (const assignedRole of roles) {
     for (const group of navigation[assignedRole]) {
       const current = mergedGroups.get(group.label) ?? [];
       for (const item of group.items) {
-  // Show only the primary role's Overview.
-  if (
-    item.label === "Overview" &&
-    current.some((existing) => existing.label === "Overview")
-  ) {
-    continue;
-  }
+        if (
+          item.label === "Overview" &&
+          current.some((existing) => existing.label === "Overview")
+        ) {
+          continue;
+        }
 
-  if (!current.some((existing) => existing.href === item.href)) {
-    current.push(item);
-  }
-}
+        if (!current.some((existing) => existing.href === item.href)) {
+          current.push(item);
+        }
+      }
       mergedGroups.set(group.label, current);
     }
   }
   const groups: Group[] = [...mergedGroups.entries()].map(([label, items]) => ({ label, items }));
+
+  function handleSubSectionJump(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    const hashIndex = href.indexOf("#");
+    if (hashIndex === -1) return;
+    const targetPath = href.slice(0, hashIndex);
+    const hash = href.slice(hashIndex);
+    if (pathname === targetPath) {
+      e.preventDefault();
+      window.history.replaceState(null, "", href);
+      setActiveHash(hash);
+      scrollToSection(hash);
+    }
+  }
 
   return (
     <aside className="workspace-sidebar">
@@ -136,12 +216,87 @@ export default function WorkspaceSidebar({ roles, fullName }: { roles: StaffRole
             {group.items.map((item) => {
               const active = pathname === item.href ||
                 (item.href !== "/admin" && item.href !== "/sales" && item.href !== "/finance" && pathname.startsWith(item.href + "/"));
+              const hasSubItems = Boolean(item.subItems?.length);
+              const isExpanded = hasSubItems && openMenuHref === item.href;
+
               return (
-                <Link key={item.href} href={item.href} className={`workspace-nav-link${active ? " is-active" : ""}`} aria-current={active ? "page" : undefined}>
-                  <span className="workspace-nav-mark" aria-hidden="true"><Icon name={item.icon} /></span>
-                  <span>{item.label}</span>
-                  {active && <span className="workspace-nav-indicator" aria-hidden="true" />}
-                </Link>
+                <div key={item.href} className="workspace-nav-item-wrapper">
+                  <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                    <Link
+                      href={item.href}
+                      onClick={() => {
+                        if (hasSubItems) {
+                          setOpenMenuHref((prev) =>
+                            pathname === item.href ? (prev === item.href ? null : item.href) : item.href,
+                          );
+                        }
+                      }}
+                      className={`workspace-nav-link${active ? " is-active" : ""}`}
+                      style={{ flex: 1 }}
+                      aria-current={active ? "page" : undefined}
+                      aria-expanded={hasSubItems ? isExpanded : undefined}
+                    >
+                      <span className="workspace-nav-mark" aria-hidden="true"><Icon name={item.icon} /></span>
+                      <span>{item.label}</span>
+                      {hasSubItems && (
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            marginLeft: "auto",
+                            fontSize: 11,
+                            opacity: 0.75,
+                            transform: isExpanded ? "rotate(90deg)" : "rotate(0deg)",
+                            transition: "transform 0.15s ease",
+                          }}
+                        >
+                          ▸
+                        </span>
+                      )}
+                      {active && <span className="workspace-nav-indicator" aria-hidden="true" />}
+                    </Link>
+                  </div>
+
+                  {isExpanded && item.subItems && (
+                    <div
+                      className="workspace-nav-sublist"
+                      style={{
+                        display: "grid",
+                        gap: 2,
+                        marginTop: 4,
+                        marginLeft: 22,
+                        paddingLeft: 12,
+                        borderLeft: "1px solid var(--border)",
+                      }}
+                    >
+                      {item.subItems.map((sub) => {
+                        const hashIndex = sub.href.indexOf("#");
+                        const subPath = hashIndex === -1 ? sub.href : sub.href.slice(0, hashIndex);
+                        const subHash = hashIndex === -1 ? "" : sub.href.slice(hashIndex);
+                        const isSubActive = pathname === subPath && activeHash === subHash;
+                        return (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            onClick={(e) => handleSubSectionJump(e, sub.href)}
+                            className={`workspace-nav-sublink${isSubActive ? " is-sub-active" : ""}`}
+                            style={{
+                              display: "block",
+                              padding: "6px 10px",
+                              borderRadius: 8,
+                              fontSize: "0.8125rem",
+                              fontWeight: isSubActive ? 600 : 500,
+                              color: isSubActive ? "var(--primary)" : "var(--sidebar-muted)",
+                              background: isSubActive ? "var(--primary-soft)" : "transparent",
+                              textDecoration: "none",
+                            }}
+                          >
+                            {sub.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>

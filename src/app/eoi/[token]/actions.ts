@@ -6,6 +6,8 @@ import { getActiveEoiPrice } from "../../../lib/eoi-pricing";
 import { validateEoiOptionalFields } from "../../../lib/eoi-form-validation";
 import { EOIStatus, PaymentStatus } from "../../../generated/prisma/client";
 import { prisma } from "../../../lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
 import {
   MAX_OTP_ATTEMPTS,
   OTP_LIFETIME_MS,
@@ -242,7 +244,7 @@ const { alternateEmail, alternateMobile, unitTypeId } = fields;
     },
   });
 
-  await tx.payment.upsert({
+  const savedPayment = await tx.payment.upsert({
     where: { eoiId: eoi.id },
     create: {
       eoiId: eoi.id,
@@ -261,7 +263,11 @@ const { alternateEmail, alternateMobile, unitTypeId } = fields;
       paidAt: null,
     },
   });
+
+  await enqueueSalesforceSync(tx, "EOI", eoi.id);
+  await enqueueSalesforceSync(tx, "PRE_PAYMENT", savedPayment.id);
 });
+    void processSalesforceSyncBatch(10).catch(() => {});
   } catch (error) {
     if (error instanceof Error && error.message === "EOI_UNAVAILABLE") redirect(`/eoi/${token}?error=link-unavailable`);
     if (error instanceof Error && error.message === "PAYMENT_ALREADY_RECORDED") redirect(`/eoi/${token}?error=payment-exists`);

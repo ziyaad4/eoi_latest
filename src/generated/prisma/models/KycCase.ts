@@ -30,6 +30,9 @@ export type KycCaseMinAggregateOutputType = {
   status: $Enums.KycStatus | null
   startedAt: Date | null
   completedAt: Date | null
+  eoiNameAtVerification: string | null
+  nameReconciliationStatus: string | null
+  nameReconciledAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -40,6 +43,9 @@ export type KycCaseMaxAggregateOutputType = {
   status: $Enums.KycStatus | null
   startedAt: Date | null
   completedAt: Date | null
+  eoiNameAtVerification: string | null
+  nameReconciliationStatus: string | null
+  nameReconciledAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +56,9 @@ export type KycCaseCountAggregateOutputType = {
   status: number
   startedAt: number
   completedAt: number
+  eoiNameAtVerification: number
+  nameReconciliationStatus: number
+  nameReconciledAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -62,6 +71,9 @@ export type KycCaseMinAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  eoiNameAtVerification?: true
+  nameReconciliationStatus?: true
+  nameReconciledAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -72,6 +84,9 @@ export type KycCaseMaxAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  eoiNameAtVerification?: true
+  nameReconciliationStatus?: true
+  nameReconciledAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +97,9 @@ export type KycCaseCountAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  eoiNameAtVerification?: true
+  nameReconciliationStatus?: true
+  nameReconciledAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -165,6 +183,9 @@ export type KycCaseGroupByOutputType = {
   status: $Enums.KycStatus
   startedAt: Date | null
   completedAt: Date | null
+  eoiNameAtVerification: string | null
+  nameReconciliationStatus: string | null
+  nameReconciledAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: KycCaseCountAggregateOutputType | null
@@ -196,6 +217,9 @@ export type KycCaseWhereInput = {
   status?: Prisma.EnumKycStatusFilter<"KycCase"> | $Enums.KycStatus
   startedAt?: Prisma.DateTimeNullableFilter<"KycCase"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"KycCase"> | Date | string | null
+  eoiNameAtVerification?: Prisma.StringNullableFilter<"KycCase"> | string | null
+  nameReconciliationStatus?: Prisma.StringNullableFilter<"KycCase"> | string | null
+  nameReconciledAt?: Prisma.DateTimeNullableFilter<"KycCase"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"KycCase"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"KycCase"> | Date | string
   eoi?: Prisma.XOR<Prisma.EOIScalarRelationFilter, Prisma.EOIWhereInput>
@@ -208,6 +232,9 @@ export type KycCaseOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  eoiNameAtVerification?: Prisma.SortOrderInput | Prisma.SortOrder
+  nameReconciliationStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  nameReconciledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   eoi?: Prisma.EOIOrderByWithRelationInput
@@ -224,6 +251,9 @@ export type KycCaseWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumKycStatusFilter<"KycCase"> | $Enums.KycStatus
   startedAt?: Prisma.DateTimeNullableFilter<"KycCase"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"KycCase"> | Date | string | null
+  eoiNameAtVerification?: Prisma.StringNullableFilter<"KycCase"> | string | null
+  nameReconciliationStatus?: Prisma.StringNullableFilter<"KycCase"> | string | null
+  nameReconciledAt?: Prisma.DateTimeNullableFilter<"KycCase"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"KycCase"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"KycCase"> | Date | string
   eoi?: Prisma.XOR<Prisma.EOIScalarRelationFilter, Prisma.EOIWhereInput>
@@ -236,6 +266,9 @@ export type KycCaseOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  eoiNameAtVerification?: Prisma.SortOrderInput | Prisma.SortOrder
+  nameReconciliationStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  nameReconciledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.KycCaseCountOrderByAggregateInput
@@ -252,6 +285,9 @@ export type KycCaseScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumKycStatusWithAggregatesFilter<"KycCase"> | $Enums.KycStatus
   startedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"KycCase"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"KycCase"> | Date | string | null
+  eoiNameAtVerification?: Prisma.StringNullableWithAggregatesFilter<"KycCase"> | string | null
+  nameReconciliationStatus?: Prisma.StringNullableWithAggregatesFilter<"KycCase"> | string | null
+  nameReconciledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"KycCase"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"KycCase"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"KycCase"> | Date | string
 }
@@ -261,6 +297,9 @@ export type KycCaseCreateInput = {
   status?: $Enums.KycStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  eoiNameAtVerification?: string | null
+  nameReconciliationStatus?: string | null
+  nameReconciledAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi: Prisma.EOICreateNestedOneWithoutKycCaseInput
@@ -273,6 +312,9 @@ export type KycCaseUncheckedCreateInput = {
   status?: $Enums.KycStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  eoiNameAtVerification?: string | null
+  nameReconciliationStatus?: string | null
+  nameReconciledAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   verifications?: Prisma.KycVerificationUncheckedCreateNestedManyWithoutKycCaseInput
@@ -283,6 +325,9 @@ export type KycCaseUpdateInput = {
   status?: Prisma.EnumKycStatusFieldUpdateOperationsInput | $Enums.KycStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eoiNameAtVerification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciliationStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneRequiredWithoutKycCaseNestedInput
@@ -295,6 +340,9 @@ export type KycCaseUncheckedUpdateInput = {
   status?: Prisma.EnumKycStatusFieldUpdateOperationsInput | $Enums.KycStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eoiNameAtVerification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciliationStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verifications?: Prisma.KycVerificationUncheckedUpdateManyWithoutKycCaseNestedInput
@@ -306,6 +354,9 @@ export type KycCaseCreateManyInput = {
   status?: $Enums.KycStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  eoiNameAtVerification?: string | null
+  nameReconciliationStatus?: string | null
+  nameReconciledAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -315,6 +366,9 @@ export type KycCaseUpdateManyMutationInput = {
   status?: Prisma.EnumKycStatusFieldUpdateOperationsInput | $Enums.KycStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eoiNameAtVerification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciliationStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -325,6 +379,9 @@ export type KycCaseUncheckedUpdateManyInput = {
   status?: Prisma.EnumKycStatusFieldUpdateOperationsInput | $Enums.KycStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eoiNameAtVerification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciliationStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -346,6 +403,9 @@ export type KycCaseCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  eoiNameAtVerification?: Prisma.SortOrder
+  nameReconciliationStatus?: Prisma.SortOrder
+  nameReconciledAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -356,6 +416,9 @@ export type KycCaseMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  eoiNameAtVerification?: Prisma.SortOrder
+  nameReconciliationStatus?: Prisma.SortOrder
+  nameReconciledAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -366,6 +429,9 @@ export type KycCaseMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  eoiNameAtVerification?: Prisma.SortOrder
+  nameReconciliationStatus?: Prisma.SortOrder
+  nameReconciledAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -430,6 +496,9 @@ export type KycCaseCreateWithoutEoiInput = {
   status?: $Enums.KycStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  eoiNameAtVerification?: string | null
+  nameReconciliationStatus?: string | null
+  nameReconciledAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   verifications?: Prisma.KycVerificationCreateNestedManyWithoutKycCaseInput
@@ -440,6 +509,9 @@ export type KycCaseUncheckedCreateWithoutEoiInput = {
   status?: $Enums.KycStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  eoiNameAtVerification?: string | null
+  nameReconciliationStatus?: string | null
+  nameReconciledAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   verifications?: Prisma.KycVerificationUncheckedCreateNestedManyWithoutKycCaseInput
@@ -466,6 +538,9 @@ export type KycCaseUpdateWithoutEoiInput = {
   status?: Prisma.EnumKycStatusFieldUpdateOperationsInput | $Enums.KycStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eoiNameAtVerification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciliationStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verifications?: Prisma.KycVerificationUpdateManyWithoutKycCaseNestedInput
@@ -476,6 +551,9 @@ export type KycCaseUncheckedUpdateWithoutEoiInput = {
   status?: Prisma.EnumKycStatusFieldUpdateOperationsInput | $Enums.KycStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eoiNameAtVerification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciliationStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verifications?: Prisma.KycVerificationUncheckedUpdateManyWithoutKycCaseNestedInput
@@ -486,6 +564,9 @@ export type KycCaseCreateWithoutVerificationsInput = {
   status?: $Enums.KycStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  eoiNameAtVerification?: string | null
+  nameReconciliationStatus?: string | null
+  nameReconciledAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi: Prisma.EOICreateNestedOneWithoutKycCaseInput
@@ -497,6 +578,9 @@ export type KycCaseUncheckedCreateWithoutVerificationsInput = {
   status?: $Enums.KycStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  eoiNameAtVerification?: string | null
+  nameReconciliationStatus?: string | null
+  nameReconciledAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -522,6 +606,9 @@ export type KycCaseUpdateWithoutVerificationsInput = {
   status?: Prisma.EnumKycStatusFieldUpdateOperationsInput | $Enums.KycStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eoiNameAtVerification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciliationStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneRequiredWithoutKycCaseNestedInput
@@ -533,6 +620,9 @@ export type KycCaseUncheckedUpdateWithoutVerificationsInput = {
   status?: Prisma.EnumKycStatusFieldUpdateOperationsInput | $Enums.KycStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eoiNameAtVerification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciliationStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nameReconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -574,6 +664,9 @@ export type KycCaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  eoiNameAtVerification?: boolean
+  nameReconciliationStatus?: boolean
+  nameReconciledAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   eoi?: boolean | Prisma.EOIDefaultArgs<ExtArgs>
@@ -589,11 +682,14 @@ export type KycCaseSelectScalar = {
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  eoiNameAtVerification?: boolean
+  nameReconciliationStatus?: boolean
+  nameReconciledAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type KycCaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eoiId" | "status" | "startedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["kycCase"]>
+export type KycCaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eoiId" | "status" | "startedAt" | "completedAt" | "eoiNameAtVerification" | "nameReconciliationStatus" | "nameReconciledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["kycCase"]>
 export type KycCaseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   eoi?: boolean | Prisma.EOIDefaultArgs<ExtArgs>
   verifications?: boolean | Prisma.KycCase$verificationsArgs<ExtArgs>
@@ -612,6 +708,9 @@ export type $KycCasePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     status: $Enums.KycStatus
     startedAt: Date | null
     completedAt: Date | null
+    eoiNameAtVerification: string | null
+    nameReconciliationStatus: string | null
+    nameReconciledAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["kycCase"]>
@@ -990,6 +1089,9 @@ export interface KycCaseFieldRefs {
   readonly status: Prisma.FieldRef<"KycCase", 'KycStatus'>
   readonly startedAt: Prisma.FieldRef<"KycCase", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"KycCase", 'DateTime'>
+  readonly eoiNameAtVerification: Prisma.FieldRef<"KycCase", 'String'>
+  readonly nameReconciliationStatus: Prisma.FieldRef<"KycCase", 'String'>
+  readonly nameReconciledAt: Prisma.FieldRef<"KycCase", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"KycCase", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"KycCase", 'DateTime'>
 }

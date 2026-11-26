@@ -56,10 +56,20 @@ export default async function AdminPage() {
   ]);
 
   return (
-    <main>
-      <p className="page-eyebrow">Administration</p>
-      <h1>Welcome, {currentStaff.fullName}</h1>
-      <p>Manage staff, projects, inventory, and operational settings.</p>
+    <main className="admin-unified-page">
+      <header className="staff-admin-header">
+        <div>
+          <p className="page-eyebrow">ADMINISTRATION</p>
+          <h1>Welcome, {currentStaff.fullName}</h1>
+          <p className="sales-subtitle">
+            Manage staff, access controls, projects, inventory, and operational settings.
+          </p>
+        </div>
+        <div className="staff-admin-summary">
+          <span className="badge badge-primary">{activeStaff} Active Staff</span>
+          <span className="badge">{totalProjects} Projects</span>
+        </div>
+      </header>
 
       <section className="dashboard-grid" aria-label="Business overview">
         <article className="stat-card">
@@ -100,7 +110,13 @@ export default async function AdminPage() {
           <Link className="action-card" href="/admin/staff">
             <span>Staff</span>
             <strong>Manage staff and roles</strong>
-            <p>Add staff, assign roles, and review active access.</p>
+            <p>Add staff, upload photos, assign roles, and review active access.</p>
+          </Link>
+
+          <Link className="action-card" href="/admin/access">
+            <span>Access Control</span>
+            <strong>Manage project and role permissions</strong>
+            <p>Configure project assignments, global access, and role modules.</p>
           </Link>
 
           <Link className="action-card" href="/admin/projects">
@@ -115,16 +131,16 @@ export default async function AdminPage() {
             <p>Manage availability, holds, and sold units.</p>
           </Link>
 
-        <Link className="action-card" href="/admin/locations">
-          <span>Locations</span>
-          <strong>Manage interested locations</strong>
-          <p>Maintain locations available in Walk-in Forms.</p>
-        </Link>
+          <Link className="action-card" href="/admin/locations">
+            <span>Locations</span>
+            <strong>Manage interested locations</strong>
+            <p>Maintain locations available in Walk-in Forms.</p>
+          </Link>
 
           <Link className="action-card" href="/admin/settings">
             <span>Settings</span>
             <strong>Configure business rules</strong>
-            <p>Set EOI amounts by project and review other rules.</p>
+            <p>Set EOI amounts by project, Salesforce sync, and reminder cadence.</p>
           </Link>
         </div>
       </section>

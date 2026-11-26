@@ -1,8 +1,10 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { hasProjectAccess } from "@/src/lib/allotment/policy";
+import { claimDiscussionHold } from "@/src/lib/allotment/inventory";
 import { prisma } from "@/src/lib/prisma";
 import { revalidatePath } from "next/cache";
 
@@ -16,10 +18,10 @@ export async function saveFlatSelection(
     return { success: false, message: "Please log in first." };
   }
 
-  if (!Array.isArray(unitIds) || unitIds.length > 20) {
+  if (!Array.isArray(unitIds) || unitIds.length === 0 || unitIds.length > 20) {
     return {
       success: false,
-      message: "Invalid selection. Select up to 20 flats.",
+      message: "Select at least 1 flat (up to 20).",
     };
   }
 
@@ -29,13 +31,21 @@ export async function saveFlatSelection(
 
   const targetEoi = await prisma.eOI.findUnique({
     where: { id: eoiId },
-    select: { projectId: true, createdById: true },
+    select: {
+      id: true,
+      eoiNumber: true,
+      projectId: true,
+      customerId: true,
+      enquiryId: true,
+      createdById: true,
+      status: true,
+    },
   });
   if (!targetEoi) {
     return { success: false, message: "EOI not found." };
   }
 
-  const [canHold, canReadOwn, canReadTeam, hasAccess] = await Promise.all([
+  const [canHold, canReadOwn, canReadTeam, hasAccess, canManageAllotment] = await Promise.all([
     hasEffectivePermission({
       staffId: staff.id,
       permission: "inventory:hold",
@@ -52,6 +62,11 @@ export async function saveFlatSelection(
       projectId: targetEoi.projectId,
     }),
     hasProjectAccess(staff, targetEoi.projectId),
+    hasEffectivePermission({
+      staffId: staff.id,
+      permission: "allotment:manage",
+      projectId: targetEoi.projectId,
+    }),
   ]);
 
   if (!canHold || !hasAccess ||
@@ -119,7 +134,14 @@ export async function saveFlatSelection(
         }
       }
 
-      // Record selections only. Do not allot or create inventory holds.
+      await tx.eOILine.deleteMany({
+        where: {
+          eoiId: eoi.id,
+          status: "SELECTED",
+          inventoryUnitId: { notIn: uniqueUnitIds },
+        },
+      });
+
       for (const unitId of uniqueUnitIds) {
         await tx.eOILine.upsert({
           where: {
@@ -142,11 +164,63 @@ export async function saveFlatSelection(
       }
     });
 
+    const primaryUnitId = uniqueUnitIds[0];
+    let redirectTo = `/sales/eois/${eoiId}?flatSelected=1`;
+
+    if (canManageAllotment && primaryUnitId) {
+      const offer = await prisma.$transaction(async (tx) => {
+        const existingOffers = await tx.offer.findMany({
+          where: { eoiId },
+          orderBy: { revision: "desc" },
+          select: { id: true, revision: true, workflowStage: true, status: true },
+        });
+        const active = existingOffers.find(
+          (item) =>
+            !["EXPIRED", "REJECTED", "WITHDRAWN"].includes(item.status) &&
+            item.workflowStage !== "CLOSED_WON",
+        );
+        if (active) return active;
+
+        const revision = (existingOffers[0]?.revision ?? 0) + 1;
+        return tx.offer.create({
+          data: {
+            offerNumber: `OFR-${Date.now()}-${randomBytes(3).toString("hex").toUpperCase()}`,
+            eoiId: targetEoi.id,
+            enquiryId: targetEoi.enquiryId,
+            customerId: targetEoi.customerId,
+            projectId: targetEoi.projectId,
+            revision,
+            status: "DRAFT",
+            baseAmount: "0.00",
+            discountAmount: "0.00",
+            finalAmount: "0.00",
+            createdById: staff.id,
+            workflowStage: "ENTRY",
+          },
+          select: { id: true, revision: true, workflowStage: true, status: true },
+        });
+      });
+
+      try {
+        await claimDiscussionHold({
+          staff,
+          offerId: offer.id,
+          unitId: primaryUnitId,
+        });
+        revalidatePath(`/allotment/${offer.id}`);
+        redirectTo = `/allotment/${offer.id}/cost-sheet`;
+      } catch {
+        redirectTo = `/allotment/${offer.id}`;
+      }
+    }
+
     revalidatePath(`/sales/eois/${eoiId}/flats`);
+    revalidatePath(`/sales/eois/${eoiId}`);
 
     return {
       success: true,
-      message: "Flat selection saved successfully.",
+      message: "Flat selection saved. Proceeding to next step...",
+      redirectTo,
     };
   } catch (error) {
     const messages: Record<string, string> = {

@@ -7,6 +7,8 @@ import { EOIStatus, PaymentStatus } from "../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../lib/current-staff";
 import { can } from "../../../lib/permissions";
 import { prisma } from "../../../lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
 
 
 export async function realizePayment(formData: FormData) {
@@ -117,8 +119,14 @@ export async function realizePayment(formData: FormData) {
       update: {},
     });
 
+    await enqueueSalesforceSync(tx, "EOI", payment.eoiId);
+    await enqueueSalesforceSync(tx, "PRE_PAYMENT", payment.id);
     return true;
   });
+
+  if (updated) {
+    void processSalesforceSyncBatch(10).catch(() => {});
+  }
 
   if (!updated) {
     redirect("/finance/payments?error=payment-not-pending");

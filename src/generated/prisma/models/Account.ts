@@ -542,10 +542,6 @@ export type AccountUncheckedUpdateManyWithoutStaffUserNestedInput = {
   deleteMany?: Prisma.AccountScalarWhereInput | Prisma.AccountScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type AccountCreateWithoutStaffUserInput = {
   id: string
   accountId: string

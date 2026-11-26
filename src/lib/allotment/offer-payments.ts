@@ -1,5 +1,6 @@
 import { prisma } from "@/src/lib/prisma";
 import { rupeesToPaise } from "@/src/lib/allotment/money";
+import { enqueueSalesforceProjectSync, enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
 
 function decimalToPaise(value: { toString(): string } | string | number) {
   return rupeesToPaise(value);
@@ -90,6 +91,10 @@ export async function finalizeOfferAfterPayment(offerId: string) {
       data: { status: "SOLD", version: { increment: 1 } },
     });
     if (unit.count !== 1) throw new Error("UNIT_NOT_HELD_AT_CLOSE");
+    await enqueueSalesforceSync(tx, "CONTACT", offer.customerId);
+    await enqueueSalesforceSync(tx, "UNIT", offer.inventoryUnitId);
+    await enqueueSalesforceSync(tx, "OFFER", offer.id);
+    await enqueueSalesforceProjectSync(tx, offer.projectId);
     await tx.inventoryHold.updateMany({
       where: { offerId, inventoryUnitId: offer.inventoryUnitId, status: "ACTIVE" },
       data: { status: "RELEASED", releasedAt: now },

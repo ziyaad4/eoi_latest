@@ -15,6 +15,8 @@ import { getCurrentStaff } from "../../../../lib/current-staff";
 import { can } from "../../../../lib/permissions";
 import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
 
 const payableStatuses = new Set<EOIStatus>([
   EOIStatus.DRAFT,
@@ -130,7 +132,7 @@ export async function generatePaymentLink(formData: FormData) {
   const paymentUrl = new URL(`/pay/${token}`, appUrl).toString();
 
   try {
-    await prisma.$transaction(async (tx) => {
+    const amountDue = eoi.amount;   await prisma.$transaction(async (tx) => {
       // Serialize link generation for this EOI so concurrent clicks cannot
       // overwrite each other's token or detach a customer from a gateway order.
       await tx.$queryRaw<{ id: string }[]>`
@@ -178,7 +180,7 @@ export async function generatePaymentLink(formData: FormData) {
         throw new Error("PAYMENT_LINK_EXISTS");
       }
 
-      await tx.payment.upsert({
+      const savedPayment = await tx.payment.upsert({
         where: { eoiId: eoi.id },
         create: {
           eoiId: eoi.id,
@@ -202,7 +204,11 @@ export async function generatePaymentLink(formData: FormData) {
         where: { id: eoi.id },
         data: { status: EOIStatus.PAYMENT_PENDING },
       });
+
+      await enqueueSalesforceSync(tx, "EOI", eoi.id);
+      await enqueueSalesforceSync(tx, "PRE_PAYMENT", savedPayment.id);
     });
+    void processSalesforceSyncBatch(10).catch(() => {});
   } catch (error) {
     if (error instanceof Error && error.message === "PAYMENT_LINK_EXISTS") {
       revalidatePath("/sales/payments");
@@ -311,13 +317,13 @@ export async function recordOfflinePayment(formData: FormData) {
     redirect("/sales/payments?error=invalid-amount");
   }
 
-  await prisma.$transaction([
-    prisma.payment.upsert({
+  const amountDue = eoi.amount;   await prisma.$transaction(async (tx) => {
+    const savedPayment = await tx.payment.upsert({
       where: { eoiId: eoi.id },
       create: {
         eoiId: eoi.id,
-        amountDue: eoi.amount,
-        amountPaid: eoi.amount,
+        amountDue,
+        amountPaid: amountDue,
         status: PaymentStatus.PENDING,
         instrumentType: instrumentType as PaymentInstrumentType,
         instrumentNumber: instrumentNumber.trim(),
@@ -325,19 +331,22 @@ export async function recordOfflinePayment(formData: FormData) {
         instrumentDate: new Date(`${instrumentDate}T00:00:00.000Z`),
       },
       update: {
-        amountPaid: eoi.amount,
+        amountPaid: amountDue,
         status: PaymentStatus.PENDING,
         instrumentType: instrumentType as PaymentInstrumentType,
         instrumentNumber: instrumentNumber.trim(),
         instrumentBank: instrumentBank.trim(),
         instrumentDate: new Date(`${instrumentDate}T00:00:00.000Z`),
       },
-    }),
-    prisma.eOI.update({
+    });
+    await tx.eOI.update({
       where: { id: eoi.id },
       data: { status: EOIStatus.PAYMENT_PENDING },
-    }),
-  ]);
+    });
+    await enqueueSalesforceSync(tx, "EOI", eoi.id);
+    await enqueueSalesforceSync(tx, "PRE_PAYMENT", savedPayment.id);
+  });
+  void processSalesforceSyncBatch(10).catch(() => {});
 
   revalidatePath("/sales/payments");
   redirect("/sales/payments?success=payment-recorded");

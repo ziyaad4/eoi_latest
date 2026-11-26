@@ -1,0 +1,1 @@
+ALTER TABLE `SalesforceIntegration` ADD COLUMN `refreshLockOwner` VARCHAR(64) NULL, ADD COLUMN `refreshLockExpiresAt` DATETIME(3) NULL;

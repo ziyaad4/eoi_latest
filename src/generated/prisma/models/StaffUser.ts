@@ -263,6 +263,7 @@ export type StaffUserWhereInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentListRelationFilter
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessListRelationFilter
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessListRelationFilter
+  salesforceIntegrations?: Prisma.SalesforceIntegrationListRelationFilter
 }
 
 export type StaffUserOrderByWithRelationInput = {
@@ -310,6 +311,7 @@ export type StaffUserOrderByWithRelationInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentOrderByRelationAggregateInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessOrderByRelationAggregateInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessOrderByRelationAggregateInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationOrderByRelationAggregateInput
   _relevance?: Prisma.StaffUserOrderByRelevanceInput
 }
 
@@ -361,6 +363,7 @@ export type StaffUserWhereUniqueInput = Prisma.AtLeast<{
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentListRelationFilter
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessListRelationFilter
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessListRelationFilter
+  salesforceIntegrations?: Prisma.SalesforceIntegrationListRelationFilter
 }, "id" | "authEmail" | "phoneNumber">
 
 export type StaffUserOrderByWithAggregationInput = {
@@ -442,6 +445,7 @@ export type StaffUserCreateInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateInput = {
@@ -489,6 +493,7 @@ export type StaffUserUncheckedCreateInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUpdateInput = {
@@ -536,6 +541,7 @@ export type StaffUserUpdateInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateInput = {
@@ -583,6 +589,7 @@ export type StaffUserUncheckedUpdateInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateManyInput = {
@@ -691,6 +698,20 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type EnumStaffRoleFieldUpdateOperationsInput = {
   set?: $Enums.StaffRole
+}
+
+export type StaffUserCreateNestedOneWithoutSalesforceIntegrationsInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutSalesforceIntegrationsInput, Prisma.StaffUserUncheckedCreateWithoutSalesforceIntegrationsInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutSalesforceIntegrationsInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+}
+
+export type StaffUserUpdateOneRequiredWithoutSalesforceIntegrationsNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffUserCreateWithoutSalesforceIntegrationsInput, Prisma.StaffUserUncheckedCreateWithoutSalesforceIntegrationsInput>
+  connectOrCreate?: Prisma.StaffUserCreateOrConnectWithoutSalesforceIntegrationsInput
+  upsert?: Prisma.StaffUserUpsertWithoutSalesforceIntegrationsInput
+  connect?: Prisma.StaffUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutSalesforceIntegrationsInput, Prisma.StaffUserUpdateWithoutSalesforceIntegrationsInput>, Prisma.StaffUserUncheckedUpdateWithoutSalesforceIntegrationsInput>
 }
 
 export type StaffUserCreateNestedOneWithoutSessionsInput = {
@@ -1185,6 +1206,210 @@ export type StaffUserUpdateOneRequiredWithoutEoiAmountApprovalsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUserUpdateToOneWithWhereWithoutEoiAmountApprovalsInput, Prisma.StaffUserUpdateWithoutEoiAmountApprovalsInput>, Prisma.StaffUserUncheckedUpdateWithoutEoiAmountApprovalsInput>
 }
 
+export type StaffUserCreateWithoutSalesforceIntegrationsInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOICreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserUncheckedCreateWithoutSalesforceIntegrationsInput = {
+  id?: string
+  fullName: string
+  authEmail: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean
+  role?: $Enums.StaffRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutStaffUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutStaffUserInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAssignedStaffInput
+  createdEOIs?: Prisma.EOIUncheckedCreateNestedManyWithoutCreatedByInput
+  createdOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutApprovedByInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutAttendingSMInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutTaggedByInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedCreateNestedManyWithoutStaffInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutStaffInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  createdCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedCreateNestedManyWithoutVerifiedByInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedCreateNestedManyWithoutStaffInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedCreateNestedManyWithoutApprovedByInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedCreateNestedManyWithoutApproverInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedOneWithoutStaffInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+}
+
+export type StaffUserCreateOrConnectWithoutSalesforceIntegrationsInput = {
+  where: Prisma.StaffUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutSalesforceIntegrationsInput, Prisma.StaffUserUncheckedCreateWithoutSalesforceIntegrationsInput>
+}
+
+export type StaffUserUpsertWithoutSalesforceIntegrationsInput = {
+  update: Prisma.XOR<Prisma.StaffUserUpdateWithoutSalesforceIntegrationsInput, Prisma.StaffUserUncheckedUpdateWithoutSalesforceIntegrationsInput>
+  create: Prisma.XOR<Prisma.StaffUserCreateWithoutSalesforceIntegrationsInput, Prisma.StaffUserUncheckedCreateWithoutSalesforceIntegrationsInput>
+  where?: Prisma.StaffUserWhereInput
+}
+
+export type StaffUserUpdateToOneWithWhereWithoutSalesforceIntegrationsInput = {
+  where?: Prisma.StaffUserWhereInput
+  data: Prisma.XOR<Prisma.StaffUserUpdateWithoutSalesforceIntegrationsInput, Prisma.StaffUserUncheckedUpdateWithoutSalesforceIntegrationsInput>
+}
+
+export type StaffUserUpdateWithoutSalesforceIntegrationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+}
+
+export type StaffUserUncheckedUpdateWithoutSalesforceIntegrationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  authEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutStaffUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutStaffUserNestedInput
+  assignedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAssignedStaffNestedInput
+  createdEOIs?: Prisma.EOIUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdOffers?: Prisma.OfferUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedOffers?: Prisma.OfferUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvalDecisions?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  requestedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedInventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAllotmentSchedules?: Prisma.AllotmentScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendingEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutAttendingSMNestedInput
+  taggedEnquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutTaggedByNestedInput
+  projectAccess?: Prisma.ProjectStaffAccessUncheckedUpdateManyWithoutStaffNestedInput
+  permissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutStaffNestedInput
+  createdPermissionOverrides?: Prisma.StaffPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedProjectSettings?: Prisma.ProjectSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  createdCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCostSheets?: Prisma.CostSheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCustomerLinks?: Prisma.CustomerLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  enteredOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedOfferPayments?: Prisma.OfferPaymentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  allotmentLookupAttempts?: Prisma.AllotmentLookupAttemptUncheckedUpdateManyWithoutStaffNestedInput
+  createdEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedEoiAmounts?: Prisma.EoiAmountUncheckedUpdateManyWithoutApprovedByNestedInput
+  requestedEoiAmountChanges?: Prisma.EoiAmountChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  eoiAmountApprovals?: Prisma.EoiAmountChangeApprovalUncheckedUpdateManyWithoutApproverNestedInput
+  globalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateOneWithoutStaffNestedInput
+  additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
+  grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
 export type StaffUserCreateWithoutSessionsInput = {
   id?: string
   fullName: string
@@ -1229,6 +1454,7 @@ export type StaffUserCreateWithoutSessionsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutSessionsInput = {
@@ -1275,6 +1501,7 @@ export type StaffUserUncheckedCreateWithoutSessionsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutSessionsInput = {
@@ -1337,6 +1564,7 @@ export type StaffUserUpdateWithoutSessionsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutSessionsInput = {
@@ -1383,6 +1611,7 @@ export type StaffUserUncheckedUpdateWithoutSessionsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutAccountsInput = {
@@ -1429,6 +1658,7 @@ export type StaffUserCreateWithoutAccountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAccountsInput = {
@@ -1475,6 +1705,7 @@ export type StaffUserUncheckedCreateWithoutAccountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAccountsInput = {
@@ -1537,6 +1768,7 @@ export type StaffUserUpdateWithoutAccountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAccountsInput = {
@@ -1583,6 +1815,7 @@ export type StaffUserUncheckedUpdateWithoutAccountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutAssignedEnquiriesInput = {
@@ -1629,6 +1862,7 @@ export type StaffUserCreateWithoutAssignedEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAssignedEnquiriesInput = {
@@ -1675,6 +1909,7 @@ export type StaffUserUncheckedCreateWithoutAssignedEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAssignedEnquiriesInput = {
@@ -1726,6 +1961,7 @@ export type StaffUserCreateWithoutAttendingEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAttendingEnquiriesInput = {
@@ -1772,6 +2008,7 @@ export type StaffUserUncheckedCreateWithoutAttendingEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAttendingEnquiriesInput = {
@@ -1823,6 +2060,7 @@ export type StaffUserCreateWithoutTaggedEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutTaggedEnquiriesInput = {
@@ -1869,6 +2107,7 @@ export type StaffUserUncheckedCreateWithoutTaggedEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutTaggedEnquiriesInput = {
@@ -1931,6 +2170,7 @@ export type StaffUserUpdateWithoutAssignedEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAssignedEnquiriesInput = {
@@ -1977,6 +2217,7 @@ export type StaffUserUncheckedUpdateWithoutAssignedEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutAttendingEnquiriesInput = {
@@ -2034,6 +2275,7 @@ export type StaffUserUpdateWithoutAttendingEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAttendingEnquiriesInput = {
@@ -2080,6 +2322,7 @@ export type StaffUserUncheckedUpdateWithoutAttendingEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutTaggedEnquiriesInput = {
@@ -2137,6 +2380,7 @@ export type StaffUserUpdateWithoutTaggedEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutTaggedEnquiriesInput = {
@@ -2183,6 +2427,7 @@ export type StaffUserUncheckedUpdateWithoutTaggedEnquiriesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedEOIsInput = {
@@ -2229,6 +2474,7 @@ export type StaffUserCreateWithoutCreatedEOIsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedEOIsInput = {
@@ -2275,6 +2521,7 @@ export type StaffUserUncheckedCreateWithoutCreatedEOIsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedEOIsInput = {
@@ -2337,6 +2584,7 @@ export type StaffUserUpdateWithoutCreatedEOIsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedEOIsInput = {
@@ -2383,6 +2631,7 @@ export type StaffUserUncheckedUpdateWithoutCreatedEOIsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutApprovalRequestsInput = {
@@ -2429,6 +2678,7 @@ export type StaffUserCreateWithoutApprovalRequestsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovalRequestsInput = {
@@ -2475,6 +2725,7 @@ export type StaffUserUncheckedCreateWithoutApprovalRequestsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovalRequestsInput = {
@@ -2526,6 +2777,7 @@ export type StaffUserCreateWithoutApprovalDecisionsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovalDecisionsInput = {
@@ -2572,6 +2824,7 @@ export type StaffUserUncheckedCreateWithoutApprovalDecisionsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovalDecisionsInput = {
@@ -2634,6 +2887,7 @@ export type StaffUserUpdateWithoutApprovalRequestsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovalRequestsInput = {
@@ -2680,6 +2934,7 @@ export type StaffUserUncheckedUpdateWithoutApprovalRequestsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovalDecisionsInput = {
@@ -2737,6 +2992,7 @@ export type StaffUserUpdateWithoutApprovalDecisionsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovalDecisionsInput = {
@@ -2783,6 +3039,7 @@ export type StaffUserUncheckedUpdateWithoutApprovalDecisionsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedOffersInput = {
@@ -2829,6 +3086,7 @@ export type StaffUserCreateWithoutCreatedOffersInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedOffersInput = {
@@ -2875,6 +3133,7 @@ export type StaffUserUncheckedCreateWithoutCreatedOffersInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedOffersInput = {
@@ -2926,6 +3185,7 @@ export type StaffUserCreateWithoutApprovedOffersInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovedOffersInput = {
@@ -2972,6 +3232,7 @@ export type StaffUserUncheckedCreateWithoutApprovedOffersInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovedOffersInput = {
@@ -3034,6 +3295,7 @@ export type StaffUserUpdateWithoutCreatedOffersInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedOffersInput = {
@@ -3080,6 +3342,7 @@ export type StaffUserUncheckedUpdateWithoutCreatedOffersInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovedOffersInput = {
@@ -3137,6 +3400,7 @@ export type StaffUserUpdateWithoutApprovedOffersInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovedOffersInput = {
@@ -3183,6 +3447,7 @@ export type StaffUserUncheckedUpdateWithoutApprovedOffersInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutRequestedInventoryHoldsInput = {
@@ -3229,6 +3494,7 @@ export type StaffUserCreateWithoutRequestedInventoryHoldsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutRequestedInventoryHoldsInput = {
@@ -3275,6 +3541,7 @@ export type StaffUserUncheckedCreateWithoutRequestedInventoryHoldsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutRequestedInventoryHoldsInput = {
@@ -3326,6 +3593,7 @@ export type StaffUserCreateWithoutApprovedInventoryHoldsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovedInventoryHoldsInput = {
@@ -3372,6 +3640,7 @@ export type StaffUserUncheckedCreateWithoutApprovedInventoryHoldsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovedInventoryHoldsInput = {
@@ -3434,6 +3703,7 @@ export type StaffUserUpdateWithoutRequestedInventoryHoldsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutRequestedInventoryHoldsInput = {
@@ -3480,6 +3750,7 @@ export type StaffUserUncheckedUpdateWithoutRequestedInventoryHoldsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovedInventoryHoldsInput = {
@@ -3537,6 +3808,7 @@ export type StaffUserUpdateWithoutApprovedInventoryHoldsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovedInventoryHoldsInput = {
@@ -3583,6 +3855,7 @@ export type StaffUserUncheckedUpdateWithoutApprovedInventoryHoldsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedAllotmentSchedulesInput = {
@@ -3629,6 +3902,7 @@ export type StaffUserCreateWithoutCreatedAllotmentSchedulesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedAllotmentSchedulesInput = {
@@ -3675,6 +3949,7 @@ export type StaffUserUncheckedCreateWithoutCreatedAllotmentSchedulesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedAllotmentSchedulesInput = {
@@ -3737,6 +4012,7 @@ export type StaffUserUpdateWithoutCreatedAllotmentSchedulesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedAllotmentSchedulesInput = {
@@ -3783,6 +4059,7 @@ export type StaffUserUncheckedUpdateWithoutCreatedAllotmentSchedulesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutUpdatedProjectSettingsInput = {
@@ -3829,6 +4106,7 @@ export type StaffUserCreateWithoutUpdatedProjectSettingsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutUpdatedProjectSettingsInput = {
@@ -3875,6 +4153,7 @@ export type StaffUserUncheckedCreateWithoutUpdatedProjectSettingsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutUpdatedProjectSettingsInput = {
@@ -3937,6 +4216,7 @@ export type StaffUserUpdateWithoutUpdatedProjectSettingsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutUpdatedProjectSettingsInput = {
@@ -3983,6 +4263,7 @@ export type StaffUserUncheckedUpdateWithoutUpdatedProjectSettingsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutProjectAccessInput = {
@@ -4029,6 +4310,7 @@ export type StaffUserCreateWithoutProjectAccessInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutProjectAccessInput = {
@@ -4075,6 +4357,7 @@ export type StaffUserUncheckedCreateWithoutProjectAccessInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutProjectAccessInput = {
@@ -4137,6 +4420,7 @@ export type StaffUserUpdateWithoutProjectAccessInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutProjectAccessInput = {
@@ -4183,6 +4467,7 @@ export type StaffUserUncheckedUpdateWithoutProjectAccessInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutPermissionOverridesInput = {
@@ -4229,6 +4514,7 @@ export type StaffUserCreateWithoutPermissionOverridesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutPermissionOverridesInput = {
@@ -4275,6 +4561,7 @@ export type StaffUserUncheckedCreateWithoutPermissionOverridesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutPermissionOverridesInput = {
@@ -4326,6 +4613,7 @@ export type StaffUserCreateWithoutCreatedPermissionOverridesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedPermissionOverridesInput = {
@@ -4372,6 +4660,7 @@ export type StaffUserUncheckedCreateWithoutCreatedPermissionOverridesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedPermissionOverridesInput = {
@@ -4434,6 +4723,7 @@ export type StaffUserUpdateWithoutPermissionOverridesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutPermissionOverridesInput = {
@@ -4480,6 +4770,7 @@ export type StaffUserUncheckedUpdateWithoutPermissionOverridesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutCreatedPermissionOverridesInput = {
@@ -4537,6 +4828,7 @@ export type StaffUserUpdateWithoutCreatedPermissionOverridesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedPermissionOverridesInput = {
@@ -4583,6 +4875,7 @@ export type StaffUserUncheckedUpdateWithoutCreatedPermissionOverridesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutAdditionalRolesInput = {
@@ -4629,6 +4922,7 @@ export type StaffUserCreateWithoutAdditionalRolesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAdditionalRolesInput = {
@@ -4675,6 +4969,7 @@ export type StaffUserUncheckedCreateWithoutAdditionalRolesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAdditionalRolesInput = {
@@ -4726,6 +5021,7 @@ export type StaffUserCreateWithoutGrantedRoleAssignmentsInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutGrantedRoleAssignmentsInput = {
@@ -4772,6 +5068,7 @@ export type StaffUserUncheckedCreateWithoutGrantedRoleAssignmentsInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutGrantedRoleAssignmentsInput = {
@@ -4834,6 +5131,7 @@ export type StaffUserUpdateWithoutAdditionalRolesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAdditionalRolesInput = {
@@ -4880,6 +5178,7 @@ export type StaffUserUncheckedUpdateWithoutAdditionalRolesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutGrantedRoleAssignmentsInput = {
@@ -4937,6 +5236,7 @@ export type StaffUserUpdateWithoutGrantedRoleAssignmentsInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutGrantedRoleAssignmentsInput = {
@@ -4983,6 +5283,7 @@ export type StaffUserUncheckedUpdateWithoutGrantedRoleAssignmentsInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutGlobalProjectAccessInput = {
@@ -5029,6 +5330,7 @@ export type StaffUserCreateWithoutGlobalProjectAccessInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutGlobalProjectAccessInput = {
@@ -5075,6 +5377,7 @@ export type StaffUserUncheckedCreateWithoutGlobalProjectAccessInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutGlobalProjectAccessInput = {
@@ -5126,6 +5429,7 @@ export type StaffUserCreateWithoutCreatedGlobalProjectAccessInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedGlobalProjectAccessInput = {
@@ -5172,6 +5476,7 @@ export type StaffUserUncheckedCreateWithoutCreatedGlobalProjectAccessInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedGlobalProjectAccessInput = {
@@ -5223,6 +5528,7 @@ export type StaffUserCreateWithoutRevokedGlobalProjectAccessInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutStaffInput
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutRevokedGlobalProjectAccessInput = {
@@ -5269,6 +5575,7 @@ export type StaffUserUncheckedCreateWithoutRevokedGlobalProjectAccessInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutStaffInput
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutRevokedGlobalProjectAccessInput = {
@@ -5331,6 +5638,7 @@ export type StaffUserUpdateWithoutGlobalProjectAccessInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutGlobalProjectAccessInput = {
@@ -5377,6 +5685,7 @@ export type StaffUserUncheckedUpdateWithoutGlobalProjectAccessInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutCreatedGlobalProjectAccessInput = {
@@ -5434,6 +5743,7 @@ export type StaffUserUpdateWithoutCreatedGlobalProjectAccessInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedGlobalProjectAccessInput = {
@@ -5480,6 +5790,7 @@ export type StaffUserUncheckedUpdateWithoutCreatedGlobalProjectAccessInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutRevokedGlobalProjectAccessInput = {
@@ -5537,6 +5848,7 @@ export type StaffUserUpdateWithoutRevokedGlobalProjectAccessInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentUpdateManyWithoutStaffNestedInput
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutRevokedGlobalProjectAccessInput = {
@@ -5583,6 +5895,7 @@ export type StaffUserUncheckedUpdateWithoutRevokedGlobalProjectAccessInput = {
   additionalRoles?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutStaffNestedInput
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutAuditLogsInput = {
@@ -5629,6 +5942,7 @@ export type StaffUserCreateWithoutAuditLogsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAuditLogsInput = {
@@ -5675,6 +5989,7 @@ export type StaffUserUncheckedCreateWithoutAuditLogsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAuditLogsInput = {
@@ -5737,6 +6052,7 @@ export type StaffUserUpdateWithoutAuditLogsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAuditLogsInput = {
@@ -5783,6 +6099,7 @@ export type StaffUserUncheckedUpdateWithoutAuditLogsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedCostSheetsInput = {
@@ -5829,6 +6146,7 @@ export type StaffUserCreateWithoutCreatedCostSheetsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedCostSheetsInput = {
@@ -5875,6 +6193,7 @@ export type StaffUserUncheckedCreateWithoutCreatedCostSheetsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedCostSheetsInput = {
@@ -5926,6 +6245,7 @@ export type StaffUserCreateWithoutApprovedCostSheetsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovedCostSheetsInput = {
@@ -5972,6 +6292,7 @@ export type StaffUserUncheckedCreateWithoutApprovedCostSheetsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovedCostSheetsInput = {
@@ -6034,6 +6355,7 @@ export type StaffUserUpdateWithoutCreatedCostSheetsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedCostSheetsInput = {
@@ -6080,6 +6402,7 @@ export type StaffUserUncheckedUpdateWithoutCreatedCostSheetsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovedCostSheetsInput = {
@@ -6137,6 +6460,7 @@ export type StaffUserUpdateWithoutApprovedCostSheetsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovedCostSheetsInput = {
@@ -6183,6 +6507,7 @@ export type StaffUserUncheckedUpdateWithoutApprovedCostSheetsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedCustomerLinksInput = {
@@ -6229,6 +6554,7 @@ export type StaffUserCreateWithoutCreatedCustomerLinksInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedCustomerLinksInput = {
@@ -6275,6 +6601,7 @@ export type StaffUserUncheckedCreateWithoutCreatedCustomerLinksInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedCustomerLinksInput = {
@@ -6337,6 +6664,7 @@ export type StaffUserUpdateWithoutCreatedCustomerLinksInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedCustomerLinksInput = {
@@ -6383,6 +6711,7 @@ export type StaffUserUncheckedUpdateWithoutCreatedCustomerLinksInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutEnteredOfferPaymentsInput = {
@@ -6429,6 +6758,7 @@ export type StaffUserCreateWithoutEnteredOfferPaymentsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutEnteredOfferPaymentsInput = {
@@ -6475,6 +6805,7 @@ export type StaffUserUncheckedCreateWithoutEnteredOfferPaymentsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutEnteredOfferPaymentsInput = {
@@ -6526,6 +6857,7 @@ export type StaffUserCreateWithoutVerifiedOfferPaymentsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutVerifiedOfferPaymentsInput = {
@@ -6572,6 +6904,7 @@ export type StaffUserUncheckedCreateWithoutVerifiedOfferPaymentsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutVerifiedOfferPaymentsInput = {
@@ -6634,6 +6967,7 @@ export type StaffUserUpdateWithoutEnteredOfferPaymentsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutEnteredOfferPaymentsInput = {
@@ -6680,6 +7014,7 @@ export type StaffUserUncheckedUpdateWithoutEnteredOfferPaymentsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutVerifiedOfferPaymentsInput = {
@@ -6737,6 +7072,7 @@ export type StaffUserUpdateWithoutVerifiedOfferPaymentsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutVerifiedOfferPaymentsInput = {
@@ -6783,6 +7119,7 @@ export type StaffUserUncheckedUpdateWithoutVerifiedOfferPaymentsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutAllotmentLookupAttemptsInput = {
@@ -6829,6 +7166,7 @@ export type StaffUserCreateWithoutAllotmentLookupAttemptsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutAllotmentLookupAttemptsInput = {
@@ -6875,6 +7213,7 @@ export type StaffUserUncheckedCreateWithoutAllotmentLookupAttemptsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutAllotmentLookupAttemptsInput = {
@@ -6937,6 +7276,7 @@ export type StaffUserUpdateWithoutAllotmentLookupAttemptsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutAllotmentLookupAttemptsInput = {
@@ -6983,6 +7323,7 @@ export type StaffUserUncheckedUpdateWithoutAllotmentLookupAttemptsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutCreatedEoiAmountsInput = {
@@ -7029,6 +7370,7 @@ export type StaffUserCreateWithoutCreatedEoiAmountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutCreatedEoiAmountsInput = {
@@ -7075,6 +7417,7 @@ export type StaffUserUncheckedCreateWithoutCreatedEoiAmountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutCreatedEoiAmountsInput = {
@@ -7126,6 +7469,7 @@ export type StaffUserCreateWithoutApprovedEoiAmountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutApprovedEoiAmountsInput = {
@@ -7172,6 +7516,7 @@ export type StaffUserUncheckedCreateWithoutApprovedEoiAmountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutApprovedEoiAmountsInput = {
@@ -7234,6 +7579,7 @@ export type StaffUserUpdateWithoutCreatedEoiAmountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutCreatedEoiAmountsInput = {
@@ -7280,6 +7626,7 @@ export type StaffUserUncheckedUpdateWithoutCreatedEoiAmountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUpsertWithoutApprovedEoiAmountsInput = {
@@ -7337,6 +7684,7 @@ export type StaffUserUpdateWithoutApprovedEoiAmountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutApprovedEoiAmountsInput = {
@@ -7383,6 +7731,7 @@ export type StaffUserUncheckedUpdateWithoutApprovedEoiAmountsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutRequestedEoiAmountChangesInput = {
@@ -7429,6 +7778,7 @@ export type StaffUserCreateWithoutRequestedEoiAmountChangesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutRequestedEoiAmountChangesInput = {
@@ -7475,6 +7825,7 @@ export type StaffUserUncheckedCreateWithoutRequestedEoiAmountChangesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutRequestedEoiAmountChangesInput = {
@@ -7537,6 +7888,7 @@ export type StaffUserUpdateWithoutRequestedEoiAmountChangesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutRequestedEoiAmountChangesInput = {
@@ -7583,6 +7935,7 @@ export type StaffUserUncheckedUpdateWithoutRequestedEoiAmountChangesInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserCreateWithoutEoiAmountApprovalsInput = {
@@ -7629,6 +7982,7 @@ export type StaffUserCreateWithoutEoiAmountApprovalsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserUncheckedCreateWithoutEoiAmountApprovalsInput = {
@@ -7675,6 +8029,7 @@ export type StaffUserUncheckedCreateWithoutEoiAmountApprovalsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutCreatedByInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedCreateNestedManyWithoutRevokedByInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedCreateNestedManyWithoutConnectedByInput
 }
 
 export type StaffUserCreateOrConnectWithoutEoiAmountApprovalsInput = {
@@ -7737,6 +8092,7 @@ export type StaffUserUpdateWithoutEoiAmountApprovalsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUpdateManyWithoutConnectedByNestedInput
 }
 
 export type StaffUserUncheckedUpdateWithoutEoiAmountApprovalsInput = {
@@ -7783,6 +8139,7 @@ export type StaffUserUncheckedUpdateWithoutEoiAmountApprovalsInput = {
   grantedRoleAssignments?: Prisma.StaffRoleAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedGlobalProjectAccess?: Prisma.StaffGlobalProjectAccessUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesforceIntegrations?: Prisma.SalesforceIntegrationUncheckedUpdateManyWithoutConnectedByNestedInput
 }
 
 
@@ -7823,6 +8180,7 @@ export type StaffUserCountOutputType = {
   grantedRoleAssignments: number
   createdGlobalProjectAccess: number
   revokedGlobalProjectAccess: number
+  salesforceIntegrations: number
 }
 
 export type StaffUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7858,6 +8216,7 @@ export type StaffUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   grantedRoleAssignments?: boolean | StaffUserCountOutputTypeCountGrantedRoleAssignmentsArgs
   createdGlobalProjectAccess?: boolean | StaffUserCountOutputTypeCountCreatedGlobalProjectAccessArgs
   revokedGlobalProjectAccess?: boolean | StaffUserCountOutputTypeCountRevokedGlobalProjectAccessArgs
+  salesforceIntegrations?: boolean | StaffUserCountOutputTypeCountSalesforceIntegrationsArgs
 }
 
 /**
@@ -8094,6 +8453,13 @@ export type StaffUserCountOutputTypeCountRevokedGlobalProjectAccessArgs<ExtArgs 
   where?: Prisma.StaffGlobalProjectAccessWhereInput
 }
 
+/**
+ * StaffUserCountOutputType without action
+ */
+export type StaffUserCountOutputTypeCountSalesforceIntegrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SalesforceIntegrationWhereInput
+}
+
 
 export type StaffUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -8140,6 +8506,7 @@ export type StaffUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   grantedRoleAssignments?: boolean | Prisma.StaffUser$grantedRoleAssignmentsArgs<ExtArgs>
   createdGlobalProjectAccess?: boolean | Prisma.StaffUser$createdGlobalProjectAccessArgs<ExtArgs>
   revokedGlobalProjectAccess?: boolean | Prisma.StaffUser$revokedGlobalProjectAccessArgs<ExtArgs>
+  salesforceIntegrations?: boolean | Prisma.StaffUser$salesforceIntegrationsArgs<ExtArgs>
   _count?: boolean | Prisma.StaffUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["staffUser"]>
 
@@ -8194,6 +8561,7 @@ export type StaffUserInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   grantedRoleAssignments?: boolean | Prisma.StaffUser$grantedRoleAssignmentsArgs<ExtArgs>
   createdGlobalProjectAccess?: boolean | Prisma.StaffUser$createdGlobalProjectAccessArgs<ExtArgs>
   revokedGlobalProjectAccess?: boolean | Prisma.StaffUser$revokedGlobalProjectAccessArgs<ExtArgs>
+  salesforceIntegrations?: boolean | Prisma.StaffUser$salesforceIntegrationsArgs<ExtArgs>
   _count?: boolean | Prisma.StaffUserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -8233,6 +8601,7 @@ export type $StaffUserPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     grantedRoleAssignments: Prisma.$StaffRoleAssignmentPayload<ExtArgs>[]
     createdGlobalProjectAccess: Prisma.$StaffGlobalProjectAccessPayload<ExtArgs>[]
     revokedGlobalProjectAccess: Prisma.$StaffGlobalProjectAccessPayload<ExtArgs>[]
+    salesforceIntegrations: Prisma.$SalesforceIntegrationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -8619,6 +8988,7 @@ export interface Prisma__StaffUserClient<T, Null = never, ExtArgs extends runtim
   grantedRoleAssignments<T extends Prisma.StaffUser$grantedRoleAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$grantedRoleAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffRoleAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdGlobalProjectAccess<T extends Prisma.StaffUser$createdGlobalProjectAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$createdGlobalProjectAccessArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffGlobalProjectAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revokedGlobalProjectAccess<T extends Prisma.StaffUser$revokedGlobalProjectAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$revokedGlobalProjectAccessArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffGlobalProjectAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  salesforceIntegrations<T extends Prisma.StaffUser$salesforceIntegrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffUser$salesforceIntegrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesforceIntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9791,6 +10161,30 @@ export type StaffUser$revokedGlobalProjectAccessArgs<ExtArgs extends runtime.Typ
   take?: number
   skip?: number
   distinct?: Prisma.StaffGlobalProjectAccessScalarFieldEnum | Prisma.StaffGlobalProjectAccessScalarFieldEnum[]
+}
+
+/**
+ * StaffUser.salesforceIntegrations
+ */
+export type StaffUser$salesforceIntegrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalesforceIntegration
+   */
+  select?: Prisma.SalesforceIntegrationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalesforceIntegration
+   */
+  omit?: Prisma.SalesforceIntegrationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalesforceIntegrationInclude<ExtArgs> | null
+  where?: Prisma.SalesforceIntegrationWhereInput
+  orderBy?: Prisma.SalesforceIntegrationOrderByWithRelationInput | Prisma.SalesforceIntegrationOrderByWithRelationInput[]
+  cursor?: Prisma.SalesforceIntegrationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SalesforceIntegrationScalarFieldEnum | Prisma.SalesforceIntegrationScalarFieldEnum[]
 }
 
 /**

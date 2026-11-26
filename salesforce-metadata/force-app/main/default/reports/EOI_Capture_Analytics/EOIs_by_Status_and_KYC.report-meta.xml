@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <chart>
+        <backgroundColor1>#FFFFFF</backgroundColor1><backgroundColor2>#FFFFFF</backgroundColor2><backgroundFadeDir>Diagonal</backgroundFadeDir>
+        <chartSummaries><axisBinding>y</axisBinding><column>RowCount</column></chartSummaries>
+        <chartType>Donut</chartType><enableHoverLabels>false</enableHoverLabels><expandOthers>false</expandOthers>
+        <groupingColumn>EOI__c.EOI_Status__c</groupingColumn><legendPosition>Right</legendPosition><location>CHART_BOTTOM</location>
+        <showAxisLabels>false</showAxisLabels><showPercentage>true</showPercentage><showTotal>true</showTotal><showValues>true</showValues>
+        <size>Medium</size><summaryAxisRange>Auto</summaryAxisRange><textColor>#000000</textColor><textSize>12</textSize><titleColor>#000000</titleColor><titleSize>18</titleSize>
+    </chart>
+    <columns><field>CUST_NAME</field></columns>
+    <columns><field>EOI__c.EOI_Number__c</field></columns>
+    <columns><field>EOI__c.Payment_Status__c</field></columns>
+    <columns><field>EOI__c.KYC_Status__c</field></columns>
+    <columns><aggregateTypes>Sum</aggregateTypes><field>EOI__c.EOI_Amount__c</field></columns>
+    <format>Summary</format>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>EOI__c.EOI_Status__c</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <name>EOIs by Status and KYC</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>CustomEntity$EOI__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <timeFrameFilter><dateColumn>CUST_CREATED_DATE</dateColumn><interval>INTERVAL_CUSTOM</interval></timeFrameFilter>
+</Report>

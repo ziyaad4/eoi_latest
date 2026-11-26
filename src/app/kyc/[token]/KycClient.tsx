@@ -28,6 +28,9 @@ type Props = {
   panVerified: boolean;
   aadhaarVerified: boolean;
   hasDateOfBirth: boolean;
+  mockMode: boolean;
+  dateOfBirth: string;
+  nameReconciliationStatus: string | null;
 };
 
 export default function KycClient(props: Props) {
@@ -37,6 +40,9 @@ export default function KycClient(props: Props) {
   const [message, setMessage] = useState("");
   const [panDone, setPanDone] = useState(props.panVerified);
   const [aadhaarDone, setAadhaarDone] = useState(props.aadhaarVerified);
+  const [mockPanName, setMockPanName] = useState(props.customerName);
+  const [mockPanDob, setMockPanDob] = useState(props.dateOfBirth);
+  const [mockAadhaarName, setMockAadhaarName] = useState(props.customerName);
 
   async function verifyPan() {
     setBusy("pan");
@@ -152,7 +158,27 @@ export default function KycClient(props: Props) {
     }
   }
 
-  const allDone = panDone && aadhaarDone;
+  async function verifyMock(type: "PAN" | "AADHAAR") {
+    setBusy(type === "PAN" ? "pan" : "aadhaar");
+    setMessage("");
+    try {
+      const response = await fetch("/api/kyc/mock/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: props.token, type, verifiedName: type === "PAN" ? mockPanName : mockAadhaarName, verifiedDob: type === "PAN" ? mockPanDob : undefined, consent: type === "PAN" ? consent : undefined }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Mock verification failed.");
+      if (type === "PAN") setPanDone(Boolean(result.verified)); else setAadhaarDone(Boolean(result.verified));
+      setMessage(result.message ?? "Mock verification saved.");
+      if (result.completed || result.manualReview) window.location.reload();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Mock verification failed.");
+    } finally { setBusy(null); }
+  }
+
+
+  const allDone = !props.mockMode && panDone && aadhaarDone && props.nameReconciliationStatus !== "REVIEW_REQUIRED";
 
   return (
     <main className="portal-page portal-page-center">
@@ -161,14 +187,28 @@ export default function KycClient(props: Props) {
           <p className="portal-eyebrow">Arvind SmartSpaces · Secure customer verification</p>
           <h1 id="kyc-title">Complete your KYC</h1>
           <p className="portal-intro">EOI {props.eoiNumber} · {props.customerName}</p>
-          <p className="portal-intro">Finance has confirmed your EOI payment. Complete both identity checks to proceed to allotment.</p>
 
           <div className="portal-summary">
             <div><span className="portal-summary-label">PAN verification</span><strong>{panDone ? "Verified" : "Pending"}</strong></div>
             <div><span className="portal-summary-label">Aadhaar via DigiLocker</span><strong>{aadhaarDone ? "Verified" : "Pending"}</strong></div>
           </div>
 
-          {!allDone ? (
+          {props.mockMode && (
+            <section className="portal-divider" aria-label="Mock KYC simulation">
+              <p className="alert alert-warning"><strong>DEVELOPMENT MOCK MODE</strong> — no PAN/Aadhaar number is collected and no Sandbox/Live provider is called. Simulated results are not real identity verification and cannot authorize allotment.</p>
+              {props.nameReconciliationStatus === "MOCK_REVIEW_REQUIRED" && <p className="alert alert-warning">Simulation outcome: name reconciliation would require manual review. This does not create a real KYC review or complete the EOI.</p>}
+              {props.nameReconciliationStatus === "MOCK_MATCHED" && <p className="alert alert-success">Simulation outcome: the EOI name matched one document. Real KYC is still pending and the EOI has not advanced.</p>}
+              <h2 className="portal-section-title">Simulate PAN verification</h2>
+              <label className="field"><span className="field-label">Simulated PAN verified name</span><input value={mockPanName} onChange={(e) => setMockPanName(e.target.value)} maxLength={191} /></label>
+              <label className="field"><span className="field-label">Simulated PAN DOB</span><input type="date" value={mockPanDob} onChange={(e) => setMockPanDob(e.target.value)} /></label>
+              <label className="eoi-radio-option"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /><span>I consent to this simulated PAN verification.</span></label>
+              <button className="btn btn-block" type="button" disabled={busy !== null || !consent || !mockPanName.trim() || !mockPanDob} onClick={() => verifyMock("PAN")}>{busy === "pan" ? "Simulating…" : "Simulate PAN verification"}</button>
+              <h2 className="portal-section-title">Simulate Aadhaar verification</h2>
+              <label className="field"><span className="field-label">Simulated Aadhaar verified name</span><input value={mockAadhaarName} onChange={(e) => setMockAadhaarName(e.target.value)} maxLength={191} /></label>
+              <button className="btn btn-block" type="button" disabled={busy !== null || !mockAadhaarName.trim()} onClick={() => verifyMock("AADHAAR")}>{busy === "aadhaar" ? "Simulating…" : "Simulate Aadhaar verification"}</button>
+            </section>
+          )}
+          {!props.mockMode && !allDone ? (
             <>
               <section className="portal-divider">
                 <h2 className="portal-section-title">1. Verify PAN</h2>

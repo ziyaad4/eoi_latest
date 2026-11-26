@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentStaff } from "../../../../../lib/current-staff";
@@ -109,105 +108,108 @@ export default async function EnquiryDetailPage({
     enquiry.status !== "CLOSED";
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
-      <Link
-        href="/sales/enquiries/new"
-        className="text-sm text-blue-700 hover:underline"
-      >
-        ← Create another enquiry
-      </Link>
+    <main className="sales-dashboard enquiry-detail-page">
+      <div className="enquiry-detail-topbar">
+        <Link href="/sales/enquiries" className="finance-back-link" style={{ marginBottom: 0 }}>
+          ← My enquiries
+        </Link>
+        <Link href="/sales/enquiries/new" className="sales-action-pill sales-action-pill-secondary">
+          ＋ Create another enquiry
+        </Link>
+      </div>
 
-      <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      <section className="enquiry-detail-card">
+        <div className="enquiry-detail-hero">
           <div>
-            <p className="text-sm text-gray-500">Enquiry number</p>
-            <h1 className="mt-1 text-2xl font-semibold">
-              {enquiry.enquiryNumber}
-            </h1>
+            <p className="sales-eyebrow">ENQUIRY RECORD</p>
+            <h1 className="enquiry-detail-number">{enquiry.enquiryNumber}</h1>
           </div>
-
-          <span className="rounded-full bg-gray-100 px-3 py-1 text-sm">
+          <span className="badge badge-info">
             {enquiry.status.replaceAll("_", " ")}
           </span>
         </div>
 
-        <hr className="my-6" />
+        <div className="enquiry-detail-block">
+          <div className="enquiry-detail-block-head">
+            <h2>Customer details</h2>
+            <span className="field-hint">Lead profile &amp; contact verification</span>
+          </div>
+          <dl className="enquiry-detail-grid">
+            <div>
+              <dt>Full name</dt>
+              <dd>{enquiry.customer.fullName}</dd>
+            </div>
+            <div>
+              <dt>Mobile number</dt>
+              <dd>{enquiry.customer.mobileNumber}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>{enquiry.customer.email || "Not provided"}</dd>
+            </div>
+            <div>
+              <dt>Mobile verification</dt>
+              <dd>
+                <span className={enquiry.customer.mobileVerified ? "badge badge-success" : "badge badge-warning"}>
+                  {enquiry.customer.mobileVerified ? "Verified" : "Not verified"}
+                </span>
+              </dd>
+            </div>
+          </dl>
+        </div>
 
-        <h2 className="text-lg font-semibold">Customer details</h2>
-        <dl className="mt-3 grid gap-4 sm:grid-cols-2">
-          <div>
-            <dt className="text-sm text-gray-500">Full name</dt>
-            <dd className="mt-1 font-medium">{enquiry.customer.fullName}</dd>
+        <div className="enquiry-detail-block">
+          <div className="enquiry-detail-block-head">
+            <h2>Enquiry details</h2>
+            <span className="field-hint">Project assignment &amp; source</span>
           </div>
-          <div>
-            <dt className="text-sm text-gray-500">Mobile number</dt>
-            <dd className="mt-1 font-medium">{enquiry.customer.mobileNumber}</dd>
-          </div>
-          <div>
-            <dt className="text-sm text-gray-500">Email</dt>
-            <dd className="mt-1 font-medium">{enquiry.customer.email || "Not provided"}</dd>
-          </div>
-          <div>
-            <dt className="text-sm text-gray-500">Mobile verification</dt>
-            <dd className="mt-1 font-medium">
-              {enquiry.customer.mobileVerified ? "Verified" : "Not verified"}
-            </dd>
-          </div>
-        </dl>
+          <dl className="enquiry-detail-grid">
+            <div>
+              <dt>Project</dt>
+              <dd>{enquiry.project.code} — {enquiry.project.name}</dd>
+            </div>
+            <div>
+              <dt>Source</dt>
+              <dd>{enquiry.source.replaceAll("_", " ")}</dd>
+            </div>
+            <div>
+              <dt>Assigned staff</dt>
+              <dd>{enquiry.assignedStaff?.fullName || "Unassigned"}</dd>
+            </div>
+            <div>
+              <dt>Created</dt>
+              <dd>{enquiry.createdAt.toLocaleString("en-IN")}</dd>
+            </div>
+          </dl>
+        </div>
 
-        <hr className="my-6" />
-
-        <h2 className="text-lg font-semibold">Enquiry details</h2>
-        <dl className="mt-3 grid gap-4 sm:grid-cols-2">
-          <div>
-            <dt className="text-sm text-gray-500">Project</dt>
-            <dd className="mt-1 font-medium">
-              {enquiry.project.code} — {enquiry.project.name}
-            </dd>
+        <div className="enquiry-detail-block">
+          <div className="enquiry-detail-block-head">
+            <h2>Notes</h2>
+            <span className="field-hint">Sales remarks</span>
           </div>
-          <div>
-            <dt className="text-sm text-gray-500">Source</dt>
-            <dd className="mt-1 font-medium">
-              {enquiry.source.replaceAll("_", " ")}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-gray-500">Assigned staff</dt>
-            <dd className="mt-1 font-medium">
-              {enquiry.assignedStaff?.fullName || "Unassigned"}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-gray-500">Created</dt>
-            <dd className="mt-1 font-medium">
-              {enquiry.createdAt.toLocaleString("en-IN")}
-            </dd>
-          </div>
-        </dl>
-
-        <div className="mt-5">
-          <h3 className="text-sm font-medium text-gray-500">Notes</h3>
-          <p className="mt-1 whitespace-pre-wrap">
+          <div className="enquiry-notes-box">
             {enquiry.notes || "No notes added"}
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gray-200 pt-5">
-            {enquiry.customer.residenceType && (
-              <Link
-                href={`/sales/enquiries/${enquiry.id}/walk-in`}
-                className="inline-flex items-center justify-center rounded-lg border border-blue-700 px-4 py-2 text-sm font-medium text-blue-700 transition hover:bg-blue-50"
-              >
-                {!enquiry.walkInForm
-                  ? "Open Walk-in Form"
-                  : enquiry.walkInForm.status === "COMPLETED"
-                    ? "View Walk-in Form"
-                    : "Continue Walk-in Form"}
-              </Link>
-            )}
-            {canCreateEoi && <CreateEoiButton enquiryId={enquiry.id} />}
-            {canCreateDirectOffer && <CreateDirectOfferButton enquiryId={enquiry.id} />}
           </div>
         </div>
-      </div>
+
+        <div className="enquiry-detail-actions">
+          {enquiry.customer.residenceType && (
+            <Link
+              href={`/sales/enquiries/${enquiry.id}/walk-in`}
+              className="btn btn-secondary"
+            >
+              {!enquiry.walkInForm
+                ? "Open Walk-in Form"
+                : enquiry.walkInForm.status === "COMPLETED"
+                  ? "View Walk-in Form"
+                  : "Continue Walk-in Form"}
+            </Link>
+          )}
+          {canCreateEoi && <CreateEoiButton enquiryId={enquiry.id} />}
+          {canCreateDirectOffer && <CreateDirectOfferButton enquiryId={enquiry.id} />}
+        </div>
+      </section>
     </main>
   );
 }

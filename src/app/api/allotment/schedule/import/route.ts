@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { requireProjectPermission } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
+import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
 import { ALLOTMENT_SHEET_HEADERS, verifyAllotmentSheetSignature } from "@/src/lib/allotment-schedule-sheet";
 function cellText(value: ExcelJS.CellValue): string {
   if (value instanceof Date) return value.toISOString();
@@ -74,9 +76,15 @@ export async function POST(request: Request) {
           if (prior?.status === "SENT" || prior?.status === "SENDING") continue;
           await tx.allotmentInvitation.upsert({ where: { participantId_stage: { participantId, stage: item.stage } }, create: { participantId, stage: item.stage, scheduledAt, status: scheduledAt <= new Date() ? "READY" : "PENDING" }, update: { scheduledAt, status: scheduledAt <= new Date() ? "READY" : "PENDING", sentAt: null, lastError: null } });
         }
+        const participantsWithOffers = await tx.allotmentParticipant.findMany({ where: { id: { in: Array.from(participantIds) } }, select: { offerId: true, eoiId: true } });
+        for (const p of participantsWithOffers) {
+          if (p.offerId) await enqueueSalesforceSync(tx, "OFFER", p.offerId);
+          if (p.eoiId) await enqueueSalesforceSync(tx, "EOI", p.eoiId);
+        }
         await tx.auditLog.create({ data: { projectId, actorId: staff.id, action: "ALLOTMENT_SCHEDULE_IMPORTED", entityType: "AllotmentSchedule", entityId: scheduleId, after: { allotmentDate: first.allotmentDate.toISOString(), venue: first.venue, timeSlot: first.timeSlot, format: first.format, participantCount: participantIds.size } } });
       }
     }, { isolationLevel: "Serializable" });
+    void processSalesforceSyncBatch(15).catch(() => {});
     return NextResponse.json({ success: true, updatedSchedules: scheduleGroups.size, updatedParticipants: rows.length });
   } catch (error) {
     const message = error instanceof Error ? error.message : "SCHEDULE_IMPORT_FAILED";

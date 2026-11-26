@@ -401,6 +401,7 @@ export const ModelName = {
   Tower: 'Tower',
   InventoryUnit: 'InventoryUnit',
   StaffUser: 'StaffUser',
+  SalesforceIntegration: 'SalesforceIntegration',
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
@@ -445,7 +446,8 @@ export const ModelName = {
   UnitType: 'UnitType',
   EoiAmount: 'EoiAmount',
   EoiAmountChangeRequest: 'EoiAmountChangeRequest',
-  EoiAmountChangeApproval: 'EoiAmountChangeApproval'
+  EoiAmountChangeApproval: 'EoiAmountChangeApproval',
+  SalesforceSyncJob: 'SalesforceSyncJob'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -461,7 +463,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "project" | "tower" | "inventoryUnit" | "staffUser" | "session" | "account" | "verification" | "customer" | "enquiry" | "eOI" | "eOILine" | "payment" | "approvalRequest" | "offer" | "inventoryHold" | "allotmentSchedule" | "allotmentParticipant" | "allotmentInvitation" | "walkInForm" | "interestedLocation" | "walkInFormLocation" | "kycCase" | "kycVerification" | "projectSettings" | "projectStaffAccess" | "staffPermissionOverride" | "staffRoleAssignment" | "staffGlobalProjectAccess" | "auditLog" | "projectCharge" | "discountOption" | "projectPaymentPlan" | "promoCode" | "costSheet" | "costSheetLine" | "customerLink" | "bookingApplicant" | "bookingApplicantKyc" | "kycDocument" | "consentRecord" | "offerPayment" | "allotmentNotificationJob" | "allotmentLookupAttempt" | "customerOtpChallenge" | "kycAttempt" | "unitType" | "eoiAmount" | "eoiAmountChangeRequest" | "eoiAmountChangeApproval"
+    modelProps: "project" | "tower" | "inventoryUnit" | "staffUser" | "salesforceIntegration" | "session" | "account" | "verification" | "customer" | "enquiry" | "eOI" | "eOILine" | "payment" | "approvalRequest" | "offer" | "inventoryHold" | "allotmentSchedule" | "allotmentParticipant" | "allotmentInvitation" | "walkInForm" | "interestedLocation" | "walkInFormLocation" | "kycCase" | "kycVerification" | "projectSettings" | "projectStaffAccess" | "staffPermissionOverride" | "staffRoleAssignment" | "staffGlobalProjectAccess" | "auditLog" | "projectCharge" | "discountOption" | "projectPaymentPlan" | "promoCode" | "costSheet" | "costSheetLine" | "customerLink" | "bookingApplicant" | "bookingApplicantKyc" | "kycDocument" | "consentRecord" | "offerPayment" | "allotmentNotificationJob" | "allotmentLookupAttempt" | "customerOtpChallenge" | "kycAttempt" | "unitType" | "eoiAmount" | "eoiAmountChangeRequest" | "eoiAmountChangeApproval" | "salesforceSyncJob"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -726,6 +728,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.StaffUserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.StaffUserCountAggregateOutputType> | number
+        }
+      }
+    }
+    SalesforceIntegration: {
+      payload: Prisma.$SalesforceIntegrationPayload<ExtArgs>
+      fields: Prisma.SalesforceIntegrationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SalesforceIntegrationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceIntegrationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SalesforceIntegrationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceIntegrationPayload>
+        }
+        findFirst: {
+          args: Prisma.SalesforceIntegrationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceIntegrationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SalesforceIntegrationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceIntegrationPayload>
+        }
+        findMany: {
+          args: Prisma.SalesforceIntegrationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceIntegrationPayload>[]
+        }
+        create: {
+          args: Prisma.SalesforceIntegrationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceIntegrationPayload>
+        }
+        createMany: {
+          args: Prisma.SalesforceIntegrationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SalesforceIntegrationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceIntegrationPayload>
+        }
+        update: {
+          args: Prisma.SalesforceIntegrationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceIntegrationPayload>
+        }
+        deleteMany: {
+          args: Prisma.SalesforceIntegrationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SalesforceIntegrationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SalesforceIntegrationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceIntegrationPayload>
+        }
+        aggregate: {
+          args: Prisma.SalesforceIntegrationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSalesforceIntegration>
+        }
+        groupBy: {
+          args: Prisma.SalesforceIntegrationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesforceIntegrationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SalesforceIntegrationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesforceIntegrationCountAggregateOutputType> | number
         }
       }
     }
@@ -3699,6 +3767,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SalesforceSyncJob: {
+      payload: Prisma.$SalesforceSyncJobPayload<ExtArgs>
+      fields: Prisma.SalesforceSyncJobFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SalesforceSyncJobFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceSyncJobPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SalesforceSyncJobFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceSyncJobPayload>
+        }
+        findFirst: {
+          args: Prisma.SalesforceSyncJobFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceSyncJobPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SalesforceSyncJobFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceSyncJobPayload>
+        }
+        findMany: {
+          args: Prisma.SalesforceSyncJobFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceSyncJobPayload>[]
+        }
+        create: {
+          args: Prisma.SalesforceSyncJobCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceSyncJobPayload>
+        }
+        createMany: {
+          args: Prisma.SalesforceSyncJobCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SalesforceSyncJobDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceSyncJobPayload>
+        }
+        update: {
+          args: Prisma.SalesforceSyncJobUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceSyncJobPayload>
+        }
+        deleteMany: {
+          args: Prisma.SalesforceSyncJobDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SalesforceSyncJobUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SalesforceSyncJobUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesforceSyncJobPayload>
+        }
+        aggregate: {
+          args: Prisma.SalesforceSyncJobAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSalesforceSyncJob>
+        }
+        groupBy: {
+          args: Prisma.SalesforceSyncJobGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesforceSyncJobGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SalesforceSyncJobCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesforceSyncJobCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3798,6 +3932,28 @@ export const StaffUserScalarFieldEnum = {
 } as const
 
 export type StaffUserScalarFieldEnum = (typeof StaffUserScalarFieldEnum)[keyof typeof StaffUserScalarFieldEnum]
+
+
+export const SalesforceIntegrationScalarFieldEnum = {
+  id: 'id',
+  connectionKey: 'connectionKey',
+  organizationId: 'organizationId',
+  instanceUrl: 'instanceUrl',
+  encryptedAccessToken: 'encryptedAccessToken',
+  encryptedRefreshToken: 'encryptedRefreshToken',
+  scopes: 'scopes',
+  status: 'status',
+  connectedById: 'connectedById',
+  lastConnectedAt: 'lastConnectedAt',
+  lastRefreshedAt: 'lastRefreshedAt',
+  refreshLockOwner: 'refreshLockOwner',
+  refreshLockExpiresAt: 'refreshLockExpiresAt',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesforceIntegrationScalarFieldEnum = (typeof SalesforceIntegrationScalarFieldEnum)[keyof typeof SalesforceIntegrationScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {
@@ -4111,6 +4267,9 @@ export const KycCaseScalarFieldEnum = {
   status: 'status',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
+  eoiNameAtVerification: 'eoiNameAtVerification',
+  nameReconciliationStatus: 'nameReconciliationStatus',
+  nameReconciledAt: 'nameReconciledAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4126,6 +4285,8 @@ export const KycVerificationScalarFieldEnum = {
   provider: 'provider',
   providerTransactionId: 'providerTransactionId',
   verifiedAt: 'verifiedAt',
+  verifiedName: 'verifiedName',
+  verifiedDateOfBirth: 'verifiedDateOfBirth',
   failureReason: 'failureReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -4624,6 +4785,23 @@ export const EoiAmountChangeApprovalScalarFieldEnum = {
 export type EoiAmountChangeApprovalScalarFieldEnum = (typeof EoiAmountChangeApprovalScalarFieldEnum)[keyof typeof EoiAmountChangeApprovalScalarFieldEnum]
 
 
+export const SalesforceSyncJobScalarFieldEnum = {
+  id: 'id',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  status: 'status',
+  attempts: 'attempts',
+  availableAt: 'availableAt',
+  lockedAt: 'lockedAt',
+  completedAt: 'completedAt',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesforceSyncJobScalarFieldEnum = (typeof SalesforceSyncJobScalarFieldEnum)[keyof typeof SalesforceSyncJobScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -4696,6 +4874,22 @@ export const StaffUserOrderByRelevanceFieldEnum = {
 } as const
 
 export type StaffUserOrderByRelevanceFieldEnum = (typeof StaffUserOrderByRelevanceFieldEnum)[keyof typeof StaffUserOrderByRelevanceFieldEnum]
+
+
+export const SalesforceIntegrationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  connectionKey: 'connectionKey',
+  organizationId: 'organizationId',
+  instanceUrl: 'instanceUrl',
+  encryptedAccessToken: 'encryptedAccessToken',
+  encryptedRefreshToken: 'encryptedRefreshToken',
+  scopes: 'scopes',
+  connectedById: 'connectedById',
+  refreshLockOwner: 'refreshLockOwner',
+  lastError: 'lastError'
+} as const
+
+export type SalesforceIntegrationOrderByRelevanceFieldEnum = (typeof SalesforceIntegrationOrderByRelevanceFieldEnum)[keyof typeof SalesforceIntegrationOrderByRelevanceFieldEnum]
 
 
 export const SessionOrderByRelevanceFieldEnum = {
@@ -4916,7 +5110,9 @@ export type WalkInFormLocationOrderByRelevanceFieldEnum = (typeof WalkInFormLoca
 
 export const KycCaseOrderByRelevanceFieldEnum = {
   id: 'id',
-  eoiId: 'eoiId'
+  eoiId: 'eoiId',
+  eoiNameAtVerification: 'eoiNameAtVerification',
+  nameReconciliationStatus: 'nameReconciliationStatus'
 } as const
 
 export type KycCaseOrderByRelevanceFieldEnum = (typeof KycCaseOrderByRelevanceFieldEnum)[keyof typeof KycCaseOrderByRelevanceFieldEnum]
@@ -4927,6 +5123,7 @@ export const KycVerificationOrderByRelevanceFieldEnum = {
   kycCaseId: 'kycCaseId',
   provider: 'provider',
   providerTransactionId: 'providerTransactionId',
+  verifiedName: 'verifiedName',
   failureReason: 'failureReason'
 } as const
 
@@ -5279,6 +5476,17 @@ export const EoiAmountChangeApprovalOrderByRelevanceFieldEnum = {
 export type EoiAmountChangeApprovalOrderByRelevanceFieldEnum = (typeof EoiAmountChangeApprovalOrderByRelevanceFieldEnum)[keyof typeof EoiAmountChangeApprovalOrderByRelevanceFieldEnum]
 
 
+export const SalesforceSyncJobOrderByRelevanceFieldEnum = {
+  id: 'id',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  status: 'status',
+  lastError: 'lastError'
+} as const
+
+export type SalesforceSyncJobOrderByRelevanceFieldEnum = (typeof SalesforceSyncJobOrderByRelevanceFieldEnum)[keyof typeof SalesforceSyncJobOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -5338,6 +5546,13 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'StaffRole'
  */
 export type EnumStaffRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StaffRole'>
+    
+
+
+/**
+ * Reference to a field of type 'SalesforceConnectionStatus'
+ */
+export type EnumSalesforceConnectionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SalesforceConnectionStatus'>
     
 
 
@@ -5782,6 +5997,7 @@ export type GlobalOmitConfig = {
   tower?: Prisma.TowerOmit
   inventoryUnit?: Prisma.InventoryUnitOmit
   staffUser?: Prisma.StaffUserOmit
+  salesforceIntegration?: Prisma.SalesforceIntegrationOmit
   session?: Prisma.SessionOmit
   account?: Prisma.AccountOmit
   verification?: Prisma.VerificationOmit
@@ -5827,6 +6043,7 @@ export type GlobalOmitConfig = {
   eoiAmount?: Prisma.EoiAmountOmit
   eoiAmountChangeRequest?: Prisma.EoiAmountChangeRequestOmit
   eoiAmountChangeApproval?: Prisma.EoiAmountChangeApprovalOmit
+  salesforceSyncJob?: Prisma.SalesforceSyncJobOmit
 }
 
 /* Types for Logging */

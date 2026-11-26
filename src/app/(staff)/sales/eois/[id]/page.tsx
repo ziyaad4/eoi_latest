@@ -56,13 +56,16 @@ export default async function EoiDetailPage({ params, searchParams }: {
   const selectedUnits = eoi.lines.flatMap(line => line.inventoryUnit ? [line.inventoryUnit] : []);
   const allotted = eoi.status === "ALLOTTED";
   const cancelled = eoi.status === "CANCELLED";
-  const currentStep = cancelled ? -1 : allotted ? 4 : canSelectFlats ? 4 : eoi.status === "KYC_PENDING" ? 3 : paymentRealised ? 2 : eoi.payment?.status ? 1 : 0;
+  const currentStep = cancelled ? -1 : allotted ? 5 : canSelectFlats ? 4 : eoi.status === "KYC_PENDING" ? 3 : paymentRealised ? 2 : eoi.payment?.status ? 1 : 0;
   const steps = ["EOI created", "Payment", "Payment realised", "KYC", "Flat selection / allotment"];
 
   return <main className="sales-dashboard eoi-detail-page">
-    <Link href="/sales/eois" className="finance-back-link">← My EOIs</Link>
+    <div className="eoi-detail-topbar">
+      <Link href="/sales/eois" className="finance-back-link" style={{ marginBottom: 0 }}>← My EOIs</Link>
+      <Link href="/sales/payments" className="sales-action-pill sales-action-pill-secondary">Payment workspace →</Link>
+    </div>
     <header className="eoi-detail-heading"><div><p className="sales-eyebrow">EOI DETAILS</p><h1>{eoi.eoiNumber}</h1><p className="sales-subtitle">{eoi.project.code} · {eoi.project.name}</p></div><StatusChip status={eoi.status} /></header>
-    {cancelled ? <p className="alert alert-danger">This EOI has been cancelled. Further actions are unavailable.</p> : <section className="eoi-progress-panel"><div className="eoi-progress-copy"><div><h2>EOI progress</h2><p>Follow the key milestones for this customer.</p></div><span>{currentStep + 1} of {steps.length} milestones</span></div><ol className="eoi-timeline">{steps.map((step, index) => <li className={index < currentStep ? "is-done" : index === currentStep ? "is-current" : ""} key={step}><span className="eoi-timeline-marker">{index < currentStep ? "✓" : index + 1}</span><span>{step}</span></li>)}</ol></section>}
+    {cancelled ? <p className="alert alert-danger">This EOI has been cancelled. Further actions are unavailable.</p> : <section className="eoi-progress-panel"><div className="eoi-progress-copy"><div><h2>EOI progress</h2><p>Follow the key milestones for this customer.</p></div><span className="badge badge-primary">{Math.min(currentStep, steps.length)} of {steps.length} milestones</span></div><ol className="eoi-timeline">{steps.map((step, index) => <li className={index < currentStep ? "is-done" : index === currentStep ? "is-current" : ""} key={step}><span className="eoi-timeline-marker">{index < currentStep ? "✓" : index + 1}</span><span>{step}</span></li>)}</ol></section>}
     <div className="eoi-detail-grid">
       <section className="eoi-detail-card"><div className="eoi-card-heading"><div><h2>Customer information</h2><p>Applicant details linked to this EOI.</p></div></div><dl className="eoi-info-grid"><div><dt>Full name</dt><dd>{eoi.customer.fullName}</dd></div><div><dt>Mobile number</dt><dd>{eoi.customer.mobileNumber}</dd></div><div><dt>Email address</dt><dd>{eoi.customer.email || "Not provided"}</dd></div><div><dt>Project</dt><dd>{eoi.project.code} — {eoi.project.name}</dd></div></dl></section>
       <section className="eoi-detail-card eoi-financial-card"><div className="eoi-card-heading"><div><h2>Payment summary</h2><p>EOI amount and current payment status.</p></div><StatusChip status={eoi.payment?.status} /></div><span className="eoi-amount-label">EOI amount</span><strong className="eoi-amount">₹{eoi.amount?.toString() ?? "0.00"}</strong><div className="eoi-created-row"><span>Created on</span><strong>{eoi.createdAt.toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })}</strong></div><Link href="/sales/payments" className="btn btn-secondary">Open payment workspace</Link></section>

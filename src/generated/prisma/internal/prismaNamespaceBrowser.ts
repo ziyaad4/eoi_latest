@@ -55,6 +55,7 @@ export const ModelName = {
   Tower: 'Tower',
   InventoryUnit: 'InventoryUnit',
   StaffUser: 'StaffUser',
+  SalesforceIntegration: 'SalesforceIntegration',
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
@@ -99,7 +100,8 @@ export const ModelName = {
   UnitType: 'UnitType',
   EoiAmount: 'EoiAmount',
   EoiAmountChangeRequest: 'EoiAmountChangeRequest',
-  EoiAmountChangeApproval: 'EoiAmountChangeApproval'
+  EoiAmountChangeApproval: 'EoiAmountChangeApproval',
+  SalesforceSyncJob: 'SalesforceSyncJob'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -178,6 +180,28 @@ export const StaffUserScalarFieldEnum = {
 } as const
 
 export type StaffUserScalarFieldEnum = (typeof StaffUserScalarFieldEnum)[keyof typeof StaffUserScalarFieldEnum]
+
+
+export const SalesforceIntegrationScalarFieldEnum = {
+  id: 'id',
+  connectionKey: 'connectionKey',
+  organizationId: 'organizationId',
+  instanceUrl: 'instanceUrl',
+  encryptedAccessToken: 'encryptedAccessToken',
+  encryptedRefreshToken: 'encryptedRefreshToken',
+  scopes: 'scopes',
+  status: 'status',
+  connectedById: 'connectedById',
+  lastConnectedAt: 'lastConnectedAt',
+  lastRefreshedAt: 'lastRefreshedAt',
+  refreshLockOwner: 'refreshLockOwner',
+  refreshLockExpiresAt: 'refreshLockExpiresAt',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesforceIntegrationScalarFieldEnum = (typeof SalesforceIntegrationScalarFieldEnum)[keyof typeof SalesforceIntegrationScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {
@@ -491,6 +515,9 @@ export const KycCaseScalarFieldEnum = {
   status: 'status',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
+  eoiNameAtVerification: 'eoiNameAtVerification',
+  nameReconciliationStatus: 'nameReconciliationStatus',
+  nameReconciledAt: 'nameReconciledAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -506,6 +533,8 @@ export const KycVerificationScalarFieldEnum = {
   provider: 'provider',
   providerTransactionId: 'providerTransactionId',
   verifiedAt: 'verifiedAt',
+  verifiedName: 'verifiedName',
+  verifiedDateOfBirth: 'verifiedDateOfBirth',
   failureReason: 'failureReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1004,6 +1033,23 @@ export const EoiAmountChangeApprovalScalarFieldEnum = {
 export type EoiAmountChangeApprovalScalarFieldEnum = (typeof EoiAmountChangeApprovalScalarFieldEnum)[keyof typeof EoiAmountChangeApprovalScalarFieldEnum]
 
 
+export const SalesforceSyncJobScalarFieldEnum = {
+  id: 'id',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  status: 'status',
+  attempts: 'attempts',
+  availableAt: 'availableAt',
+  lockedAt: 'lockedAt',
+  completedAt: 'completedAt',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesforceSyncJobScalarFieldEnum = (typeof SalesforceSyncJobScalarFieldEnum)[keyof typeof SalesforceSyncJobScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1076,6 +1122,22 @@ export const StaffUserOrderByRelevanceFieldEnum = {
 } as const
 
 export type StaffUserOrderByRelevanceFieldEnum = (typeof StaffUserOrderByRelevanceFieldEnum)[keyof typeof StaffUserOrderByRelevanceFieldEnum]
+
+
+export const SalesforceIntegrationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  connectionKey: 'connectionKey',
+  organizationId: 'organizationId',
+  instanceUrl: 'instanceUrl',
+  encryptedAccessToken: 'encryptedAccessToken',
+  encryptedRefreshToken: 'encryptedRefreshToken',
+  scopes: 'scopes',
+  connectedById: 'connectedById',
+  refreshLockOwner: 'refreshLockOwner',
+  lastError: 'lastError'
+} as const
+
+export type SalesforceIntegrationOrderByRelevanceFieldEnum = (typeof SalesforceIntegrationOrderByRelevanceFieldEnum)[keyof typeof SalesforceIntegrationOrderByRelevanceFieldEnum]
 
 
 export const SessionOrderByRelevanceFieldEnum = {
@@ -1296,7 +1358,9 @@ export type WalkInFormLocationOrderByRelevanceFieldEnum = (typeof WalkInFormLoca
 
 export const KycCaseOrderByRelevanceFieldEnum = {
   id: 'id',
-  eoiId: 'eoiId'
+  eoiId: 'eoiId',
+  eoiNameAtVerification: 'eoiNameAtVerification',
+  nameReconciliationStatus: 'nameReconciliationStatus'
 } as const
 
 export type KycCaseOrderByRelevanceFieldEnum = (typeof KycCaseOrderByRelevanceFieldEnum)[keyof typeof KycCaseOrderByRelevanceFieldEnum]
@@ -1307,6 +1371,7 @@ export const KycVerificationOrderByRelevanceFieldEnum = {
   kycCaseId: 'kycCaseId',
   provider: 'provider',
   providerTransactionId: 'providerTransactionId',
+  verifiedName: 'verifiedName',
   failureReason: 'failureReason'
 } as const
 
@@ -1657,4 +1722,15 @@ export const EoiAmountChangeApprovalOrderByRelevanceFieldEnum = {
 } as const
 
 export type EoiAmountChangeApprovalOrderByRelevanceFieldEnum = (typeof EoiAmountChangeApprovalOrderByRelevanceFieldEnum)[keyof typeof EoiAmountChangeApprovalOrderByRelevanceFieldEnum]
+
+
+export const SalesforceSyncJobOrderByRelevanceFieldEnum = {
+  id: 'id',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  status: 'status',
+  lastError: 'lastError'
+} as const
+
+export type SalesforceSyncJobOrderByRelevanceFieldEnum = (typeof SalesforceSyncJobOrderByRelevanceFieldEnum)[keyof typeof SalesforceSyncJobOrderByRelevanceFieldEnum]
 

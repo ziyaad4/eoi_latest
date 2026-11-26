@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { requireProjectPermission } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
+import { enqueueSalesforceProjectSync } from "@/src/lib/integrations/salesforce/sync-queue";
 
 export async function decideAllotmentApproval(
   requestId: string,
@@ -180,6 +181,10 @@ export async function decideAllotmentApproval(
       } else {
         throw new Error("UNIT_NOT_FOUND_FOR_RELEASE");
       }
+    }
+
+    if (request.type === "INVENTORY_HOLD" || request.type === "UNIT_RELEASE") {
+      await enqueueSalesforceProjectSync(tx, offer.projectId);
     }
 
     await tx.auditLog.create({
