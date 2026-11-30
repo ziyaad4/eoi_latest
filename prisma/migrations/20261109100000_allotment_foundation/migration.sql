@@ -18,8 +18,12 @@ SET
 
 ALTER TABLE `Offer`
   MODIFY `eoiId` VARCHAR(191) NULL,
-  MODIFY `projectId` VARCHAR(191) NOT NULL,
-  ADD INDEX `Offer_enquiryId_status_idx` (`enquiryId`, `status`),
+  ADD INDEX `Offer_enquiryId_status_idx` (`enquiryId`, `status`);
+
+ALTER TABLE `Offer`
+  MODIFY `projectId` VARCHAR(191) NOT NULL;
+
+ALTER TABLE `Offer`
   ADD INDEX `Offer_projectId_status_idx` (`projectId`, `status`);
 
 ALTER TABLE `Offer`
@@ -36,13 +40,21 @@ ALTER TABLE `Offer`
 ALTER TABLE `InventoryHold`
   MODIFY `eoiId` VARCHAR(191) NULL,
   MODIFY `expiresAt` DATETIME(3) NULL,
+  MODIFY `status` ENUM('PENDING_APPROVAL', 'ACTIVE', 'EXPIRED', 'RELEASED', 'CONVERTED') NOT NULL DEFAULT 'ACTIVE';
+
+ALTER TABLE `InventoryHold`
   ADD COLUMN `offerId` VARCHAR(191) NULL,
   ADD COLUMN `holdType` ENUM('DISCUSSION', 'MANAGEMENT', 'SALES_MANAGER') NOT NULL DEFAULT 'DISCUSSION',
   ADD COLUMN `requestedById` VARCHAR(191) NULL,
-  ADD COLUMN `approvedById` VARCHAR(191) NULL,
-  MODIFY `status` ENUM('PENDING_APPROVAL', 'ACTIVE', 'EXPIRED', 'RELEASED', 'CONVERTED') NOT NULL DEFAULT 'ACTIVE',
-  ADD INDEX `InventoryHold_offerId_status_idx` (`offerId`, `status`),
-  ADD INDEX `InventoryHold_holdType_status_expiresAt_idx` (`holdType`, `status`, `expiresAt`),
+  ADD COLUMN `approvedById` VARCHAR(191) NULL;
+
+ALTER TABLE `InventoryHold`
+  ADD INDEX `InventoryHold_offerId_status_idx` (`offerId`, `status`);
+
+ALTER TABLE `InventoryHold`
+  ADD INDEX `InventoryHold_holdType_status_expiresAt_idx` (`holdType`, `status`, `expiresAt`);
+
+ALTER TABLE `InventoryHold`
   ADD INDEX `InventoryHold_requestedById_status_idx` (`requestedById`, `status`);
 
 ALTER TABLE `InventoryHold`

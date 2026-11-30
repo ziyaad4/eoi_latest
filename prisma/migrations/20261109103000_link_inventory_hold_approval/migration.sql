@@ -1,5 +1,7 @@
 ALTER TABLE `InventoryHold`
-  ADD COLUMN `approvalRequestId` VARCHAR(191) NULL,
+  ADD COLUMN `approvalRequestId` VARCHAR(191) NULL;
+
+ALTER TABLE `InventoryHold`
   ADD UNIQUE INDEX `InventoryHold_approvalRequestId_key` (`approvalRequestId`);
 
 ALTER TABLE `InventoryHold`
