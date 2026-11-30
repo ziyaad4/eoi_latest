@@ -58,6 +58,13 @@ export const auth = betterAuth({
     plugins: [phoneNumber({
     expiresIn: 600,
     allowedAttempts: 3,
+    signUpOnVerification: {
+      getTempEmail: (phoneNumber) => {
+        const digits = phoneNumber.replace(/\D/g, "") || "user";
+        return `${digits}@phone.local`;
+      },
+      getTempName: (phoneNumber) => `Staff ${phoneNumber}`,
+    },
     sendOTP: ({ phoneNumber, code }) => {
       console.log(`[LOCAL OTP] ${phoneNumber}: ${code}`);
     },
