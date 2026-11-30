@@ -121,8 +121,14 @@ ALTER TABLE `EOI`
     ADD COLUMN `unitTypeId` VARCHAR(191) NULL,
     ADD COLUMN `eoiAmountId` VARCHAR(191) NULL,
     ADD COLUMN `amountChargedPaise` BIGINT NULL,
-    ADD COLUMN `pricingVersion` INTEGER NULL,
-    ADD INDEX `EOI_unitTypeId_idx`(`unitTypeId`),
-    ADD INDEX `EOI_eoiAmountId_idx`(`eoiAmountId`),
+    ADD COLUMN `pricingVersion` INTEGER NULL;
+
+ALTER TABLE `EOI`
+    ADD INDEX `EOI_unitTypeId_idx`(`unitTypeId`);
+
+ALTER TABLE `EOI`
+    ADD INDEX `EOI_eoiAmountId_idx`(`eoiAmountId`);
+
+ALTER TABLE `EOI`
     ADD CONSTRAINT `EOI_unitTypeId_projectId_fkey` FOREIGN KEY (`unitTypeId`, `projectId`) REFERENCES `UnitType`(`id`, `projectId`) ON DELETE RESTRICT ON UPDATE CASCADE,
     ADD CONSTRAINT `EOI_eoiAmountId_fkey` FOREIGN KEY (`eoiAmountId`) REFERENCES `EoiAmount`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;

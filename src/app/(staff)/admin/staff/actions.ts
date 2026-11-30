@@ -36,11 +36,15 @@ async function saveStaffPhoto(file: File): Promise<string> {
     throw new Error("INVALID_PHOTO_SIZE");
   }
 
-  const uploadDir = path.join(process.cwd(), "public", "uploads", "staff");
-  await mkdir(uploadDir, { recursive: true });
-
   const fileName = `${Date.now()}-${randomUUID().slice(0, 8)}.${ext}`;
   const buffer = Buffer.from(await file.arrayBuffer());
+
+  if (process.env.VERCEL) {
+    return `data:${file.type};base64,${buffer.toString("base64")}`;
+  }
+
+  const uploadDir = path.join(process.cwd(), "public", "uploads", "staff");
+  await mkdir(uploadDir, { recursive: true });
   await writeFile(path.join(uploadDir, fileName), buffer);
 
   return `/uploads/staff/${fileName}`;
@@ -323,7 +327,7 @@ export async function updateStaffPhoto(formData: FormData) {
     await enqueueSalesforceSync(tx, "STAFF_USER", target.id);
   });
 
-  if (target.image?.startsWith("/uploads/staff/")) {
+  if (target.image?.startsWith("/uploads/staff/") && !process.env.VERCEL) {
     const oldFilePath = path.join(process.cwd(), "public", target.image.replace(/^\//, ""));
     await unlink(oldFilePath).catch(() => undefined);
   }

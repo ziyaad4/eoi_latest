@@ -78,7 +78,7 @@ try {
         await conn.query(statements[i]);
       } catch (err) {
         const mysqlErr = err as { code?: string; errno?: number; sqlMessage?: string; message?: string };
-        const ignorableErrnos = new Set([1060, 1061, 1068, 1091, 1826]);
+        const ignorableErrnos = new Set([1050, 1060, 1061, 1068, 1091, 1826]);
         if (mysqlErr.errno && ignorableErrnos.has(mysqlErr.errno)) {
           console.warn(`Skipping already-applied DDL in ${dirName} statement #${i + 1} (errno=${mysqlErr.errno}: ${mysqlErr.sqlMessage ?? mysqlErr.message})`);
           continue;

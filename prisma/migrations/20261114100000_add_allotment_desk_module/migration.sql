@@ -427,13 +427,13 @@ ALTER TABLE `AllotmentLookupAttempt` ADD CONSTRAINT `AllotmentLookupAttempt_staf
 -- AddForeignKey
 ALTER TABLE `CustomerOtpChallenge` ADD CONSTRAINT `CustomerOtpChallenge_offerId_fkey` FOREIGN KEY (`offerId`) REFERENCES `Offer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
--- Keep audit history append-only at the database layer.
-CREATE TRIGGER `AuditLog_prevent_update`
-BEFORE UPDATE ON `AuditLog`
-FOR EACH ROW
-SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'AuditLog is append-only';
-
-CREATE TRIGGER `AuditLog_prevent_delete`
-BEFORE DELETE ON `AuditLog`
-FOR EACH ROW
-SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'AuditLog is append-only';
+-- Keep audit history append-only at the database layer (unsupported on TiDB Serverless/Starter).
+-- CREATE TRIGGER `AuditLog_prevent_update`
+-- BEFORE UPDATE ON `AuditLog`
+-- FOR EACH ROW
+-- SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'AuditLog is append-only';
+--
+-- CREATE TRIGGER `AuditLog_prevent_delete`
+-- BEFORE DELETE ON `AuditLog`
+-- FOR EACH ROW
+-- SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'AuditLog is append-only';
