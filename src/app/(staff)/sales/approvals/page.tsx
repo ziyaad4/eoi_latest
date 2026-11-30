@@ -96,7 +96,7 @@ export default async function SalesApprovalsPage({ searchParams }: {
   const rejected = requests.filter(r => r.status === "REJECTED").length;
   return <main className="sales-dashboard approvals-page">
     <Link href={staff.role === "SALES_MANAGER" ? "/sales/manager" : "/sales"} className="finance-back-link">← Sales overview</Link>
-    <header className="approvals-heading"><div><p className="sales-eyebrow">SALES WORKSPACE / TEAM DECISIONS</p><h1>Approval requests</h1><p className="sales-subtitle">Submit a request to your Sales Manager and track every decision in one place.</p></div><span className="approvals-heading-count">{requests.length} requests submitted</span></header>
+    <header className="approvals-heading"><div><p className="sales-eyebrow">SALES WORKSPACE / TEAM DECISIONS</p><h1>Approval requests</h1></div><span className="approvals-heading-count">{requests.length} requests submitted</span></header>
     {params.success === "request-submitted" && <p role="status" className="alert alert-success">Your request was sent to the Sales Manager queue.</p>}
     {params.error && errors[params.error] && <p role="alert" className="alert alert-danger">{errors[params.error]}</p>}
     <section className="approval-metrics" aria-label="My approval request summary">

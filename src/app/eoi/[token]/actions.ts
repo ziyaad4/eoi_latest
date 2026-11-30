@@ -41,7 +41,7 @@ async function getEoi(token: string) {
     where: { customerFormToken: token },
     select: {
       id: true, eoiNumber: true, status: true, amount: true, submittedAt: true,
-      customerId: true,
+      enquiryId: true, createdById: true, customerId: true,
       customer: { select: { fullName: true, mobileNumber: true, email: true, mobileVerified: true } },
       project: { select: { name: true, code: true, eoiAmount: true, status: true, units: { where: { status: "AVAILABLE" }, select: { type: true, areaSqFt: true }, distinct: ["type"] } } },
       payment: { select: { status: true, paymentLink: true, instrumentType: true } },
@@ -243,6 +243,40 @@ const { alternateEmail, alternateMobile, unitTypeId } = fields;
       status: EOIStatus.PAYMENT_PENDING,
     },
   });
+
+  // Ensure a backing Offer exists against this EOI/Enquiry (BRD Step 3.4 / Step 5.5)
+  const existingOffer = await tx.offer.findFirst({
+    where: {
+      eoiId: eoi.id,
+      status: { notIn: ["EXPIRED", "REJECTED", "WITHDRAWN"] },
+    },
+    select: { id: true },
+  });
+  if (!existingOffer) {
+    const latestOffer = await tx.offer.findFirst({
+      where: { eoiId: eoi.id },
+      orderBy: { revision: "desc" },
+      select: { revision: true },
+    });
+    const createdOffer = await tx.offer.create({
+      data: {
+        offerNumber: `OFR-${Date.now()}-${randomBytes(2).toString("hex").toUpperCase()}`,
+        eoiId: eoi.id,
+        enquiryId: eoi.enquiryId,
+        customerId: eoi.customerId,
+        projectId: current.projectId,
+        revision: (latestOffer?.revision ?? 0) + 1,
+        status: "DRAFT",
+        baseAmount: amount,
+        discountAmount: "0.00",
+        finalAmount: amount,
+        createdById: eoi.createdById,
+        workflowStage: "ENTRY",
+      },
+      select: { id: true },
+    });
+    await enqueueSalesforceSync(tx, "OFFER", createdOffer.id);
+  }
 
   const savedPayment = await tx.payment.upsert({
     where: { eoiId: eoi.id },

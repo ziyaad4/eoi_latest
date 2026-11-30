@@ -53,10 +53,6 @@ export default async function GRETaggingPage() {
         <div>
           <p className="sales-eyebrow">GRE WORKSPACE / CUSTOMER MANAGEMENT</p>
           <h1>Customer tagging</h1>
-          <p className="sales-subtitle">
-            Register customers, verify their mobile number and assign enquiries
-            to a Sales Executive.
-          </p>
         </div>
       </header>
 

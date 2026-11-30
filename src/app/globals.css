@@ -4391,7 +4391,37 @@
     background: var(--surface);
     box-shadow: 0 -4px 18px rgba(40,30,10,.035);
   }
-  .workspace-brand,.workspace-sidebar-bottom,.workspace-nav-heading,.workspace-nav-indicator { display: none !important; }
+  .workspace-sidebar-bottom,.workspace-nav-heading,.workspace-nav-indicator { display: none !important; }
+  .workspace-brand { display: none !important; }
+  .workspace-nav-sublist { display: none !important; }
+  .workspace-sidebar {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .workspace-navigation {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .workspace-mobile-menu-btn {
+    display: flex;
+    flex: 0 0 58px;
+    min-height: 54px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 4px;
+    border: 0;
+    border-left: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-muted);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
   .workspace-navigation {
     display: flex;
     align-items: stretch;
@@ -6668,5 +6698,311 @@
   .sf-actions-bar .btn {
     margin-top: 0;
     border-radius: 10px;
+  }
+
+  /* Mobile Navigation Drawer (hidden on desktop, used <= 920px) */
+  .workspace-mobile-menu-btn {
+    display: none;
+  }
+  .workspace-mobile-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    justify-content: flex-end;
+    background: rgba(14, 23, 18, 0.55);
+    backdrop-filter: blur(2px);
+  }
+  .workspace-mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    width: min(88vw, 340px);
+    height: 100%;
+    background: var(--surface);
+    color: var(--ink);
+    border-left: 1px solid var(--border);
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+  }
+  .workspace-mobile-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .workspace-mobile-drawer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+  .workspace-mobile-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-muted);
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .workspace-mobile-drawer-nav {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 12px 14px 24px;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+  .workspace-mobile-drawer-group {
+    display: grid;
+    gap: 4px;
+  }
+  .workspace-mobile-drawer-heading {
+    margin: 0 0 4px;
+    padding: 0 8px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .workspace-mobile-drawer-item {
+    display: grid;
+    gap: 4px;
+  }
+  .workspace-mobile-drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .workspace-mobile-drawer-link.is-active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 650;
+  }
+  .workspace-mobile-drawer-sublist {
+    display: grid;
+    gap: 2px;
+    margin-left: 20px;
+    padding-left: 12px;
+    border-left: 1px solid var(--border);
+  }
+  .workspace-mobile-drawer-sublink {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .workspace-mobile-drawer-sublink.is-sub-active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .workspace-mobile-drawer-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border);
+    background: var(--surface-muted);
+  }
+
+  /* Mobile-only Admin Panel & Staff Shell refinements (desktop > 760px untouched) */
+  @media (max-width: 760px) {
+    .approvals-page .approval-guidance-card,
+    .approval-guidance-card {
+      display: none !important;
+    }
+    :where(.workspace-content) table td:not([data-label]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .admin-unified-page .table-scroll {
+      overflow-x: visible;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .admin-unified-page .table-scroll th,
+    .admin-unified-page .table-scroll td {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .admin-unified-page .table-scroll .btn {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      justify-content: center;
+      white-space: normal;
+    }
+    .admin-unified-page .admin-table-input {
+      width: 100%;
+      min-height: 44px;
+      font-size: 16px;
+    }
+    .admin-unified-page .admin-inline-table-form {
+      display: flex;
+      width: 100%;
+    }
+    .property-management-page .units-table th:last-child,
+    .property-management-page .units-table td:last-child {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .staff-header {
+      padding: 10px 14px;
+    }
+    .staff-header-actions {
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .staff-header-identity {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .staff-header-identity-name,
+    .staff-header-identity-role {
+      display: block;
+      max-width: 135px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .logout-button {
+      min-height: 40px;
+      padding: 0 10px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .workspace-content main {
+      padding: 18px 14px 32px;
+    }
+    .staff-admin-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .staff-admin-header h1 {
+      font-size: 1.5rem;
+    }
+    .staff-admin-summary {
+      width: 100%;
+    }
+    .staff-create-card,
+    .admin-unified-page .admin-form-card {
+      padding: 16px;
+    }
+    .staff-create-card-footer,
+    .admin-unified-page .admin-card-footer {
+      justify-content: stretch;
+    }
+    .staff-create-card-footer .btn,
+    .admin-unified-page .admin-card-footer .btn {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+    }
+    .admin-unified-page .admin-card-head-row,
+    .admin-unified-page .admin-inventory-refresh,
+    .admin-unified-page .admin-csv-controls,
+    .admin-unified-page .admin-csv-form {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+    .admin-unified-page .admin-inventory-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+    .admin-unified-page .admin-inventory-toolbar > .field {
+      flex: none !important;
+      min-width: 0 !important;
+      width: 100%;
+    }
+    .admin-unified-page .admin-inventory-toolbar input,
+    .admin-unified-page .admin-inventory-toolbar select {
+      width: 100%;
+      min-height: 44px;
+      height: 44px;
+      font-size: 16px;
+    }
+    .admin-unified-page .staff-role-form,
+    .staff-admin-page .staff-role-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .staff-admin-page .table-scroll {
+      overflow-x: visible;
+    }
+    .staff-admin-page .staff-role-select {
+      min-width: 0;
+      width: 100%;
+      min-height: 44px;
+      font-size: 16px;
+    }
+    .staff-admin-page .staff-role-form .btn,
+    .staff-admin-page .staff-row-actions .btn {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+    }
+    .admin-unified-page .admin-csv-form .btn,
+    .admin-unified-page .admin-inventory-toolbar .btn,
+    .admin-unified-page .admin-inventory-refresh .btn {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+    }
+    .admin-unified-page .admin-settings-grid,
+    .admin-unified-page .admin-role-checklist {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .admin-unified-page .admin-inventory-kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sf-actions-bar,
+    .sf-action-group,
+    .sf-queue-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .sf-actions-bar .btn {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .admin-unified-page .admin-inventory-kpis {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }

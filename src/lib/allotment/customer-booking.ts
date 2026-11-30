@@ -60,11 +60,57 @@ export async function getBookingLinkContext(token: string) {
           id: true,
           offerNumber: true,
           workflowStage: true,
-          customer: { select: { fullName: true, mobileNumber: true, email: true } },
+          customer: { select: { fullName: true, mobileNumber: true, email: true, residenceType: true } },
+          enquiry: {
+            select: {
+              walkInForm: {
+                select: {
+                  dateOfBirth: true,
+                  address: true,
+                  pinCode: true,
+                  city: true,
+                  state: true,
+                  professionWithCompany: true,
+                  nriAlternativeMobile: true,
+                },
+              },
+            },
+          },
+          eoi: {
+            select: {
+              alternateMobile: true,
+              alternateEmail: true,
+              enquiry: {
+                select: {
+                  walkInForm: {
+                    select: {
+                      dateOfBirth: true,
+                      address: true,
+                      pinCode: true,
+                      city: true,
+                      state: true,
+                      professionWithCompany: true,
+                      nriAlternativeMobile: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
           project: {
             select: {
               name: true,
               allotmentSettings: { select: { termsVersion: true, termsContent: true, otpValiditySeconds: true, otpMaxAttempts: true } },
+            },
+          },
+          inventoryUnit: {
+            select: {
+              code: true,
+              type: true,
+              areaSqFt: true,
+              facing: true,
+              floor: true,
+              tower: { select: { name: true } },
             },
           },
         },
@@ -104,14 +150,39 @@ export async function getBookingLinkContext(token: string) {
     prisma.consentRecord.count({ where: { offerId: link.offer.id, customerLinkId: link.id } }),
   ]);
 
+  const walkInForm = link.offer.enquiry?.walkInForm ?? link.offer.eoi?.enquiry?.walkInForm ?? null;
+  const unit = link.offer.inventoryUnit;
+  const prefill = {
+    residenceType: link.offer.customer.residenceType ?? (walkInForm?.nriAlternativeMobile ? "NRI" : "LOCAL"),
+    dateOfBirth: walkInForm?.dateOfBirth ? walkInForm.dateOfBirth.toISOString().slice(0, 10) : "",
+    address: walkInForm?.address ?? "",
+    pinCode: walkInForm?.pinCode ?? "",
+    city: walkInForm?.city ?? "",
+    state: walkInForm?.state ?? "",
+    profession: walkInForm?.professionWithCompany ?? "",
+    alternativeNumber: link.offer.eoi?.alternateMobile ?? walkInForm?.nriAlternativeMobile ?? "",
+    alternativeEmail: link.offer.eoi?.alternateEmail ?? "",
+  };
+
   return {
     linkId: link.id,
     offerId: link.offer.id,
     offerNumber: link.offer.offerNumber,
     projectName: link.offer.project.name,
+    unitDetails: unit
+      ? {
+          code: unit.code,
+          towerName: unit.tower?.name ?? null,
+          floor: unit.floor,
+          type: unit.type,
+          areaSqFt: unit.areaSqFt?.toString() ?? null,
+          facing: unit.facing,
+        }
+      : null,
     customerName: link.offer.customer.fullName,
     maskedMobile: link.offer.customer.mobileNumber.replace(/.(?=.{4})/g, "•"),
     customerEmail: link.offer.customer.email,
+    prefill,
     termsVersion,
     termsContent,
     otpVerified: Boolean(activeChallenge),
@@ -400,11 +471,19 @@ export async function saveBookingApplicants(input: {
     }
 
     const removedApplicants = existing.filter((item) => !keepIds.includes(item.id));
-    if (removedApplicants.some((item) => item.customerId === link.offer.customerId || item.mobileVerifiedAt !== null)) {
-      throw new Error("OTP_TAGGED_APPLICANT_CANNOT_BE_REMOVED");
-    }
-    const removedIds = removedApplicants.map((item) => item.id);
-    if (removedIds.length) {
+    if (removedApplicants.length > 0) {
+      if (removedApplicants.some((item) => item.customerId === link.offer.customerId || item.mobileVerifiedAt !== null)) {
+        const verifiedReplacementExists = normalized.some(
+          (item) =>
+            item.isVerifiedContact &&
+            item.mobileNumber === link.offer.customer.mobileNumber &&
+            (item.email ?? null) === (link.offer.customer.email ?? null),
+        );
+        if (!verifiedReplacementExists) {
+          throw new Error("OTP_TAGGED_APPLICANT_CANNOT_BE_REMOVED");
+        }
+      }
+      const removedIds = removedApplicants.map((item) => item.id);
       const documents = await tx.kycDocument.count({ where: { applicantId: { in: removedIds } } });
       if (documents > 0) throw new Error("APPLICANTS_WITH_DOCUMENTS_CANNOT_BE_REMOVED");
       await tx.bookingApplicant.deleteMany({ where: { id: { in: removedIds }, offerId: link.offerId } });

@@ -18,11 +18,15 @@ SET
 
 ALTER TABLE `Offer`
   MODIFY `eoiId` VARCHAR(191) NULL,
-  MODIFY `customerId` VARCHAR(191) NOT NULL,
   MODIFY `projectId` VARCHAR(191) NOT NULL,
   ADD INDEX `Offer_enquiryId_status_idx` (`enquiryId`, `status`),
-  ADD INDEX `Offer_customerId_createdAt_idx` (`customerId`, `createdAt`),
   ADD INDEX `Offer_projectId_status_idx` (`projectId`, `status`);
+
+ALTER TABLE `Offer`
+  MODIFY `customerId` VARCHAR(191) NOT NULL;
+
+ALTER TABLE `Offer`
+  ADD INDEX `Offer_customerId_createdAt_idx` (`customerId`, `createdAt`);
 
 ALTER TABLE `Offer`
   ADD CONSTRAINT `Offer_enquiryId_fkey` FOREIGN KEY (`enquiryId`) REFERENCES `Enquiry`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE,

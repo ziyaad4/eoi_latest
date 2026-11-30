@@ -139,7 +139,6 @@ export default function SalesforceIntegrationCard() {
     <section className="data-section" aria-labelledby="salesforce-integration-heading">
       <div className="staff-section-header">
         <h2 id="salesforce-integration-heading">Salesforce integration</h2>
-        <span className="field-hint">Bi-directional CRM synchronization and OAuth health</span>
       </div>
 
       {loading ? (
@@ -164,11 +163,6 @@ export default function SalesforceIntegrationCard() {
                     <span className="badge badge-danger">Disconnected</span>
                   )}
                 </div>
-                <p className="field-hint" style={{ marginTop: 2 }}>
-                  {data?.connected
-                    ? "Syncs Projects, Units, Contacts, Enquiries, EOIs, Offers, Payments, Cost Sheets, Applicants, and Staff Users."
-                    : "Connect your Salesforce organization to enable CRM synchronization."}
-                </p>
               </div>
             </div>
 

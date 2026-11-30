@@ -6,6 +6,7 @@ import { getAccessibleProjectIds, getProjectAccessMap } from "@/src/lib/allotmen
 import { prisma } from "@/src/lib/prisma";
 import { createAllotmentScheduleAction, createEoiAllotmentScheduleAction } from "./actions";
 import { openEoiAllotmentDesk } from "../actions";
+import ScheduleDateTimeInput from "./ScheduleDateTimeInput";
 
 export const instant = false;
 
@@ -85,7 +86,7 @@ export default async function AllotmentSchedulePage() {
   }) : [];
   return (
     <main style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px", color: "var(--color-text)" }}>
-      <header style={{ marginBottom: 26 }}><p style={{ color: "var(--color-accent)", fontSize: 11, fontWeight: 700, letterSpacing: ".12em" }}>PROPERTY OPERATIONS / ALLOTMENT</p><h1 style={{ fontSize: 30, margin: "6px 0" }}>Allotment scheduling</h1><p style={{ color: "var(--color-text-muted)" }}>Create physical or video-call sessions and assign Closed Won customers. Invitation milestones are queued for 7 days, 3 days and 24 hours before the session.</p></header>
+      <header style={{ marginBottom: 26 }}><p style={{ color: "var(--color-accent)", fontSize: 11, fontWeight: 700, letterSpacing: ".12em" }}>PROPERTY OPERATIONS / ALLOTMENT</p><h1 style={{ fontSize: 30, margin: "6px 0" }}>Allotment scheduling</h1></header>
       {projects.length === 0 ? <p>No projects with allotment management access are assigned to your account.</p> : projects.map((project) => {
         const projectOffers = offers.filter((offer) => offer.projectId === project.id);
         const canManageProject = visibleProjectAccess.find((entry) => entry.project.id === project.id)?.canManage === true;
@@ -110,9 +111,8 @@ export default async function AllotmentSchedulePage() {
               {projectPublishedEois.length === 0 ? <p style={{ color: "var(--color-text-muted)", fontSize: 12 }}>All published EOIs have already been scheduled.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))", gap: 8 }}>{projectPublishedEois.map((eoi) => <label key={eoi.id} style={{ display: "flex", alignItems: "center", gap: 9, padding: 9, borderRadius: 8, background: "var(--color-surface-muted)", fontSize: 12 }}><input type="checkbox" name="eoiId" value={eoi.id} /> <span><strong>{eoi.customer.fullName}</strong><br /><small style={{ color: "var(--color-text-muted)" }}>{eoi.eoiNumber} · {eoi.customer.mobileNumber}</small></span></label>)}</div>}
             </fieldset>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 12 }}>
-              <label style={{ display: "grid", gap: 6, fontSize: 12 }}>Allotment date and time<input name="allotmentDate" type="datetime-local" required style={fieldStyle} /></label>
+              <ScheduleDateTimeInput name="allotmentDate" label="Allotment date and time" style={fieldStyle} />
               <label style={{ display: "grid", gap: 6, fontSize: 12 }}>Venue / meeting location<input name="venue" maxLength={191} required placeholder="Site office or meeting URL" style={fieldStyle} /></label>
-              <label style={{ display: "grid", gap: 6, fontSize: 12 }}>Time slot<input name="timeSlot" maxLength={100} required placeholder="e.g. 10:00 AM – 11:00 AM" style={fieldStyle} /></label>
               <label style={{ display: "grid", gap: 6, fontSize: 12 }}>Session format<select name="format" required style={fieldStyle}><option value="PHYSICAL">Physical</option><option value="VIDEO_CALL">Video call</option></select></label>
             </div>
             <p style={{ color: "var(--color-text-muted)", fontSize: 12, margin: 0 }}>This creates EOI-linked participants and queues the 7-day, 3-day and 24-hour invitation milestones. It does not modify the existing Offer booking workflow.</p>
@@ -121,9 +121,8 @@ export default async function AllotmentSchedulePage() {
           {canManageProject && <form action={createAllotmentScheduleAction} style={{ display: "grid", gap: 14 }}>
             <input type="hidden" name="projectId" value={project.id} />
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 12 }}>
-              <label style={{ display: "grid", gap: 6, fontSize: 12 }}>Allotment date and time<input name="allotmentDate" type="datetime-local" required style={fieldStyle} /></label>
+              <ScheduleDateTimeInput name="allotmentDate" label="Allotment date and time" style={fieldStyle} />
               <label style={{ display: "grid", gap: 6, fontSize: 12 }}>Venue / meeting location<input name="venue" maxLength={191} required placeholder="Site office or meeting URL" style={fieldStyle} /></label>
-              <label style={{ display: "grid", gap: 6, fontSize: 12 }}>Time slot<input name="timeSlot" maxLength={100} required placeholder="e.g. 10:00 AM – 11:00 AM" style={fieldStyle} /></label>
               <label style={{ display: "grid", gap: 6, fontSize: 12 }}>Session format<select name="format" required style={fieldStyle}><option value="PHYSICAL">Physical</option><option value="VIDEO_CALL">Video call</option></select></label>
             </div>
             <fieldset style={{ border: "1px solid var(--color-border)", borderRadius: 10, padding: 12 }}><legend style={{ fontSize: 12, fontWeight: 700 }}>Select customers to invite</legend>

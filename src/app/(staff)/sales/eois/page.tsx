@@ -35,7 +35,22 @@ export default async function MyEoisPage() {
   const eois = allEois.filter((eoi) => ownReadMap.get(eoi.projectId) === true);
   return <main className="sales-dashboard my-eois-page">
     <Link href="/sales" className="finance-back-link">← Sales workspace</Link>
-    <header className="payments-page-heading"><div><p className="sales-eyebrow">SALES WORKSPACE</p><h1>My EOIs</h1><p className="sales-subtitle">Track the EOIs you have created, including customer, payment and next-step information.</p></div><Link href="/sales/enquiries/new" className="btn">＋ New enquiry</Link></header>
+    <header
+      className="payments-page-heading"
+      style={{
+        display: "flex",
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 12,
+        marginBottom: 12,
+      }}
+    >
+      <p className="sales-eyebrow" style={{ margin: 0 }}>SALES WORKSPACE</p>
+      <Link href="/sales/enquiries/new" className="btn btn-sm" style={{ marginTop: 0, flexShrink: 0 }}>
+        ＋ New enquiry
+      </Link>
+    </header>
     <div className="payments-list-heading"><div><h2>Your EOI records</h2><p>Newest records first.</p></div><span>{eois.length} total</span></div>
     <section className="my-eoi-list">{eois.map((eoi) => <article className="my-eoi-row" key={eoi.id}>
       <div className="my-eoi-primary"><span className="payment-record-label">EOI reference</span><h3>{eoi.eoiNumber}</h3><strong>{eoi.customer.fullName}</strong><span>{eoi.customer.mobileNumber}</span></div>

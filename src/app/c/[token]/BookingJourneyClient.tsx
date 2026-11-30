@@ -47,9 +47,28 @@ type Applicant = {
 type Context = {
   offerNumber: string;
   projectName: string;
+  unitDetails?: {
+    code: string;
+    towerName: string | null;
+    floor: number | null;
+    type: string;
+    areaSqFt: string | null;
+    facing: string | null;
+  } | null;
   customerName: string;
   maskedMobile: string;
   customerEmail: string | null;
+  prefill?: {
+    residenceType: string;
+    dateOfBirth: string;
+    address: string;
+    pinCode: string;
+    city: string;
+    state: string;
+    profession: string;
+    alternativeNumber: string;
+    alternativeEmail: string;
+  };
   termsVersion: string;
   termsContent: string;
   otpVerified: boolean;
@@ -80,27 +99,29 @@ export default function BookingJourneyClient({ token, context }: { token: string
   const [acceptCostSheet, setAcceptCostSheet] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [pinLookupStatus, setPinLookupStatus] = useState<Record<number, string>>({});
+  const [photoUploading, setPhotoUploading] = useState<Record<number, boolean>>({});
+  const [photoStatus, setPhotoStatus] = useState<Record<number, string>>({});
   const [pending, startTransition] = useTransition();
   const [applicants, setApplicants] = useState<Applicant[]>([{
     fullName: context.customerName,
     mobileNumber: "",
     email: context.customerEmail ?? "",
     relationship: "SELF",
-    dateOfBirth: "",
-    address: "",
-    pinCode: "",
-    city: "",
-    state: "",
-    residenceType: "LOCAL",
+    dateOfBirth: context.prefill?.dateOfBirth ?? "",
+    address: context.prefill?.address ?? "",
+    pinCode: context.prefill?.pinCode ?? "",
+    city: context.prefill?.city ?? "",
+    state: context.prefill?.state ?? "",
+    residenceType: context.prefill?.residenceType ?? "LOCAL",
     fatherOrSpouseName: "",
-    profession: "",
+    profession: context.prefill?.profession ?? "",
     designation: "",
     companyName: "",
     industry: "",
-    alternativeNumber: "",
-    alternativeEmail: "",
-    permanentAddress: "",
-    correspondenceAddress: "",
+    alternativeNumber: context.prefill?.alternativeNumber ?? "",
+    alternativeEmail: context.prefill?.alternativeEmail ?? "",
+    permanentAddress: context.prefill?.address ?? "",
+    correspondenceAddress: context.prefill?.address ?? "",
     internationalCorrespondenceAddress: "",
     maritalStatus: "",
     anniversaryDate: "",
@@ -223,6 +244,40 @@ export default function BookingJourneyClient({ token, context }: { token: string
     });
   }
 
+  async function uploadApplicantPhoto(index: number, file: File | null) {
+    if (!file) return;
+    setPhotoUploading((prev) => ({ ...prev, [index]: true }));
+    setPhotoStatus((prev) => ({ ...prev, [index]: "" }));
+    try {
+      const form = new FormData();
+      form.set("token", token);
+      form.set("documentType", "APPLICANT_PHOTO");
+      form.set("file", file);
+      if (applicants[index]?.id) {
+        form.set("applicantId", applicants[index].id!);
+      }
+      const response = await fetch("/api/allotment/kyc/documents/upload", {
+        method: "POST",
+        body: form,
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || "Could not upload photo.");
+      }
+      setPhotoStatus((prev) => ({
+        ...prev,
+        [index]: `Uploaded: ${file.name}`,
+      }));
+    } catch (err) {
+      setPhotoStatus((prev) => ({
+        ...prev,
+        [index]: err instanceof Error ? err.message : "Photo upload failed.",
+      }));
+    } finally {
+      setPhotoUploading((prev) => ({ ...prev, [index]: false }));
+    }
+  }
+
   function saveApplicants() {
     setError("");
     setNotice("");
@@ -309,6 +364,38 @@ export default function BookingJourneyClient({ token, context }: { token: string
             <h1>Who will own this home?</h1>
             <p>Confirm the primary applicant and add any co-applicants. Up to four applicants can be recorded.</p>
 
+            {context.unitDetails && (
+              <section className={styles.costSheetSummaryCard} aria-label="Locked unit details">
+                <div className={styles.costSheetSummaryHead}>
+                  <div>
+                    <span className={styles.eyebrow}>LOCKED UNIT DETAILS</span>
+                    <h2>
+                      {context.unitDetails.towerName ? `${context.unitDetails.towerName} · ` : ""}
+                      Unit {context.unitDetails.code}
+                    </h2>
+                  </div>
+                  <strong className={styles.costSheetTotal}>{context.unitDetails.type}</strong>
+                </div>
+                <div className={styles.costSheetLines}>
+                  <div className={styles.costSheetLine}>
+                    <span>Project name</span>
+                    <strong>{context.projectName}</strong>
+                  </div>
+                  <div className={styles.costSheetLine}>
+                    <span>Floor</span>
+                    <strong>{context.unitDetails.floor ?? "—"}</strong>
+                  </div>
+                  <div className={styles.costSheetLine}>
+                    <span>Area &amp; facing</span>
+                    <strong>
+                      {context.unitDetails.areaSqFt ? `${context.unitDetails.areaSqFt} sq ft` : "—"}
+                      {context.unitDetails.facing ? ` · ${context.unitDetails.facing}` : ""}
+                    </strong>
+                  </div>
+                </div>
+              </section>
+            )}
+
             {context.costSheet && (
               <section className={styles.costSheetSummaryCard} aria-label="Approved cost sheet summary">
                 <div className={styles.costSheetSummaryHead}>
@@ -392,6 +479,22 @@ export default function BookingJourneyClient({ token, context }: { token: string
                     </>
                   )}
 
+                  <label className={styles.field}>Passport / applicant photo (selfie or upload)
+                    <input
+                      type="file"
+                      accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                      disabled={Boolean(photoUploading[index])}
+                      onChange={(event) => void uploadApplicantPhoto(index, event.target.files?.[0] ?? null)}
+                    />
+                    {photoUploading[index] ? (
+                      <small>Uploading photo…</small>
+                    ) : photoStatus[index] ? (
+                      <small>{photoStatus[index]}</small>
+                    ) : (
+                      <small>JPG or PNG up to 10 MB</small>
+                    )}
+                  </label>
+
                   <label className={styles.field}>Current residential address
                     <textarea rows={2} value={applicant.address} onChange={(event) => updateApplicant(index, "address", event.target.value)} placeholder="House / flat no., building, street, locality" />
                   </label>
@@ -408,8 +511,8 @@ export default function BookingJourneyClient({ token, context }: { token: string
                     </label>
                   </div>
 
-                  <details className={styles.additionalDetails}>
-                    <summary>Additional booking form details (optional)</summary>
+                  <details className={styles.additionalDetails} open>
+                    <summary>Additional booking form details (BRD Section 13.4)</summary>
                     <div className={styles.additionalDetailsBody}>
                       <div className={styles.twoFields}>
                         <label className={styles.field}>Residence type

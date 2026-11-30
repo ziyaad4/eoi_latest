@@ -1,8 +1,10 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/src/lib/prisma";
-import { createDigilockerSession } from "@/src/lib/kyc/sandbox-digilocker";
-import { getSandboxApiKey, getSandboxDigilockerLogoUrl } from "@/src/lib/kyc/sandbox-auth";
+
+// Sandbox DigiLocker session calls are commented out below while mock KYC is used.
+// import { createDigilockerSession } from "@/src/lib/kyc/sandbox-digilocker";
+// import { getSandboxApiKey, getSandboxDigilockerLogoUrl } from "@/src/lib/kyc/sandbox-auth";
 
 export async function POST(request: Request) {
   try {
@@ -30,28 +32,34 @@ export async function POST(request: Request) {
       select: { id: true, status: true, attempts: true },
     });
     if (existing?.status === "VERIFIED") return NextResponse.json({ error: "Aadhaar is already verified." }, { status: 409 });
-    if ((existing?.attempts ?? 0) >= 5) return NextResponse.json({ error: "Maximum DigiLocker attempts reached. Contact your Sales Manager." }, { status: 429 });
 
-    const logoUrl = getSandboxDigilockerLogoUrl();
-    const created = await createDigilockerSession();
+    // const logoUrl = getSandboxDigilockerLogoUrl();
+    // const created = await createDigilockerSession();
+    const mockSessionId = randomUUID();
+
     await prisma.bookingApplicantKyc.upsert({
       where: { applicantId_type: { applicantId, type: "AADHAAR" } },
       create: {
-        applicantId, type: "AADHAAR", status: "IN_PROGRESS", provider: "SANDBOX_DIGILOCKER",
-        providerReference: created.sessionId, attempts: 1, lastAttemptAt: now,
+        applicantId,
+        type: "AADHAAR",
+        status: "IN_PROGRESS",
+        provider: "MOCK_KYC",
+        providerReference: mockSessionId,
+        attempts: (existing?.attempts ?? 0) + 1,
+        lastAttemptAt: now,
       },
       update: {
-        status: "IN_PROGRESS", provider: "SANDBOX_DIGILOCKER",
-        providerReference: created.sessionId, failureReason: null,
-        attempts: { increment: 1 }, lastAttemptAt: now,
+        status: "IN_PROGRESS",
+        provider: "MOCK_KYC",
+        providerReference: mockSessionId,
+        failureReason: null,
+        attempts: { increment: 1 },
+        lastAttemptAt: now,
       },
     });
-    return NextResponse.json({ sessionId: created.sessionId, apiKey: getSandboxApiKey(), logoUrl });
+    return NextResponse.json({ sessionId: mockSessionId, mockKyc: true });
   } catch (error) {
-    if (error instanceof Error && error.message.startsWith("SANDBOX_DIGILOCKER_LOGO_URL")) {
-      return NextResponse.json({ error: "DigiLocker is not fully configured yet. Please contact the sales team." }, { status: 503 });
-    }
     console.error("Booking applicant DigiLocker session failed:", error);
-    return NextResponse.json({ error: "Could not start DigiLocker. Please try again." }, { status: 502 });
+    return NextResponse.json({ error: "Could not start mock KYC verification. Please try again." }, { status: 502 });
   }
 }

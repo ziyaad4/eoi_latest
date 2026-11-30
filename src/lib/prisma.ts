@@ -1,5 +1,5 @@
-import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaClient } from "../generated/prisma/client";
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -8,6 +8,11 @@ if (!databaseUrl) {
 }
 
 const db = new URL(databaseUrl);
+const requiresTls =
+  db.hostname.endsWith(".tidbcloud.com") ||
+  db.searchParams.get("sslaccept") === "strict" ||
+  db.searchParams.get("sslmode") === "require";
+
 const adapter = new PrismaMariaDb({
   host: db.hostname,
   port: Number(db.port || 3306),
@@ -15,6 +20,7 @@ const adapter = new PrismaMariaDb({
   password: decodeURIComponent(db.password),
   database: decodeURIComponent(db.pathname.slice(1)),
   connectionLimit: 5,
+  ...(requiresTls ? { ssl: { minVersion: "TLSv1.2" } } : {}),
 });
 
 const globalForPrisma = globalThis as unknown as {
@@ -24,6 +30,4 @@ const globalForPrisma = globalThis as unknown as {
 export const prisma =
   globalForPrisma.prisma ?? new PrismaClient({ adapter });
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+globalForPrisma.prisma = prisma;

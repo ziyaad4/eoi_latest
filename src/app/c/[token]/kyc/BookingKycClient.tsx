@@ -5,20 +5,20 @@ import { useState } from "react";
 import styles from "./Kyc.module.css";
 import KycDocumentUpload from "./KycDocumentUpload";
 
-type DigiLockerEvent = { type?: string };
-type DigiLockerListener = { onEvent(event: DigiLockerEvent): void };
-type DigiLockerSdkApi = {
-  EventListener: new () => DigiLockerListener;
-  setEventListener(listener: DigiLockerListener): void;
-  setAPIKey(apiKey: string): void;
-  open(options: {
-    session_id: string;
-    brand: { name: string; logo_url: string };
-    theme: { mode: "light" | "dark"; seed: string };
-  }): void;
-};
-
-declare global { interface Window { DigilockerSDK?: DigiLockerSdkApi } }
+// Sandbox DigiLocker SDK types & loader commented out while using Mock KYC.
+// type DigiLockerEvent = { type?: string };
+// type DigiLockerListener = { onEvent(event: DigiLockerEvent): void };
+// type DigiLockerSdkApi = {
+//   EventListener: new () => DigiLockerListener;
+//   setEventListener(listener: DigiLockerListener): void;
+//   setAPIKey(apiKey: string): void;
+//   open(options: {
+//     session_id: string;
+//     brand: { name: string; logo_url: string };
+//     theme: { mode: "light" | "dark"; seed: string };
+//   }): void;
+// };
+// declare global { interface Window { DigilockerSDK?: DigiLockerSdkApi } }
 
 type Applicant = {
   id: string;
@@ -67,8 +67,13 @@ export default function BookingKycClient({ token, offerNumber, projectName, appl
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error ?? result.message ?? "PAN verification failed.");
-      setApplicants((current) => current.map((applicant) => applicant.id === applicantId ? { ...applicant, panVerified: true } : applicant));
-      setMessage(applicantId, "PAN verified successfully.");
+      const last4 = (panValues[applicantId] ?? "").slice(-4) || null;
+      setApplicants((current) =>
+        current.map((applicant) =>
+          applicant.id === applicantId ? { ...applicant, panVerified: true, panLast4: last4 } : applicant,
+        ),
+      );
+      setMessage(applicantId, result.message || "PAN verified successfully (Mock KYC).");
     } catch (error) {
       setMessage(applicantId, error instanceof Error ? error.message : "PAN verification failed.");
     } finally {
@@ -76,24 +81,7 @@ export default function BookingKycClient({ token, offerNumber, projectName, appl
     }
   }
 
-  async function loadSdk() {
-    if (window.DigilockerSDK) return;
-    const existing = document.querySelector<HTMLScriptElement>('script[data-digilocker-sdk="true"]');
-    if (existing?.dataset.loaded === "true") return;
-    await new Promise<void>((resolve, reject) => {
-      const script = existing ?? document.createElement("script");
-      const onLoad = () => { script.dataset.loaded = "true"; resolve(); };
-      const onError = () => { script.remove(); reject(new Error("DigiLocker SDK failed to load.")); };
-      script.addEventListener("load", onLoad, { once: true });
-      script.addEventListener("error", onError, { once: true });
-      if (!existing) {
-        script.src = "https://sdk.sandbox.co.in/kyc/digilocker/sdk.js";
-        script.async = true;
-        script.dataset.digilockerSdk = "true";
-        document.body.appendChild(script);
-      }
-    });
-  }
+  // async function loadSdk() { ... }
 
   async function startAadhaar(applicantId: string) {
     setBusy(`${applicantId}:AADHAAR`);
@@ -105,34 +93,13 @@ export default function BookingKycClient({ token, offerNumber, projectName, appl
         body: JSON.stringify({ token, applicantId }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error ?? "Could not start DigiLocker.");
-      if (typeof result.sessionId !== "string" || typeof result.apiKey !== "string" ||
-          typeof result.logoUrl !== "string" || !result.logoUrl.startsWith("https://")) {
-        throw new Error("DigiLocker configuration is incomplete. Please contact the sales team.");
+      if (!response.ok || typeof result.sessionId !== "string") {
+        throw new Error(result.error ?? "Could not start mock KYC.");
       }
-      await loadSdk();
-      const sdk = window.DigilockerSDK;
-      if (!sdk) throw new Error("DigiLocker SDK did not load.");
-      class EventListener extends sdk.EventListener {
-        onEvent(event: { type?: string }) {
-          if (event?.type === "in.co.sandbox.kyc.digilocker_sdk.session.completed") {
-            void confirmAadhaar(applicantId, result.sessionId);
-          } else if (event?.type === "in.co.sandbox.kyc.digilocker_sdk.session.closed") {
-            setBusy(null);
-            setMessage(applicantId, "DigiLocker was closed before verification finished. You can try again.");
-          }
-        }
-      }
-      sdk.setEventListener(new EventListener());
-      sdk.setAPIKey(result.apiKey);
-      sdk.open({
-        session_id: result.sessionId,
-        brand: { name: "Arvind SmartSpaces", logo_url: result.logoUrl },
-        theme: { mode: "light", seed: "#0F5A5E" },
-      });
+      await confirmAadhaar(applicantId, result.sessionId);
     } catch (error) {
       setBusy(null);
-      setMessage(applicantId, error instanceof Error ? error.message : "Could not start DigiLocker.");
+      setMessage(applicantId, error instanceof Error ? error.message : "Could not start mock KYC.");
     }
   }
 
@@ -145,8 +112,12 @@ export default function BookingKycClient({ token, offerNumber, projectName, appl
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error ?? result.message ?? "Could not confirm Aadhaar.");
-      setApplicants((current) => current.map((applicant) => applicant.id === applicantId ? { ...applicant, aadhaarVerified: true } : applicant));
-      setMessage(applicantId, "Aadhaar verified successfully.");
+      setApplicants((current) =>
+        current.map((applicant) =>
+          applicant.id === applicantId ? { ...applicant, aadhaarVerified: true } : applicant,
+        ),
+      );
+      setMessage(applicantId, result.message || "Aadhaar verified successfully (Mock KYC).");
     } catch (error) {
       setMessage(applicantId, error instanceof Error ? error.message : "Could not confirm Aadhaar.");
     } finally {
@@ -164,9 +135,9 @@ export default function BookingKycClient({ token, offerNumber, projectName, appl
       <div className={styles.progress}><span /><span /><span /></div>
       <div className={styles.stepLabel}>Step 4 · Identity verification</div>
       <section className={styles.intro}>
-        <span className={styles.eyebrow}>SECURE CUSTOMER VERIFICATION</span>
+        <span className={styles.eyebrow}>MOCK CUSTOMER VERIFICATION</span>
         <h1>Complete your KYC</h1>
-        <p>Indian applicants verify PAN and Aadhaar. NRI applicants provide PAN or a PAN-applied acknowledgement plus passport/OCI, NRI-status and international-address proof for manual review.</p>
+        <p>Mock KYC mode is active so you can verify PAN and Aadhaar immediately and continue through the booking flow. Indian applicants verify PAN and Aadhaar; NRI applicants provide PAN or a PAN-applied acknowledgement plus passport/OCI, NRI-status and international-address proof.</p>
       </section>
 
       <div className={styles.applicants}>
@@ -180,7 +151,7 @@ export default function BookingKycClient({ token, offerNumber, projectName, appl
               <span className={(applicant.residenceType === "NRI" ? (applicant.panVerified || applicant.panAcknowledgementVerified) && applicant.passportVerified && applicant.nriStatusVerified && applicant.internationalAddressVerified : applicant.panVerified && applicant.aadhaarVerified) ? styles.complete : styles.pending}>{(applicant.residenceType === "NRI" ? (applicant.panVerified || applicant.panAcknowledgementVerified) && applicant.passportVerified && applicant.nriStatusVerified && applicant.internationalAddressVerified : applicant.panVerified && applicant.aadhaarVerified) ? "KYC complete" : "Verification pending"}</span>
             </div>
             <section className={styles.verification}>
-              <div className={styles.verificationHeading}><h3>1. PAN verification</h3><span>{panRequirementVerified ? "Verified" : "Pending"}</span></div>
+              <div className={styles.verificationHeading}><h3>1. PAN verification (Mock)</h3><span>{panRequirementVerified ? "Verified" : "Pending"}</span></div>
               {panRequirementVerified ? (
                 <p className={styles.verified}>{applicant.panVerified ? `PAN verified · •••• ${applicant.panLast4 ?? "••••"}` : "PAN-applied acknowledgement manually verified."}</p>
               ) : (
@@ -190,7 +161,7 @@ export default function BookingKycClient({ token, offerNumber, projectName, appl
                   </label>
                   <label className={styles.consent}><input type="checkbox" checked={Boolean(consents[applicant.id])} onChange={(event) => setConsents((current) => ({ ...current, [applicant.id]: event.target.checked }))} /> I consent to PAN verification for this applicant.</label>
                   <button type="button" className={styles.primaryButton} disabled={busy !== null || !consents[applicant.id] || !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(panValues[applicant.id] ?? "")} onClick={() => verifyPan(applicant.id)}>
-                    {busy === `${applicant.id}:PAN` ? "Verifying…" : "Verify PAN"}
+                    {busy === `${applicant.id}:PAN` ? "Verifying…" : "Verify PAN (Mock)"}
                   </button>
                 </>
               )}
@@ -208,14 +179,14 @@ export default function BookingKycClient({ token, offerNumber, projectName, appl
               </section>
             ) : (
               <section className={styles.verification}>
-                <div className={styles.verificationHeading}><h3>2. Aadhaar via DigiLocker</h3><span>{applicant.aadhaarVerified ? "Verified" : "Pending"}</span></div>
+                <div className={styles.verificationHeading}><h3>2. Aadhaar verification (Mock)</h3><span>{applicant.aadhaarVerified ? "Verified" : "Pending"}</span></div>
                 {applicant.aadhaarVerified ? (
-                  <p className={styles.verified}>UIDAI-issued Aadhaar document verified.</p>
+                  <p className={styles.verified}>Aadhaar verified via Mock KYC.</p>
                 ) : (
                   <>
-                    <p>Authorize sharing your Aadhaar document inside DigiLocker. Your Aadhaar number and OTP are not entered on this page.</p>
+                    <p>Mock KYC mode is active—click below to mark Aadhaar verification complete and continue the flow.</p>
                     <button type="button" className={styles.secondaryButton} disabled={busy !== null} onClick={() => startAadhaar(applicant.id)}>
-                      {busy === `${applicant.id}:AADHAAR` ? "Opening DigiLocker…" : "Continue with DigiLocker"}
+                      {busy === `${applicant.id}:AADHAAR` ? "Verifying Aadhaar…" : "Complete mock Aadhaar verification"}
                     </button>
                   </>
                 )}

@@ -31,6 +31,18 @@ export const auth = betterAuth({
         modelName : "verification"
     },
 
+    ...(process.env.NODE_ENV === "development"
+        ? {
+            trustedOrigins: [
+                "http://localhost:*",
+                "http://127.0.0.1:*",
+                "http://192.168.*:*",
+                "http://10.*:*",
+                "https://*.trycloudflare.com",
+            ],
+        }
+        : {}),
+
     plugins: [phoneNumber({
     expiresIn: 600,
     allowedAttempts: 3,

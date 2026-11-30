@@ -91,9 +91,7 @@ export default async function StaffManagementPage({
         <div>
           <p className="page-eyebrow">ADMINISTRATION</p>
           <h1>Staff management</h1>
-          <p className="sales-subtitle">
-            Add team members, upload profile photos, and manage workspace roles and access.
-          </p>
+          
         </div>
         <div className="staff-admin-summary">
           <span className="badge badge-primary">{staffMembers.filter((m) => m.isActive).length} Active</span>
@@ -115,9 +113,6 @@ export default async function StaffManagementPage({
       <form action={createStaff} className="staff-create-card">
         <div className="staff-create-card-head">
           <h2>Add staff member</h2>
-          <p className="field-hint">
-            New staff members receive workspace access and sync automatically to Salesforce.
-          </p>
         </div>
 
         <div className="field-grid">
@@ -154,9 +149,6 @@ export default async function StaffManagementPage({
                 required
               />
             </div>
-            <small id="phoneNumber-help" className="field-hint">
-              10-digit Indian mobile number (+91 prefix added automatically).
-            </small>
           </div>
 
           <div className="field">

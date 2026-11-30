@@ -113,6 +113,26 @@ export default function AllotmentDashboardClient({
     };
   }, []);
 
+  useEffect(() => {
+    if (!offer.inventoryOpen) return;
+
+    function refreshIfVisible() {
+      if (document.visibilityState === "visible" && !pending) {
+        router.refresh();
+      }
+    }
+
+    const pollTimer = window.setInterval(refreshIfVisible, 5000);
+    window.addEventListener("focus", refreshIfVisible);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+
+    return () => {
+      window.clearInterval(pollTimer);
+      window.removeEventListener("focus", refreshIfVisible);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
+    };
+  }, [offer.inventoryOpen, pending, router]);
+
   const filtered = useMemo(() => inventory.filter((unit) => {
     if (availableOnly && unit.status !== "AVAILABLE" && unit.holdOfferId !== offer.id) return false;
     const term = search.trim().toLowerCase();
@@ -153,8 +173,8 @@ export default function AllotmentDashboardClient({
       if (result.success) {
         setSelectedUnitId(unit.id);
         setHoldExpiry(result.expiresAt ?? null);
-        router.refresh();
       }
+      router.refresh();
     });
   }
 

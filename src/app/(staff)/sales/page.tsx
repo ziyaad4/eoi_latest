@@ -107,14 +107,14 @@ export default async function SalesDashboard() {
 
 
   return <main className="sales-dashboard sales-home">
-    <header className="sales-home-heading"><div><p className="sales-eyebrow">YOUR WORKSPACE</p><h1>Good work starts with a clear next step.</h1><p className="sales-subtitle">Manage customer enquiries, EOI progress, payments and approvals from one place.</p></div><Link href="/sales/enquiries/new" className="btn">＋ Create an enquiry</Link></header>
-    <section className="sales-start-panel"><div><span className="sales-panel-kicker">SALES WORKFLOW</span><h2>Move each customer forward</h2><p>Start with an enquiry, then manage the EOI and payment milestones as they happen.</p></div><div className="sales-process"><span>Enquiry</span><i>→</i><span>EOI</span><i>→</i><span>Payment</span><i>→</i><span>Flat selection</span></div></section>
+    <header className="sales-home-heading"><div><p className="sales-eyebrow">YOUR WORKSPACE</p><h1>Good work starts with a clear next step.</h1></div><Link href="/sales/enquiries/new" className="btn">＋ Create an enquiry</Link></header>
+    <section className="sales-start-panel"><div><span className="sales-panel-kicker">SALES WORKFLOW</span><h2>Move each customer forward</h2></div><div className="sales-process"><span>Enquiry</span><i>→</i><span>EOI</span><i>→</i><span>Payment</span><i>→</i><span>Flat selection</span></div></section>
     
 <section className="sales-workflow-section">
   <div className="sales-section-heading">
     <div>
       <h2>Pending Actions</h2>
-      <p>Next steps and waiting statuses across your assigned enquiries and EOIs.</p>
+      
     </div>
     <span className="manager-status">
       {pendingEnquiries.length + pendingPayments.length + pendingKyc.length} items

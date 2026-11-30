@@ -66,7 +66,6 @@ export default async function AllotmentOperationsPage() {
     <header style={{ marginBottom: 24 }}>
       <p style={{ color: "var(--color-accent)", fontSize: 11, fontWeight: 700, letterSpacing: ".12em" }}>PROPERTY OPERATIONS / ALLOTMENT</p>
       <h1 style={{ fontSize: 30, margin: "6px 0" }}>Allotment-day operations</h1>
-      <p style={{ color: "var(--color-text-muted)" }}>Track customer arrival and move each scheduled EOI or booking through the allotment-day queue.</p>
     </header>
     <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(130px,1fr))", gap: 10, marginBottom: 22 }}>
       {Object.entries(labels).map(([key, label]) => <article key={key} style={{ border: "1px solid var(--color-border)", borderRadius: 12, padding: 14, background: "var(--color-surface)" }}><span style={{ color: "var(--color-text-muted)", fontSize: 12 }}>{label}</span><strong style={{ display: "block", fontSize: 25, marginTop: 5 }}>{counts[key] ?? 0}</strong></article>)}

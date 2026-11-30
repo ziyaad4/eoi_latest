@@ -185,7 +185,7 @@ body: JSON.stringify({
       <section className="enquiry-form-section">
         <div className="enquiry-section-heading">
           <span className="enquiry-section-index">01</span>
-          <div><h2>Customer information</h2><p>Enter the customer&apos;s contact details to check whether they already exist.</p></div>
+          <div><h2>Customer information</h2></div>
         </div>
         <div className="enquiry-fields-grid">
           <label className="enquiry-field" htmlFor="customer-full-name"><span>Customer full name <b>*</b></span>
@@ -213,7 +213,6 @@ body: JSON.stringify({
     />
   </div>
 
-  <small>Enter the customer's 10-digit mobile number.</small>
 </label>
           <label className="enquiry-field enquiry-field-wide" htmlFor="customer-email"><span>Email address <small>Optional</small></span>
             <input id="customer-email" type="email" value={email} onChange={e => setEmail(e.target.value)} maxLength={191} placeholder="customer@example.com" autoComplete="email"/>
@@ -224,7 +223,7 @@ body: JSON.stringify({
       <section className="enquiry-form-section">
         <div className="enquiry-section-heading">
           <span className="enquiry-section-index">02</span>
-          <div><h2>Project and customer profile</h2><p>Choose the active project and capture the customer&apos;s profile.</p></div>
+          <div><h2>Project and customer profile</h2></div>
         </div>
         <label className="enquiry-field enquiry-field-wide" htmlFor="sales-executive">
   <span>Assign to Sales Executive <b>*</b></span>
@@ -271,7 +270,7 @@ body: JSON.stringify({
       <section className="enquiry-form-section">
         <div className="enquiry-section-heading">
           <span className="enquiry-section-index">03</span>
-          <div><h2>Enquiry details</h2><p>Record how the customer reached your team and any useful context.</p></div>
+          <div><h2>Enquiry details</h2></div>
         </div>
         <div className="enquiry-fields-grid">
           <label className="enquiry-field" htmlFor="enquiry-source"><span>Enquiry source <b>*</b></span>
@@ -288,7 +287,7 @@ body: JSON.stringify({
       <section className="enquiry-form-section enquiry-verification-section">
         <div className="enquiry-section-heading">
           <span className="enquiry-section-index">04</span>
-          <div><h2>Customer lookup and verification</h2><p>Check for existing records, then request and verify the customer&apos;s OTP.</p></div>
+          <div><h2>Customer lookup and verification</h2></div>
         </div>
         <div className="enquiry-verification-card">
           <div className="enquiry-verification-copy"><strong>Check existing customer</strong><p>We will look up the mobile number against the selected project. This check does not create a new enquiry.</p></div>

@@ -55,7 +55,7 @@ export default async function AllotmentKycReviewPage() {
 
   return (
     <main className={styles.page}>
-      <header><span className={styles.eyebrow}>ADMIN / KYC</span><h1>Manual KYC review</h1><p>Review customer documents that need manual verification. Documents must pass security scanning before identity approval.</p></header>
+      <header><span className={styles.eyebrow}>ADMIN / KYC</span><h1>Manual KYC review</h1></header>
       <div className={styles.stats}><div><span>Documents in queue</span><strong>{visible.length}</strong></div><div><span>Waiting for scan review</span><strong>{visible.filter((item) => item.scanStatus === "PENDING").length}</strong></div><div><span>Ready for identity review</span><strong>{visible.filter((item) => item.scanStatus === "CLEAN").length}</strong></div></div>
       {visibleNameCases.length > 0 && <section className={styles.list} aria-label="EOI name reconciliation review">
         {visibleNameCases.map((item) => <article className={styles.card} key={item.id}>

@@ -42,9 +42,6 @@ export default async function AdminInventoryPage() {
         <div>
           <p className="page-eyebrow">ADMINISTRATION</p>
           <h1>Inventory management</h1>
-          <p className="sales-subtitle">
-            Monitor unit availability, active holds, and place or release management holds.
-          </p>
         </div>
         <div className="staff-admin-summary">
           <span className="badge badge-primary">{allowedProjects.length} Active Projects</span>

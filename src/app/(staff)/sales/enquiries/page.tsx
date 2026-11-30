@@ -52,9 +52,7 @@ export default async function MyEnquiriesPage() {
       <Link href="/sales" className="finance-back-link">← Sales overview</Link>
       <p className="sales-eyebrow">SALES WORKSPACE</p>
       <h1>My enquiries</h1>
-      <p className="sales-subtitle">
-        Track your assigned customers, open their enquiry details and complete their Walk-in Forms.
-      </p>
+    
 
       <div className="manager-list">
         {enquiries.map((enquiry) => (

@@ -114,9 +114,6 @@ export default async function AdminSettingsPage({
         <div>
           <p className="page-eyebrow">ADMINISTRATION</p>
           <h1>Business settings</h1>
-          <p className="sales-subtitle">
-            Manage Salesforce CRM sync, Unit Type EOI pricing, and allotment reminder schedules.
-          </p>
         </div>
         <div className="staff-admin-summary">
           <span className="badge badge-primary">{projects.length} Buildings</span>

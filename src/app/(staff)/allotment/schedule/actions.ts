@@ -11,13 +11,13 @@ export async function createAllotmentScheduleAction(formData: FormData) {
   if (!staff) redirect("/");
   const projectId = String(formData.get("projectId") ?? "").trim();
   const venue = String(formData.get("venue") ?? "").trim();
-  const timeSlot = String(formData.get("timeSlot") ?? "").trim();
   const format = String(formData.get("format") ?? "");
   const dateValue = String(formData.get("allotmentDate") ?? "");
   const offerIds = formData.getAll("offerId").map((value) => String(value));
-  if (!projectId || !venue || venue.length > 191 || !timeSlot || timeSlot.length > 100 || !["PHYSICAL", "VIDEO_CALL"].includes(format) || !Array.isArray(offerIds) || offerIds.length === 0 || offerIds.length > 500 || offerIds.some((id) => typeof id !== "string" || id.length > 191)) throw new Error("INVALID_SCHEDULE_DETAILS");
+  if (!projectId || !venue || venue.length > 191 || !["PHYSICAL", "VIDEO_CALL"].includes(format) || !Array.isArray(offerIds) || offerIds.length === 0 || offerIds.length > 500 || offerIds.some((id) => typeof id !== "string" || id.length > 191)) throw new Error("INVALID_SCHEDULE_DETAILS");
   const date = new Date(dateValue);
   if (!dateValue || Number.isNaN(date.getTime()) || date <= new Date()) throw new Error("SCHEDULE_MUST_BE_FUTURE");
+  const timeSlot = String(formData.get("timeSlot") ?? "").trim() || date.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
   await requireProjectPermission(staff, projectId, "allotment:manage", { requireManage: true });
 
   await prisma.$transaction(async (tx) => {
@@ -70,13 +70,13 @@ export async function createEoiAllotmentScheduleAction(formData: FormData) {
   if (!staff.roles.includes("SALES_MANAGER") && !staff.roles.includes("ADMIN")) throw new Error("FORBIDDEN");
   const projectId = String(formData.get("projectId") ?? "").trim();
   const venue = String(formData.get("venue") ?? "").trim();
-  const timeSlot = String(formData.get("timeSlot") ?? "").trim();
   const format = String(formData.get("format") ?? "");
   const dateValue = String(formData.get("allotmentDate") ?? "");
-  if (!projectId || !venue || venue.length > 191 || !timeSlot || timeSlot.length > 100 ||
+  if (!projectId || !venue || venue.length > 191 ||
       !["PHYSICAL", "VIDEO_CALL"].includes(format)) throw new Error("INVALID_SCHEDULE_DETAILS");
   const date = new Date(dateValue);
   if (!dateValue || Number.isNaN(date.getTime()) || date <= new Date()) throw new Error("SCHEDULE_MUST_BE_FUTURE");
+  const timeSlot = String(formData.get("timeSlot") ?? "").trim() || date.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
   await requireProjectPermission(staff, projectId, "allotment:manage", { requireManage: true });
 
   await prisma.$transaction(async (tx) => {

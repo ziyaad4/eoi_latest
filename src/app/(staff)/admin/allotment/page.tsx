@@ -83,7 +83,6 @@ export default async function AdminAllotmentSettingsPage({
         <div>
           <span className={styles.eyebrow}>ADMIN / PROJECT CONFIGURATION</span>
           <h1>Allotment settings</h1>
-          <p>Configure project inventory windows, booking thresholds, approvals, charges and customer terms.</p>
         </div>
         <form className={styles.projectPicker}>
           <label htmlFor="projectId">Project</label>

@@ -106,7 +106,6 @@ export default async function SalesPaymentsPage({ searchParams }: {
         <div>
           <p className="sales-eyebrow">SALES WORKSPACE / COLLECTIONS</p>
           <h1>Payments</h1>
-          <p className="sales-subtitle">Create secure payment links and record cheque or demand draft details. Finance confirms offline receipts.</p>
         </div>
         <span className="badge badge-primary">{eois.length} EOIs</span>
       </header>
@@ -137,7 +136,6 @@ export default async function SalesPaymentsPage({ searchParams }: {
       <div className="payments-list-heading">
         <div>
           <h2>EOI payment queue</h2>
-          <p>Most recently created EOIs appear first.</p>
         </div>
         <span className="badge">{eois.length} records</span>
       </div>

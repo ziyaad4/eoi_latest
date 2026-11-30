@@ -1,8 +1,10 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/src/lib/prisma";
-import { verifyPan } from "@/src/lib/kyc/sandbox-pan";
 import { markOfferKycCompleteIfReady } from "@/src/lib/allotment/customer-booking";
+
+// Sandbox KYC calls are commented out below while mock KYC is used for local flow testing.
+// import { verifyPan } from "@/src/lib/kyc/sandbox-pan";
 
 export async function POST(request: Request) {
   try {
@@ -21,7 +23,13 @@ export async function POST(request: Request) {
       where: { tokenHash },
       select: {
         id: true, offerId: true, purpose: true, expiresAt: true, revokedAt: true, useCount: true, maxUses: true,
-        offer: { select: { id: true, bookingApplicants: { where: { id: applicantId }, select: { id: true, fullName: true, dateOfBirth: true, panLast4: true } } } },
+        offer: {
+          select: {
+            id: true,
+            projectId: true,
+            bookingApplicants: { where: { id: applicantId }, select: { id: true, fullName: true, dateOfBirth: true, panLast4: true } },
+          },
+        },
       },
     });
     const applicant = link?.offer.bookingApplicants[0];
@@ -34,53 +42,60 @@ export async function POST(request: Request) {
       where: { applicantId_type: { applicantId, type: "PAN" } },
       select: { id: true, status: true, attempts: true },
     });
-    if (existing?.status === "VERIFIED") return NextResponse.json({ success: true, alreadyVerified: true });
-    if ((existing?.attempts ?? 0) >= 5) return NextResponse.json({ error: "Maximum PAN verification attempts reached. Contact your Sales Manager." }, { status: 429 });
+    if (existing?.status === "VERIFIED") {
+      const allVerified = await markOfferKycCompleteIfReady(link.offerId);
+      return NextResponse.json({ success: true, alreadyVerified: true, allVerified, message: "PAN verified successfully." });
+    }
 
-    const result = await verifyPan({ pan, name: applicant.fullName, dateOfBirth: applicant.dateOfBirth });
-    const failureMessage = result.verified ? null
-      : result.reason === "NAME_MISMATCH" ? "The name does not match the PAN record."
-      : result.reason === "DOB_MISMATCH" ? "The date of birth does not match the PAN record."
-      : result.reason === "NAME_AND_DOB_MISMATCH" ? "The name and date of birth do not match the PAN record."
-      : result.reason === "PAN_INVALID" ? "The PAN number could not be validated."
-      : "PAN verification is temporarily unavailable. Please try again later.";
+    // const result = await verifyPan({ pan, name: applicant.fullName, dateOfBirth: applicant.dateOfBirth });
+    const mockTransactionId = `MOCK-PAN-${randomUUID().slice(0, 8).toUpperCase()}`;
 
     await prisma.$transaction(async (tx) => {
       await tx.bookingApplicantKyc.upsert({
         where: { applicantId_type: { applicantId, type: "PAN" } },
         create: {
-          applicantId, type: "PAN", status: result.verified ? "VERIFIED" : "FAILED",
-          provider: "SANDBOX", providerReference: result.transactionId,
-          verifiedAt: result.verified ? now : null, failureReason: result.verified ? null : result.reason ?? "PAN_NOT_VERIFIED",
-          attempts: 1, lastAttemptAt: now,
+          applicantId,
+          type: "PAN",
+          status: "VERIFIED",
+          provider: "MOCK_KYC",
+          providerReference: mockTransactionId,
+          verifiedAt: now,
+          failureReason: null,
+          attempts: (existing?.attempts ?? 0) + 1,
+          lastAttemptAt: now,
         },
         update: {
-          status: result.verified ? "VERIFIED" : "FAILED",
-          provider: "SANDBOX", providerReference: result.transactionId,
-          verifiedAt: result.verified ? now : null, failureReason: result.verified ? null : result.reason ?? "PAN_NOT_VERIFIED",
-          attempts: { increment: 1 }, lastAttemptAt: now,
+          status: "VERIFIED",
+          provider: "MOCK_KYC",
+          providerReference: mockTransactionId,
+          verifiedAt: now,
+          failureReason: null,
+          attempts: { increment: 1 },
+          lastAttemptAt: now,
         },
       });
-      if (result.verified) {
-        await tx.bookingApplicant.update({ where: { id: applicantId }, data: { panLast4: pan.slice(-4) } });
-      }
+      await tx.bookingApplicant.update({
+        where: { id: applicantId },
+        data: { panLast4: pan.slice(-4) },
+      });
       await tx.auditLog.create({
         data: {
-          projectId: (await tx.offer.findUnique({ where: { id: link.offerId }, select: { projectId: true } }))!.projectId,
-          action: result.verified ? "BOOKING_APPLICANT_PAN_VERIFIED" : "BOOKING_APPLICANT_PAN_FAILED",
+          projectId: link.offer.projectId,
+          action: "BOOKING_APPLICANT_PAN_VERIFIED",
           entityType: "BookingApplicant",
           entityId: applicantId,
-          after: { verificationType: "PAN", verified: result.verified, providerReference: result.transactionId },
+          after: { verificationType: "PAN", verified: true, provider: "MOCK_KYC", providerReference: mockTransactionId },
         },
       });
     });
 
-    if (result.verified) await markOfferKycCompleteIfReady(link.offerId);
+    const allVerified = await markOfferKycCompleteIfReady(link.offerId);
 
     return NextResponse.json({
-      success: result.verified,
-      message: failureMessage ?? "PAN verified successfully.",
-    }, { status: result.reason === "PROVIDER_ERROR" ? 502 : 200 });
+      success: true,
+      allVerified,
+      message: "PAN verified successfully (Mock KYC).",
+    });
   } catch (error) {
     console.error("Booking applicant PAN verification failed:", error);
     return NextResponse.json({ error: "PAN verification is temporarily unavailable." }, { status: 502 });

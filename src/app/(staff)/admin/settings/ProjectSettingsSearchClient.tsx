@@ -114,10 +114,7 @@ export default function ProjectSettingsSearchClient({
 
       <section className="data-section" aria-labelledby="unit-type-eoi-settings">
         <div className="staff-section-header">
-          <h2 id="unit-type-eoi-settings">EOI amounts by Unit Type</h2>
-          <span className="field-hint">
-            Used by Sales EOI capture and customer EOI links; saving creates a new price version
-          </span>
+          <h1 id="unit-type-eoi-settings">EOI amounts by Unit Type</h1>
         </div>
 
         {filteredProjects.length === 0 ? (

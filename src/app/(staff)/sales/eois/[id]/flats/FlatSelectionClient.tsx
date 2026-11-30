@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveFlatSelection } from "./actions";
 import styles from "./FlatSelectionClient.module.css";
@@ -64,6 +64,24 @@ export default function FlatSelectionClient({
   const [message, setMessage] = useState("");
   const [isPending, startTransition] = useTransition();
 
+  useEffect(() => {
+    function refreshIfVisible() {
+      if (document.visibilityState === "visible" && !isPending) {
+        router.refresh();
+      }
+    }
+
+    const pollTimer = window.setInterval(refreshIfVisible, 5000);
+    window.addEventListener("focus", refreshIfVisible);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+
+    return () => {
+      window.clearInterval(pollTimer);
+      window.removeEventListener("focus", refreshIfVisible);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
+    };
+  }, [isPending, router]);
+
   const floors = [...new Set(
     flats
       .filter((flat) => flat.floor !== null)
@@ -124,8 +142,8 @@ export default function FlatSelectionClient({
       setMessage(result.message);
       if (result.success && result.redirectTo) {
         router.push(result.redirectTo);
-        router.refresh();
       }
+      router.refresh();
     });
   }
 

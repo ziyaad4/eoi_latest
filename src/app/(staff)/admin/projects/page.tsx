@@ -142,9 +142,6 @@ export default async function PropertyManagementPage({
         <div>
           <p className="page-eyebrow">ADMINISTRATION</p>
           <h1>Property management</h1>
-          <p className="sales-subtitle">
-            Manage properties, towers, and inventory units across active developments.
-          </p>
         </div>
         <div className="staff-admin-summary">
           <span className="badge badge-primary">{properties.length} Properties</span>
