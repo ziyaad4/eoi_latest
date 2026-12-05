@@ -24,10 +24,13 @@ jobs:
         run: npm ci
 
       - name: Generate Prisma client
+        env:
+          DATABASE_URL: mysql://build:build@localhost:3306/build
         run: npx prisma generate --config prisma7.config.ts
 
       - name: Build Next.js standalone app
         env:
+          DATABASE_URL: mysql://build:build@localhost:3306/build
           NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
           NEXT_PUBLIC_PUSHER_KEY: ${{ secrets.NEXT_PUBLIC_PUSHER_KEY }}
           NEXT_PUBLIC_PUSHER_CLUSTER: ${{ secrets.NEXT_PUBLIC_PUSHER_CLUSTER }}
