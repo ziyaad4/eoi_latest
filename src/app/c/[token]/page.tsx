@@ -4,8 +4,6 @@ import { getBookingLinkContext } from "@/src/lib/allotment/customer-booking";
 import BookingJourneyClient from "./BookingJourneyClient";
 import styles from "./BookingJourney.module.css";
 
-export const instant = false;
-
 export default async function CustomerBookingPage({
   params,
 }: {

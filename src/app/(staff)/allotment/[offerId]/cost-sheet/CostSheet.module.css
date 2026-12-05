@@ -59,7 +59,10 @@
 .sheetStatus span { color: var(--color-text-subtle); }
 .sheetStatus strong { font-weight: 700; }
 .linkAction { display: grid; gap: 10px; padding: 0 24px 20px; }
-.secondaryButton { min-height: 42px; padding: 0 14px; border: 1px solid var(--color-border-strong); border-radius: 10px; background: var(--color-surface-muted); color: var(--color-text); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.secondaryButton,
+.linkAction a.secondaryButton { display: flex; width: 100%; min-height: 46px; align-items: center; justify-content: center; padding: 0 18px; border: 1px solid var(--color-border-strong); border-radius: 12px; background: var(--color-surface-muted); color: var(--color-text); font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; box-sizing: border-box; }
+.linkAction a.secondaryButton:hover,
+.secondaryButton:hover { background: var(--color-border); }
 .linkResult { display: grid; gap: 8px; }
 .linkResult input { min-width: 0; min-height: 40px; padding: 0 10px; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-surface-muted); color: var(--color-text); font-size: 11px; }
 .successMessage, .errorMessage, .warningMessage { margin: 0 0 14px; padding: 11px 13px; border-radius: 10px; font-size: 12px; line-height: 1.5; }

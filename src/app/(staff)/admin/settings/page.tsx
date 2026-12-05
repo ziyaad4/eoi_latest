@@ -9,8 +9,6 @@ import ProjectSettingsSearchClient, {
 } from "./ProjectSettingsSearchClient";
 import SalesforceIntegrationCard from "./SalesforceIntegrationCard";
 
-export const instant = false;
-
 type SettingsPageProps = {
   searchParams: Promise<{
     error?: string;

@@ -9,8 +9,6 @@ import CreateBookingLinkButton from "./CreateBookingLinkButton";
 import { createCostSheetAction } from "./actions";
 import styles from "./CostSheet.module.css";
 
-export const instant = false;
-
 function money(paise: bigint) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(paise) / 100);
 }
@@ -102,7 +100,7 @@ export default async function CostSheetPage({
 
       {query.error && <p className={styles.errorMessage} role="alert">{query.error}</p>}
       {query.success === "created" && <p className={styles.successMessage} role="status">Cost sheet created and approved under the project booking rule.</p>}
-      {query.success === "approval-pending" && <p className={styles.warningMessage} role="status">Cost sheet submitted. A Site Head or RSH approval is required before the customer link can be issued.</p>}
+      {query.success === "approval-pending" && <p className={styles.warningMessage} role="status">Cost sheet submitted. A Site Head approval is required before the customer link can be issued.</p>}
 
       <div className={styles.layout}>
         <section className={styles.formCard}>
@@ -140,7 +138,7 @@ export default async function CostSheetPage({
             </div>
 
             <div className={styles.ruleMeter} aria-label={`Booking amount rules: below ${threshold}% needs approval, ${threshold}% to below ${autoProceed}% requires balance reminders, ${autoProceed}% and above proceeds automatically`}>
-              <div className={styles.ruleLow}><strong>Below {threshold}%</strong><span>Site Head / RSH approval</span></div>
+              <div className={styles.ruleLow}><strong>Below {threshold}%</strong><span>Site Head approval</span></div>
               <div className={styles.ruleMid}><strong>{threshold}%–below {autoProceed}%</strong><span>Allowed with balance reminders</span></div>
               <div className={styles.ruleHigh}><strong>{autoProceed}% and above</strong><span>Proceeds automatically</span></div>
             </div>
@@ -158,12 +156,14 @@ export default async function CostSheetPage({
           {latest ? (
             <>
               <div className={styles.lineItems}>
-                {latest.lines.map((line) => (
-                  <div className={styles.lineItem} key={line.id}>
-                    <span>{line.label}</span>
-                    <strong>{line.unitAmountPaise < 0n ? "−" : ""}{money(line.unitAmountPaise < 0n ? -line.unitAmountPaise : line.unitAmountPaise)}</strong>
-                  </div>
-                ))}
+                {latest.lines
+                  .filter((line) => line.code !== "EOI_PREPAYMENT")
+                  .map((line) => (
+                    <div className={styles.lineItem} key={line.id}>
+                      <span>{line.label}</span>
+                      <strong>{line.unitAmountPaise < 0n ? "−" : ""}{money(line.unitAmountPaise < 0n ? -line.unitAmountPaise : line.unitAmountPaise)}</strong>
+                    </div>
+                  ))}
               </div>
               <div className={styles.totalRow}><span>Agreement value</span><strong>{money(latest.totalAmountPaise)}</strong></div>
               <div className={styles.paymentSummary}>
@@ -176,9 +176,16 @@ export default async function CostSheetPage({
                 <strong>{latest.status.replaceAll("_", " ")}</strong>
               </div>
               {latest.status === "PENDING_APPROVAL" ? (
-                <p className={styles.warningMessage}>Awaiting Site Head or RSH approval. Customer booking link is disabled until approved.</p>
+                <p className={styles.warningMessage}>Awaiting Site Head approval. Customer booking link is disabled until approved.</p>
               ) : latest.status === "APPROVED" ? (
-                <CreateBookingLinkButton offerId={offer.id} costSheetId={latest.id} />
+                <>
+                  <CreateBookingLinkButton offerId={offer.id} costSheetId={latest.id} />
+                  <div className={styles.linkAction}>
+                    <Link href={`/allotment/${offer.id}/payment`} className={styles.secondaryButton}>
+                      Record offline payment
+                    </Link>
+                  </div>
+                </>
               ) : null}
             </>
           ) : (

@@ -4,10 +4,6 @@ import { getCurrentStaff } from "../../../../../lib/current-staff";
 import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../../lib/prisma";
 import CreateEoiButton from "./CreateEoiButton";
-import CreateDirectOfferButton from "./CreateDirectOfferButton";
-import { hasProjectAccess } from "../../../../../lib/allotment/policy";
-
-export const instant = false;
 
 type PageProps = {
   params: Promise<{ enquiryId: string }>;
@@ -54,9 +50,6 @@ export default async function EnquiryDetailPage({
           id: true,
           name: true,
           code: true,
-          allotmentSettings: {
-            select: { phase: true, allotmentEndAt: true, directSwitchAt: true },
-          },
         },
       },
       assignedStaff: {
@@ -71,7 +64,7 @@ export default async function EnquiryDetailPage({
     notFound();
   }
 
-  const [canReadOwn, canReadTeam, canCreateEoi, canManageAllotment, hasProjectAccessForEnquiry] = await Promise.all([
+  const [canReadOwn, canReadTeam, canCreateEoi] = await Promise.all([
     hasEffectivePermission({
       staffId: staff.id,
       permission: "enquiry:read:own",
@@ -87,25 +80,10 @@ export default async function EnquiryDetailPage({
       permission: "eoi:create",
       projectId: enquiry.project.id,
     }),
-    hasEffectivePermission({
-      staffId: staff.id,
-      permission: "allotment:manage",
-      projectId: enquiry.project.id,
-    }),
-    hasProjectAccess(staff, enquiry.project.id),
   ]);
 
   const isOwner = enquiry.assignedStaffId === staff.id;
   if (!canReadTeam && !(canReadOwn && isOwner)) notFound();
-
-  const now = new Date();
-  const settings = enquiry.project.allotmentSettings;
-  const directMode = !settings || settings.phase === "DIRECT" ||
-    Boolean(settings.directSwitchAt && settings.directSwitchAt <= now) ||
-    Boolean(settings.allotmentEndAt && settings.allotmentEndAt < now);
-  const canCreateDirectOffer = canManageAllotment && hasProjectAccessForEnquiry &&
-    directMode && enquiry.customer.mobileVerified && Boolean(enquiry.lastOtpTaggedAt) &&
-    enquiry.status !== "CLOSED";
 
   return (
     <main className="sales-dashboard enquiry-detail-page">
@@ -207,7 +185,6 @@ export default async function EnquiryDetailPage({
             </Link>
           )}
           {canCreateEoi && <CreateEoiButton enquiryId={enquiry.id} />}
-          {canCreateDirectOffer && <CreateDirectOfferButton enquiryId={enquiry.id} />}
         </div>
       </section>
     </main>

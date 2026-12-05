@@ -7,7 +7,7 @@ import { requireProjectPermission } from "@/src/lib/allotment/policy";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ documentId: string }> }) {
   const staff = await getCurrentStaff();
-  if (!staff || !["SITE_HEAD", "RSH", "ADMIN"].includes(staff.role)) {
+  if (!staff || !["SITE_HEAD", "ADMIN"].includes(staff.role)) {
     return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   }
   const { documentId } = await params;

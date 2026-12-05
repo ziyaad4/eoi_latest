@@ -62,6 +62,8 @@ export type OfferMinAggregateOutputType = {
   acceptedAt: Date | null
   workflowStage: $Enums.AllotmentWorkflowStage | null
   closedWonAt: Date | null
+  activeDeskStaffId: string | null
+  activeDeskExpiresAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -88,6 +90,8 @@ export type OfferMaxAggregateOutputType = {
   acceptedAt: Date | null
   workflowStage: $Enums.AllotmentWorkflowStage | null
   closedWonAt: Date | null
+  activeDeskStaffId: string | null
+  activeDeskExpiresAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -114,6 +118,8 @@ export type OfferCountAggregateOutputType = {
   acceptedAt: number
   workflowStage: number
   closedWonAt: number
+  activeDeskStaffId: number
+  activeDeskExpiresAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -156,6 +162,8 @@ export type OfferMinAggregateInputType = {
   acceptedAt?: true
   workflowStage?: true
   closedWonAt?: true
+  activeDeskStaffId?: true
+  activeDeskExpiresAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -182,6 +190,8 @@ export type OfferMaxAggregateInputType = {
   acceptedAt?: true
   workflowStage?: true
   closedWonAt?: true
+  activeDeskStaffId?: true
+  activeDeskExpiresAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -208,6 +218,8 @@ export type OfferCountAggregateInputType = {
   acceptedAt?: true
   workflowStage?: true
   closedWonAt?: true
+  activeDeskStaffId?: true
+  activeDeskExpiresAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -321,6 +333,8 @@ export type OfferGroupByOutputType = {
   acceptedAt: Date | null
   workflowStage: $Enums.AllotmentWorkflowStage
   closedWonAt: Date | null
+  activeDeskStaffId: string | null
+  activeDeskExpiresAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: OfferCountAggregateOutputType | null
@@ -370,6 +384,8 @@ export type OfferWhereInput = {
   acceptedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFilter<"Offer"> | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
+  activeDeskStaffId?: Prisma.StringNullableFilter<"Offer"> | string | null
+  activeDeskExpiresAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
   eoi?: Prisma.XOR<Prisma.EOINullableScalarRelationFilter, Prisma.EOIWhereInput> | null
@@ -413,6 +429,8 @@ export type OfferOrderByWithRelationInput = {
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   workflowStage?: Prisma.SortOrder
   closedWonAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeDeskStaffId?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeDeskExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   eoi?: Prisma.EOIOrderByWithRelationInput
@@ -461,6 +479,8 @@ export type OfferWhereUniqueInput = Prisma.AtLeast<{
   acceptedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFilter<"Offer"> | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
+  activeDeskStaffId?: Prisma.StringNullableFilter<"Offer"> | string | null
+  activeDeskExpiresAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
   eoi?: Prisma.XOR<Prisma.EOINullableScalarRelationFilter, Prisma.EOIWhereInput> | null
@@ -504,6 +524,8 @@ export type OfferOrderByWithAggregationInput = {
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   workflowStage?: Prisma.SortOrder
   closedWonAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeDeskStaffId?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeDeskExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OfferCountOrderByAggregateInput
@@ -538,6 +560,8 @@ export type OfferScalarWhereWithAggregatesInput = {
   acceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Offer"> | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageWithAggregatesFilter<"Offer"> | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Offer"> | Date | string | null
+  activeDeskStaffId?: Prisma.StringNullableWithAggregatesFilter<"Offer"> | string | null
+  activeDeskExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Offer"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Offer"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Offer"> | Date | string
 }
@@ -557,6 +581,8 @@ export type OfferCreateInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -600,6 +626,8 @@ export type OfferUncheckedCreateInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -629,6 +657,8 @@ export type OfferUpdateInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -672,6 +702,8 @@ export type OfferUncheckedUpdateInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -708,6 +740,8 @@ export type OfferCreateManyInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -727,6 +761,8 @@ export type OfferUpdateManyMutationInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -753,6 +789,8 @@ export type OfferUncheckedUpdateManyInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -805,6 +843,8 @@ export type OfferCountOrderByAggregateInput = {
   acceptedAt?: Prisma.SortOrder
   workflowStage?: Prisma.SortOrder
   closedWonAt?: Prisma.SortOrder
+  activeDeskStaffId?: Prisma.SortOrder
+  activeDeskExpiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -838,6 +878,8 @@ export type OfferMaxOrderByAggregateInput = {
   acceptedAt?: Prisma.SortOrder
   workflowStage?: Prisma.SortOrder
   closedWonAt?: Prisma.SortOrder
+  activeDeskStaffId?: Prisma.SortOrder
+  activeDeskExpiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -864,6 +906,8 @@ export type OfferMinOrderByAggregateInput = {
   acceptedAt?: Prisma.SortOrder
   workflowStage?: Prisma.SortOrder
   closedWonAt?: Prisma.SortOrder
+  activeDeskStaffId?: Prisma.SortOrder
+  activeDeskExpiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -1343,6 +1387,8 @@ export type OfferCreateWithoutProjectInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -1384,6 +1430,8 @@ export type OfferUncheckedCreateWithoutProjectInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -1449,6 +1497,8 @@ export type OfferScalarWhereInput = {
   acceptedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFilter<"Offer"> | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
+  activeDeskStaffId?: Prisma.StringNullableFilter<"Offer"> | string | null
+  activeDeskExpiresAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Offer"> | Date | string
 }
@@ -1468,6 +1518,8 @@ export type OfferCreateWithoutInventoryUnitInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -1509,6 +1561,8 @@ export type OfferUncheckedCreateWithoutInventoryUnitInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -1564,6 +1618,8 @@ export type OfferCreateWithoutCreatedByInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -1605,6 +1661,8 @@ export type OfferUncheckedCreateWithoutCreatedByInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -1644,6 +1702,8 @@ export type OfferCreateWithoutApprovedByInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -1685,6 +1745,8 @@ export type OfferUncheckedCreateWithoutApprovedByInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -1756,6 +1818,8 @@ export type OfferCreateWithoutCustomerInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -1797,6 +1861,8 @@ export type OfferUncheckedCreateWithoutCustomerInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -1852,6 +1918,8 @@ export type OfferCreateWithoutEnquiryInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -1893,6 +1961,8 @@ export type OfferUncheckedCreateWithoutEnquiryInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -1948,6 +2018,8 @@ export type OfferCreateWithoutEoiInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enquiry?: Prisma.EnquiryCreateNestedOneWithoutOffersInput
@@ -1989,6 +2061,8 @@ export type OfferUncheckedCreateWithoutEoiInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -2044,6 +2118,8 @@ export type OfferCreateWithoutApprovalRequestsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -2086,6 +2162,8 @@ export type OfferUncheckedCreateWithoutApprovalRequestsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inventoryHolds?: Prisma.InventoryHoldUncheckedCreateNestedManyWithoutOfferInput
@@ -2130,6 +2208,8 @@ export type OfferUpdateWithoutApprovalRequestsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -2172,6 +2252,8 @@ export type OfferUncheckedUpdateWithoutApprovalRequestsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryHolds?: Prisma.InventoryHoldUncheckedUpdateManyWithoutOfferNestedInput
@@ -2200,6 +2282,8 @@ export type OfferCreateWithoutInventoryHoldsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -2242,6 +2326,8 @@ export type OfferUncheckedCreateWithoutInventoryHoldsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -2286,6 +2372,8 @@ export type OfferUpdateWithoutInventoryHoldsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -2328,6 +2416,8 @@ export type OfferUncheckedUpdateWithoutInventoryHoldsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -2356,6 +2446,8 @@ export type OfferCreateWithoutAllotmentParticipantsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -2398,6 +2490,8 @@ export type OfferUncheckedCreateWithoutAllotmentParticipantsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -2442,6 +2536,8 @@ export type OfferUpdateWithoutAllotmentParticipantsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -2484,6 +2580,8 @@ export type OfferUncheckedUpdateWithoutAllotmentParticipantsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -2512,6 +2610,8 @@ export type OfferCreateWithoutCostSheetsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -2554,6 +2654,8 @@ export type OfferUncheckedCreateWithoutCostSheetsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -2598,6 +2700,8 @@ export type OfferUpdateWithoutCostSheetsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -2640,6 +2744,8 @@ export type OfferUncheckedUpdateWithoutCostSheetsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -2668,6 +2774,8 @@ export type OfferCreateWithoutCustomerLinksInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -2710,6 +2818,8 @@ export type OfferUncheckedCreateWithoutCustomerLinksInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -2754,6 +2864,8 @@ export type OfferUpdateWithoutCustomerLinksInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -2796,6 +2908,8 @@ export type OfferUncheckedUpdateWithoutCustomerLinksInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -2824,6 +2938,8 @@ export type OfferCreateWithoutBookingApplicantsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -2866,6 +2982,8 @@ export type OfferUncheckedCreateWithoutBookingApplicantsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -2910,6 +3028,8 @@ export type OfferUpdateWithoutBookingApplicantsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -2952,6 +3072,8 @@ export type OfferUncheckedUpdateWithoutBookingApplicantsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -2980,6 +3102,8 @@ export type OfferCreateWithoutConsentRecordsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -3022,6 +3146,8 @@ export type OfferUncheckedCreateWithoutConsentRecordsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -3066,6 +3192,8 @@ export type OfferUpdateWithoutConsentRecordsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -3108,6 +3236,8 @@ export type OfferUncheckedUpdateWithoutConsentRecordsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -3136,6 +3266,8 @@ export type OfferCreateWithoutBookingPaymentsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -3178,6 +3310,8 @@ export type OfferUncheckedCreateWithoutBookingPaymentsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -3222,6 +3356,8 @@ export type OfferUpdateWithoutBookingPaymentsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -3264,6 +3400,8 @@ export type OfferUncheckedUpdateWithoutBookingPaymentsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -3292,6 +3430,8 @@ export type OfferCreateWithoutNotificationJobsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -3334,6 +3474,8 @@ export type OfferUncheckedCreateWithoutNotificationJobsInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -3378,6 +3520,8 @@ export type OfferUpdateWithoutNotificationJobsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -3420,6 +3564,8 @@ export type OfferUncheckedUpdateWithoutNotificationJobsInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -3448,6 +3594,8 @@ export type OfferCreateWithoutCustomerOtpChallengesInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   eoi?: Prisma.EOICreateNestedOneWithoutOffersInput
@@ -3490,6 +3638,8 @@ export type OfferUncheckedCreateWithoutCustomerOtpChallengesInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutOfferInput
@@ -3534,6 +3684,8 @@ export type OfferUpdateWithoutCustomerOtpChallengesInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -3576,6 +3728,8 @@ export type OfferUncheckedUpdateWithoutCustomerOtpChallengesInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -3610,6 +3764,8 @@ export type OfferCreateManyProjectInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -3629,6 +3785,8 @@ export type OfferUpdateWithoutProjectInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -3670,6 +3828,8 @@ export type OfferUncheckedUpdateWithoutProjectInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -3705,6 +3865,8 @@ export type OfferUncheckedUpdateManyWithoutProjectInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -3730,6 +3892,8 @@ export type OfferCreateManyInventoryUnitInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -3749,6 +3913,8 @@ export type OfferUpdateWithoutInventoryUnitInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -3790,6 +3956,8 @@ export type OfferUncheckedUpdateWithoutInventoryUnitInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -3825,6 +3993,8 @@ export type OfferUncheckedUpdateManyWithoutInventoryUnitInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -3850,6 +4020,8 @@ export type OfferCreateManyCreatedByInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -3875,6 +4047,8 @@ export type OfferCreateManyApprovedByInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -3894,6 +4068,8 @@ export type OfferUpdateWithoutCreatedByInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -3935,6 +4111,8 @@ export type OfferUncheckedUpdateWithoutCreatedByInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -3970,6 +4148,8 @@ export type OfferUncheckedUpdateManyWithoutCreatedByInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -3989,6 +4169,8 @@ export type OfferUpdateWithoutApprovedByInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -4030,6 +4212,8 @@ export type OfferUncheckedUpdateWithoutApprovedByInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -4065,6 +4249,8 @@ export type OfferUncheckedUpdateManyWithoutApprovedByInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -4090,6 +4276,8 @@ export type OfferCreateManyCustomerInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -4109,6 +4297,8 @@ export type OfferUpdateWithoutCustomerInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -4150,6 +4340,8 @@ export type OfferUncheckedUpdateWithoutCustomerInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -4185,6 +4377,8 @@ export type OfferUncheckedUpdateManyWithoutCustomerInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -4210,6 +4404,8 @@ export type OfferCreateManyEnquiryInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -4229,6 +4425,8 @@ export type OfferUpdateWithoutEnquiryInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eoi?: Prisma.EOIUpdateOneWithoutOffersNestedInput
@@ -4270,6 +4468,8 @@ export type OfferUncheckedUpdateWithoutEnquiryInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -4305,6 +4505,8 @@ export type OfferUncheckedUpdateManyWithoutEnquiryInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -4330,6 +4532,8 @@ export type OfferCreateManyEoiInput = {
   acceptedAt?: Date | string | null
   workflowStage?: $Enums.AllotmentWorkflowStage
   closedWonAt?: Date | string | null
+  activeDeskStaffId?: string | null
+  activeDeskExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -4349,6 +4553,8 @@ export type OfferUpdateWithoutEoiInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enquiry?: Prisma.EnquiryUpdateOneWithoutOffersNestedInput
@@ -4390,6 +4596,8 @@ export type OfferUncheckedUpdateWithoutEoiInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutOfferNestedInput
@@ -4425,6 +4633,8 @@ export type OfferUncheckedUpdateManyWithoutEoiInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   workflowStage?: Prisma.EnumAllotmentWorkflowStageFieldUpdateOperationsInput | $Enums.AllotmentWorkflowStage
   closedWonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeDeskStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeDeskExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -4563,6 +4773,8 @@ export type OfferSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   acceptedAt?: boolean
   workflowStage?: boolean
   closedWonAt?: boolean
+  activeDeskStaffId?: boolean
+  activeDeskExpiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   eoi?: boolean | Prisma.Offer$eoiArgs<ExtArgs>
@@ -4609,11 +4821,13 @@ export type OfferSelectScalar = {
   acceptedAt?: boolean
   workflowStage?: boolean
   closedWonAt?: boolean
+  activeDeskStaffId?: boolean
+  activeDeskExpiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OfferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "offerNumber" | "eoiId" | "enquiryId" | "customerId" | "projectId" | "inventoryUnitId" | "revision" | "status" | "baseAmount" | "discountAmount" | "finalAmount" | "validUntil" | "terms" | "notes" | "createdById" | "approvedById" | "approvedAt" | "acceptedAt" | "workflowStage" | "closedWonAt" | "createdAt" | "updatedAt", ExtArgs["result"]["offer"]>
+export type OfferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "offerNumber" | "eoiId" | "enquiryId" | "customerId" | "projectId" | "inventoryUnitId" | "revision" | "status" | "baseAmount" | "discountAmount" | "finalAmount" | "validUntil" | "terms" | "notes" | "createdById" | "approvedById" | "approvedAt" | "acceptedAt" | "workflowStage" | "closedWonAt" | "activeDeskStaffId" | "activeDeskExpiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["offer"]>
 export type OfferInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   eoi?: boolean | Prisma.Offer$eoiArgs<ExtArgs>
   enquiry?: boolean | Prisma.Offer$enquiryArgs<ExtArgs>
@@ -4678,6 +4892,8 @@ export type $OfferPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     acceptedAt: Date | null
     workflowStage: $Enums.AllotmentWorkflowStage
     closedWonAt: Date | null
+    activeDeskStaffId: string | null
+    activeDeskExpiresAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["offer"]>
@@ -5087,6 +5303,8 @@ export interface OfferFieldRefs {
   readonly acceptedAt: Prisma.FieldRef<"Offer", 'DateTime'>
   readonly workflowStage: Prisma.FieldRef<"Offer", 'AllotmentWorkflowStage'>
   readonly closedWonAt: Prisma.FieldRef<"Offer", 'DateTime'>
+  readonly activeDeskStaffId: Prisma.FieldRef<"Offer", 'String'>
+  readonly activeDeskExpiresAt: Prisma.FieldRef<"Offer", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Offer", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Offer", 'DateTime'>
 }

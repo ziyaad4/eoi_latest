@@ -3,8 +3,6 @@ import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { getCurrentStaff } from "../../lib/current-staff";
 
-export const instant = false;
-
 export default async function DashboardPage() {
   await connection();
 
@@ -31,9 +29,6 @@ export default async function DashboardPage() {
       redirect("/gre");
 
     case "SITE_HEAD":
-      redirect("/allotment/eoi-selection");
-
-    case "RSH":
       redirect("/allotment/eoi-selection");
 
     default:

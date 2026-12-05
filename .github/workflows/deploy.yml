@@ -1,0 +1,68 @@
+name: Deploy to Oracle VM
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate --config prisma7.config.ts
+
+      - name: Build Next.js standalone app
+        env:
+          NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+          NEXT_PUBLIC_PUSHER_KEY: ${{ secrets.NEXT_PUBLIC_PUSHER_KEY }}
+          NEXT_PUBLIC_PUSHER_CLUSTER: ${{ secrets.NEXT_PUBLIC_PUSHER_CLUSTER }}
+        run: npm run build
+
+      - name: Prepare standalone bundle
+        run: |
+          cp -r public .next/standalone/public
+          mkdir -p .next/standalone/.next
+          cp -r .next/static .next/standalone/.next/static
+          tar -czf standalone.tar.gz -C .next/standalone .
+
+      - name: Deploy to Oracle VM via SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.ORACLE_SSH_KEY }}
+          ORACLE_HOST: ${{ secrets.ORACLE_HOST }}
+          ORACLE_USER: ${{ secrets.ORACLE_USER }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/oracle_key
+          chmod 600 ~/.ssh/oracle_key
+          ssh-keyscan -H "$ORACLE_HOST" >> ~/.ssh/known_hosts
+
+          scp -i ~/.ssh/oracle_key standalone.tar.gz "$ORACLE_USER@$ORACLE_HOST:/tmp/standalone.tar.gz"
+
+          ssh -i ~/.ssh/oracle_key "$ORACLE_USER@$ORACLE_HOST" << 'EOF'
+            set -e
+            mkdir -p /var/www/eoi-app
+            tar -xzf /tmp/standalone.tar.gz -C /var/www/eoi-app
+            rm -f /tmp/standalone.tar.gz
+            cd /var/www/eoi-app
+            if pm2 describe eoi-app > /dev/null 2>&1; then
+              pm2 restart eoi-app --update-env
+            else
+              pm2 start node --name eoi-app -- --env-file=/var/www/eoi-app/.env /var/www/eoi-app/server.js
+            fi
+            pm2 save
+          EOF

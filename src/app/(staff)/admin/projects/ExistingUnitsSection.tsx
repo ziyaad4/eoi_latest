@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { updateInventoryUnit } from "./actions";
+import { deleteInventoryUnit, updateInventoryUnit } from "./actions";
 import InventoryCsvActions from "./InventoryCsvActions";
 import ProjectTowerFields from "./ProjectTowerFields";
 
@@ -449,27 +449,53 @@ export default function ExistingUnitsSection({
                 className="admin-card-footer"
                 style={{
                   display: "flex",
-                  justifyContent: "flex-end",
+                  justifyContent: "space-between",
+                  alignItems: "center",
                   gap: 10,
                   marginTop: 4,
+                  flexWrap: "wrap",
                 }}
               >
                 <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => setEditingUnit(null)}
-                >
-                  Cancel
-                </button>
-                <button
                   type="submit"
-                  className="btn btn-sm"
-                  onClick={() => {
-                    sessionStorage.setItem("admin-projects-scroll-y", String(window.scrollY));
+                  formAction={deleteInventoryUnit}
+                  formNoValidate
+                  className="btn btn-danger btn-sm"
+                  onClick={(event) => {
+                    if (
+                      !window.confirm(
+                        `Remove flat ${editingUnit.code}? This cannot be undone.`,
+                      )
+                    ) {
+                      event.preventDefault();
+                      return;
+                    }
+                    sessionStorage.setItem(
+                      "admin-projects-scroll-y",
+                      String(window.scrollY),
+                    );
                   }}
                 >
-                  Save changes
+                  Remove flat
                 </button>
+                <div style={{ display: "flex", gap: 10 }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => setEditingUnit(null)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="btn btn-sm"
+                    onClick={() => {
+                      sessionStorage.setItem("admin-projects-scroll-y", String(window.scrollY));
+                    }}
+                  >
+                    Save changes
+                  </button>
+                </div>
               </div>
             </form>
           </div>

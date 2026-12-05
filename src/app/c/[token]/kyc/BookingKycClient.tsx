@@ -169,7 +169,7 @@ export default function BookingKycClient({ token, offerNumber, projectName, appl
             {applicant.residenceType === "NRI" ? (
               <section className={styles.verification}>
                 <div className={styles.verificationHeading}><h3>2. NRI document checks</h3><span>{applicant.passportVerified && applicant.nriStatusVerified && applicant.internationalAddressVerified ? "Verified" : "Pending"}</span></div>
-                <p>Upload the required NRI documents using the secure document upload selector below. A Site Head / RSH must manually review them.</p>
+                <p>Upload the required NRI documents using the secure document upload selector below. A Site Head must manually review them.</p>
                 <ul>
                   <li>Passport or OCI copy: {applicant.passportVerified ? "Verified" : "Pending"}</li>
                   <li>Proof of NRI status: {applicant.nriStatusVerified ? "Verified" : "Pending"}</li>

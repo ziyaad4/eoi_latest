@@ -3,6 +3,7 @@ import type { StaffRole } from "@/src/generated/prisma/client";
 import { prisma } from "@/src/lib/prisma";
 import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
 import { requireProjectPermission } from "@/src/lib/allotment/policy";
+import { assertDeskLock } from "@/src/lib/allotment/desk-lock";
 
 type Actor = { id: string; role: StaffRole; roles: StaffRole[] };
 
@@ -49,6 +50,7 @@ export async function recordOfflineOfferPayment(input: {
   });
   if (!offer || !offer.costSheets[0]) throw new Error("COST_SHEET_REQUIRED");
   await requireProjectPermission(input.staff, offer.projectId, "payment:record", { requireManage: true });
+  await assertDeskLock(offer.id, input.staff.id);
   if (offer.workflowStage === "CLOSED_WON") throw new Error("OFFER_CLOSED");
 
   const amountPaise = toPaise(input.amount);
@@ -79,6 +81,9 @@ export async function recordOfflineOfferPayment(input: {
       ? costSheet.bookingAmountPaise - eoiPrepayment - committed
       : 0n;
     const allowed = input.purpose === "BOOKING" ? bookingRemaining : remaining;
+    if (input.purpose === "BOOKING" && amountPaise !== bookingRemaining) {
+      throw new Error("INVALID_AMOUNT");
+    }
     if (amountPaise > allowed) throw new Error("PAYMENT_EXCEEDS_DUE");
 
     const payment = await tx.offerPayment.create({

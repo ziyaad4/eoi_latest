@@ -15,8 +15,6 @@ import {
   saveProjectStaffAccess,
 } from "./actions";
 
-export const instant = false;
-
 const errorMessages: Record<string, string> = {
   "staff-not-found":
     "The selected staff member is not active or no longer exists.",

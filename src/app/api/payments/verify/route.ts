@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
 
-import { PaymentStatus } from "../../../../generated/prisma/client";
+import { EOIStatus, PaymentStatus } from "../../../../generated/prisma/client";
 import { prisma } from "../../../../lib/prisma";
 import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
 import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sync-processor";
@@ -52,6 +52,7 @@ export async function POST(request: Request) {
       },
       select: {
         id: true,
+        eoiId: true,
         amountDue: true,
         amountPaid: true,
         status: true,
@@ -120,24 +121,59 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Payment is no longer payable." }, { status: 409 });
     }
 
-    const updated = await prisma.payment.updateMany({
-      where: {
-        id: payment.id,
-        gatewayOrderId: orderId,
-        gatewayPaymentId: null,
-        status: { in: [PaymentStatus.LINK_CREATED, PaymentStatus.PENDING] },
-        instrumentType: null,
-        eoi: { customerId: session.customerId },
-      },
-      data: {
-        status: PaymentStatus.PAID,
-        amountPaid: payment.amountDue,
-        gatewayPaymentId: paymentId,
-        paidAt: new Date(),
-      },
+    const now = new Date();
+    const updatedCount = await prisma.$transaction(async (tx) => {
+      const updated = await tx.payment.updateMany({
+        where: {
+          id: payment.id,
+          gatewayOrderId: orderId,
+          gatewayPaymentId: null,
+          status: { in: [PaymentStatus.LINK_CREATED, PaymentStatus.PENDING] },
+          instrumentType: null,
+          eoi: { customerId: session.customerId },
+        },
+        data: {
+          status: PaymentStatus.PAID,
+          amountPaid: payment.amountDue,
+          gatewayPaymentId: paymentId,
+          paidAt: now,
+        },
+      });
+
+      if (updated.count !== 1) {
+        return 0;
+      }
+
+      await tx.eOI.updateMany({
+        where: {
+          id: payment.eoiId,
+          status: { in: [EOIStatus.DRAFT, EOIStatus.SUBMITTED, EOIStatus.PAYMENT_PENDING] },
+        },
+        data: { status: EOIStatus.KYC_PENDING },
+      });
+
+      await tx.kycCase.upsert({
+        where: { eoiId: payment.eoiId },
+        create: {
+          eoiId: payment.eoiId,
+          status: "PENDING",
+          startedAt: now,
+          verifications: {
+            create: [
+              { type: "PAN", provider: "SANDBOX" },
+              { type: "AADHAAR", provider: "SANDBOX_DIGILOCKER" },
+            ],
+          },
+        },
+        update: {},
+      });
+
+      await enqueueSalesforceSync(tx, "EOI", payment.eoiId);
+      await enqueueSalesforceSync(tx, "PRE_PAYMENT", payment.id);
+      return 1;
     });
 
-    if (updated.count !== 1) {
+    if (updatedCount !== 1) {
       const latest = await prisma.payment.findUnique({
         where: { id: payment.id },
         select: { status: true, gatewayPaymentId: true },
@@ -149,9 +185,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Payment state changed. Please check your payment status." }, { status: 409 });
     }
 
-    await prisma.$transaction(async (tx) => {
-      await enqueueSalesforceSync(tx, "PRE_PAYMENT", payment.id);
-    });
     void processSalesforceSyncBatch(10).catch(() => {});
 
     if (payment.eoi.customer.email) {

@@ -4,11 +4,9 @@ import { getCurrentStaff } from "@/src/lib/current-staff";
 import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { getAccessibleProjectIds, getProjectAccessMap } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
-import { createAllotmentScheduleAction, createEoiAllotmentScheduleAction } from "./actions";
+import { createEoiAllotmentScheduleAction } from "./actions";
 import { openEoiAllotmentDesk } from "../actions";
 import ScheduleDateTimeInput from "./ScheduleDateTimeInput";
-
-export const instant = false;
 
 export default async function AllotmentSchedulePage() {
   await connection();
@@ -43,11 +41,6 @@ export default async function AllotmentSchedulePage() {
       : [];
   });
   const projects = visibleProjectAccess.map((entry) => entry.project);
-  const offers = projects.length ? await prisma.offer.findMany({
-    where: { projectId: { in: projects.map((project) => project.id) }, workflowStage: "CLOSED_WON" },
-    select: { id: true, offerNumber: true, projectId: true, customer: { select: { fullName: true, mobileNumber: true } }, inventoryUnit: { select: { code: true } } },
-    orderBy: { closedWonAt: "asc" },
-  }) : [];
   const publishedOrders = projects.length ? await prisma.auditLog.findMany({
     where: { projectId: { in: projects.map((project) => project.id) }, entityType: "ALLOTMENT_ORDER", action: "SITE_HEAD_ALLOTMENT_ORDER_PUBLISHED" },
     select: { projectId: true, after: true, createdAt: true }, orderBy: { createdAt: "desc" },
@@ -70,7 +63,7 @@ export default async function AllotmentSchedulePage() {
   }) : [];
   const scheduledEoiIds = new Set(scheduledEoiParticipants.map((item) => item.eoiId).filter((value): value is string => Boolean(value)));
   const schedules = projects.length ? await prisma.allotmentSchedule.findMany({
-    where: { projectId: { in: projects.map((project) => project.id) }, status: { in: ["SCHEDULED", "DRAFT"] } },
+    where: { projectId: { in: projects.map((project) => project.id) }, status: { in: ["SCHEDULED", "DRAFT"] }, allotmentDate: { gte: new Date() } },
     select: {
       id: true, projectId: true, allotmentDate: true, venue: true, timeSlot: true, format: true, status: true,
       _count: { select: { participants: true } },
@@ -88,19 +81,26 @@ export default async function AllotmentSchedulePage() {
     <main style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px", color: "var(--color-text)" }}>
       <header style={{ marginBottom: 26 }}><p style={{ color: "var(--color-accent)", fontSize: 11, fontWeight: 700, letterSpacing: ".12em" }}>PROPERTY OPERATIONS / ALLOTMENT</p><h1 style={{ fontSize: 30, margin: "6px 0" }}>Allotment scheduling</h1></header>
       {projects.length === 0 ? <p>No projects with allotment management access are assigned to your account.</p> : projects.map((project) => {
-        const projectOffers = offers.filter((offer) => offer.projectId === project.id);
         const canManageProject = visibleProjectAccess.find((entry) => entry.project.id === project.id)?.canManage === true;
         const publishedEoi = publishedEoiByProject.get(project.id);
         const projectPublishedEois = publishedEois.filter((eoi) => eoi.projectId === project.id && !scheduledEoiIds.has(eoi.id));
         return <section key={project.id} style={{ border: "1px solid var(--color-border)", borderRadius: 16, padding: 20, marginBottom: 22, background: "var(--color-surface)" }}>
-          <h2 style={{ fontSize: 19, margin: "0 0 4px" }}>{project.name} <small style={{ color: "var(--color-text-muted)", fontSize: 12 }}>{project.code}</small></h2>
-          <p style={{ color: "var(--color-text-muted)", fontSize: 12, marginTop: 0 }}>{projectOffers.length} Closed Won offers available</p>
+          <h2 style={{ fontSize: 19, margin: "0 0 12px" }}>{project.name} <small style={{ color: "var(--color-text-muted)", fontSize: 12 }}>{project.code}</small></h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, margin: "12px 0" }}>
             <a href={`/api/allotment/schedule/export?projectId=${encodeURIComponent(project.id)}`} style={{ color: "var(--color-accent)", fontWeight: 700 }}>Download fixed-format Excel</a>
           </div>
           {canManageProject && <form action="/api/allotment/schedule/import" method="post" encType="multipart/form-data" style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "end", marginBottom: 18 }}>
             <input type="hidden" name="projectId" value={project.id} />
-            <label style={{ display: "grid", gap: 5, fontSize: 12 }}>Upload updated Excel (date, venue, time and format only)<input type="file" name="file" accept=".xlsx" required /></label>
+            <label style={{ display: "grid", gap: 6, fontSize: 12 }}>
+              Upload updated Excel (date, venue, time and format only)
+              <input
+                type="file"
+                name="file"
+                accept=".xlsx"
+                required
+                className="block w-full max-w-sm cursor-pointer rounded-lg border border-slate-300 bg-white p-1.5 text-xs text-slate-600 file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-slate-300 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-slate-800 hover:file:bg-slate-200"
+              />
+            </label>
             <button type="submit" style={{ border: "1px solid var(--color-border)", borderRadius: 9, padding: "10px 14px", background: "var(--color-surface-muted)", color: "var(--color-text)", fontWeight: 700 }}>Upload schedule</button>
           </form>}
           {canManageProject && publishedEoi && publishedEoi.count > 0 && <form action={createEoiAllotmentScheduleAction} style={{ display: "grid", gap: 12, margin: "18px 0", padding: 14, border: "1px solid var(--color-accent)", borderRadius: 12 }}>
@@ -117,18 +117,6 @@ export default async function AllotmentSchedulePage() {
             </div>
             <p style={{ color: "var(--color-text-muted)", fontSize: 12, margin: 0 }}>This creates EOI-linked participants and queues the 7-day, 3-day and 24-hour invitation milestones. It does not modify the existing Offer booking workflow.</p>
             <button type="submit" style={{ justifySelf: "start", border: 0, borderRadius: 10, padding: "12px 18px", background: "var(--color-primary)", color: "white", fontWeight: 700 }}>Create EOI allotment schedule</button>
-          </form>}
-          {canManageProject && <form action={createAllotmentScheduleAction} style={{ display: "grid", gap: 14 }}>
-            <input type="hidden" name="projectId" value={project.id} />
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 12 }}>
-              <ScheduleDateTimeInput name="allotmentDate" label="Allotment date and time" style={fieldStyle} />
-              <label style={{ display: "grid", gap: 6, fontSize: 12 }}>Venue / meeting location<input name="venue" maxLength={191} required placeholder="Site office or meeting URL" style={fieldStyle} /></label>
-              <label style={{ display: "grid", gap: 6, fontSize: 12 }}>Session format<select name="format" required style={fieldStyle}><option value="PHYSICAL">Physical</option><option value="VIDEO_CALL">Video call</option></select></label>
-            </div>
-            <fieldset style={{ border: "1px solid var(--color-border)", borderRadius: 10, padding: 12 }}><legend style={{ fontSize: 12, fontWeight: 700 }}>Select customers to invite</legend>
-              {projectOffers.length === 0 ? <p style={{ color: "var(--color-text-muted)", fontSize: 12 }}>No Closed Won offers are available yet.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))", gap: 8 }}>{projectOffers.map((offer) => <label key={offer.id} style={{ display: "flex", alignItems: "center", gap: 9, padding: 9, borderRadius: 8, background: "var(--color-surface-muted)", fontSize: 12 }}><input type="checkbox" name="offerId" value={offer.id} /> <span><strong>{offer.customer.fullName}</strong><br /><small style={{ color: "var(--color-text-muted)" }}>{offer.offerNumber} · {offer.inventoryUnit?.code ?? "Unit pending"} · {offer.customer.mobileNumber}</small></span></label>)}</div>}
-            </fieldset>
-            <button type="submit" disabled={projectOffers.length === 0} style={{ justifySelf: "start", border: 0, borderRadius: 10, padding: "12px 18px", background: "var(--color-primary)", color: "white", fontWeight: 700, cursor: "pointer" }}>Create allotment session</button>
           </form>}
           {schedules.filter((schedule) => schedule.projectId === project.id).length > 0 && <div style={{ marginTop: 24 }}>
             <h3 style={{ fontSize: 14 }}>Upcoming sessions</h3>

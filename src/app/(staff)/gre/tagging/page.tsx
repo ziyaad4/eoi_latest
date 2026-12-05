@@ -4,8 +4,6 @@ import { can } from "../../../../lib/permissions";
 import { prisma } from "../../../../lib/prisma";
 import EnquiryForm from "../../sales/enquiries/new/EnquiryForm";
 
-export const instant = false;
-
 export default async function GRETaggingPage() {
   const staff = await getCurrentStaff();
 

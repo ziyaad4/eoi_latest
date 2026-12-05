@@ -5,6 +5,7 @@ import { getCurrentStaff } from "@/src/lib/current-staff";
 import { requireProjectPermission } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 import { enqueueSalesforceProjectSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { triggerProjectInventoryUpdated } from "@/src/lib/realtime/pusher-server";
 
 export async function decideAllotmentApproval(
   requestId: string,
@@ -198,6 +199,10 @@ export async function decideAllotmentApproval(
       },
     });
   }, { isolationLevel: "Serializable" });
+
+  if (request.type === "INVENTORY_HOLD" || request.type === "UNIT_RELEASE") {
+    await triggerProjectInventoryUpdated(offer.projectId, `APPROVAL_${request.type}_${decision}`);
+  }
 
   revalidatePath("/approvals");
   revalidatePath("/sales/manager/approvals");

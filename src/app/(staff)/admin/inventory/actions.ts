@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { prisma } from "../../../../lib/prisma";
 import { enqueueSalesforceProjectSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { triggerProjectInventoryUpdated } from "@/src/lib/realtime/pusher-server";
 
 function requiredText(form: FormData, key: string, maxLength: number) {
   const value = form.get(key);
@@ -75,6 +76,7 @@ export async function createManagementHoldAction(projectId: string, unitId: stri
     });
   }, { isolationLevel: "Serializable" });
 
+  await triggerProjectInventoryUpdated(projectId, "MANAGEMENT_HOLD_CREATED");
   revalidatePath("/admin/inventory");
   revalidatePath("/allotment");
 }
@@ -124,6 +126,7 @@ export async function releaseManagementHoldAction(projectId: string, holdId: str
     });
   }, { isolationLevel: "Serializable" });
 
+  await triggerProjectInventoryUpdated(projectId, "MANAGEMENT_HOLD_RELEASED");
   revalidatePath("/admin/inventory");
   revalidatePath("/allotment");
 }

@@ -9,6 +9,7 @@ import { hasEffectivePermission } from "@/src/lib/authorization/effective-permis
 import { hasProjectAccess } from "@/src/lib/allotment/policy";
 import { prisma } from "../../../../lib/prisma";
 import { enqueueSalesforceProjectSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { triggerProjectInventoryUpdated } from "@/src/lib/realtime/pusher-server";
 
 function isUniqueConstraintError(error: unknown) {
   return (
@@ -53,6 +54,7 @@ export async function createProject(formData: FormData) {
           name,
           code,
           status: status as ProjectStatus,
+          allotmentSettings: { create: {} },
         },
         select: { id: true },
       });
@@ -333,8 +335,19 @@ export async function updateInventoryUnit(formData: FormData) {
           areaSqFt,
           price: price.toFixed(2),
           status: statusValue as UnitStatus,
+          version: { increment: 1 },
         },
       });
+      if (statusValue === UnitStatus.AVAILABLE) {
+        await tx.inventoryHold.updateMany({
+          where: { inventoryUnitId: id, status: "ACTIVE" },
+          data: { status: "RELEASED", releasedAt: new Date() },
+        });
+        await tx.offer.updateMany({
+          where: { inventoryUnitId: id, workflowStage: { not: "CLOSED_WON" } },
+          data: { inventoryUnitId: null, workflowStage: "ENTRY" },
+        });
+      }
       await enqueueSalesforceProjectSync(tx, existingUnit.projectId);
       if (projectId !== existingUnit.projectId) {
         await enqueueSalesforceProjectSync(tx, projectId);
@@ -348,5 +361,72 @@ export async function updateInventoryUnit(formData: FormData) {
     throw error;
   }
 
+  await triggerProjectInventoryUpdated(existingUnit.projectId, "UNIT_UPDATED");
+  if (projectId !== existingUnit.projectId) {
+    await triggerProjectInventoryUpdated(projectId, "UNIT_UPDATED");
+  }
   redirect("/admin/projects?success=unit-updated");
+}
+
+export async function deleteInventoryUnit(formData: FormData) {
+  const currentStaff = await getCurrentStaff();
+
+  if (!currentStaff || !can(currentStaff.roles, "inventory:manage")) {
+    throw new Error("You do not have permission to manage inventory units.");
+  }
+
+  const id = String(formData.get("id") || "").trim();
+  if (!id) {
+    redirect("/admin/projects?error=unit-not-found");
+  }
+
+  const unit = await prisma.inventoryUnit.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      projectId: true,
+      status: true,
+      _count: {
+        select: {
+          eoiLines: true,
+          inventoryHolds: true,
+          offers: true,
+        },
+      },
+    },
+  });
+
+  if (!unit) {
+    redirect("/admin/projects?error=unit-not-found");
+  }
+
+  const [canManage, hasAccess] = await Promise.all([
+    hasEffectivePermission({
+      staffId: currentStaff.id,
+      permission: "inventory:manage",
+      projectId: unit.projectId,
+    }),
+    hasProjectAccess(currentStaff, unit.projectId, true),
+  ]);
+
+  if (!canManage || !hasAccess) {
+    throw new Error("You do not have inventory management access to this project.");
+  }
+
+  if (
+    unit.status !== "AVAILABLE" ||
+    unit._count.eoiLines > 0 ||
+    unit._count.inventoryHolds > 0 ||
+    unit._count.offers > 0
+  ) {
+    redirect("/admin/projects?error=unit-has-references");
+  }
+
+  await prisma.$transaction(async (tx) => {
+    await tx.inventoryUnit.delete({ where: { id: unit.id } });
+    await enqueueSalesforceProjectSync(tx, unit.projectId);
+  });
+
+  await triggerProjectInventoryUpdated(unit.projectId, "UNIT_DELETED");
+  redirect("/admin/projects?success=unit-deleted");
 }

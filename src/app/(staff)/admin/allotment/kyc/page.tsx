@@ -6,13 +6,11 @@ import { requireProjectPermission } from "@/src/lib/allotment/policy";
 import { markKycDocumentCleanAction, verifyApplicantKycFromDocumentAction, approveEoiKycNameReviewAction } from "./actions";
 import styles from "./KycReview.module.css";
 
-export const instant = false;
-
 export default async function AllotmentKycReviewPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
-  if (!staff.roles.some((role) => ["SITE_HEAD", "RSH", "ADMIN"].includes(role))) redirect("/dashboard");
+  if (!staff.roles.some((role) => ["SITE_HEAD", "ADMIN"].includes(role))) redirect("/dashboard");
   const projectIds = staff.roles.includes("ADMIN") ? null : (await prisma.projectStaffAccess.findMany({
     where: { staffId: staff.id }, select: { projectId: true },
   })).map((item) => item.projectId);

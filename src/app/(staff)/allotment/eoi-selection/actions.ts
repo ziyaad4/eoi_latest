@@ -181,7 +181,7 @@ export async function publishAllotmentOrder(form: FormData) {
 
 export async function confirmManualKycReview(form: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || !staff.roles.some((role) => ["SITE_HEAD", "RSH", "ADMIN"].includes(role)) || !can(staff.roles, "kyc:manual:review")) {
+  if (!staff || !staff.roles.some((role) => ["SITE_HEAD", "ADMIN"].includes(role)) || !can(staff.roles, "kyc:manual:review")) {
     throw new Error("FORBIDDEN");
   }
 

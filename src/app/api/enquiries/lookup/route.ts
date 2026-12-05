@@ -5,8 +5,6 @@ import { can } from "../../../../lib/permissions";
 import { prisma } from "../../../../lib/prisma";
 import { lookupCustomerInSalesforce } from "../../../../lib/integrations/salesforce/live-lookup";
 
-export const instant = false;
-
 export async function GET(request: Request) {
   const staff = await getCurrentStaff();
 

@@ -8,8 +8,6 @@ import { prisma } from "../../../../../../lib/prisma";
 import StatusChip from "../../../../../../components/StatusChip";
 import { generatePaymentLink, recordOfflinePayment } from "../../../payments/actions";
 
-export const instant = false;
-
 export default async function EoiPaymentChoicePage({ params }: { params: Promise<{ id: string }> }) {
   await connection();
   const staff = await getCurrentStaff();

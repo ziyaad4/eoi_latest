@@ -6,8 +6,6 @@ import { processSalesforceSyncBatch } from "@/src/lib/integrations/salesforce/sy
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 
-export const instant = false;
-
 type RouteParams = {
   params: Promise<{ enquiryId: string }>;
 };
@@ -292,14 +290,7 @@ if (!(await canAccessWalkInEnquiry(staff, enquiry, true))) {
     if (data.age !== undefined && data.age !== null) {
       const age = Number(data.age);
 
-      if (!Number.isInteger(age) || age < 1 || age > 120) {
-        return NextResponse.json(
-          { message: "Invalid age" },
-          { status: 400 }
-        );
-      }
-
-      data.age = age;
+      data.age = Number.isInteger(age) && age >= 0 && age <= 120 ? age : null;
     }
 
     if (data.investmentAmount === "") {

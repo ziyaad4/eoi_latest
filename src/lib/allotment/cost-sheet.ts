@@ -2,6 +2,7 @@ import type { StaffRole } from "@/src/generated/prisma/client";
 import { prisma } from "@/src/lib/prisma";
 import { enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
 import { requireProjectPermission } from "@/src/lib/allotment/policy";
+import { assertDeskLock } from "@/src/lib/allotment/desk-lock";
 import { calculateCostSheet, classifyBookingAmount, isPromoValid } from "@/src/lib/allotment/rules";
 
 type Actor = { id: string; role: StaffRole };
@@ -52,6 +53,7 @@ export async function createOfferCostSheet(input: {
   if (offer.workflowStage === "CLOSED_WON") throw new Error("OFFER_CLOSED");
 
   await requireProjectPermission(input.staff, offer.projectId, "cost-sheet:manage", { requireManage: true });
+  await assertDeskLock(offer.id, input.staff.id);
 
   const now = new Date();
   const bookingBps = input.bookingPercentBasisPoints ?? 1_000;
@@ -195,7 +197,7 @@ export async function createOfferCostSheet(input: {
         offerId: offer.id,
         type: "BOOKING_THRESHOLD",
         title: `Below-threshold booking — ${offer.offerNumber}`,
-        details: `Booking amount is below the configured ${settings?.belowThresholdPercentBasisPoints ?? 500} basis-point approval threshold. Site Head or RSH decision required.`,
+        details: `Booking amount is below the configured ${settings?.belowThresholdPercentBasisPoints ?? 500} basis-point approval threshold. Site Head decision required.`,
         requestedAmount: paiseToDecimal(calculation.bookingAmountPaise),
       },
       select: { id: true },

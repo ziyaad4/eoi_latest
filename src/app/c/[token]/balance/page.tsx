@@ -5,8 +5,6 @@ import { getBalancePaymentContext } from "@/src/lib/allotment/customer-booking";
 import BookingPaymentClient from "../payment/BookingPaymentClient";
 import styles from "../payment/Payment.module.css";
 
-export const instant = false;
-
 export default async function CustomerBalancePaymentPage({ params }: { params: Promise<{ token: string }> }) {
   await connection();
   const { token } = await params;

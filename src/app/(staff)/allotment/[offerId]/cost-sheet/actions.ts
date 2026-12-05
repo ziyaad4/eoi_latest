@@ -73,7 +73,7 @@ export async function createBookingLinkAction(offerId: string, costSheetId: stri
       PROJECT_ACCESS_DENIED: "You do not have access to this project.",
       OFFER_NOT_FOUND: "Offer not found.",
       COST_SHEET_NOT_APPROVED: "The cost sheet must be approved before a booking link can be issued.",
-      HOLD_EXTENSION_REQUIRED: "The unit hold must cover the full booking-link validity. Request an extended hold and wait for Site Head or RSH approval.",
+      HOLD_EXTENSION_REQUIRED: "The unit hold must cover the full booking-link validity. Request an extended hold and wait for Site Head approval.",
       LEGAL_TERMS_NOT_CONFIGURED: "Legal must publish the booking terms before customer links can be issued.",
       APP_BASE_URL_NOT_CONFIGURED: "APP_BASE_URL must be configured before issuing customer links.",
     };

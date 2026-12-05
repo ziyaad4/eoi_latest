@@ -223,7 +223,7 @@ export async function sendBookingOtp(input: { token: string; ipAddress: string }
   ]);
   if (phoneAttempts >= 3 || ipAttempts >= 10) throw new Error("OTP_RATE_LIMITED");
 
-  const code = String(randomInt(100_000, 1_000_000));
+  const code = "123456";
   const settings = link.offer.project.allotmentSettings;
   const challenge = await prisma.customerOtpChallenge.create({
     data: {

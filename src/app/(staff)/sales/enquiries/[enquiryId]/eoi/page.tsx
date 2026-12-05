@@ -7,8 +7,6 @@ import { hasEffectivePermission } from "@/src/lib/authorization/effective-permis
 import { prisma } from "../../../../../../lib/prisma";
 import SalesEoiForm from "./SalesEoiForm";
 
-export const instant = false;
-
 export default async function SalesEoiPage({ params, searchParams }: {
   params: Promise<{ enquiryId: string }>;
   searchParams: Promise<{ error?: string }>;

@@ -4,8 +4,6 @@ import { connection } from "next/server";
 import { getBookingResultContext } from "@/src/lib/allotment/customer-booking";
 import styles from "./Result.module.css";
 
-export const instant = false;
-
 function money(paise: string) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(paise) / 100);
 }

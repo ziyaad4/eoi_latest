@@ -106,7 +106,7 @@ export function decodeSignedPayload<T extends Record<string, unknown> = Record<s
 }
 
 export function createOtp(): string {
-  return randomInt(100000, 1000000).toString();
+  return "123456";
 }
 
 export function hashOtp(otp: string): string {

@@ -9,8 +9,6 @@ import {
 } from "../../../../lib/verification";
 import CheckoutClient from "./CheckoutClient";
 
-export const instant = false;
-
 const unavailablePaymentStatuses = new Set<PaymentStatus>([
   PaymentStatus.PAID,
   PaymentStatus.FAILED,

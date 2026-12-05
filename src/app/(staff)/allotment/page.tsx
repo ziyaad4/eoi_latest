@@ -7,8 +7,6 @@ import { prisma } from "@/src/lib/prisma";
 import { lookupAllotmentOffer } from "./actions";
 import styles from "./AllotmentEntry.module.css";
 
-export const instant = false;
-
 export default async function AllotmentEntryPage({
   searchParams,
 }: {

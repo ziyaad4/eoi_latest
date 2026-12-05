@@ -8,8 +8,6 @@ import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-per
 import { prisma } from "../../../../lib/prisma";
 import StatusChip from "../../../../components/StatusChip";
 import { submitApprovalRequest } from "./actions";
-export const instant = false;
-
 export default async function SalesApprovalsPage({ searchParams }: {
   searchParams: Promise<{ error?: string; success?: string }>;
 }) {

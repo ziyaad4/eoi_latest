@@ -5,12 +5,16 @@ import { requireProjectPermission } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 import { recordOfflineOfferPaymentAction } from "./actions";
 import BalancePaymentLinkButton from "./BalancePaymentLinkButton";
+import OfflinePaymentForm from "./OfflinePaymentForm";
 import styles from "./PaymentEntry.module.css";
-
-export const instant = false;
 
 function money(paise: bigint) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(paise) / 100);
+}
+
+function paiseToRupeesInput(paise: bigint) {
+  const safe = paise > 0n ? paise : 0n;
+  return `${safe / 100n}.${String(safe % 100n).padStart(2, "0")}`;
 }
 
 export default async function OfferPaymentEntryPage({ params }: { params: Promise<{ offerId: string }> }) {
@@ -33,6 +37,13 @@ export default async function OfferPaymentEntryPage({ params }: { params: Promis
   await requireProjectPermission(staff, offer.projectId, "payment:record", { requireManage: true });
   const costSheet = offer.costSheets[0];
   if (!costSheet) notFound();
+  const committedBookingPaise = offer.bookingPayments
+    .filter((payment) => ["ACKNOWLEDGED", "REALISED", "PENDING"].includes(payment.status))
+    .reduce((sum, payment) => sum + payment.amountPaise, 0n);
+  const bookingDuePaise = costSheet.dueNowPaise > committedBookingPaise
+    ? costSheet.dueNowPaise - committedBookingPaise
+    : 0n;
+  const bookingAmountRupees = paiseToRupeesInput(bookingDuePaise);
   const action = recordOfflineOfferPaymentAction.bind(null, offer.id);
 
   return (
@@ -44,17 +55,7 @@ export default async function OfferPaymentEntryPage({ params }: { params: Promis
       <section className={styles.card}>
         <h2>Payment details</h2>
         <p>Recording a cheque, draft or transfer acknowledges receipt only. Finance must verify and realise the payment before it counts toward Closed Won.</p>
-        <form action={action} className={styles.form}>
-          <label>Payment purpose<select name="purpose" defaultValue="BOOKING"><option value="BOOKING">Booking amount</option><option value="BALANCE">Balance payment</option></select></label>
-          <label>Amount received (₹)<input name="amount" type="number" min="0.01" step="0.01" required /></label>
-          <label>Payment method<select name="method" defaultValue="CHEQUE"><option value="CHEQUE">Cheque</option><option value="DEMAND_DRAFT">Demand draft</option><option value="BANK_TRANSFER">Bank transfer</option><option value="CASH">Cash</option><option value="UPI">UPI</option><option value="OTHER">Other</option></select></label>
-          <label>Instrument / transaction number<input name="instrumentNumber" maxLength={191} /></label>
-          <label>Instrument date<input name="instrumentDate" type="date" /></label>
-          <label>Bank name<input name="bankName" maxLength={191} /></label>
-          <label>Branch<input name="branch" maxLength={191} /></label>
-          <label className={styles.full}>Remarks<textarea name="remarks" rows={3} maxLength={1000} /></label>
-          <button className={styles.primaryButton}>Record payment for Finance verification</button>
-        </form>
+        <OfflinePaymentForm action={action} bookingAmountRupees={bookingAmountRupees} />
       </section>
       {offer.workflowStage === "CLOSED_WON" && (
         <section className={styles.card}>

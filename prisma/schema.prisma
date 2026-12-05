@@ -584,6 +584,8 @@ model Offer {
   acceptedAt            DateTime?
   workflowStage         AllotmentWorkflowStage     @default(ENTRY)
   closedWonAt           DateTime?
+  activeDeskStaffId     String?
+  activeDeskExpiresAt   DateTime?
   eoi                   EOI?                       @relation(fields: [eoiId], references: [id], onDelete: Restrict)
   enquiry               Enquiry?                   @relation(fields: [enquiryId], references: [id], onDelete: Restrict)
   customer              Customer                   @relation(fields: [customerId], references: [id], onDelete: Restrict)

@@ -8,7 +8,6 @@ const roleOptions = [
   ["SALES_MANAGER", "Sales Manager"],
   ["GRE", "Guest Relationship Executive"],
   ["SITE_HEAD", "Site Head"],
-  ["RSH", "Regional Sales Head"],
   ["FINANCE", "Finance"],
 ] as const;
 

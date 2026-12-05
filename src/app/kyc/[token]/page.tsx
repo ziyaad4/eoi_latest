@@ -4,8 +4,6 @@ import { connection } from "next/server";
 import { prisma } from "@/src/lib/prisma";
 import KycClient from "./KycClient";
 
-export const instant = false;
-
 export default async function CustomerKycPage({ params }: { params: Promise<{ token: string }> }) {
   await connection();
   const { token } = await params;

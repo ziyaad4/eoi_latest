@@ -5,8 +5,6 @@ import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-per
 import { getAccessibleProjectIds, getProjectAccessMap } from "@/src/lib/allotment/policy";
 import { prisma } from "@/src/lib/prisma";
 
-export const instant = false;
-
 export default async function SiteHeadOverviewPage() {
   await connection();
   const staff = await getCurrentStaff();

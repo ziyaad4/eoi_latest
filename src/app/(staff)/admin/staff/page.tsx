@@ -15,8 +15,6 @@ import {
 } from "./actions";
 import { StaffPhotoDropzone, StaffRowPhotoButton } from "./StaffPhotoControls";
 
-export const instant = false;
-
 const staffRoleOptions = [
   [StaffRole.SALES_EXECUTIVE, "Sales Executive"],
   [StaffRole.GRE, "Guest Relationship Executive"],

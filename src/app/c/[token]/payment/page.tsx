@@ -4,8 +4,6 @@ import { getBookingLinkContext } from "@/src/lib/allotment/customer-booking";
 import BookingPaymentClient from "./BookingPaymentClient";
 import styles from "./Payment.module.css";
 
-export const instant = false;
-
 export default async function CustomerBookingPaymentPage({
   params,
 }: {

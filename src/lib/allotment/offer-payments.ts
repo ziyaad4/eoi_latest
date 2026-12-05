@@ -1,18 +1,19 @@
 import { prisma } from "@/src/lib/prisma";
 import { rupeesToPaise } from "@/src/lib/allotment/money";
 import { enqueueSalesforceProjectSync, enqueueSalesforceSync } from "@/src/lib/integrations/salesforce/sync-queue";
+import { triggerProjectInventoryUpdated } from "@/src/lib/realtime/pusher-server";
 
 function decimalToPaise(value: { toString(): string } | string | number) {
   return rupeesToPaise(value);
 }
 
 export async function finalizeOfferAfterPayment(offerId: string) {
-  return prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction(async (tx) => {
     const offer = await tx.offer.findUnique({
       where: { id: offerId },
       select: {
         id: true, offerNumber: true, projectId: true, customerId: true, inventoryUnitId: true,
-        workflowStage: true,
+        eoiId: true, workflowStage: true,
         customer: { select: { fullName: true, email: true } },
         project: { select: { name: true, allotmentSettings: { select: { closedWonPercentBasisPoints: true } } } },
         eoi: { select: { payment: { select: { status: true, amountPaid: true } } } },
@@ -91,6 +92,13 @@ export async function finalizeOfferAfterPayment(offerId: string) {
       data: { status: "SOLD", version: { increment: 1 } },
     });
     if (unit.count !== 1) throw new Error("UNIT_NOT_HELD_AT_CLOSE");
+    if (offer.eoiId) {
+      await tx.eOI.updateMany({
+        where: { id: offer.eoiId, status: { not: "CANCELLED" } },
+        data: { status: "ALLOTTED" },
+      });
+      await enqueueSalesforceSync(tx, "EOI", offer.eoiId);
+    }
     await enqueueSalesforceSync(tx, "CONTACT", offer.customerId);
     await enqueueSalesforceSync(tx, "UNIT", offer.inventoryUnitId);
     await enqueueSalesforceSync(tx, "OFFER", offer.id);
@@ -144,6 +152,15 @@ export async function finalizeOfferAfterPayment(offerId: string) {
       });
     }
 
-    return { closedWon: true, holdActive: true, allotmentDate: schedule?.allotmentDate ?? null };
+    return { closedWon: true, holdActive: true, allotmentDate: schedule?.allotmentDate ?? null, projectId: offer.projectId };
   }, { isolationLevel: "Serializable" });
+
+  if (result.closedWon && "projectId" in result && result.projectId) {
+    await triggerProjectInventoryUpdated(result.projectId, "OFFER_CLOSED_WON");
+  }
+  return {
+    closedWon: result.closedWon,
+    holdActive: result.holdActive,
+    allotmentDate: result.allotmentDate,
+  };
 }

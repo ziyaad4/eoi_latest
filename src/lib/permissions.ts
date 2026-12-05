@@ -36,7 +36,7 @@ export const permissions = [
 
 export type Permission = (typeof permissions)[number];
 
-const rolePermissions: Record<StaffRole, Permission[]> = {
+const rolePermissions: Partial<Record<StaffRole, Permission[]>> = {
   GRE: [
     "enquiry:create",
     "enquiry:read:own",
@@ -81,16 +81,6 @@ const rolePermissions: Record<StaffRole, Permission[]> = {
     "kyc:manual:review",
   ],
 
-  RSH: [
-    "allotment:read",
-    "allotment:hold:extended",
-    "allotment:hold:manage",
-    "booking:approve:below-threshold",
-    "unit:release:failed",
-    "approval:decide",
-    "kyc:manual:review",
-  ],
-
   FINANCE: [
     "payment:record",
     "payment:realise",
@@ -103,7 +93,7 @@ const rolePermissions: Record<StaffRole, Permission[]> = {
 
 export function can(role: StaffRole | readonly StaffRole[], permission: Permission) {
   const roles: readonly StaffRole[] = Array.isArray(role) ? role as readonly StaffRole[] : [role as StaffRole];
-  return roles.some((item) => rolePermissions[item].includes(permission));
+  return roles.some((item) => rolePermissions[item]?.includes(permission) ?? false);
 }
 
 export function hasStaffRole(

@@ -156,7 +156,91 @@ export async function lookupAllotmentOffer(formData: FormData) {
   });
 
   if (!offer) {
-    redirect("/allotment?error=not-found");
+    const eoi = await prisma.eOI.findFirst({
+      where: {
+        status: "ALLOTMENT_PENDING",
+        project: { status: "ACTIVE" },
+        OR: [
+          { id: lookup },
+          { eoiNumber: lookup },
+          { customer: { is: { mobileNumber: { in: mobileCandidates } } } },
+        ],
+      },
+      select: {
+        id: true,
+        eoiNumber: true,
+        customerId: true,
+        projectId: true,
+        enquiryId: true,
+      },
+      orderBy: { updatedAt: "desc" },
+    });
+
+    if (!eoi) {
+      redirect("/allotment?error=not-found");
+    }
+
+    const [canManageEoi, hasEoiAccess] = await Promise.all([
+      hasEffectivePermission({
+        staffId: staff.id,
+        permission: "allotment:manage",
+        projectId: eoi.projectId,
+      }),
+      hasProjectAccess(staff, eoi.projectId),
+    ]);
+    if (!canManageEoi || !hasEoiAccess) {
+      redirect("/allotment?error=not-found");
+    }
+
+    const createdOffer = await prisma.$transaction(async (tx) => {
+      const existingOffers = await tx.offer.findMany({
+        where: { eoiId: eoi.id },
+        orderBy: { revision: "desc" },
+        select: { id: true, revision: true, workflowStage: true, status: true },
+      });
+      const active = existingOffers.find(
+        (item) =>
+          !["EXPIRED", "REJECTED", "WITHDRAWN"].includes(item.status) &&
+          item.workflowStage !== "CLOSED_WON",
+      );
+      if (active) return active;
+
+      const closedWon = existingOffers.find((item) => item.workflowStage === "CLOSED_WON");
+      if (closedWon) return closedWon;
+
+      const revision = (existingOffers[0]?.revision ?? 0) + 1;
+      const created = await tx.offer.create({
+        data: {
+          offerNumber: `OFR-${Date.now()}-${randomBytes(3).toString("hex").toUpperCase()}`,
+          eoiId: eoi.id,
+          enquiryId: eoi.enquiryId,
+          customerId: eoi.customerId,
+          projectId: eoi.projectId,
+          revision,
+          status: "DRAFT",
+          baseAmount: "0.00",
+          discountAmount: "0.00",
+          finalAmount: "0.00",
+          createdById: staff.id,
+          workflowStage: "ENTRY",
+        },
+        select: { id: true, revision: true, workflowStage: true, status: true },
+      });
+      await tx.auditLog.create({
+        data: {
+          projectId: eoi.projectId,
+          actorId: staff.id,
+          action: "EOI_ALLOTMENT_DESK_OPENED",
+          entityType: "Offer",
+          entityId: created.id,
+          after: { eoiId: eoi.id, eoiNumber: eoi.eoiNumber, revision, source: "DIRECT_LOOKUP" },
+        },
+      });
+      return created;
+    }, { isolationLevel: "Serializable" });
+
+    revalidatePath("/allotment/schedule");
+    redirect(`/allotment/${createdOffer.id}`);
   }
 
   const [canManage, hasAccess] = await Promise.all([
@@ -169,114 +253,5 @@ export async function lookupAllotmentOffer(formData: FormData) {
   ]);
   if (!canManage || !hasAccess) redirect("/allotment?error=not-found");
 
-  redirect(`/allotment/${offer.id}`);
-}
-
-export async function createDirectOfferFromEnquiry(enquiryId: string) {
-  const staff = await getCurrentStaff();
-  if (!staff) redirect("/dashboard");
-  if (typeof enquiryId !== "string" || enquiryId.length > 191) redirect("/sales/enquiries");
-
-  const enquiry = await prisma.enquiry.findUnique({
-    where: { id: enquiryId },
-    select: {
-      id: true,
-      enquiryNumber: true,
-      customerId: true,
-      projectId: true,
-      assignedStaffId: true,
-      taggedById: true,
-      lastOtpTaggedAt: true,
-      status: true,
-      customer: { select: { fullName: true, mobileVerified: true } },
-      project: {
-        select: {
-          status: true,
-          allotmentSettings: {
-            select: { phase: true, allotmentEndAt: true, directSwitchAt: true },
-          },
-        },
-      },
-    },
-  });
-  if (!enquiry || enquiry.project.status !== "ACTIVE" || enquiry.status === "CLOSED" ||
-      !enquiry.customer.mobileVerified || !enquiry.lastOtpTaggedAt) {
-    redirect(`/sales/enquiries/${enquiryId}?offerError=not-eligible`);
-  }
-
-  const [canManage, hasAccess, canReadTeam, canReadOwn] = await Promise.all([
-    hasEffectivePermission({
-      staffId: staff.id,
-      permission: "allotment:manage",
-      projectId: enquiry.projectId,
-    }),
-    hasProjectAccess(staff, enquiry.projectId),
-    hasEffectivePermission({
-      staffId: staff.id,
-      permission: "enquiry:read:team",
-      projectId: enquiry.projectId,
-    }),
-    hasEffectivePermission({
-      staffId: staff.id,
-      permission: "enquiry:read:own",
-      projectId: enquiry.projectId,
-    }),
-  ]);
-  if (!canManage || !hasAccess ||
-      (!canReadTeam && !(canReadOwn && enquiry.assignedStaffId === staff.id))) {
-    redirect("/sales/enquiries");
-  }
-
-  const now = new Date();
-  const settings = enquiry.project.allotmentSettings;
-  const directMode = !settings ||
-    settings.phase === "DIRECT" ||
-    Boolean(settings.directSwitchAt && settings.directSwitchAt <= now) ||
-    Boolean(settings.allotmentEndAt && settings.allotmentEndAt < now);
-  if (!directMode) redirect(`/sales/enquiries/${enquiryId}?offerError=eoi-phase-active`);
-
-  const offer = await prisma.$transaction(async (tx) => {
-    const existing = await tx.offer.findFirst({
-      where: {
-        enquiryId,
-        eoiId: null,
-        status: { in: ["DRAFT", "APPROVED", "PENDING_APPROVAL"] },
-      },
-      orderBy: { createdAt: "desc" },
-      select: { id: true },
-    });
-    if (existing) return existing;
-
-    const created = await tx.offer.create({
-      data: {
-        offerNumber: `OFR-${Date.now()}-${randomBytes(3).toString("hex").toUpperCase()}`,
-        enquiryId,
-        customerId: enquiry.customerId,
-        projectId: enquiry.projectId,
-        revision: 1,
-        status: "DRAFT",
-        baseAmount: "0.00",
-        discountAmount: "0.00",
-        finalAmount: "0.00",
-        createdById: staff.id,
-        workflowStage: "ENTRY",
-      },
-      select: { id: true },
-    });
-
-    await tx.auditLog.create({
-      data: {
-        projectId: enquiry.projectId,
-        actorId: staff.id,
-        action: "DIRECT_ALLOTMENT_OFFER_CREATED",
-        entityType: "Offer",
-        entityId: created.id,
-        after: { enquiryId, enquiryNumber: enquiry.enquiryNumber, customerId: enquiry.customerId },
-      },
-    });
-    return created;
-  }, { isolationLevel: "Serializable" });
-
-  revalidatePath(`/sales/enquiries/${enquiryId}`);
   redirect(`/allotment/${offer.id}`);
 }

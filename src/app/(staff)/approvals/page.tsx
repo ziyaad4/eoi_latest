@@ -6,8 +6,6 @@ import { prisma } from "@/src/lib/prisma";
 import { decideAllotmentApproval } from "./actions";
 import styles from "./Approvals.module.css";
 
-export const instant = false;
-
 const typeLabels: Record<string, string> = {
   INVENTORY_HOLD: "Extended unit hold",
   BOOKING_THRESHOLD: "Below-threshold booking",

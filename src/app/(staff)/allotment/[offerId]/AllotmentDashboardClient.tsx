@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { claimUnitAction, requestExtendedHoldAction } from "./actions";
+import Pusher from "pusher-js";
+import { claimUnitAction, releaseUnitAction, requestExtendedHoldAction } from "./actions";
 import styles from "./AllotmentDashboard.module.css";
 
 type UnitStatus = "AVAILABLE" | "SOLD" | "HELD" | "MGMT_HOLD" | "SM_HOLD";
@@ -29,6 +30,7 @@ type Unit = {
 
 type OfferInfo = {
   id: string;
+  projectId: string;
   offerNumber: string;
   customerName: string;
   customerMobile: string;
@@ -38,6 +40,8 @@ type OfferInfo = {
   workflowStage: string;
   finalAmount: string;
   selectedUnitId: string | null;
+  hasApprovedCostSheet: boolean;
+  selfExtendCount: number;
   inventoryOpen: boolean;
   discussionHoldMinutes: number;
   salesManagerHoldMaxMinutes: number;
@@ -97,12 +101,25 @@ export default function AllotmentDashboardClient({
   const [selectedUnitId, setSelectedUnitId] = useState(offer.selectedUnitId);
   const [availableOnly, setAvailableOnly] = useState(false);
   const [search, setSearch] = useState("");
+  const [floorFilter, setFloorFilter] = useState("");
+  const [typeFilter, setTypeFilter] = useState("");
+  const [facingFilter, setFacingFilter] = useState("");
   const [notice, setNotice] = useState("");
   const [holdExpiry, setHoldExpiry] = useState<string | null>(
     inventory.find((unit) => unit.id === offer.selectedUnitId)?.expiresAt ?? null,
   );
+  const [selfExtensionsUsed, setSelfExtensionsUsed] = useState(offer.selfExtendCount);
   const [now, setNow] = useState<number | null>(null);
   const [pending, startTransition] = useTransition();
+  const lastLocalMutationAtRef = useRef(0);
+
+  useEffect(() => {
+    setSelectedUnitId(offer.selectedUnitId);
+    setHoldExpiry(
+      inventory.find((unit) => unit.id === offer.selectedUnitId)?.expiresAt ?? null,
+    );
+    setSelfExtensionsUsed(offer.selfExtendCount);
+  }, [offer.selectedUnitId, offer.selfExtendCount, inventory]);
 
   useEffect(() => {
     const initial = window.setTimeout(() => setNow(Date.now()), 0);
@@ -117,30 +134,124 @@ export default function AllotmentDashboardClient({
     if (!offer.inventoryOpen) return;
 
     function refreshIfVisible() {
-      if (document.visibilityState === "visible" && !pending) {
+      if (document.visibilityState === "visible") {
         router.refresh();
       }
     }
 
-    const pollTimer = window.setInterval(refreshIfVisible, 5000);
+    const pusherKey = process.env.NEXT_PUBLIC_PUSHER_KEY;
+    const pusherCluster = process.env.NEXT_PUBLIC_PUSHER_CLUSTER;
+
+    let refreshTimer: number | null = null;
+    let pusher: Pusher | null = null;
+    if (pusherKey && pusherCluster) {
+      pusher = new Pusher(pusherKey, { cluster: pusherCluster });
+      const channel = pusher.subscribe(`project-${offer.projectId}`);
+      channel.bind("inventory-updated", () => {
+        if (Date.now() - lastLocalMutationAtRef.current < 1200) return;
+        if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(() => {
+          refreshTimer = null;
+          router.refresh();
+        }, 150);
+      });
+    }
+
+    // Gentle fallback poll (30s when Pusher is active, 5s if not configured)
+    const fallbackMs = pusher ? 30_000 : 5_000;
+    const pollTimer = window.setInterval(refreshIfVisible, fallbackMs);
     window.addEventListener("focus", refreshIfVisible);
     document.addEventListener("visibilitychange", refreshIfVisible);
 
     return () => {
+      if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+      if (pusher) {
+        pusher.unsubscribe(`project-${offer.projectId}`);
+        pusher.disconnect();
+      }
       window.clearInterval(pollTimer);
       window.removeEventListener("focus", refreshIfVisible);
       document.removeEventListener("visibilitychange", refreshIfVisible);
     };
-  }, [offer.inventoryOpen, pending, router]);
+  }, [offer.inventoryOpen, offer.projectId, router]);
+
+  useEffect(() => {
+    const lockUrl = `/api/allotment/${offer.id}/lock`;
+
+    async function renewLock() {
+      try {
+        const res = await fetch(lockUrl, { method: "POST" });
+        if (res.status === 409) {
+          router.refresh();
+        }
+      } catch {
+        // Ignore transient network errors; TTL will expire naturally if disconnected.
+      }
+    }
+
+    function releaseLock() {
+      if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+        navigator.sendBeacon(`${lockUrl}?action=release`);
+      }
+    }
+
+    const heartbeatTimer = window.setInterval(renewLock, 35_000);
+    window.addEventListener("pagehide", releaseLock);
+    return () => {
+      window.clearInterval(heartbeatTimer);
+      window.removeEventListener("pagehide", releaseLock);
+    };
+  }, [offer.id, router]);
+
+  const filterOptions = useMemo(() => {
+    const floorNumbers = new Set<number>();
+    let hasUnassignedFloor = false;
+    const types = new Set<string>();
+    const facings = new Set<string>();
+    let hasUnassignedFacing = false;
+
+    for (const unit of inventory) {
+      if (unit.floor === null) {
+        hasUnassignedFloor = true;
+      } else {
+        floorNumbers.add(unit.floor);
+      }
+      if (unit.type) types.add(unit.type);
+      if (unit.facing) {
+        facings.add(unit.facing);
+      } else {
+        hasUnassignedFacing = true;
+      }
+    }
+
+    return {
+      floors: [...floorNumbers].sort((a, b) => a - b),
+      hasUnassignedFloor,
+      types: [...types].sort((a, b) => a.localeCompare(b)),
+      facings: [...facings].sort((a, b) => a.localeCompare(b)),
+      hasUnassignedFacing,
+    };
+  }, [inventory]);
+
+  const hasActiveFilters = Boolean(
+    search.trim() || floorFilter || typeFilter || facingFilter || availableOnly,
+  );
 
   const filtered = useMemo(() => inventory.filter((unit) => {
     if (availableOnly && unit.status !== "AVAILABLE" && unit.holdOfferId !== offer.id) return false;
+    if (floorFilter === "UNASSIGNED" && unit.floor !== null) return false;
+    if (floorFilter && floorFilter !== "UNASSIGNED" && String(unit.floor) !== floorFilter) return false;
+    if (typeFilter && unit.type !== typeFilter) return false;
+    if (facingFilter === "UNASSIGNED" && unit.facing) return false;
+    if (facingFilter && facingFilter !== "UNASSIGNED" && unit.facing !== facingFilter) return false;
     const term = search.trim().toLowerCase();
     if (!term) return true;
     return unit.code.toLowerCase().includes(term) ||
       unit.type.toLowerCase().includes(term) ||
-      unit.towerName.toLowerCase().includes(term);
-  }), [inventory, availableOnly, search, offer.id]);
+      unit.towerName.toLowerCase().includes(term) ||
+      (unit.facing?.toLowerCase().includes(term) ?? false) ||
+      (unit.floor !== null && `floor ${unit.floor}`.includes(term));
+  }), [inventory, availableOnly, floorFilter, typeFilter, facingFilter, search, offer.id]);
 
   const groups = useMemo(() => {
     const grouped = new Map<string, Map<string, Unit[]>>();
@@ -165,15 +276,32 @@ export default function AllotmentDashboardClient({
 
   function selectUnit(unit: Unit) {
     if (!unit.canSelect || !offer.inventoryOpen || pending) return;
-    if (unit.id === selectedUnitId && unit.holdOfferId === offer.id) return;
     setNotice("");
+    if (unit.id === selectedUnitId && unit.holdOfferId === offer.id) {
+      startTransition(async () => {
+        const result = await releaseUnitAction(offer.id, unit.id);
+        setNotice(result.message);
+        if (result.success) {
+          setSelectedUnitId(null);
+          setHoldExpiry(null);
+          setSelfExtensionsUsed(0);
+        }
+        lastLocalMutationAtRef.current = Date.now();
+        router.refresh();
+      });
+      return;
+    }
     startTransition(async () => {
       const result = await claimUnitAction(offer.id, unit.id);
       setNotice(result.message);
       if (result.success) {
         setSelectedUnitId(unit.id);
         setHoldExpiry(result.expiresAt ?? null);
+        if (unit.id !== offer.selectedUnitId) {
+          setSelfExtensionsUsed(0);
+        }
       }
+      lastLocalMutationAtRef.current = Date.now();
       router.refresh();
     });
   }
@@ -183,7 +311,14 @@ export default function AllotmentDashboardClient({
     startTransition(async () => {
       const result = await requestExtendedHoldAction(offer.id);
       setNotice(result.message);
-      if (result.success) router.refresh();
+      if (result.success && "selfExtended" in result && result.selfExtended && result.expiresAt) {
+        setHoldExpiry(result.expiresAt);
+        setSelfExtensionsUsed(2 - (result.remainingSelfExtensions ?? 0));
+      }
+      if (result.success) {
+        lastLocalMutationAtRef.current = Date.now();
+        router.refresh();
+      }
     });
   }
 
@@ -243,7 +378,70 @@ export default function AllotmentDashboardClient({
             </label>
           </div>
           <div className={styles.searchRow}>
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search unit, tower or type" aria-label="Search inventory" />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search unit, tower, type or facing" aria-label="Search inventory" />
+          </div>
+
+          <div className={styles.filterRow} aria-label="Inventory filters">
+            <select
+              value={floorFilter}
+              onChange={(event) => setFloorFilter(event.target.value)}
+              aria-label="Filter by floor"
+            >
+              <option value="">All floors</option>
+              {filterOptions.floors.map((floor) => (
+                <option key={floor} value={String(floor)}>
+                  Floor {floor}
+                </option>
+              ))}
+              {filterOptions.hasUnassignedFloor && (
+                <option value="UNASSIGNED">Floor not assigned</option>
+              )}
+            </select>
+
+            <select
+              value={typeFilter}
+              onChange={(event) => setTypeFilter(event.target.value)}
+              aria-label="Filter by unit type"
+            >
+              <option value="">All unit types</option>
+              {filterOptions.types.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={facingFilter}
+              onChange={(event) => setFacingFilter(event.target.value)}
+              aria-label="Filter by facing"
+            >
+              <option value="">All facings</option>
+              {filterOptions.facings.map((facing) => (
+                <option key={facing} value={facing}>
+                  {facing}
+                </option>
+              ))}
+              {filterOptions.hasUnassignedFacing && (
+                <option value="UNASSIGNED">Facing not set</option>
+              )}
+            </select>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className={styles.clearFiltersButton}
+                onClick={() => {
+                  setSearch("");
+                  setFloorFilter("");
+                  setTypeFilter("");
+                  setFacingFilter("");
+                  setAvailableOnly(false);
+                }}
+              >
+                Clear
+              </button>
+            )}
           </div>
 
           <div className={styles.legend} aria-label="Inventory status legend">
@@ -268,6 +466,7 @@ export default function AllotmentDashboardClient({
                           const selected = unit.id === selectedUnitId;
                           const status = unit.status;
                           const label = statusLabels[status];
+                          const meta = [unit.type, unit.facing].filter(Boolean).join(" · ");
                           return (
                             <button
                               type="button"
@@ -275,10 +474,11 @@ export default function AllotmentDashboardClient({
                               className={`${styles.unitTile} ${styles[`unit_${status}`]} ${selected ? styles.selected : ""}`}
                               disabled={!unit.canSelect || !offer.inventoryOpen || pending}
                               onClick={() => selectUnit(unit)}
-                              aria-label={`Unit ${unit.code}, ${label}${selected ? ", selected" : ""}`}
+                              aria-label={`Unit ${unit.code}${meta ? `, ${meta}` : ""}, ${label}${selected ? ", selected" : ""}`}
                               aria-pressed={selected}
                             >
                               <strong>{unit.code}</strong>
+                              {meta && <span className={styles.unitMeta}>{meta}</span>}
                               <span>{label}</span>
                             </button>
                           );
@@ -328,7 +528,9 @@ export default function AllotmentDashboardClient({
               )}
               {isDiscussionHold && (
                 <button type="button" className={styles.secondaryButton} disabled={pending} onClick={requestExtendedHold}>
-                  Request extended hold
+                  {selfExtensionsUsed < 2
+                    ? `Extend hold (+30 min) · ${2 - selfExtensionsUsed} left`
+                    : "Request longer hold (approval required)"}
                 </button>
               )}
               {selectedUnit.holdOfferId === offer.id && (
@@ -336,9 +538,11 @@ export default function AllotmentDashboardClient({
                   <Link href={`/allotment/${offer.id}/cost-sheet`} className={styles.primaryButton}>
                     Continue to cost sheet <span aria-hidden="true">→</span>
                   </Link>
-                  <Link href={`/allotment/${offer.id}/payment`} className={styles.secondaryButton}>
-                    Record offline payment
-                  </Link>
+                  {offer.hasApprovedCostSheet && (
+                    <Link href={`/allotment/${offer.id}/payment`} className={styles.secondaryButton}>
+                      Record offline payment
+                    </Link>
+                  )}
                 </>
               )}
             </>

@@ -9,8 +9,6 @@ import {
 import { requestEoiOtp, verifyEoiOtp, submitCustomerEoi } from "./actions";
 import UnitTypePriceSelector from "./UnitTypePriceSelector";
 
-export const instant = false;
-
 function message(error?: string) {
   const messages: Record<string, string> = {
     "invalid-mobile": "Enter a valid registered mobile number.",

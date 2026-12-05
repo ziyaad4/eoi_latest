@@ -11,8 +11,6 @@ import {
   deactivateLocation,
 } from "./actions";
 
-export const instant = false;
-
 type LocationsPageProps = {
   searchParams: Promise<{
     error?: string;

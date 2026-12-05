@@ -4,8 +4,6 @@ import { getBookingKycContext } from "@/src/lib/allotment/customer-booking";
 import { isExternalEsignConfigured } from "@/src/lib/allotment/esign";
 import EsignClient from "./EsignClient";
 
-export const instant = false;
-
 export default async function CustomerBookingSignPage({
   params,
   searchParams,

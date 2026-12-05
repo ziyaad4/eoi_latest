@@ -12,8 +12,6 @@ import CopyPaymentLink from "./CopyPaymentLink";
 import CopyRefButton from "./CopyRefButton";
 
 const payableStatuses = new Set(["DRAFT", "SUBMITTED", "PAYMENT_PENDING"]);
-export const instant = false;
-
 function formatAmount(value: { toString(): string } | null | undefined) {
   if (value == null) return "₹0";
   const num = Number(value.toString());
@@ -294,9 +292,6 @@ export default async function SalesPaymentsPage({ searchParams }: {
                   <div className="payment-card-buttons">
                     <Link href={`/sales/eois/${eoi.id}`} className="btn btn-secondary">
                       View receipt
-                    </Link>
-                    <Link href={`/sales/eois/${eoi.id}/flats`} className="btn">
-                      Proceed to allotment
                     </Link>
                   </div>
                 </div>

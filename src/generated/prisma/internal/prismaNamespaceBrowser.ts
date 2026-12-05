@@ -388,6 +388,8 @@ export const OfferScalarFieldEnum = {
   acceptedAt: 'acceptedAt',
   workflowStage: 'workflowStage',
   closedWonAt: 'closedWonAt',
+  activeDeskStaffId: 'activeDeskStaffId',
+  activeDeskExpiresAt: 'activeDeskExpiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1267,7 +1269,8 @@ export const OfferOrderByRelevanceFieldEnum = {
   terms: 'terms',
   notes: 'notes',
   createdById: 'createdById',
-  approvedById: 'approvedById'
+  approvedById: 'approvedById',
+  activeDeskStaffId: 'activeDeskStaffId'
 } as const
 
 export type OfferOrderByRelevanceFieldEnum = (typeof OfferOrderByRelevanceFieldEnum)[keyof typeof OfferOrderByRelevanceFieldEnum]

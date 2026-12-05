@@ -12,14 +12,13 @@ import {
 } from "../../../../generated/prisma/client";
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { can } from "../../../../lib/permissions";
+import { expireAllExpiredHolds } from "@/src/lib/allotment/inventory";
 import { prisma } from "../../../../lib/prisma";
 import {
   createProject,
   createTower,
   createInventoryUnit,
 } from "./actions";
-
-export const instant = false;
 
 const errorMessages: Record<string, string> = {
   "missing-fields": "Property name and code are required.",
@@ -37,6 +36,7 @@ const errorMessages: Record<string, string> = {
   "unit-invalid-tower": "The selected tower does not belong to that property.",
   "unit-code-exists": "This unit code already exists in that property.",
   "unit-not-found": "The inventory unit no longer exists.",
+  "unit-has-references": "Cannot remove this flat because it is sold, held, or linked to an EOI/offer.",
 };
 
 const successMessages: Record<string, string> = {
@@ -44,6 +44,7 @@ const successMessages: Record<string, string> = {
   "tower-created": "Tower added successfully.",
   "unit-created": "Inventory unit added successfully.",
   "unit-updated": "Inventory unit updated successfully.",
+  "unit-deleted": "Inventory unit removed successfully.",
 };
 
 function unitStatusBadgeClass(status: UnitStatus) {
@@ -80,6 +81,8 @@ export default async function PropertyManagementPage({
   if (!can(currentStaff.roles, "inventory:manage")) {
     notFound();
   }
+
+  await expireAllExpiredHolds();
 
   const [properties, towers, units] = await Promise.all([
     prisma.project.findMany({

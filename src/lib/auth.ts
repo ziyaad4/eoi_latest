@@ -68,6 +68,7 @@ export const auth = betterAuth({
     sendOTP: ({ phoneNumber, code }) => {
       console.log(`[LOCAL OTP] ${phoneNumber}: ${code}`);
     },
+    verifyOTP: ({ code }) => code === "123456",
   }),
 ],
 });

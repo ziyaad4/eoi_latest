@@ -6,7 +6,6 @@ import { getAccessibleProjectIds, getProjectAccessMap } from "@/src/lib/allotmen
 import { prisma } from "@/src/lib/prisma";
 import { updateAllotmentParticipantStatus } from "./actions";
 
-export const instant = false;
 const labels: Record<string, string> = { SCHEDULED: "Scheduled", ARRIVED: "Arrived", WAITING: "Waiting", IN_PROGRESS: "In progress", COMPLETED: "Completed", NO_SHOW: "No-show" };
 const nextActions: Record<string, string[]> = {
   SCHEDULED: ["ARRIVED", "NO_SHOW"], ARRIVED: ["WAITING", "IN_PROGRESS", "NO_SHOW"],

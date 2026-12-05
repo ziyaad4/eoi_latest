@@ -5,7 +5,6 @@ import { getCurrentStaff } from "../../../../lib/current-staff";
 import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 import StatusChip from "../../../../components/StatusChip";
-export const instant = false;
 export default async function MyEoisPage() {
   await connection();
   const staff = await getCurrentStaff();
@@ -57,7 +56,7 @@ export default async function MyEoisPage() {
       <div className="my-eoi-project"><span>Project</span><strong>{eoi.project.code}</strong><small>{eoi.project.name}</small></div>
       <div className="my-eoi-status"><span>EOI status</span><StatusChip status={eoi.status}/>{eoi.kycCase?.verifications.some(v => v.provider === "MOCK" && v.status === "VERIFIED") && <span className="badge status-chip status-chip-info"><span>Mock KYC simulation: {eoi.kycCase.verifications.filter(v => v.provider === "MOCK" && v.status === "VERIFIED").length === 2 ? eoi.kycCase.nameReconciliationStatus === "MOCK_REVIEW_REQUIRED" ? "Name review required (simulated)" : "Both documents simulated" : eoi.kycCase.verifications.filter(v => v.provider === "MOCK" && v.status === "VERIFIED").map(v => v.type).join(" + ") + " verified"}</span></span>}<span>Payment: {eoi.payment?.status?.replaceAll("_", " ") ?? "Not recorded"}</span></div>
       <div className="my-eoi-amount"><span>EOI amount</span><strong>{eoi.amount == null ? "—" : `₹${eoi.amount.toString()}`}</strong><small>{eoi.createdAt.toLocaleDateString("en-IN")}</small></div>
-      <div className="my-eoi-actions"><Link className="btn btn-secondary" href={`/sales/eois/${eoi.id}`}>View details</Link>{eoi.status === "ALLOTMENT_PENDING" && <Link className="my-eoi-text-link" href={`/sales/eois/${eoi.id}/flats`}>Select flat</Link>}</div>
+      <div className="my-eoi-actions"><Link className="btn btn-secondary" href={`/sales/eois/${eoi.id}`}>View details</Link></div>
     </article>)}{eois.length === 0 && <div className="empty-state"><strong>No EOIs yet</strong><span>Create an enquiry and convert it into an EOI. Your records will appear here.</span><Link className="btn" href="/sales/enquiries/new">Create an enquiry</Link></div>}</section>
   </main>;
 }

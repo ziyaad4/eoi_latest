@@ -6,8 +6,6 @@ import { getAccessibleProjectIds, getProjectAccessMap } from "@/src/lib/allotmen
 import { prisma } from "@/src/lib/prisma";
 import { confirmManualKycReview, publishAllotmentOrder, saveAllotmentOrderDraft } from "./actions";
 
-export const instant = false;
-
 type Eligibility = { eligible: boolean; reasons: string[] };
 type OrderSnapshot = {
   mode?: string;

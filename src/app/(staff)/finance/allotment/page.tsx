@@ -5,8 +5,6 @@ import { prisma } from "@/src/lib/prisma";
 import { realiseOfferPaymentAction, markOfferPaymentBouncedAction, reconcileRealisedOfferAction } from "./actions";
 import styles from "./FinanceAllotment.module.css";
 
-export const instant = false;
-
 function money(paise: bigint) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(paise) / 100);
 }

@@ -115,7 +115,7 @@ export async function markOfferPaymentBouncedAction(paymentId: string, formData:
             requestedById: staff.id,
             offerId: payment.offer.id,
             title: `Release unit after bounced payment — ${payment.offer.offerNumber}`,
-            details: `Finance marked a ${payment.method} payment of ₹${(Number(payment.amountPaise) / 100).toLocaleString("en-IN")} as bounced. Reason: ${reason || "Not provided"}. Site Head or RSH approval is required before the sold unit can be released.`,
+            details: `Finance marked a ${payment.method} payment of ₹${(Number(payment.amountPaise) / 100).toLocaleString("en-IN")} as bounced. Reason: ${reason || "Not provided"}. Site Head approval is required before the sold unit can be released.`,
           },
         });
       }

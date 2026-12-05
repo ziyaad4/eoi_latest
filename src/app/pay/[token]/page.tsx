@@ -10,8 +10,6 @@ import {
 import StatusChip from "../../../components/StatusChip";
 import { requestCustomerOtp, verifyCustomerOtp } from "./actions";
 
-export const instant = false;
-
 const unavailablePaymentStatuses = new Set<PaymentStatus>([
   PaymentStatus.PAID,
   PaymentStatus.FAILED,

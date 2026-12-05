@@ -34,6 +34,11 @@
 .searchRow { margin-top: 16px; }
 .searchRow input { width: 100%; min-height: 44px; padding: 0 13px; border: 1px solid var(--color-border); border-radius: 12px; outline: none; color: var(--color-text); background: var(--color-surface-muted); font: inherit; font-size: 13px; }
 .searchRow input:focus-visible { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
+.filterRow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.filterRow select { flex: 1 1 130px; min-height: 38px; padding: 0 10px; border: 1px solid var(--color-border); border-radius: 10px; outline: none; color: var(--color-text); background: var(--color-surface-muted); font: inherit; font-size: 12px; cursor: pointer; }
+.filterRow select:focus-visible { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
+.clearFiltersButton { min-height: 38px; padding: 0 12px; border: 1px solid var(--color-border-strong); border-radius: 10px; background: var(--color-surface); color: var(--color-text-muted); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.clearFiltersButton:hover { color: var(--color-text); background: var(--color-surface-muted); }
 .legend { display: flex; flex-wrap: wrap; gap: 10px 15px; margin: 16px 0 20px; padding-bottom: 15px; border-bottom: 1px solid var(--color-border); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; color: var(--color-text-muted); font-size: 10px; font-weight: 600; }
 .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
@@ -47,10 +52,11 @@
 .towerGroup h4 { margin: 0 0 12px; color: var(--color-text); font-size: 13px; font-weight: 700; }
 .floorRow { display: grid; grid-template-columns: 94px minmax(0, 1fr); gap: 10px; align-items: start; margin-top: 9px; }
 .floorLabel { padding-top: 10px; color: var(--color-text-subtle); font-size: 10px; font-weight: 600; }
-.unitGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
-.unitTile { display: grid; min-height: 64px; align-content: center; justify-items: start; gap: 5px; padding: 9px; border: 1px solid transparent; border-radius: 10px; color: #14211b; text-align: left; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
-.unitTile strong { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1; }
+.unitGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.unitTile { display: grid; min-height: 76px; align-content: center; justify-items: start; gap: 4px; padding: 9px 10px; border: 1px solid transparent; border-radius: 10px; color: #14211b; text-align: left; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+.unitTile strong { font-family: var(--font-display); font-size: 15px; font-weight: 600; line-height: 1.15; }
 .unitTile span { font-size: 9px; font-weight: 700; line-height: 1.2; }
+.unitTile .unitMeta { font-size: 10px; font-weight: 500; opacity: .85; line-height: 1.25; }
 .unitTile:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow-raised); }
 .unitTile:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 .unitTile:disabled { cursor: not-allowed; opacity: .78; }
@@ -79,7 +85,7 @@
 .holdCountdown span { font-size: 10px; font-weight: 700; letter-spacing: .08em; }
 .holdCountdown strong { font-family: var(--font-display); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .holdHint, .pendingNote, .notice { margin: 14px 0; color: var(--color-text-muted); font-size: 12px; line-height: 1.5; }
-.secondaryButton { width: 100%; min-height: 44px; padding: 0 14px; border: 1px solid var(--color-border-strong); border-radius: 12px; background: var(--color-surface-muted); color: var(--color-text); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.secondaryButton { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; margin-top: 8px; padding: 0 14px; border: 1px solid var(--color-border-strong); border-radius: 12px; background: var(--color-surface-muted); color: var(--color-text); font: inherit; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; box-sizing: border-box; }
 .secondaryButton:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 .secondaryButton:disabled { opacity: .6; cursor: wait; }
 .notice { padding: 11px 12px; border-radius: 10px; background: var(--color-primary-soft); color: var(--color-primary); }
@@ -89,10 +95,10 @@
 .emptyState strong { color: var(--color-text); font-family: var(--font-display); font-size: 19px; }
 .emptyState p { margin: 5px 0 0; font-size: 12px; }
 @media (max-width: 960px) { .deskLayout { grid-template-columns: 1fr; } .detailPanel { position: static; } }
-@media (max-width: 700px) { .page { padding: 16px 12px 100px; } .customerHeader { min-height: 190px; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 18px; } .customerIdentity { width: 100%; gap: 12px; } .avatar { width: 52px; height: 52px; flex-basis: 52px; border-radius: 14px; font-size: 21px; } .customerCopy h1 { font-size: 28px; line-height: 1.12; } .headerMeta { font-size: 10px; } .headerBadges { position: absolute; top: 14px; right: 14px; } .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; margin: 18px 2px 24px; } .journeyStep { font-size: 10px; } .deskHeading { align-items: flex-start; } .deskOfferMeta { display: none; } .inventoryPanel, .detailPanel { padding: 15px; } .floorRow { grid-template-columns: 1fr; gap: 7px; } .floorLabel { padding: 0; } .unitGrid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 7px; } .unitTile { min-height: 60px; } }
+@media (max-width: 700px) { .page { padding: 16px 12px 100px; } .customerHeader { min-height: 190px; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 18px; } .customerIdentity { width: 100%; gap: 12px; } .avatar { width: 52px; height: 52px; flex-basis: 52px; border-radius: 14px; font-size: 21px; } .customerCopy h1 { font-size: 28px; line-height: 1.12; } .headerMeta { font-size: 10px; } .headerBadges { position: absolute; top: 14px; right: 14px; } .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; margin: 18px 2px 24px; } .journeyStep { font-size: 10px; } .deskHeading { align-items: flex-start; } .deskOfferMeta { display: none; } .inventoryPanel, .detailPanel { padding: 15px; } .floorRow { grid-template-columns: 1fr; gap: 7px; } .floorLabel { padding: 0; } .unitGrid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 7px; } .unitTile { min-height: 70px; } }
 @media (prefers-color-scheme: dark) { .unit_AVAILABLE { background: #234A34; border-color: #3D7654; color: #DFF7E7; } .unit_SOLD { background: #552D2A; border-color: #80413B; color: #FFE7E4; } .unit_HELD { background: #59471E; border-color: #806A32; color: #FFF2C9; } .unit_MGMT_HOLD { background: #5A3827; border-color: #865338; color: #FFE9DB; } .unit_SM_HOLD { background: #263F63; border-color: #45699B; color: #E5EFFF; } .chip_AVAILABLE { background: #234A34; color: #DFF7E7; } .chip_SOLD { background: #552D2A; color: #FFE7E4; } .chip_HELD { background: #59471E; color: #FFF2C9; } .chip_MGMT_HOLD { background: #5A3827; color: #FFE9DB; } .chip_SM_HOLD { background: #263F63; color: #E5EFFF; } }
 @media (prefers-reduced-motion: reduce) { .unitTile { transition: none; } }
 
-.primaryButton { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; padding: 0 15px; border-radius: 12px; background: var(--color-primary); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; }
+.primaryButton { display: flex; width: 100%; min-height: 46px; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; padding: 0 15px; border-radius: 12px; background: var(--color-primary); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; box-sizing: border-box; }
 .primaryButton:hover { background: var(--color-primary-hover); }
 .primaryButton:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }

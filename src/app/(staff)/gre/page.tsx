@@ -4,8 +4,6 @@ import { connection } from "next/server";
 
 import { getCurrentStaff } from "../../../lib/current-staff";
 
-export const instant = false;
-
 export default async function GREDashboard() {
   await connection();
 

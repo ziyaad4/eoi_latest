@@ -8,8 +8,6 @@ import { prisma } from "../../../../lib/prisma";
 import { deferFailedEoiPaymentForAllotment, realizePayment, resendPaymentReceipt } from "../actions";
 import StatusChip from "../../../../components/StatusChip";
 
-export const instant = false;
-
 type View = "review" | "realized" | "failed" | "all";
 const money = (value: unknown) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(value ?? 0));

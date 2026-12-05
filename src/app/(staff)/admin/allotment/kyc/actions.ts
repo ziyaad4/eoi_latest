@@ -19,7 +19,7 @@ async function getDocument(documentId: string) {
 
 export async function markKycDocumentCleanAction(documentId: string, formData: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || !["SITE_HEAD", "RSH", "ADMIN"].includes(staff.role)) throw new Error("FORBIDDEN");
+  if (!staff || !["SITE_HEAD", "ADMIN"].includes(staff.role)) throw new Error("FORBIDDEN");
   if (process.env.NODE_ENV === "production") throw new Error("AUTOMATED_SCAN_REQUIRED");
   const note = String(formData.get("note") ?? "").trim().slice(0, 500);
   if (!note) throw new Error("REVIEW_NOTE_REQUIRED");
@@ -46,7 +46,7 @@ export async function markKycDocumentCleanAction(documentId: string, formData: F
 
 export async function verifyApplicantKycFromDocumentAction(documentId: string, formData: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || !["SITE_HEAD", "RSH", "ADMIN"].includes(staff.role)) throw new Error("FORBIDDEN");
+  if (!staff || !["SITE_HEAD", "ADMIN"].includes(staff.role)) throw new Error("FORBIDDEN");
   const note = String(formData.get("note") ?? "").trim().slice(0, 500);
   const last4 = String(formData.get("last4") ?? "").trim().slice(-4);
   if (!note) throw new Error("REVIEW_NOTE_REQUIRED");
@@ -104,7 +104,7 @@ export async function verifyApplicantKycFromDocumentAction(documentId: string, f
 
 export async function approveEoiKycNameReviewAction(kycCaseId: string, formData: FormData) {
   const staff = await getCurrentStaff();
-  if (!staff || !["SITE_HEAD", "RSH", "ADMIN"].includes(staff.role)) throw new Error("FORBIDDEN");
+  if (!staff || !["SITE_HEAD", "ADMIN"].includes(staff.role)) throw new Error("FORBIDDEN");
   const note = String(formData.get("note") ?? "").trim().slice(0, 500);
   if (!note) throw new Error("REVIEW_NOTE_REQUIRED");
   const kycCase = await prisma.kycCase.findUnique({ where: { id: kycCaseId }, select: {

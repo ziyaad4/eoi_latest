@@ -6,8 +6,6 @@ import { getCurrentStaff } from "../../../lib/current-staff";
 import { can } from "../../../lib/permissions";
 import { prisma } from "../../../lib/prisma";
 
-export const instant = false;
-
 export default async function AdminPage() {
   await connection();
 

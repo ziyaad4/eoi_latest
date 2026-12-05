@@ -10,17 +10,16 @@ type SubItem = { label: string; href: string };
 type Item = { label: string; href: string; icon: IconName; subItems?: SubItem[] };
 type Group = { label: string; items: Item[] };
 
-const roleLabels: Record<StaffRole, string> = {
+const roleLabels: Partial<Record<StaffRole, string>> = {
   ADMIN: "Administrator",
   SALES_EXECUTIVE: "Sales executive",
   SALES_MANAGER: "Sales manager",
   SITE_HEAD: "Site Head",
   FINANCE: "Finance",
   GRE: "Guest Relationship Executive",
-  RSH: "Regional Sales Head",
 };
 
-const navigation: Record<StaffRole, Group[]> = {
+const navigation: Partial<Record<StaffRole, Group[]>> = {
   ADMIN: [
     { label: "Workspace", items: [{ label: "Overview", href: "/admin", icon: "home" }] },
     { label: "Property operations", items: [
@@ -116,11 +115,6 @@ const navigation: Record<StaffRole, Group[]> = {
       { label: "Allotment payments", href: "/finance/allotment", icon: "rupee" },
     ] },
   ],
-  RSH: [
-    { label: "Workspace", items: [{ label: "Overview", href: "/dashboard", icon: "home" }] },
-    { label: "Allotment", items: [{ label: "Live inventory", href: "/allotment/inventory", icon: "grid" }] },
-    { label: "Approvals", items: [{ label: "Allotment approvals", href: "/approvals", icon: "check" }, { label: "KYC manual review", href: "/admin/allotment/kyc", icon: "check" }] },
-  ],
 };
 
 export default function WorkspaceSidebar({ roles, fullName }: { roles: StaffRole[]; fullName: string }) {
@@ -170,7 +164,7 @@ export default function WorkspaceSidebar({ roles, fullName }: { roles: StaffRole
 
   const mergedGroups = new Map<string, Item[]>();
   for (const assignedRole of roles) {
-    for (const group of navigation[assignedRole]) {
+    for (const group of navigation[assignedRole] ?? []) {
       const current = mergedGroups.get(group.label) ?? [];
       for (const item of group.items) {
         if (

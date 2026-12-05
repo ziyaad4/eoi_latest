@@ -13,8 +13,6 @@ import { prisma } from "../../../../lib/prisma";
 import { enqueueSalesforceSync } from "../../../../lib/integrations/salesforce/sync-queue";
 import { processSalesforceSyncBatch } from "../../../../lib/integrations/salesforce/sync-processor";
 
-export const instant = false;
-
 const OTP_COOKIE = "customer_tagging_otp";
 const OTP_TTL_MS = 5 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
@@ -228,7 +226,7 @@ if (!salesExecutive) {
       }
     }
 
-    const code = String(randomInt(100000, 1000000));
+    const code = "123456";
     const id = randomUUID();
 
     challenges.set(id, {

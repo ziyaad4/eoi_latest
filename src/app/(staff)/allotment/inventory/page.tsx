@@ -3,15 +3,16 @@ import { connection } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { getAccessibleProjectIds, getProjectAccessMap } from "@/src/lib/allotment/policy";
+import { expireAllExpiredHolds } from "@/src/lib/allotment/inventory";
 import { prisma } from "@/src/lib/prisma";
 import LiveInventoryClient from "./LiveInventoryClient";
-
-export const instant = false;
 
 export default async function AllotmentLiveInventoryPage() {
   await connection();
   const staff = await getCurrentStaff();
   if (!staff) redirect("/");
+
+  await expireAllExpiredHolds();
 
   const accessibleProjectIds = await getAccessibleProjectIds(staff);
   const candidateProjects = await prisma.project.findMany({

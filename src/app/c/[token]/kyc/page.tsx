@@ -3,8 +3,6 @@ import { connection } from "next/server";
 import { getBookingKycContext } from "@/src/lib/allotment/customer-booking";
 import BookingKycClient from "./BookingKycClient";
 
-export const instant = false;
-
 export default async function CustomerBookingKycPage({ params }: { params: Promise<{ token: string }> }) {
   await connection();
   const { token } = await params;

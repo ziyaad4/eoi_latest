@@ -4,8 +4,6 @@ import { hasEffectivePermission } from "@/src/lib/authorization/effective-permis
 import { prisma } from "../../../../../../lib/prisma";
 import WalkInForm from "./WalkInForm";
 
-export const instant = false;
-
 type PageProps = {
   params: Promise<{ enquiryId: string }>;
 };

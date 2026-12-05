@@ -7,8 +7,6 @@ import { prisma } from "../../../../lib/prisma";
 import { getVerificationSession, isVerificationSession } from "../../../../lib/verification";
 import ReceiptActions from "./ReceiptActions";
 
-export const instant = false;
-
 function formatAmount(amount: unknown) {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",

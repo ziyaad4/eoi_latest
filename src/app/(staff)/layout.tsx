@@ -3,8 +3,6 @@ import { connection } from "next/server";
 import WorkspaceShell from "../../components/WorkspaceShell";
 import { getCurrentStaff } from "../../lib/current-staff";
 
-export const instant = false;
-
 export default async function StaffLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   await connection();
   const staff = await getCurrentStaff();

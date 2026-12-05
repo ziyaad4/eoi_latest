@@ -3,11 +3,10 @@ import { connection } from "next/server";
 import { getCurrentStaff } from "@/src/lib/current-staff";
 import { hasEffectivePermission } from "@/src/lib/authorization/effective-permissions";
 import { hasProjectAccess } from "@/src/lib/allotment/policy";
+import { acquireOrRenewDeskLock } from "@/src/lib/allotment/desk-lock";
 import { expireProjectHolds } from "@/src/lib/allotment/inventory";
 import { prisma } from "@/src/lib/prisma";
 import AllotmentDashboardClient from "./AllotmentDashboardClient";
-
-export const instant = false;
 
 export default async function AllotmentDashboardPage({
   params,
@@ -28,6 +27,7 @@ export default async function AllotmentDashboardPage({
       status: true,
       workflowStage: true,
       finalAmount: true,
+      costSheets: { where: { status: "APPROVED" }, take: 1, select: { id: true } },
       customer: { select: { fullName: true, mobileNumber: true } },
       eoi: {
         select: {
@@ -63,7 +63,46 @@ export default async function AllotmentDashboardPage({
   ]);
   if (!canManageAllotment || !hasAccess) notFound();
 
-  await expireProjectHolds(offer.projectId);
+  const [lock] = await Promise.all([
+    acquireOrRenewDeskLock(offer.id, staff.id),
+    expireProjectHolds(offer.projectId),
+  ]);
+  if (!lock.acquired) {
+    return (
+      <main style={{ maxWidth: 680, margin: "48px auto", padding: "0 20px" }}>
+        <section
+          style={{
+            padding: 28,
+            borderRadius: 18,
+            border: "1px solid var(--color-border)",
+            background: "var(--color-surface)",
+            boxShadow: "var(--shadow)",
+            display: "grid",
+            gap: 14,
+          }}
+        >
+          <p style={{ margin: 0, color: "var(--color-accent)", fontSize: 11, fontWeight: 700, letterSpacing: "0.12em" }}>
+            ALLOTMENT DESK LOCKED
+          </p>
+          <h1 style={{ margin: 0, fontSize: 26 }}>
+            {offer.customer.fullName} · {offer.offerNumber}
+          </h1>
+          <p style={{ margin: 0, color: "var(--color-text-muted)", lineHeight: 1.6 }}>
+            This customer&apos;s allotment is currently open by <strong>{lock.heldByName}</strong>. Two staff members cannot open the same customer&apos;s allotment at the same time.
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 6 }}>
+            <a href={`/allotment/${offer.id}`} className="btn">
+              Try again
+            </a>
+            <a href="/allotment" className="btn btn-secondary">
+              ← Back to Allotment Desk
+            </a>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   const now = new Date();
 
   const units = await prisma.inventoryUnit.findMany({
@@ -112,10 +151,24 @@ export default async function AllotmentDashboardPage({
     };
   });
 
+  const activeOfferHold = inventory.find(
+    (unit) => unit.id === offer.inventoryUnitId && unit.holdOfferId === offer.id && unit.holdId,
+  );
+  const selfExtendCount = activeOfferHold?.holdId
+    ? await prisma.auditLog.count({
+        where: {
+          entityType: "InventoryHold",
+          entityId: activeOfferHold.holdId,
+          action: "DISCUSSION_HOLD_SELF_EXTENDED",
+        },
+      })
+    : 0;
+
   return (
     <AllotmentDashboardClient
       offer={{
         id: offer.id,
+        projectId: offer.projectId,
         offerNumber: offer.offerNumber,
         customerName: offer.customer.fullName,
         customerMobile: offer.customer.mobileNumber,
@@ -125,6 +178,8 @@ export default async function AllotmentDashboardPage({
         workflowStage: offer.workflowStage,
         finalAmount: offer.finalAmount.toString(),
         selectedUnitId: offer.inventoryUnitId,
+        hasApprovedCostSheet: offer.costSheets.length > 0,
+        selfExtendCount,
         inventoryOpen: offer.project.allotmentSettings?.inventoryOpen ?? true,
         discussionHoldMinutes: offer.project.allotmentSettings?.discussionHoldMinutes ?? 30,
         salesManagerHoldMaxMinutes: offer.project.allotmentSettings?.salesManagerHoldMaxMinutes ?? 4320,

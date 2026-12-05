@@ -194,8 +194,8 @@ body: JSON.stringify({
           <label className="enquiry-field" htmlFor="customer-mobile">
   <span>Mobile number <b>*</b></span>
 
-  <div className="mobile-input-wrapper">
-    <span className="mobile-country-code">+91</span>
+  <div className="mobile-input">
+    <span>+91</span>
 
     <input
       id="customer-mobile"

@@ -2,10 +2,9 @@ import { redirect } from "next/navigation";
 import { getCurrentStaff } from "../../../../lib/current-staff";
 import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { getProjectAccessMap } from "@/src/lib/allotment/policy";
+import { expireAllExpiredHolds } from "@/src/lib/allotment/inventory";
 import { prisma } from "../../../../lib/prisma";
 import InventoryClient from "./InventoryClient";
-
-export const instant = false;
 
 export default async function AdminInventoryPage() {
   const staff = await getCurrentStaff();
@@ -13,6 +12,8 @@ export default async function AdminInventoryPage() {
   if (!staff) {
     redirect("/");
   }
+
+  await expireAllExpiredHolds();
 
   const projects = await prisma.project.findMany({
     where: { status: "ACTIVE" },

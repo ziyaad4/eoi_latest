@@ -6,8 +6,6 @@ import { getCurrentStaff } from "../../../../lib/current-staff";
 import { getEffectivePermissionMap } from "@/src/lib/authorization/effective-permissions";
 import { prisma } from "../../../../lib/prisma";
 
-export const instant = false;
-
 export default async function MyEnquiriesPage() {
   await connection();
 

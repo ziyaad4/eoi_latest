@@ -12,8 +12,6 @@ import {
 } from "./actions";
 import styles from "./AllotmentSettings.module.css";
 
-export const instant = false;
-
 function dateValue(value: Date | null | undefined) {
   if (!value) return "";
   const local = new Date(value.getTime() - value.getTimezoneOffset() * 60_000);
@@ -55,7 +53,7 @@ export default async function AdminAllotmentSettingsPage({
   const [settings, team, mappings, charges, discounts, plans, promos] = await Promise.all([
     prisma.projectSettings.findUnique({ where: { projectId: selectedProject.id } }),
     prisma.staffUser.findMany({
-      where: { isActive: true, role: { in: ["SALES_MANAGER", "SITE_HEAD", "RSH", "FINANCE"] } },
+      where: { isActive: true, role: { in: ["SALES_MANAGER", "SITE_HEAD", "FINANCE"] } },
       select: { id: true, fullName: true, role: true },
       orderBy: { fullName: "asc" },
     }),

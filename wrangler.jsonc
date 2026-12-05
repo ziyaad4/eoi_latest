@@ -1,4 +1,6 @@
 {
+
+		"minify": true,
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
 	"name": "eoi-capture-app",
@@ -23,5 +25,11 @@
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
-	}
+	},
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "f042de03de374bb6bab458dd3323e466"
+		}
+	]
 }

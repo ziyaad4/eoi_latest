@@ -46,7 +46,6 @@ const assignableRoles = [
   StaffRole.SALES_MANAGER,
   StaffRole.GRE,
   StaffRole.SITE_HEAD,
-  StaffRole.RSH,
   StaffRole.FINANCE,
 ] as const;
 

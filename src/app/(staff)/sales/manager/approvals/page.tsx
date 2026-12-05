@@ -8,8 +8,6 @@ import { can } from "../../../../../lib/permissions";
 import { prisma } from "../../../../../lib/prisma";
 import StatusChip from "../../../../../components/StatusChip";
 import { decideApprovalRequest } from "./actions";
-export const instant = false;
-
 export default async function ManagerApprovalsPage({ searchParams }: {
   searchParams: Promise<{ error?: string; success?: string }>;
 }) {
