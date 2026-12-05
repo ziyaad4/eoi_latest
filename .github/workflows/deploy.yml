@@ -24,9 +24,7 @@ jobs:
         run: npm ci
 
       - name: Generate Prisma client
-        env:
-          DATABASE_URL: mysql://build:build@localhost:3306/build
-        run: npx prisma generate --config prisma7.config.ts
+        run: npx prisma generate --schema prisma/schema.prisma
 
       - name: Build Next.js standalone app
         env:
